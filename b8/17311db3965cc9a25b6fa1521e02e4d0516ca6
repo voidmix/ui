@@ -1,0 +1,62 @@
+src/components/avatar-clean.tsx
+  h_2f444dd408c3f2 4-9,11,13-14,17-18
+src/components/avatar.tsx
+  h_2f444dd408c3f2 4-9,11,13-14,17-18
+src/components/badge-clean.tsx
+  h_2f444dd408c3f2 3,5,7-8
+src/components/badge.tsx
+  h_2f444dd408c3f2 3,5,7-8
+src/components/card-clean.tsx
+  h_2f444dd408c3f2 3-17,20-21,24-25,28-29
+src/components/card.tsx
+  h_2f444dd408c3f2 3-17,20-21,24-25,28-29
+src/components/empty-state-clean.tsx
+  h_2f444dd408c3f2 3,5,7-8
+src/components/empty-state.tsx
+  h_2f444dd408c3f2 3,5,7-8
+src/components/form-field-clean.tsx
+  h_2f444dd408c3f2 3,5,7-8
+src/components/form-field.tsx
+  h_2f444dd408c3f2 3,5,7-8
+src/components/separator-clean.tsx
+  h_2f444dd408c3f2 3,5,7-8
+src/components/separator.tsx
+  h_2f444dd408c3f2 3,5,7-8
+src/components/skeleton-clean.tsx
+  h_2f444dd408c3f2 3,5,7-8,11-12
+src/components/skeleton.tsx
+  h_2f444dd408c3f2 3,5,7-8,11-12
+src/components/spinner-clean.tsx
+  h_2f444dd408c3f2 3,5,7-8
+src/components/spinner.tsx
+  h_2f444dd408c3f2 3,5,7-8
+src/styles/theme.css
+  h_2f444dd408c3f2 97,120-128
+src/ui/pilot/avatar.tsx
+  h_2f444dd408c3f2 1-345
+src/ui/pilot/badge.tsx
+  h_2f444dd408c3f2 1-150
+src/ui/pilot/card.tsx
+  h_2f444dd408c3f2 1-179
+src/ui/pilot/empty-state.tsx
+  h_2f444dd408c3f2 1-108
+src/ui/pilot/form-field.tsx
+  h_2f444dd408c3f2 1-158
+src/ui/pilot/separator.tsx
+  h_2f444dd408c3f2 1-82
+src/ui/pilot/skeleton.tsx
+  h_2f444dd408c3f2 1-80
+src/ui/pilot/spinner.tsx
+  h_2f444dd408c3f2 1-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "b817311db3965cc9a25b6fa1521e02e4d0516ca6",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
