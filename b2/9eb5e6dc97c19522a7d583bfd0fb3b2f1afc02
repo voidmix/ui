@@ -1,0 +1,16 @@
+src/components/agent-flame-graph.tsx
+  h_2f444dd408c3f2 1044,1116,1170,1282
+src/preview/official/agent-flame-graph.tsx
+  h_2f444dd408c3f2 4-51,60-292,297-299,302-303,305-310,313,317,319-627,632-633,635-636
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "b29eb5e6dc97c19522a7d583bfd0fb3b2f1afc02",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
