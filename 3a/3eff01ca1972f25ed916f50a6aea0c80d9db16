@@ -1,0 +1,1310 @@
+src/blocks/agent-gallery-clean.css
+  h_2f444dd408c3f2 128,274
+src/blocks/agent-gallery-clean.tsx
+  h_2f444dd408c3f2 213,222,226,269,301,303-304,313,321-323,329,332,349-350,360,363,375,379,388,391,397,400,403-404,409,413,422,425
+src/blocks/agent-gallery.css
+  h_2f444dd408c3f2 12,15
+src/blocks/agent-gallery.tsx
+  h_2f444dd408c3f2 209,287-288,291,306,315,324,333,343
+src/blocks/app-directory-clean.css
+  h_2f444dd408c3f2 7,14
+src/blocks/app-directory-clean.tsx
+  h_2f444dd408c3f2 160,163,165,170,174,206,232,251,258,282,287-289,300,314-315,318,324,390,428
+src/blocks/app-directory.css
+  h_2f444dd408c3f2 8,19
+src/blocks/app-directory.tsx
+  h_2f444dd408c3f2 116,126,132-133,157,164,179-180,188,206,230,235-237,262-263,272,359
+src/blocks/client-context-clean.css
+  h_2f444dd408c3f2 9,22,25,27,128,179,200
+src/blocks/client-context-clean.tsx
+  h_2f444dd408c3f2 424,426,434,437-438,441,445,451,453,476,492,500,520,534,546,549,558-559,561,579,596-597,622,641,644,657,665,702,723,725,741,751,763,778,803,815,824,831,850,856,862,871,887-888,909,963-964,967-968,1004,1112,1124,1131,1142,1156,1167
+src/blocks/client-context.css
+  h_2f444dd408c3f2 11,21,29,32,34,109,157
+src/blocks/client-context.tsx
+  h_2f444dd408c3f2 384-385,387,398-399,409,429,440,443,457,462-463,476,481,488,498,516-517,521,529,547,578,607,614,626,628,642,656,664,679,712,716,732-733,737,751,757,767,790,798,811,821,865-866,877-878,914,1034,1041,1052
+src/blocks/invoice-credit-clean.css
+  h_2f444dd408c3f2 87
+src/blocks/invoice-credit-clean.tsx
+  h_2f444dd408c3f2 109,112-114,144,158,160,162,174,233,235,238,261,272,315,368-369,385,410,417,422,449,451
+src/blocks/invoice-credit.css
+  h_2f444dd408c3f2 6
+src/blocks/invoice-credit.tsx
+  h_2f444dd408c3f2 73,76,86,100,102,105,116,175,178,203,214,220,257,304-305,321,346,353,385
+src/blocks/kpi-board-clean.css
+  h_2f444dd408c3f2 9
+src/blocks/kpi-board-clean.tsx
+  h_2f444dd408c3f2 228,243,250,324,327,329,385-388,395,404,411,421,424,427,440
+src/blocks/kpi-board.css
+  h_2f444dd408c3f2 8,15,22
+src/blocks/kpi-board.tsx
+  h_2f444dd408c3f2 249,256,372,375-376,391,409,417-418,425,429,439,444,461,479-482,500,506-509,516,525,545,553,557
+src/blocks/live-session-clean.tsx
+  h_2f444dd408c3f2 74
+src/blocks/live-session.tsx
+  h_2f444dd408c3f2 74
+src/blocks/logo-marquee-clean.tsx
+  h_2f444dd408c3f2 270,320
+src/blocks/logo-marquee.tsx
+  h_2f444dd408c3f2 270
+src/blocks/metrics-dashboard-clean.tsx
+  h_2f444dd408c3f2 272,275,277,280,284,286,314,348-350,354,356,370,372,393,406,426
+src/blocks/metrics-dashboard.css
+  h_2f444dd408c3f2 30,172
+src/blocks/metrics-dashboard.tsx
+  h_2f444dd408c3f2 335-336,344,346,355,370,386,391-393,407,409,415,470,482,487,490,565,568,573,604
+src/blocks/mission-control-clean.tsx
+  h_2f444dd408c3f2 182,186,196
+src/blocks/mission-control.tsx
+  h_2f444dd408c3f2 182,186,196
+src/blocks/mission-timeline-clean.tsx
+  h_2f444dd408c3f2 190,194,204
+src/blocks/mission-timeline.tsx
+  h_2f444dd408c3f2 190,194,204
+src/blocks/pricing-plans-clean.tsx
+  h_2f444dd408c3f2 77,79-80,83-84,92,111,117,123-124,126,128,132,135,138,145,148,169,171-172,174-175,182,190,195,233,235-236,270,275,280
+src/blocks/pricing-plans.tsx
+  h_2f444dd408c3f2 69,81,87-88,90,92,102,105,108,118,132-133,135-136,138,146,154,159,238,243
+src/blocks/revenue-chat.css
+  h_2f444dd408c3f2 7,9,16,26-27,128,137
+src/blocks/revenue-chat.tsx
+  h_2f444dd408c3f2 108,136,161,164,387,396,420,422,425,428,430,432-434,438,447,449,452,458-459,463,467,470,476,550,554,558,560,563,579,591,594,596,610,622
+src/blocks/run-inspector-clean.tsx
+  h_2f444dd408c3f2 125,134,149,153,159-160,186,232
+src/blocks/run-inspector.tsx
+  h_2f444dd408c3f2 125,134,149,153,159-160,186,232,244
+src/blocks/task-board-clean.tsx
+  h_2f444dd408c3f2 306-308,310,325-326,330,353,357,369,388-389,392,405,429,439,452,454-455,460,470,472,494-495,498,508,511-512,523,528,530-531,538,544,567,616,627,634,640-641,701,730
+src/blocks/task-board.css
+  h_2f444dd408c3f2 12,23
+src/blocks/task-board.tsx
+  h_2f444dd408c3f2 182-184,190,197,207,212-213,220,228,231,240,250,256,265,277,298,306,317,344,367,371,407,423,430,439,444,455,462,477,494,500,512,522,526
+src/blocks/testimonial-wall-clean.tsx
+  h_2f444dd408c3f2 89,100,348
+src/blocks/testimonial-wall.tsx
+  h_2f444dd408c3f2 85,96,325,338,340,344
+src/components/agent-branches-clean.css
+  h_2f444dd408c3f2 75,110,115
+src/components/agent-branches.css
+  h_2f444dd408c3f2 81,116,122
+src/components/agent-checkpoints-clean.css
+  h_2f444dd408c3f2 9-10,107
+src/components/agent-checkpoints-clean.tsx
+  h_2f444dd408c3f2 207,210-211,222,291,312,315,324
+src/components/agent-checkpoints.css
+  h_2f444dd408c3f2 9-10,111
+src/components/agent-checkpoints.tsx
+  h_2f444dd408c3f2 207,210-211,240,291,306,312,315
+src/components/agent-crew-clean.css
+  h_2f444dd408c3f2 2,27,38,128,140,159,202
+src/components/agent-crew-clean.tsx
+  h_2f444dd408c3f2 442,445,453,462,467,471,479,483,487,491,503,506,524,526,534,560,585,790,803,807,819,822,831,853,856,875,905,951,975,1001,1017
+src/components/agent-crew.css
+  h_2f444dd408c3f2 2,30,41,133,145,164,207
+src/components/agent-crew.tsx
+  h_2f444dd408c3f2 439,443-444,446,463,472,481,493,505,508,526,528,562,587,792,805,809,821-822,824,833,855,857-858,877,907,953,977,1003,1019
+src/components/agent-cursors-clean.css
+  h_2f444dd408c3f2 6,139,183,185,190,201,205,274
+src/components/agent-cursors-clean.tsx
+  h_2f444dd408c3f2 743,831,969,999
+src/components/agent-cursors.css
+  h_2f444dd408c3f2 9-11,34,147,189,203,207
+src/components/agent-cursors.tsx
+  h_2f444dd408c3f2 562,564,582,592,620,640,726,743,756,762,831,839,913,931,950,959-960,969,973,985,999
+src/components/agent-finder-clean.css
+  h_2f444dd408c3f2 30
+src/components/agent-finder.css
+  h_2f444dd408c3f2 25,210
+src/components/agent-findings-clean.css
+  h_2f444dd408c3f2 2,108,122
+src/components/agent-findings-clean.tsx
+  h_2f444dd408c3f2 115,126,174,177-178,184,187,198,210,224,227,230,246-247,258,266,268,272,277
+src/components/agent-findings.css
+  h_2f444dd408c3f2 2,111,126
+src/components/agent-findings.tsx
+  h_2f444dd408c3f2 174,176-177,183,186,197-198,210,224,227,230,247,260,268,270,274,279
+src/components/agent-flame-graph-clean.css
+  h_2f444dd408c3f2 6,19,35,38,105,158-159,171
+src/components/agent-flame-graph.css
+  h_2f444dd408c3f2 13,27,30,109,165-166,178,181
+src/components/agent-fleet-clean.css
+  h_2f444dd408c3f2 6,20,33,40,42,172
+src/components/agent-fleet-clean.tsx
+  h_2f444dd408c3f2 468,472,476,486,491,500,509,537,551-552,620,625,637,642,644-646,649-650,653,661,667,673,680,684,687,690,717,720,743,754,757-758,764,771,797-798
+src/components/agent-fleet.css
+  h_2f444dd408c3f2 6,23,36,44,46,176
+src/components/agent-fleet.tsx
+  h_2f444dd408c3f2 470,488-489,502,511,551,555-556,622,626,631,643,648,650,655-656,659,667,679,693,696,723,726,749,760,763-764,803
+src/components/agent-graph-clean.css
+  h_2f444dd408c3f2 7-8,12-13,17,25,38,43-44
+src/components/agent-graph-clean.tsx
+  h_2f444dd408c3f2 1022,1029,1056,1066-1067,1071,1085,1090,1095,1108,1111,1113,1126,1141,1144-1145,1152,1154,1160,1167,1177,1227,1250
+src/components/agent-graph.css
+  h_2f444dd408c3f2 7,9,13,17,25,38,43-44
+src/components/agent-graph.tsx
+  h_2f444dd408c3f2 1006,1040,1065,1069,1086,1092,1095,1097,1110,1125,1129,1136,1138,1144,1212,1242
+src/components/agent-handoff-clean.css
+  h_2f444dd408c3f2 7,30,38,55,154
+src/components/agent-handoff-clean.tsx
+  h_2f444dd408c3f2 424,430,434,488,491,505,511,515,519,533,550-552,560,563,567-568,570-571,602,606,608,612,615,620,624,654-655,665,675,679,682,687,693,698
+src/components/agent-handoff.css
+  h_2f444dd408c3f2 7,30,38,55,153
+src/components/agent-handoff.tsx
+  h_2f444dd408c3f2 424,430,434-435,488,495,501,505,511,519,533,550-553,563-564,567-568,570-571,602,606,608,612,615,620,624,654-656,665,675,679,682,687,693,698
+src/components/agent-inbox-clean.css
+  h_2f444dd408c3f2 2,74
+src/components/agent-inbox-clean.tsx
+  h_2f444dd408c3f2 158,410,416,419,426,446,451,520,526,535,547,558,584,594,599,620,632,686,693,711
+src/components/agent-inbox.css
+  h_2f444dd408c3f2 2,93
+src/components/agent-inbox.tsx
+  h_2f444dd408c3f2 160,419,425,428,435,455,460,523,532,538,547,559,570,596,606,611,630,635,665,695,712,719,737
+src/components/agent-issue-stack-clean.css
+  h_2f444dd408c3f2 77
+src/components/agent-issue-stack.css
+  h_2f444dd408c3f2 92
+src/components/agent-lanes-clean.css
+  h_2f444dd408c3f2 112
+src/components/agent-lanes-clean.tsx
+  h_2f444dd408c3f2 219,229,241,267,302,387,395,410,417,458,478,485,489,498,513,525,539,555,578
+src/components/agent-lanes.css
+  h_2f444dd408c3f2 115
+src/components/agent-lanes.tsx
+  h_2f444dd408c3f2 214,224,236,302,387,395,410,417,458,478,485,489,498,513,525,539,555,578
+src/components/agent-ledger-clean.css
+  h_2f444dd408c3f2 8,76,105
+src/components/agent-ledger-clean.tsx
+  h_2f444dd408c3f2 171,178,190,200,207,211,220,222,243,257,268,275
+src/components/agent-ledger.css
+  h_2f444dd408c3f2 8,81,109
+src/components/agent-ledger.tsx
+  h_2f444dd408c3f2 171,178,190,200,207,211,222,243,268,275
+src/components/agent-loop-clean.css
+  h_2f444dd408c3f2 9,90,98-99,135
+src/components/agent-loop.css
+  h_2f444dd408c3f2 102,110-111,148,196
+src/components/agent-metro-map-clean.css
+  h_2f444dd408c3f2 8,12-13,79,87
+src/components/agent-metro-map.css
+  h_2f444dd408c3f2 9-10,90,98,133
+src/components/agent-monitor-clean.css
+  h_2f444dd408c3f2 41,95,97,122,125
+src/components/agent-monitor-clean.tsx
+  h_2f444dd408c3f2 115,144,148,349,359,362,393,405,417,424,426,428-429,438,443,448,460-461,466,475,483,495,525-527,536,556,563,568,573,579,586,589,597,605,607
+src/components/agent-monitor.css
+  h_2f444dd408c3f2 43,94,123,126
+src/components/agent-monitor.tsx
+  h_2f444dd408c3f2 115,117,121,144,148,330,338,349,359,378,393,405,417-419,426,430,432,440,445,450,455,462-465,477-478,481,486,498,515,517,530-532,535,541,561,568,573,578,584,591,610,612
+src/components/agent-org-chart-clean.css
+  h_2f444dd408c3f2 7,18,24,26,28,89,93-94,172
+src/components/agent-org-chart.css
+  h_2f444dd408c3f2 6,12,16,86,93,97-98,181-182
+src/components/agent-overlap-map-clean.css
+  h_2f444dd408c3f2 58-59,79
+src/components/agent-overlap-map.css
+  h_2f444dd408c3f2 70-71,75,91,110
+src/components/agent-plan-clean.css
+  h_2f444dd408c3f2 18,426
+src/components/agent-plan-clean.tsx
+  h_2f444dd408c3f2 495,502-505,518,524,531,537,556,571,590,610,613,638,645,651,653-654,670,674,688,698,706-707,738,744,765-766,789,793,812
+src/components/agent-plan.css
+  h_2f444dd408c3f2 17
+src/components/agent-plan.tsx
+  h_2f444dd408c3f2 495,502-503,524,537,556,571,590,610,645,651,653,658,670,674,688,698,706-707,739,745,747,753,766,785,789,792,807
+src/components/agent-queue-clean.css
+  h_2f444dd408c3f2 13,28,35,200
+src/components/agent-queue-clean.tsx
+  h_2f444dd408c3f2 772,776,780,785,790,819,834,841,846,852,872,878,880,888,914,923,935,938-939,946-947,956,958,964,982,990,995,1010,1024-1025,1029,1032,1042-1045,1048,1060,1088,1092,1094,1101
+src/components/agent-queue.css
+  h_2f444dd408c3f2 13,28,36,201
+src/components/agent-queue.tsx
+  h_2f444dd408c3f2 772,776,780,785,790,819,834,841,846,852,872,878,880,888,914,923,935,938-939,946-947,956,958,964,982,990,995,1010,1024-1025,1029,1032,1042-1045,1048,1060,1065,1101
+src/components/agent-recap-clean.css
+  h_2f444dd408c3f2 18,31
+src/components/agent-recap-clean.tsx
+  h_2f444dd408c3f2 227,229,235-236,241,252,291,306,320,327-328,333,355,363-364,368,377,379,394,398,445
+src/components/agent-recap.css
+  h_2f444dd408c3f2 19,31
+src/components/agent-recap.tsx
+  h_2f444dd408c3f2 227,229,237,239,242,253,292,296,307,315,322,335,357-358,365-366,370,379,381,396,400
+src/components/agent-router-clean.css
+  h_2f444dd408c3f2 2,38,136,150,163,239
+src/components/agent-router-clean.tsx
+  h_2f444dd408c3f2 206,567,572,582,588,591,593,599,630,635,641,649,654,657,663-664,689,693,702,734,736,740,784,790,793,797,806,812-813,818,834-835,837,840,871,1048,1058,1062,1071,1076,1093,1103
+src/components/agent-router.css
+  h_2f444dd408c3f2 2,37,142,157,172,248
+src/components/agent-router.tsx
+  h_2f444dd408c3f2 206,566,568,583,589,595,601,631,633,644,652,657,660,668,693,697,706,740,744,788,794,797,801,810,816-817,822,838-839,841,844,875,1052,1062,1066,1075,1080,1097,1107
+src/components/agent-sequence-clean.css
+  h_2f444dd408c3f2 80
+src/components/agent-sequence-clean.tsx
+  h_2f444dd408c3f2 102,106,238,252,268,272,279-280,282,286,288,384,428,430,437-438,440,445,455,503-504,529-530,534,538,543,549,768,772,778,785,787,795,835,841,877,926
+src/components/agent-sequence.css
+  h_2f444dd408c3f2 81
+src/components/agent-sequence.tsx
+  h_2f444dd408c3f2 102,106,238,252,263,268,272,274,279-280,282,286,288,384,428,430,433,437-438,440,445,455,503-504,522,529-530,534,538,543,549,768,772,785,787,795,835,841,877,926
+src/components/agent-state-machine.css
+  h_2f444dd408c3f2 58,66-67,118
+src/components/agent-steering-clean.css
+  h_2f444dd408c3f2 88,90,100
+src/components/agent-steering-clean.tsx
+  h_2f444dd408c3f2 141,402,417,422,439,471,477,487,500,514,532,562,602,607,613,628,641,665,689,700,726
+src/components/agent-steering.css
+  h_2f444dd408c3f2 81,83,91
+src/components/agent-steering.tsx
+  h_2f444dd408c3f2 137,396,411,416,465,471,525,555,591,596,602,617,630,652,676,687,711
+src/components/agent-timing-clean.css
+  h_2f444dd408c3f2 9,23,66
+src/components/agent-timing.css
+  h_2f444dd408c3f2 59,64,94
+src/components/agent-trail-clean.css
+  h_2f444dd408c3f2 13,19,37,126
+src/components/agent-trail-clean.tsx
+  h_2f444dd408c3f2 215,217,222-223,229,234-235,262,350-351,355,364,375,379,383,387,391,400,456,473,477,486-487,498,500,504,512-513,563,571,579,587,596,604,610
+src/components/agent-trail.css
+  h_2f444dd408c3f2 14,20,38,130
+src/components/agent-trail.tsx
+  h_2f444dd408c3f2 215,217,222-223,229,235,264,352-353,357,366,377,381,385,389,393,402,458,475,479,488-489,500,502,506,514-515,565,573,581,589,598,606,612
+src/components/agent-tree-clean.css
+  h_2f444dd408c3f2 6,25,96,146
+src/components/agent-tree-clean.tsx
+  h_2f444dd408c3f2 605,617,637,648,655,662,671,683,686,707,732,743,786,796,801,817,831,846,859,871,881,884,887,913,920,924,933,1003
+src/components/agent-tree.css
+  h_2f444dd408c3f2 6,28,91,138
+src/components/agent-tree.tsx
+  h_2f444dd408c3f2 607,610,613,642,660,690,694,715,740,751,794,804,809,839,854,879,886-887,890,923,927,936,1006
+src/components/agent-workbench-clean.css
+  h_2f444dd408c3f2 7,17-18,77
+src/components/agent-workbench.css
+  h_2f444dd408c3f2 7,14-15,84
+src/components/ai-answer-clean.css
+  h_2f444dd408c3f2 186
+src/components/ai-answer-clean.tsx
+  h_2f444dd408c3f2 103,118,312,321,326,330-331,337,339,366,373,376,400-401,406,419,421-422,425,428,433,442-443,448,485,493-495,499,501,504,552
+src/components/ai-answer.css
+  h_2f444dd408c3f2 216
+src/components/ai-answer.tsx
+  h_2f444dd408c3f2 383,396,400-401,436,446,470-471,476,489,491-492,495,498,503,512,554,562-564,621,636
+src/components/approval-card-clean.css
+  h_2f444dd408c3f2 6,291,348
+src/components/approval-card-clean.tsx
+  h_2f444dd408c3f2 272-273,285,288,296,300,309,316,324,331,336,349,369,388-389,397-398,408,417,439,449,478
+src/components/approval-card.css
+  h_2f444dd408c3f2 5,287,344
+src/components/approval-card.tsx
+  h_2f444dd408c3f2 273,275,283,287,296,303,311,318,323,336,356,375-376,384-385,395-396,404,420-421,441,451,480
+src/components/approval-gates-clean.css
+  h_2f444dd408c3f2 22,48
+src/components/approval-gates-clean.tsx
+  h_2f444dd408c3f2 121,123-124,131,154-156,166-168,310,314-315,324-325,331,335,341,355,376,383-387,398-400,403,407,421-422,453,460,468,471,474,482,494,497,505-506,526-528,531,534,539,549-550,556-557,566-567,575,585-586,600
+src/components/approval-gates.css
+  h_2f444dd408c3f2 22,50
+src/components/approval-gates.tsx
+  h_2f444dd408c3f2 121,123-124,131,154-156,166-168,310,313-315,324-325,331,335,341,355,376,383-387,391,398-400,403,407,412,421-422,453,460,468,471,474,482,494,497,505-506,526-528,531,534,539,549-550,556-557,566-567,575,585-586,600
+src/components/autonomy-dial-clean.tsx
+  h_2f444dd408c3f2 209,223,230,237,256-257,265,275,296,301,303,305,315,317,329
+src/components/autonomy-dial.tsx
+  h_2f444dd408c3f2 215,229,236,262-263,304,310,312,318,324,330,337
+src/components/avatar-clean.css
+  h_2f444dd408c3f2 90
+src/components/avatar-clean.tsx
+  h_2f444dd408c3f2 132
+src/components/avatar.css
+  h_2f444dd408c3f2 91
+src/components/avatar.tsx
+  h_2f444dd408c3f2 132
+src/components/away-summary-clean.css
+  h_2f444dd408c3f2 12,23,81,85,91
+src/components/away-summary-clean.tsx
+  h_2f444dd408c3f2 288-289,291,294,298,306,316,328,346,352-355,359,362,386-387,391,396,398,400,411,413,427,439
+src/components/away-summary.css
+  h_2f444dd408c3f2 12,23,86,90,96
+src/components/away-summary.tsx
+  h_2f444dd408c3f2 288-289,291,294,298,306,316,328,346,352-353,355,359,362,378,386-387,391,396,398,400,411,413,427,439
+src/components/badge-clean.tsx
+  h_2f444dd408c3f2 41,48
+src/components/badge.tsx
+  h_2f444dd408c3f2 41,48
+src/components/billing-schedule-clean.css
+  h_2f444dd408c3f2 14,197
+src/components/billing-schedule-clean.tsx
+  h_2f444dd408c3f2 141,144-145,148,163-165,171-172,192,195,201,203-204,206,216,228,232,236,242,248,251,276,433
+src/components/billing-schedule.css
+  h_2f444dd408c3f2 9
+src/components/billing-schedule.tsx
+  h_2f444dd408c3f2 138,145-146,157,183-184,195-196,208,224,243,268,296,305,315,418,424
+src/components/breadcrumb-clean.tsx
+  h_2f444dd408c3f2 89,121,136,256,273,277,287,296
+src/components/breadcrumb.tsx
+  h_2f444dd408c3f2 89,121,136,273,277
+src/components/breakdown-chart-clean.css
+  h_2f444dd408c3f2 18,28,32
+src/components/breakdown-chart-clean.tsx
+  h_2f444dd408c3f2 158,160,163,168,188,191,194,208,211,226-227,241,253,255,257,263,275,286,323,325,328,334,337,375-376,381,392,399
+src/components/breakdown-chart.css
+  h_2f444dd408c3f2 14,25
+src/components/breakdown-chart.tsx
+  h_2f444dd408c3f2 157-158,168,191,194,208,213,230-231,245,257,261,290,326,328,333,338,344,347,385-386,391,402
+src/components/card-clean.tsx
+  h_2f444dd408c3f2 23,51-55,58,73
+src/components/card.tsx
+  h_2f444dd408c3f2 28,33,57-61,64,79
+src/components/case-model-clean.css
+  h_2f444dd408c3f2 92,184
+src/components/case-model.css
+  h_2f444dd408c3f2 96,190
+src/components/change-summary-clean.css
+  h_2f444dd408c3f2 7
+src/components/change-summary-clean.tsx
+  h_2f444dd408c3f2 29-32,38,51,55-56
+src/components/change-summary.css
+  h_2f444dd408c3f2 7
+src/components/change-summary.tsx
+  h_2f444dd408c3f2 29-32,51-52,55-56
+src/components/chat-composer-clean.css
+  h_2f444dd408c3f2 187
+src/components/chat-composer-clean.tsx
+  h_2f444dd408c3f2 238,280-281,285,295,303,334,342,355,362,379,390,400,412,417,427,437,452,458,464-465,468,471,482,489,497,523,703,714,730,740,749,758,769
+src/components/chat-composer.css
+  h_2f444dd408c3f2 295
+src/components/chat-composer.tsx
+  h_2f444dd408c3f2 564
+src/components/cited-answer-clean.css
+  h_2f444dd408c3f2 6,19,26,114
+src/components/cited-answer-clean.tsx
+  h_2f444dd408c3f2 134,150,188,415,424,430,440,468,481,507,517,519,525,540-541,543,554-555,559,563,573,576,591,600,605,618-619,625
+src/components/cited-answer.css
+  h_2f444dd408c3f2 6,15,22,96
+src/components/cited-answer.tsx
+  h_2f444dd408c3f2 164,202,393,402,411,448-449,462,466,476,479,494,503,508,521,528,550,557
+src/components/code-block-clean.tsx
+  h_2f444dd408c3f2 88,95-96,102,120,132,135
+src/components/code-block.tsx
+  h_2f444dd408c3f2 88,95-96,120,132,135
+src/components/collaboration-stream-clean.css
+  h_2f444dd408c3f2 15,43-44,54,119,122,199
+src/components/collaboration-stream-clean.tsx
+  h_2f444dd408c3f2 185,253,261,283-284,534,537,540,549,561,579-580,589,628,639,651,672,678,686,697-698,728,735,758,770,772-774,798,805,807,813,827,829-830,845,861,864,878,898,938-939,949,956
+src/components/collaboration-stream.css
+  h_2f444dd408c3f2 16,45-46,56,124,127,203
+src/components/collaboration-stream.tsx
+  h_2f444dd408c3f2 185,253,261,283-284,534,537,540,549,561,579-580,589,628,639,651,672,678,686,697-698,728,735,758,770,772-774,798,805,807,813,827,829-830,845,861,864,878,898,938-939,949,956
+src/components/color-picker-clean.tsx
+  h_2f444dd408c3f2 164,174,185-187,194,205,254,285,290,306,312,328,332-334,366,370,376
+src/components/color-picker.tsx
+  h_2f444dd408c3f2 164,174,186-187,194,205,254,285,290,306,312,328,332-334,366,370
+src/components/command-menu-clean.tsx
+  h_2f444dd408c3f2 36,315,329,340,530,567,593,602,607
+src/components/command-menu.tsx
+  h_2f444dd408c3f2 315,329,525,546,555,582,591
+src/components/comment-thread-clean.css
+  h_2f444dd408c3f2 84,153
+src/components/comment-thread-clean.tsx
+  h_2f444dd408c3f2 123-125,128,132,139,145,147,150,155,158,169,174,204,206,208,219,226,232,246,248,251,276
+src/components/comment-thread.css
+  h_2f444dd408c3f2 15,64
+src/components/comment-thread.tsx
+  h_2f444dd408c3f2 123-124,132,147,166,174,206,215,222,240,242,245
+src/components/comments-panel-clean.css
+  h_2f444dd408c3f2 13,18,25,28,126
+src/components/comments-panel-clean.tsx
+  h_2f444dd408c3f2 120-122,126,132-133,140,145,155,164,174,192,200,202,205,210,226,236,239,243,248,251,273,281,287,309,311,329
+src/components/comments-panel.css
+  h_2f444dd408c3f2 10,14,19,22
+src/components/comments-panel.tsx
+  h_2f444dd408c3f2 120-121,126,134,145,152,161,197,199,207,233,248,265,273
+src/components/commit-trail-clean.css
+  h_2f444dd408c3f2 24,147
+src/components/commit-trail-clean.tsx
+  h_2f444dd408c3f2 208,220,230,238,253,427-428,432,438,442,444,471,482,486,525,529,544,556,558,578,637,676-677,694,698,710,717,776,797,804
+src/components/commit-trail.css
+  h_2f444dd408c3f2 22,163
+src/components/commit-trail.tsx
+  h_2f444dd408c3f2 208,220,230,238,253,433,439,445,472,483,487,526,530,545,557,559,580,639,678-679,696,700,712,719,778,799,806
+src/components/compact-breakdown-clean.tsx
+  h_2f444dd408c3f2 206,210-211,215,224,235-236,240,248-249,252,261,266,272,281,293,300,305,313
+src/components/compact-breakdown.tsx
+  h_2f444dd408c3f2 206,210-211,215,224,235-236,240,249,252,261,266,272,281,300
+src/components/conflict-radar-clean.css
+  h_2f444dd408c3f2 7,31,34,37,39,87
+src/components/conflict-radar-clean.tsx
+  h_2f444dd408c3f2 111,120,183,186-187,193,201-203,220,223-225,230-231,251-253,271,275,280,291,295,306,308,312,318-319
+src/components/conflict-radar.css
+  h_2f444dd408c3f2 7,31,34,37,39,95
+src/components/conflict-radar.tsx
+  h_2f444dd408c3f2 111,120,183,185-186,201-203,220,223-225,230-231,251-253,271,275,280,291,295,308,310,314,320-321
+src/components/context-compaction-clean.css
+  h_2f444dd408c3f2 16,31,93,105
+src/components/context-compaction.css
+  h_2f444dd408c3f2 19,92,101,117
+src/components/context-map-clean.css
+  h_2f444dd408c3f2 2,13,15,18,121
+src/components/context-map-clean.tsx
+  h_2f444dd408c3f2 158,334-335,343,351,356,394,399,412,459,493,504,509,518,584,598,602,606,612
+src/components/context-map.css
+  h_2f444dd408c3f2 2,13,15,18,125
+src/components/context-map.tsx
+  h_2f444dd408c3f2 158,335,343,350,356,363,376,390,394,399,412,459,493,500,509,518,602,606,612
+src/components/context-window-clean.css
+  h_2f444dd408c3f2 7,14-16,119,140
+src/components/context-window-clean.tsx
+  h_2f444dd408c3f2 209,213,220,427,437,448,457-458,462-463,469-470,473,476,479,486,519,522,525,546,550,560,582,584,594
+src/components/context-window.css
+  h_2f444dd408c3f2 7,14-16,106
+src/components/context-window.tsx
+  h_2f444dd408c3f2 209,213,432-433,443,452,457-458,464,474,481,520,541,577,589
+src/components/cost-waterfall-clean.css
+  h_2f444dd408c3f2 6,19,25,36-37,39,186-187,194
+src/components/cost-waterfall-clean.tsx
+  h_2f444dd408c3f2 413,416,421,441,444-445,454,461-462,468,476,482,487,493,513,516,530,540,618,630-631,641-642,644,649,659,664,669,674,679
+src/components/cost-waterfall.css
+  h_2f444dd408c3f2 6,19,26,37-38,188-189,196
+src/components/cost-waterfall.tsx
+  h_2f444dd408c3f2 413,416,421,441,444-445,454,461-462,469,477,483,488,494,514,517,526,531,541,619,631-632,642-643,645,650,660,665,670,675,680
+src/components/critical-path-clean.css
+  h_2f444dd408c3f2 21
+src/components/critical-path.css
+  h_2f444dd408c3f2 20
+src/components/data-table-clean.css
+  h_2f444dd408c3f2 23
+src/components/data-table-clean.tsx
+  h_2f444dd408c3f2 404-405,407,411,414,427,458,485,523,528,530,533,538,543,550,645-646,656,798,809,825,828,855
+src/components/data-table.css
+  h_2f444dd408c3f2 20
+src/components/data-table.tsx
+  h_2f444dd408c3f2 404-405,411,414,427,458,485,523,528,530,533,538,543,644,655,789,841
+src/components/date-picker-clean.css
+  h_2f444dd408c3f2 10,12,19,90,94
+src/components/date-picker-clean.tsx
+  h_2f444dd408c3f2 286,294,298,309,346,364-365,373,381,396,420
+src/components/date-picker.css
+  h_2f444dd408c3f2 13,20,90,94
+src/components/date-picker.tsx
+  h_2f444dd408c3f2 286,294,298,309,346,364,396
+src/components/date-range-picker-clean.tsx
+  h_2f444dd408c3f2 104,332,338,344,346,348,369,390-391,394,401,410,413,416,424,435,472-474,478,483-485,505,513-514,517
+src/components/date-range-picker.tsx
+  h_2f444dd408c3f2 104,375,391,401,423-424,427,434,443,446,457,468,504-506,515,517,525,538,546-547,550
+src/components/decision-card-clean.tsx
+  h_2f444dd408c3f2 213,215,219,221-222,225-226,318-319,324,326,338,343-344,358,370,379,383-385,389,393,398,403-404,409,422
+src/components/decision-card.tsx
+  h_2f444dd408c3f2 213,215,219,221-222,225-226,318-319,324,326,338,343-344,358,370,379,383-385,389,393,398,403-404,409,422
+src/components/decision-inbox-clean.css
+  h_2f444dd408c3f2 13,51,53,86
+src/components/decision-inbox-clean.tsx
+  h_2f444dd408c3f2 55-56,80,84,91,95,97,103,106,119,127,135
+src/components/decision-inbox.css
+  h_2f444dd408c3f2 10,72
+src/components/decision-inbox.tsx
+  h_2f444dd408c3f2 55-56,80,84,91,95,97,103,106,119
+src/components/decision-loop-clean.css
+  h_2f444dd408c3f2 35,122,142
+src/components/decision-loop.css
+  h_2f444dd408c3f2 34,132,140,153
+src/components/decision-pipeline-clean.css
+  h_2f444dd408c3f2 9,22,26,110
+src/components/decision-pipeline.css
+  h_2f444dd408c3f2 9,20,24,121
+src/components/decision-table-clean.css
+  h_2f444dd408c3f2 21-22,28,35,80,124,146
+src/components/decision-table.css
+  h_2f444dd408c3f2 13-14,17,23,82,135,158
+src/components/decision-tree-clean.css
+  h_2f444dd408c3f2 13,39,48,53,118
+src/components/decision-tree-clean.tsx
+  h_2f444dd408c3f2 496,515,521,544,546,550-551,554,559,565,574,590,598,601,603,609,624,629-630,646-647,665,669-670,676,697-698,708,711,718,726,743,753-754,762-763,779-780,788-789,794,798-799,803-804,807,813
+src/components/decision-tree.css
+  h_2f444dd408c3f2 10,31,41,46,111
+src/components/decision-tree.tsx
+  h_2f444dd408c3f2 436,442,448-449,453,459,465,471,480,520,524-525,531,552,563,566,573,581,598,608-609,617-618,634-635,643-644,649,653,663
+src/components/deep-research-progress-clean.css
+  h_2f444dd408c3f2 22,80,125
+src/components/deep-research-progress.css
+  h_2f444dd408c3f2 11,76,134
+src/components/delegate-board-clean.css
+  h_2f444dd408c3f2 10,26,34-35
+src/components/delegate-board-clean.tsx
+  h_2f444dd408c3f2 94,135,138,142,420,424-425,431-432,434,442-443,445,447,452,460,468,477,481,485,489,492,494,499,503,507,512,517,536,540,575,578,582,590,593
+src/components/delegate-board.css
+  h_2f444dd408c3f2 10,26,34-35
+src/components/delegate-board.tsx
+  h_2f444dd408c3f2 94,135,138,142,420,423-424,430-431,433,443-444,446,448,453,461,469,478,482,486,490,493,495,500,504,508,513,518,537,541,576,579,583,591,594
+src/components/diff-timeline-clean.css
+  h_2f444dd408c3f2 23,32,156,193
+src/components/diff-timeline-clean.tsx
+  h_2f444dd408c3f2 88,116,303,306-307,315,329,332,390-392,395,404-405,410,418,423,430,447,450,482,490,503,506,509-510,516,539-542
+src/components/diff-timeline.css
+  h_2f444dd408c3f2 23,31,160,198
+src/components/diff-timeline.tsx
+  h_2f444dd408c3f2 88,116,303,307-308,312,330,333,391-393,396,405-406,411,419,424,431,448,451,471,485,493,506,509,512-513,519,542-545
+src/components/dropzone-clean.css
+  h_2f444dd408c3f2 149
+src/components/dropzone-clean.tsx
+  h_2f444dd408c3f2 94,113,141-142,145,148,358,373,385,394,404,418,428,431-432,448,465,477,479,483,495,498,505
+src/components/dropzone.tsx
+  h_2f444dd408c3f2 92,110,124,336,338,340,351,355,362,405,408,425,442,454,472,475,481
+src/components/email-draft-clean.css
+  h_2f444dd408c3f2 12,22,25,28,33,36
+src/components/email-draft-clean.tsx
+  h_2f444dd408c3f2 186,190-191,195,199,201,210-211,216,234,238,257,272,303,312-313,325,329-330,343,351,355,359,366
+src/components/email-draft.css
+  h_2f444dd408c3f2 23,27,33
+src/components/email-draft.tsx
+  h_2f444dd408c3f2 186,189-190,210-211,216,234,272,312-313,325,343,365
+src/components/empty-state-clean.tsx
+  h_2f444dd408c3f2 27,35
+src/components/empty-state.tsx
+  h_2f444dd408c3f2 29,34-35
+src/components/experiment-card-clean.css
+  h_2f444dd408c3f2 13,27,112
+src/components/experiment-card-clean.tsx
+  h_2f444dd408c3f2 290,299,313,326,329,331,345,351,370,379,391,400,409,413,430-431,435
+src/components/experiment-card.css
+  h_2f444dd408c3f2 14,28,99
+src/components/experiment-card.tsx
+  h_2f444dd408c3f2 289,298,328,330,344,350,361,378,390,399,408,412,416,430,435
+src/components/extraction-review-clean.css
+  h_2f444dd408c3f2 15,72,88,129
+src/components/extraction-review.css
+  h_2f444dd408c3f2 12,78,95,138
+src/components/fallback-chain-clean.css
+  h_2f444dd408c3f2 16,21,28,35,113-115
+src/components/fallback-chain-clean.tsx
+  h_2f444dd408c3f2 146,149,155,158,169,171,275,278,282-283,296,303,308,316-317,352,358,362,364,368,372,405-406
+src/components/fallback-chain.css
+  h_2f444dd408c3f2 16,20,27,34,128-130
+src/components/fallback-chain.tsx
+  h_2f444dd408c3f2 146,149,155,158,169,171,278,282-283,296,303,308,316-317,323,352,358,362,364,368,372,405-406,414
+src/components/fan-out-grid-clean.css
+  h_2f444dd408c3f2 6,19
+src/components/fan-out-grid-clean.tsx
+  h_2f444dd408c3f2 225,228-229,238,251,254,284,291,297,306,310,314,338
+src/components/fan-out-grid.css
+  h_2f444dd408c3f2 6,25
+src/components/fan-out-grid.tsx
+  h_2f444dd408c3f2 225,229,254,280,284,318,331,339
+src/components/filter-menu-clean.tsx
+  h_2f444dd408c3f2 161,164-165,168,174-175,177,182,185,198,210,219,227,233-234,253,259,278-279,284
+src/components/filter-menu.css
+  h_2f444dd408c3f2 11
+src/components/filter-menu.tsx
+  h_2f444dd408c3f2 128,132,142,144,158,167,175,187,197,203,223
+src/components/flow-builder-clean.css
+  h_2f444dd408c3f2 20,34,37-38,145,148,174,186,221
+src/components/flow-builder-clean.tsx
+  h_2f444dd408c3f2 107,515,523,560,562-563,565,568-569,573,576,607,636,644-645,650,655,678-679,681,689,692,701,706,724,736,742
+src/components/flow-builder.css
+  h_2f444dd408c3f2 15,25,27,150,153,179,192,219,230
+src/components/flow-builder.tsx
+  h_2f444dd408c3f2 107,515,562,568-569,576,644-645,650,655,689,692,701,706,736,742
+src/components/form-field-clean.css
+  h_2f444dd408c3f2 6
+src/components/form-field-clean.tsx
+  h_2f444dd408c3f2 99,105,114,119-120,124
+src/components/form-field.css
+  h_2f444dd408c3f2 8
+src/components/form-field.tsx
+  h_2f444dd408c3f2 99,105,114,119
+src/components/guardrail-funnel-clean.css
+  h_2f444dd408c3f2 32,40,95
+src/components/guardrail-funnel.css
+  h_2f444dd408c3f2 92,119,133
+src/components/handoff-relay-clean.css
+  h_2f444dd408c3f2 6,33,38,120,127,173
+src/components/handoff-relay.css
+  h_2f444dd408c3f2 6,34,39,127,134,180
+src/components/handoff-swimlanes-clean.css
+  h_2f444dd408c3f2 8,16,87,95-97
+src/components/handoff-swimlanes.css
+  h_2f444dd408c3f2 14,99,107-109,164
+src/components/inline-diff-clean.css
+  h_2f444dd408c3f2 138
+src/components/inline-diff-clean.tsx
+  h_2f444dd408c3f2 472,483,534,536-538,541-543,548,554,557,563-565,570,583,599,612,625
+src/components/inline-diff.css
+  h_2f444dd408c3f2 77
+src/components/inline-diff.tsx
+  h_2f444dd408c3f2 472,481,493,495,498-500,505,520,522,584,600,610,614,627
+src/components/integration-picker-clean.tsx
+  h_2f444dd408c3f2 240,244,388,392,394,405-406,425,428,435,444,451,458,463,469,474,476,484,488,492,503,512,517-518,522
+src/components/integration-picker.tsx
+  h_2f444dd408c3f2 244,391,406,428,430,472,484,492,503
+src/components/integration-settings-clean.css
+  h_2f444dd408c3f2 15,18,20,22,26,224
+src/components/integration-settings-clean.tsx
+  h_2f444dd408c3f2 134-135,140,144,146,155,170,172,174,177,180-181,185,197,204,207,222,228,235,237-238,241,278,293-294,298,307
+src/components/integration-settings.css
+  h_2f444dd408c3f2 11,14,18,22
+src/components/integration-settings.tsx
+  h_2f444dd408c3f2 134-135,140,155,172,180-181,187,198,201,222,230,232-233,236,273,288-290,299
+src/components/internal/agent-branches.tsx
+  h_2f444dd408c3f2 133,580,616,649,663,698,710,721,752,765,833,883,908,930
+src/components/internal/agent-finder.tsx
+  h_2f444dd408c3f2 499,522,1453,1492,1540,1573,1624,1686,1711,1720,1766,1794,1827,1844,1900,1945,1953,1968,1981,2004,2010,2023,2067,2080,2135,2200,2245,2249,2284,2317,2327,2339
+src/components/internal/agent-flame-graph.tsx
+  h_2f444dd408c3f2 339,827,854,862,868,882,893,904,947,957,971,980,995,1034,1040,1048,1055,1065,1075,1104,1114,1120,1134,1144,1152,1161,1167,1183,1190,1194,1201,1209,1237,1254,1272,1292,1334,1394,1400,1412
+src/components/internal/agent-issue-stack.tsx
+  h_2f444dd408c3f2 209,339,361,386,392,402,419,575,614,649,655,714,723,732,744
+src/components/internal/agent-loop.tsx
+  h_2f444dd408c3f2 216,569,604,954,976,990,1000,1006,1147,1155,1175,1180,1188,1200,1212,1234,1282,1293,1341,1349,1355,1371,1400,1403,1448,1483,1542,1545,1604,1607,1613
+src/components/internal/agent-metro-map.tsx
+  h_2f444dd408c3f2 129,380,704,735,779,975,978,1012,1039,1044,1053,1107,1156,1172,1199,1207,1267,1348
+src/components/internal/agent-org-chart.tsx
+  h_2f444dd408c3f2 120,718,733,738,755,777,900,916,936,947,1058,1098,1161,1166,1183,1209,1230,1253,1291,1312,1322,1340,1349,1361
+src/components/internal/agent-overlap-map.tsx
+  h_2f444dd408c3f2 150,385,401,430,436,494,546,609,663,686,704,768
+src/components/internal/agent-timing.tsx
+  h_2f444dd408c3f2 182,542,558,577,585,598,646,660,668,681,818,925,973,985,1030,1063,1079
+src/components/internal/agent-workbench.tsx
+  h_2f444dd408c3f2 126,445,528,557,563,584,618,623,647,653,676,709,717,737,744,777,784,799,832,850,860,867,915,921,931,947,952,980,995,1012,1069,1077
+src/components/internal/case-model.tsx
+  h_2f444dd408c3f2 174,1020,1046,1143,1198,1211,1262,1311,1329,1351,1413,1423,1466,1491,1497,1504,1509,1522,1538,1636,1643,1649,1656,1690
+src/components/internal/context-compaction.tsx
+  h_2f444dd408c3f2 169,240,294,337,585,592,598,604,642,657,675,690,703,715,725,736,774,865,871,904,925,941,959,972,994,1003,1038,1055,1061,1083,1094
+src/components/internal/critical-path.tsx
+  h_2f444dd408c3f2 239,1186,1217,1235,1263,1271,1295,1317,1416,1421,1439,1472,1478,1485,1495,1507,1517,1528,1557
+src/components/internal/decision-loop.tsx
+  h_2f444dd408c3f2 200,846,856,909,947,957,965,1015,1026,1059,1065,1072,1104,1112,1139,1146,1179,1202,1213,1225,1251,1261,1268,1296,1374,1400,1405,1416,1427,1457
+src/components/internal/decision-pipeline.tsx
+  h_2f444dd408c3f2 132,599,605,610,617,625,635,695,734,741,752,763,789,795,806,885,892,914,920,936,968,975,1058,1065,1078,1084,1093,1102,1107,1122,1129,1137
+src/components/internal/decision-table.tsx
+  h_2f444dd408c3f2 242,257,297,349,387,394,649,680,695,707,720,794,811,824,834,849,888,915,946,994,1016,1044,1091,1101
+src/components/internal/deep-research-progress.tsx
+  h_2f444dd408c3f2 125,258,572,612,636,691,700,766,773,784,803,811,830,859,872,889,897,904,908,913,934,947,957,1021,1035,1046,1060,1071,1103
+src/components/internal/extraction-review.tsx
+  h_2f444dd408c3f2 114,459,468,489,511,520,594,611,624,630,633,637,647,650,655,658,670,673,688,701,708,739,749,759,786,801,808,818,838,855,876,893,912,933,943,951,966,997,1006,1013,1027,1034
+src/components/internal/guardrail-funnel.tsx
+  h_2f444dd408c3f2 199,260,310,477,488,507,528,533,614,640,647,683,895,910,932,937,972,1012,1067
+src/components/internal/handoff-relay.tsx
+  h_2f444dd408c3f2 138,312,635-636,652,662,675,691,717,735,743,760,875,891,917,1013,1031,1058,1123,1138,1182,1190,1207,1251,1295,1316,1319,1353,1457,1475,1502,1509,1567,1578,1625,1664,1675,1691
+src/components/internal/handoff-swimlanes.tsx
+  h_2f444dd408c3f2 161,169,452,723,742,750,756,825,839,1004,1021,1066,1069,1075,1155,1171,1209,1217,1235,1241,1248
+src/components/internal/metering-chart.tsx
+  h_2f444dd408c3f2 207,320-321,338,346,382,391,402,450,480,490,537,551
+src/components/internal/model-router.tsx
+  h_2f444dd408c3f2 269,285,298,313,348,369,409,427,453,463,792,902,946,958,972
+src/components/internal/petri-net.tsx
+  h_2f444dd408c3f2 118,630,657,664,681,694,803,843,883,893,902,922,938,960,974,982,991,1061
+src/components/internal/prompt-history.tsx
+  h_2f444dd408c3f2 218,792,1000,1020,1048,1067,1186,1205,1230,1252,1283
+src/components/internal/rerank-list.tsx
+  h_2f444dd408c3f2 90,383,427,435,452,472,490,510,515,526,537,547,556,578,603,624,635,648
+src/components/internal/response-stream.tsx
+  h_2f444dd408c3f2 113,366,375,380,432,445,460,473,484,531,557,565,570,577,588,596,607,615,627,638,666,672
+src/components/internal/rewind-branches.tsx
+  h_2f444dd408c3f2 145,550,562,573,604,622,769,803,818,861,915,946,985
+src/components/internal/source-map.tsx
+  h_2f444dd408c3f2 136,503,522,532,602,613,638,645,668,679,704,712,743,774,792,816,822,843
+src/components/internal/threat-model.tsx
+  h_2f444dd408c3f2 138,769,816,925,946,964,977,1031,1043,1074,1095,1101,1109,1116,1130,1150,1244,1252,1261,1270,1277,1297,1311,1341,1367
+src/components/internal/token-flow.tsx
+  h_2f444dd408c3f2 254,321,354,385,396,1086,1101,1116,1275-1276,1288,1310,1336,1352,1360,1550,1600,1615,1629,1645,1652,1666,1676,1687,1701,1721,1744,1750,1774,1778,1785,1829,1853,1873
+src/components/internal/tool-calls-network.tsx
+  h_2f444dd408c3f2 572,646,666,694,704,713,721,846,860,1535,1552,1558,1565,1583,1613,1625,1636,1647,1655,1662,1668,1673,1686,1704,1707,1712,1721,1755,1763,1768,1790,1802,1831,1841,1848,1864,1907,1924,1940,2001,2040,2044,2054,2062,2082,2091,2099,2152,2170,2185,2195,2198,2222,2227
+src/components/internal/voice-session.tsx
+  h_2f444dd408c3f2 243,338,426,460,473,483,489,496,869,875,922,926,947,955,964,996,1003,1024,1040,1050,1080,1090,1095,1143,1153,1184,1191,1199,1246,1263,1282,1288,1294,1301,1308,1316,1323,1337,1346
+src/components/judge-bracket-clean.css
+  h_2f444dd408c3f2 6,24,90,115,132
+src/components/judge-bracket-clean.tsx
+  h_2f444dd408c3f2 213,234,236,242,249,252-253,262,266,344,380-381,386,390,396,402-403,405,420
+src/components/judge-bracket.css
+  h_2f444dd408c3f2 6,24,93,118,135
+src/components/judge-bracket.tsx
+  h_2f444dd408c3f2 213,234,236,242,249,252-253,262,266,344,380-381,386,390,396,402-403,405,420
+src/components/kbd-clean.tsx
+  h_2f444dd408c3f2 36,43
+src/components/kbd.tsx
+  h_2f444dd408c3f2 36,43
+src/components/kpi-chart-clean.css
+  h_2f444dd408c3f2 13
+src/components/kpi-chart-clean.tsx
+  h_2f444dd408c3f2 167,169-170,173,180-181,208,223,235,251,255,257,264,275
+src/components/kpi-chart.css
+  h_2f444dd408c3f2 16
+src/components/kpi-chart.tsx
+  h_2f444dd408c3f2 168-169,179,203-205,222,229,234,254,256,263
+src/components/memory-graph-clean.css
+  h_2f444dd408c3f2 105,114
+src/components/memory-graph-clean.tsx
+  h_2f444dd408c3f2 120,260,266,444,651,654,666-667,675,692-693,704-706,717,724,728,743,745,1077,1080,1084,1128,1159,1163,1194,1217,1221,1248,1265-1266,1272,1276,1279,1302,1319,1323,1331,1353-1357,1359,1371,1383,1410,1420,1450-1452,1459,1468-1469,1471,1479,1489,1507-1508,1514,1521,1526,1545
+src/components/memory-graph.css
+  h_2f444dd408c3f2 104,114
+src/components/memory-graph.tsx
+  h_2f444dd408c3f2 120,260,266,651,666-667,692-693,704-706,717,724,728,745,1080,1128,1159,1163,1194,1217,1221,1248,1265-1266,1272,1276,1279,1302,1319,1323,1331,1353-1357,1359,1383,1410,1450-1452,1459,1468-1469,1471,1479,1507-1508,1514,1521,1526,1545
+src/components/memory-panel-clean.css
+  h_2f444dd408c3f2 6,12,116,142
+src/components/memory-panel-clean.tsx
+  h_2f444dd408c3f2 160,222,254,264,268-269,272,277,280,290,302,593,602-603,606,614,618-619,626,635,638,655,665,668,688,694,750,753,763,791,794,824-825,830,843-844,848,854
+src/components/memory-panel.css
+  h_2f444dd408c3f2 6,10,98,117
+src/components/memory-panel.tsx
+  h_2f444dd408c3f2 245,277,291,300,611,620,624,632,636-637,644,655,681,684,769,779,807,809,838,858,863,869
+src/components/message-actions-clean.css
+  h_2f444dd408c3f2 6,108,128
+src/components/message-actions-clean.tsx
+  h_2f444dd408c3f2 67,71,101,107,297,307,323,343,351,354,362,371,393,408,422,426,446,452,460-461,464,468,473,485,507,525
+src/components/message-actions.css
+  h_2f444dd408c3f2 6,101,119
+src/components/message-actions.tsx
+  h_2f444dd408c3f2 67,71,101,301,317,337,345,348,356,365,387,402,416,420,440,446,452,454,458,462,499,501,519
+src/components/metering-chart-clean.css
+  h_2f444dd408c3f2 13
+src/components/metering-chart.css
+  h_2f444dd408c3f2 13
+src/components/model-picker-clean.css
+  h_2f444dd408c3f2 6,8,118
+src/components/model-picker-clean.tsx
+  h_2f444dd408c3f2 192,218,229,236,242,246,255,499,513,542-543,545,552,584,587,591,596,602,617,632,639,643,648-649,652,656
+src/components/model-picker.css
+  h_2f444dd408c3f2 6,8,104
+src/components/model-picker.tsx
+  h_2f444dd408c3f2 218,229,242,246,492,529,535-536,538,545,548,572,577,584,589,594,600,609,624,635,640,648
+src/components/model-router-clean.css
+  h_2f444dd408c3f2 7,126
+src/components/model-router.css
+  h_2f444dd408c3f2 7,134
+src/components/model-usage-clean.tsx
+  h_2f444dd408c3f2 168,171,187,208,235,238,265-266,282,291,294,303-304,308,326,331,335,341
+src/components/model-usage.tsx
+  h_2f444dd408c3f2 171,187,208,235,265-266,282,291,294,308,326,335,341
+src/components/notification-stack-clean.tsx
+  h_2f444dd408c3f2 79,116,118,126,136,139,145,155
+src/components/notification-stack.tsx
+  h_2f444dd408c3f2 116,118,126,145,155
+src/components/number-input-clean.css
+  h_2f444dd408c3f2 10
+src/components/number-input-clean.tsx
+  h_2f444dd408c3f2 234,242,246,250,315,322
+src/components/number-input.css
+  h_2f444dd408c3f2 11
+src/components/number-input.tsx
+  h_2f444dd408c3f2 205,234,242,246,250,315
+src/components/otp-input-clean.tsx
+  h_2f444dd408c3f2 318,326,341,359,362-363,409-410,419,427,434
+src/components/otp-input.tsx
+  h_2f444dd408c3f2 318,362,409-410,419,434
+src/components/pagination-clean.tsx
+  h_2f444dd408c3f2 114,120,158,173
+src/components/pagination.tsx
+  h_2f444dd408c3f2 114,120,158,173
+src/components/parallel-attempts-clean.css
+  h_2f444dd408c3f2 12,17,21,90
+src/components/parallel-attempts-clean.tsx
+  h_2f444dd408c3f2 99,102-103,114,124,135,142,146,162,167,188
+src/components/parallel-attempts.css
+  h_2f444dd408c3f2 12,17,21,89
+src/components/parallel-attempts.tsx
+  h_2f444dd408c3f2 99,103,114,124,135,142,146,162,167,174,188
+src/components/permission-request-clean.css
+  h_2f444dd408c3f2 7,16,28,37
+src/components/permission-request-clean.tsx
+  h_2f444dd408c3f2 410-411,428,435,443,450,460,479,481,492,494,505,513,520,524,528,534,537,552,563,566,608,612-613,615,619,625
+src/components/permission-request.css
+  h_2f444dd408c3f2 7,15,28,38
+src/components/permission-request.tsx
+  h_2f444dd408c3f2 410,435,443,460,479,481,494,505,513,520,524,534,537,563,608,612-613,615,619,625
+src/components/petri-net-clean.css
+  h_2f444dd408c3f2 78,104
+src/components/petri-net.css
+  h_2f444dd408c3f2 83,114
+src/components/plan-vs-actual-clean.css
+  h_2f444dd408c3f2 21-22,97,141,156,158,163,165
+src/components/plan-vs-actual-clean.tsx
+  h_2f444dd408c3f2 225-226,229,247,254,345,348-349,360-361,371,404,407,437-438,441,444
+src/components/plan-vs-actual.tsx
+  h_2f444dd408c3f2 224-225,228,246,253,344,347-348,359-360,370,381,403,406,436-437,440,443
+src/components/profile-menu-clean.tsx
+  h_2f444dd408c3f2 83-86,95,103-104,133,140,150
+src/components/profile-menu.tsx
+  h_2f444dd408c3f2 83,85,95,101,104-105,109,140,150-151
+src/components/progress-tracker-clean.tsx
+  h_2f444dd408c3f2 80-81,84,93,115,118
+src/components/progress-tracker.tsx
+  h_2f444dd408c3f2 80,93,106,115,118
+src/components/project-card-clean.css
+  h_2f444dd408c3f2 117
+src/components/project-card-clean.tsx
+  h_2f444dd408c3f2 166,326,335,346,394,397,401,454,477,488,492,510,538-539,547
+src/components/project-card.css
+  h_2f444dd408c3f2 97
+src/components/project-card.tsx
+  h_2f444dd408c3f2 166,326,335,346,397,401,454,477,488,539,548
+src/components/prompt-history-clean.css
+  h_2f444dd408c3f2 12-13,86,102,129
+src/components/prompt-history.css
+  h_2f444dd408c3f2 5-6,108,138,167
+src/components/prompt-library-clean.css
+  h_2f444dd408c3f2 6,31,131
+src/components/prompt-library-clean.tsx
+  h_2f444dd408c3f2 194,204,206,208,217,230,259,262,299,518,527,531,533,559,589,621-622,627-628,635,650
+src/components/prompt-library.css
+  h_2f444dd408c3f2 6,29,120
+src/components/prompt-library.tsx
+  h_2f444dd408c3f2 206,208,230,259,262,299,518,526,532,620,626-627,634,648
+src/components/rate-limit-planner-clean.css
+  h_2f444dd408c3f2 34
+src/components/rate-limit-planner-clean.tsx
+  h_2f444dd408c3f2 144,622,629,631-632,636-637,640,717,767,804-805,810,825,841,845,860,867,874,899-900,909,916
+src/components/rate-limit-planner.css
+  h_2f444dd408c3f2 34
+src/components/rate-limit-planner.tsx
+  h_2f444dd408c3f2 144,622,629,631-632,636-637,640,717,767,804-805,810,825,841,845,860,867,874,899-900,909,916
+src/components/rating-clean.tsx
+  h_2f444dd408c3f2 73,198
+src/components/rating.tsx
+  h_2f444dd408c3f2 73,198
+src/components/reaction-bar-clean.tsx
+  h_2f444dd408c3f2 59,74,105-106
+src/components/reaction-bar.tsx
+  h_2f444dd408c3f2 59,105-106
+src/components/reasoning-summary-clean.css
+  h_2f444dd408c3f2 3,71,81,93
+src/components/reasoning-summary-clean.tsx
+  h_2f444dd408c3f2 159,292-294,303,309,340,362,380,412,416,434,439,453,459,468,472,481,483,503,507,568,570,593
+src/components/reasoning-summary.css
+  h_2f444dd408c3f2 3,69,80,93
+src/components/reasoning-summary.tsx
+  h_2f444dd408c3f2 159,293-294,309,340,362,380,412,416,434,439,459,468,472,483,503,507,568,570
+src/components/repo-map-clean.css
+  h_2f444dd408c3f2 8,87
+src/components/repo-map-clean.tsx
+  h_2f444dd408c3f2 121,270,273-274,281,286-287,293,300,334,385,441,444,450,453,459,464
+src/components/repo-map.css
+  h_2f444dd408c3f2 73,86
+src/components/repo-map.tsx
+  h_2f444dd408c3f2 121,274,293,385,444,453,459,464
+src/components/rerank-list-clean.css
+  h_2f444dd408c3f2 69,74,80,95,102
+src/components/rerank-list.css
+  h_2f444dd408c3f2 74,79,87,110,117
+src/components/resizable-clean.tsx
+  h_2f444dd408c3f2 312
+src/components/resizable.tsx
+  h_2f444dd408c3f2 312
+src/components/response-stream-clean.css
+  h_2f444dd408c3f2 10,21,84
+src/components/response-stream.css
+  h_2f444dd408c3f2 10,21,86
+src/components/review-center-clean.css
+  h_2f444dd408c3f2 12,62,70,170,198
+src/components/review-center-clean.tsx
+  h_2f444dd408c3f2 313,342,350-351,356,360,365,890,927,930-931,935,941,947-948,953,958,968,981-982,993,996,1005,1013,1019,1021,1025-1026,1080,1091,1102,1104,1117,1127-1128,1134-1135,1143,1148,1153,1156,1164-1165,1191-1192,1200-1201,1206,1211,1213,1231-1232,1234-1235,1239,1245,1255
+src/components/review-center.css
+  h_2f444dd408c3f2 12,62,70,170,198
+src/components/review-center.tsx
+  h_2f444dd408c3f2 313,342,351,360,365,890,927,929-930,935,941,947-948,953,958,968,981-982,993,996,1005,1013,1019,1021,1025-1026,1102,1104,1117,1127-1128,1134-1135,1148,1153,1164-1165,1191-1192,1200-1201,1206,1211,1213,1231-1232,1245,1255
+src/components/rewind-branches-clean.css
+  h_2f444dd408c3f2 15-16,72,85,88,118,124,133
+src/components/rewind-branches.css
+  h_2f444dd408c3f2 11-12,78,92,95,125,132,141
+src/components/root-cause-tree-clean.css
+  h_2f444dd408c3f2 6,22,77,109
+src/components/root-cause-tree-clean.tsx
+  h_2f444dd408c3f2 224,228,322,332,334,336,339,342,346,350,354,358,383,386-387,393,397,429,441,443-444,448,472,474,484-485,495-496,499
+src/components/root-cause-tree.css
+  h_2f444dd408c3f2 6,24,82,114
+src/components/root-cause-tree.tsx
+  h_2f444dd408c3f2 224,228,327,333,335,338,341,344,348,352,356,360,385,388-389,395,399,431,443,445-446,450,456,475,477,487-488,499-500,503
+src/components/run-controls-clean.css
+  h_2f444dd408c3f2 19-20,41-42,158
+src/components/run-controls-clean.tsx
+  h_2f444dd408c3f2 98,273,290,297,306-309,311,313,318-320,324,328,336-338,348,355,359,365,376,385,389,391,414,432,434-435,442,452,458,464,468,474,478,487
+src/components/run-controls.css
+  h_2f444dd408c3f2 19-20,40-41,157
+src/components/run-controls.tsx
+  h_2f444dd408c3f2 98,273,290,297,306-309,311,313,318-320,324,328,336-338,348,359,365,376,385,389,391,414,434-435,442,452,458,464,468,487
+src/components/running-now-clean.css
+  h_2f444dd408c3f2 13
+src/components/running-now-clean.tsx
+  h_2f444dd408c3f2 245,260,275-276,287-288,295-296,301-302,309-312,322,326-327,336,367,376,381,386,388,392,396,400
+src/components/running-now.css
+  h_2f444dd408c3f2 13
+src/components/running-now.tsx
+  h_2f444dd408c3f2 245,260,275-276,287-288,295-296,301-302,309-312,314,322,327,336,367,376,379,381,386,388,392,396,400
+src/components/scheduled-runs-clean.css
+  h_2f444dd408c3f2 7,35
+src/components/scheduled-runs-clean.tsx
+  h_2f444dd408c3f2 639-640,645,671,677,689-690,693,708,711,722,743-744,747,756,770,776,791-792,798,806-807,850,859,865,868,873,892,944
+src/components/scheduled-runs.css
+  h_2f444dd408c3f2 115,160
+src/components/scheduled-runs.tsx
+  h_2f444dd408c3f2 640,645,671,677,689,693,708,711,756,770,776,791-792,806-807,850,859,865,873,892
+src/components/scroll-area-clean.tsx
+  h_2f444dd408c3f2 169
+src/components/scroll-area.tsx
+  h_2f444dd408c3f2 169
+src/components/separator-clean.tsx
+  h_2f444dd408c3f2 43,45
+src/components/separator.tsx
+  h_2f444dd408c3f2 43,45
+src/components/setup-guide-clean.tsx
+  h_2f444dd408c3f2 61-63,66,68,74,82,89,91,100,106,118,123,138,144,147,167
+src/components/setup-guide.tsx
+  h_2f444dd408c3f2 60,64,66,111,116,131,137,140,160
+src/components/skeleton-clean.css
+  h_2f444dd408c3f2 3
+src/components/skeleton.css
+  h_2f444dd408c3f2 3
+src/components/smart-recommendation-clean.css
+  h_2f444dd408c3f2 8,11,17
+src/components/smart-recommendation-clean.tsx
+  h_2f444dd408c3f2 86-87,92-93,98,103-104,113,118,127,134,141,160,168,181,201
+src/components/smart-recommendation.css
+  h_2f444dd408c3f2 7,13
+src/components/smart-recommendation.tsx
+  h_2f444dd408c3f2 86,88,93,106,115,120,128,135,142,146,161,169,181
+src/components/source-map-clean.css
+  h_2f444dd408c3f2 5-6,21,77,82,110
+src/components/source-map.css
+  h_2f444dd408c3f2 4-5,86,91,119,122
+src/components/stat-card-clean.tsx
+  h_2f444dd408c3f2 139,156,159,161,169,173,180,182,185,187,190,206
+src/components/stat-card.tsx
+  h_2f444dd408c3f2 139,156,159,161,173,182,185,187,190
+src/components/stepper-form-clean.css
+  h_2f444dd408c3f2 27,99
+src/components/stepper-form-clean.tsx
+  h_2f444dd408c3f2 105,117,334,342,350,355,361-362,365,368,374,378,389,428-429,434,441,445-446,456,500,540,648,652,670,745,758,766,770,774,797,801,815,818,822
+src/components/stepper-form.css
+  h_2f444dd408c3f2 28,101
+src/components/stepper-form.tsx
+  h_2f444dd408c3f2 105,117,338,342,361,367,387,427-428,440,444,455,499,539,638,642,646,660,735,748,760,764,787,805,811-812
+src/components/tag-input-clean.css
+  h_2f444dd408c3f2 9
+src/components/tag-input-clean.tsx
+  h_2f444dd408c3f2 185,188,192,197,208,245,274,276,281,287
+src/components/tag-input.css
+  h_2f444dd408c3f2 11
+src/components/tag-input.tsx
+  h_2f444dd408c3f2 185,188,192,197,208,245,274,281,287
+src/components/text-area-clean.css
+  h_2f444dd408c3f2 9
+src/components/text-area-clean.tsx
+  h_2f444dd408c3f2 147,155,159,199,212-213,218
+src/components/text-area.css
+  h_2f444dd408c3f2 11
+src/components/text-area.tsx
+  h_2f444dd408c3f2 147,155,159,199,212,218
+src/components/text-field-clean.css
+  h_2f444dd408c3f2 11,13
+src/components/text-field-clean.tsx
+  h_2f444dd408c3f2 120,128,132,136,215,221-222,227
+src/components/text-field.css
+  h_2f444dd408c3f2 13,15
+src/components/text-field.tsx
+  h_2f444dd408c3f2 120,128,132,136,183,190,203,215,221
+src/components/thinking-loader-clean.css
+  h_2f444dd408c3f2 70,101
+src/components/thinking-loader-clean.tsx
+  h_2f444dd408c3f2 139
+src/components/thinking-loader.css
+  h_2f444dd408c3f2 66,97
+src/components/thinking-loader.tsx
+  h_2f444dd408c3f2 139
+src/components/thinking-state-clean.css
+  h_2f444dd408c3f2 73,140,217
+src/components/thinking-state-clean.tsx
+  h_2f444dd408c3f2 94,97-98,103,117,131-132,134,153,165,188-190,216,224
+src/components/thinking-state.css
+  h_2f444dd408c3f2 107,171
+src/components/thinking-state.tsx
+  h_2f444dd408c3f2 96,102,124-125,146,158,181-182
+src/components/threat-model-clean.css
+  h_2f444dd408c3f2 82
+src/components/threat-model.css
+  h_2f444dd408c3f2 84
+src/components/time-picker-clean.css
+  h_2f444dd408c3f2 9,13-14,86
+src/components/time-picker-clean.tsx
+  h_2f444dd408c3f2 349,357,361,364-365,403,423,429,434,447,455
+src/components/time-picker.css
+  h_2f444dd408c3f2 10,14-15,88
+src/components/time-picker.tsx
+  h_2f444dd408c3f2 349,357,361,364-365,434,447
+src/components/tips-panel-clean.css
+  h_2f444dd408c3f2 11,14
+src/components/tips-panel-clean.tsx
+  h_2f444dd408c3f2 44-46,49,55,59-60,63,67,74,90-91,104
+src/components/tips-panel.css
+  h_2f444dd408c3f2 7,9
+src/components/tips-panel.tsx
+  h_2f444dd408c3f2 44-45,55,60,63,67,74,91,104
+src/components/toaster-clean.css
+  h_2f444dd408c3f2 94,100
+src/components/toaster-clean.tsx
+  h_2f444dd408c3f2 186,199,386,388,395,400,408,413,439,446,620,655,658
+src/components/toaster.css
+  h_2f444dd408c3f2 89,95
+src/components/toaster.tsx
+  h_2f444dd408c3f2 199,386,388,395,400,408,413,439,446,655,658
+src/components/token-flow-clean.css
+  h_2f444dd408c3f2 13,18,27,30,110
+src/components/token-flow.css
+  h_2f444dd408c3f2 15,20,30,33,117
+src/components/tool-access-map-clean.css
+  h_2f444dd408c3f2 6,20,22,47,162
+src/components/tool-access-map-clean.tsx
+  h_2f444dd408c3f2 211,399,402-403,409,414,418,426,436,509-510,515,524,530,537,548,567-569,572,574,576,580,600-601,604,613,619,621,641,650,653,663-664,670,690,693,698,700,706,709,713,717
+src/components/tool-access-map.css
+  h_2f444dd408c3f2 6,21,23,48,165
+src/components/tool-access-map.tsx
+  h_2f444dd408c3f2 211,399,402-403,409,418,427,437,448,510-511,516,525,531,538,549,568-570,573,575,577,581,601-602,605,614,620,622,642,651,654,664-665,671,691,694,699,701,707,710,714,718
+src/components/tool-call-card-clean.css
+  h_2f444dd408c3f2 30,107,194
+src/components/tool-call-card-clean.tsx
+  h_2f444dd408c3f2 120,126,134,137,147,165,167,169,171,185-187,189,193,242,248,258,263,275,305-307,312,321,340,377
+src/components/tool-call-card.css
+  h_2f444dd408c3f2 29,91,171
+src/components/tool-call-card.tsx
+  h_2f444dd408c3f2 120,126,137,147,164,166,184-185,241,247,274,304-305,339,376
+src/components/tool-calls-network-clean.css
+  h_2f444dd408c3f2 22,27,40-41,46,55,179-180,185,198,213-214,221
+src/components/tool-calls-network.css
+  h_2f444dd408c3f2 21,26,36-37,42,50,190-191,196,211,226-227,234
+src/components/trace-waterfall-clean.css
+  h_2f444dd408c3f2 6,15-17,30,34,169-170,184
+src/components/trace-waterfall-clean.tsx
+  h_2f444dd408c3f2 212,223-224,226,236,238,243,249,264,268,569,583-584,590,595,600,610,619,627,633,657-658,667-668,676,694,696,699
+src/components/trace-waterfall.css
+  h_2f444dd408c3f2 6,15-16,30,34,175-176,191
+src/components/trace-waterfall.tsx
+  h_2f444dd408c3f2 167,212,223-224,226,236,238,243,249,264,268,569,583-584,590,595,600,610,619,627,633,657-658,667-668,676,690,694,699
+src/components/tree-view-clean.tsx
+  h_2f444dd408c3f2 234,260,268,297
+src/components/tree-view.tsx
+  h_2f444dd408c3f2 260,268,297
+src/components/trend-chart-clean.css
+  h_2f444dd408c3f2 7,10
+src/components/trend-chart-clean.tsx
+  h_2f444dd408c3f2 310,317,350,359,406,417,429,450,454,456,465
+src/components/trend-chart.css
+  h_2f444dd408c3f2 11,14
+src/components/trend-chart.tsx
+  h_2f444dd408c3f2 310,343-345,348,359,406,412,417,429,454,456,465
+src/components/usage-meter-clean.tsx
+  h_2f444dd408c3f2 394,399,401,405,413,422,433-436,440-441,447,463,480,487-488,493,502,508,514,519,527-528,543,568,579,583,590,593,612-614,627,636
+src/components/usage-meter.tsx
+  h_2f444dd408c3f2 394,399-401,413,433-434,440-441,447,463,480,488,502,508,514,519,527-528,543,568,579,583,590,593,612,614,627,636
+src/components/voice-session-clean.css
+  h_2f444dd408c3f2 117
+src/components/voice-session.css
+  h_2f444dd408c3f2 120
+src/components/writing-assistant-clean.css
+  h_2f444dd408c3f2 12,17,108
+src/components/writing-assistant-clean.tsx
+  h_2f444dd408c3f2 252,255,257-258,279,283,298,300,305,313-314,316,318,328-329,350,359,371
+src/components/writing-assistant.css
+  h_2f444dd408c3f2 9,13
+src/components/writing-assistant.tsx
+  h_2f444dd408c3f2 247,250,275,282,290,293,295,304-305,342
+src/illustrations/agent-team.tsx
+  h_2f444dd408c3f2 90,92,112
+src/illustrations/cover-flow.tsx
+  h_2f444dd408c3f2 343,378,381,391-392,394,416,424,430
+src/illustrations/ghosted-chat.tsx
+  h_2f444dd408c3f2 54,59,61,68,71,73
+src/illustrations/inspect-agent-card.css
+  h_2f444dd408c3f2 2
+src/illustrations/inspect-agent-card.tsx
+  h_2f444dd408c3f2 253-254,257,260,265,267,269,277-278,332,343
+src/illustrations/inspect-composer.tsx
+  h_2f444dd408c3f2 360,362-364,367-368,372,377-378,381,387-389,394,396,453,464
+src/illustrations/integration-beam.tsx
+  h_2f444dd408c3f2 355,358,424,426,429,431,442
+src/illustrations/integration-flow.tsx
+  h_2f444dd408c3f2 131-133,155,165,167-169
+src/illustrations/model-menu.tsx
+  h_2f444dd408c3f2 48,53,107,110,112,116-117
+src/illustrations/model-wheel.tsx
+  h_2f444dd408c3f2 211,213
+src/illustrations/progress-pill.css
+  h_2f444dd408c3f2 59
+src/illustrations/progress-pill.tsx
+  h_2f444dd408c3f2 46,111-112,116,120,126
+src/illustrations/project-flow.css
+  h_2f444dd408c3f2 302,570
+src/illustrations/project-flow.tsx
+  h_2f444dd408c3f2 332,592
+src/illustrations/region-dach.css
+  h_2f444dd408c3f2 43
+src/illustrations/region-dach.tsx
+  h_2f444dd408c3f2 284,288,305,336,356
+src/illustrations/voice-capture.css
+  h_2f444dd408c3f2 11
+src/illustrations/voice-capture.tsx
+  h_2f444dd408c3f2 104,110-111,114-116,119-120,124
+src/illustrations/voice-orb.tsx
+  h_2f444dd408c3f2 291,295,313,322
+src/illustrations/world-map.css
+  h_2f444dd408c3f2 43
+src/illustrations/world-map.tsx
+  h_2f444dd408c3f2 275,279,296,327,347
+src/screens/agent-activity.tsx
+  h_2f444dd408c3f2 448,450-451,454,459,468-469,472,474,566-568,576,604,606-607,610,614-616,621,624,650,659,668,670,672,682,692,694,722,726,735,738-740,755,766,806,808,812,819,834,850-852,854,868-872,875,877,880,889-890,892,897-899,902,908,928-929,933
+src/screens/agent-analytics.tsx
+  h_2f444dd408c3f2 446,498,540,582,592,612,618,694,775,801,830,869,892,915
+src/screens/agent-chat-progress.tsx
+  h_2f444dd408c3f2 85,221,246,250,263,278,410-411,416,453,477,486,494,511,521-522,527,542-543,552,559,572-573,576,588,592,595,600,613,623,631,643,645,650,657-658,661
+src/screens/agent-chat.css
+  h_2f444dd408c3f2 178
+src/screens/agent-chat.tsx
+  h_2f444dd408c3f2 180,196,202-203,208,222,230,245-246,248,261,276,284,290,301-302,316,322,329,332,345-346,358,360,366,376,389,409-410,429,441,444,447,450,463,486,519
+src/screens/agent-executions.css
+  h_2f444dd408c3f2 18,107-109,130,152
+src/screens/agent-executions.tsx
+  h_2f444dd408c3f2 643,682,1097,1110,1119,1148,1157,1173,1184,1193,1211,1250,1309,1318,1339,1352,1363,1376,1429,1456,1465,1474,1524,1533,1556,1569,1583,1618
+src/screens/agent-guardrails.css
+  h_2f444dd408c3f2 23,30,35,151
+src/screens/agent-guardrails.tsx
+  h_2f444dd408c3f2 371,748,760,769,800,812,821,834,876,894,905,922,930,971,1027,1053,1065,1123,1152,1161,1244,1253,1270,1343,1352,1374,1402,1470,1496
+src/screens/agent-handoffs.css
+  h_2f444dd408c3f2 141
+src/screens/agent-handoffs.tsx
+  h_2f444dd408c3f2 345,351,385,401,404,657,665,679,690,727,854,869,879,924,931,985,1009,1020,1034,1075,1081
+src/screens/agent-inbox-board.css
+  h_2f444dd408c3f2 94,106
+src/screens/agent-inbox-board.tsx
+  h_2f444dd408c3f2 252,453,490-491,497,510,536,555-556,564,576,579,583,590,604,612,617,620,623,626-627,631,635,644,658-659,662,665,668,679,689,708,711,716,720,725-726,731,735,738,774-775,779,798-800,803,806,809,814,822-823,826,828,848,870,875,879-880,884,886,896-897,900
+src/screens/agent-memory.css
+  h_2f444dd408c3f2 18,134
+src/screens/agent-memory.tsx
+  h_2f444dd408c3f2 552,554,557,561,569-570,573-574,577,580,585-586,594,597,619,784-785,793,807,813,840,867-868,873,878-879,882,885,888,891,909,913,926,969,981,996,999,1002,1049,1064,1072,1074,1083,1100,1123,1162-1163,1168,1191,1195,1249,1251,1259,1279,1308-1310,1312,1317,1321,1326,1337-1338,1345,1349,1352,1365,1368,1371,1377,1390,1393
+src/screens/agent-orchestration.css
+  h_2f444dd408c3f2 9,40,250,311-312,334
+src/screens/agent-orchestration.tsx
+  h_2f444dd408c3f2 709,730,1330,1332,1334,1339,1346,1351,1356,1436,1444,1518,1540,1592,1610,1613-1614,1625,1629,1633,1636,1639,1657-1658,1661,1671,1673,1699,1706,1777,1783,1797,1800,1871,1909-1910,1925,1930,1932,1938,1944,1950,1956,1958,1967,1974,1981,1983,1988,2024,2056,2074,2101-2102,2107,2113-2114,2206,2210,2222-2223,2238,2274,2299,2304,2316,2319,2321,2334,2392,2419-2420,2440,2488,2500,2559-2560,2572-2574,2584,2588,2596,2599,2603-2604,2608-2609,2612,2620-2621,2626,2659-2661,2663-2664,2675-2676,2679,2683-2685,2705-2706,2714-2715,2718-2719,2722,2735
+src/screens/agent-permissions.tsx
+  h_2f444dd408c3f2 448,506,509-510,514-515,519,521,527,531,536,558,579-580,583-584,594,599-600,603,605,610,615,617,619,625,655-656,660-661,663,669,683,693-694,697,699,704,708,717-719,721,740,743,747,752,792,801-802,806-807,811,814,817,846-847,883,890,897,906-908,915,917-918,922,926,940-941,943,947,950,961,980,982
+src/screens/agent-releases.css
+  h_2f444dd408c3f2 149
+src/screens/agent-releases.tsx
+  h_2f444dd408c3f2 344,686,724,764,769,772,787,838,984,1015,1021,1045,1055,1063,1074,1103,1128,1165,1174,1179,1201,1217,1252,1275,1312,1327,1342
+src/screens/agent-run-detail.css
+  h_2f444dd408c3f2 22,99,108-109,121
+src/screens/agent-run-detail.tsx
+  h_2f444dd408c3f2 177,280,343-344,346,349,352,358,363-364,368,374,376,381,386,394,401,408,410,418,422,429,432,437,447,466,472,474,479-480,494,505-506,509,512,517,522,544-546,553-555,570-571,573,587-588,591,594,599,607,611
+src/screens/agent-run.css
+  h_2f444dd408c3f2 27,29,87
+src/screens/agent-run.tsx
+  h_2f444dd408c3f2 413-414,417,422-423,444,451,462,472,479,545-546,548,550,556,586-587,592-594,621
+src/screens/agent-schedules.css
+  h_2f444dd408c3f2 22
+src/screens/agent-schedules.tsx
+  h_2f444dd408c3f2 461-462,470,479,488-489,492,502,527-528,531-532,542-543,546,548-549,551,553-554,558,581,583,590,594-596,601-603,605,612-614,616-617,739-740,743-744,782,790,797,842,845,851-853,856,859,863,887,916-918,922,930-931,935,947-948,953-954,958,965,984-985,987,990-991,1023-1024,1028
+src/screens/agent-skills.css
+  h_2f444dd408c3f2 3,27,32,129,211
+src/screens/agent-skills.tsx
+  h_2f444dd408c3f2 645,758-760,787,801,806,836,844,857,867,892,899,939,995-996,1001,1006,1076,1082,1084,1088,1091,1097,1127,1156,1161,1163,1167,1170,1181,1213,1230,1263,1281,1551,1586,1590,1604,1615,1634,1638,1653-1654,1665,1676,1684,1698,1701,1710-1711,1722,1733,1747,1750,1772,1775,1783,1792,1827-1828,1834,1841,1845,1850,1863,1885-1886,1898-1899,1903,1914-1916,1925,1936-1937,1939
+src/screens/agent-step-inspector.css
+  h_2f444dd408c3f2 6,12,77
+src/screens/agent-step-inspector.tsx
+  h_2f444dd408c3f2 451,478,559,895,904,914,960,971,977,990,1044,1066,1087,1117,1129,1148,1158,1173,1207,1215,1306,1362,1385,1405,1440,1485,1550,1561,1592,1605,1619
+src/screens/agent-tasks.css
+  h_2f444dd408c3f2 99
+src/screens/agent-tasks.tsx
+  h_2f444dd408c3f2 647,650,670,870-871,879,886,914-915,920,922,941,998,1011,1022,1028,1082,1096,1107,1118,1121,1129,1191,1213,1221,1229,1247,1249,1255,1257-1259,1262,1267,1273,1305-1306,1311,1320,1324,1333-1335,1346-1347,1355-1356,1362,1365,1375-1376
+src/screens/agent-thread.css
+  h_2f444dd408c3f2 20,22,42,76,78,160,172,178
+src/screens/agent-thread.tsx
+  h_2f444dd408c3f2 1404-1405,1410-1411,1421,1425,1437,1506,1525,1527,1534-1535,1538-1539,1547,1553,1571,1590,1602-1603,1615,1622,1632,1645,1658,1666,1678-1679,1683,1695-1696,1701,1714-1715,1717,1722,1724,1727,1730,1742,1748,1754,1759,1791,1793-1794,1805,1812,1816,1837,1839,1882-1883,1896-1897,1910,1937,1940,1943,1954,1969-1970,1982,1990,2026-2028,2035,2048-2049,2053,2059-2060,2065,2078-2079,2081-2082,2096,2098,2112,2127-2128,2140,2146,2151,2203-2204,2206,2295-2297,2301,2303,2315,2320,2324,2333,2339,2352,2357,2361,2371,2377,2390,2421,2423,2428-2431,2435,2440,2471-2472,2477,2485,2489,2497-2499,2509-2510,2517-2518,2524,2527,2537,2572,2594,2597,2600,2608
+src/screens/agent-tool-calls.css
+  h_2f444dd408c3f2 10,52,212,327,366
+src/screens/agent-tool-calls.tsx
+  h_2f444dd408c3f2 751,772,798,1536,1538-1539,1544,1549,1789,1829,1874,1886,1889-1890,1901-1902,1905,1908,1947,1962,1965-1966,1977,1981,1984,1996-1997,2169,2178,2197,2211,2242,2245,2255,2267,2273,2282,2292,2304,2310,2342,2361-2362,2365,2375,2377,2413,2423,2491,2497,2520,2523,2599,2641-2642,2657,2674,2683,2690,2697,2704,2712,2728,2811-2812,2876,2939,2947-2948,2958,2970-2971,2978-2979,2982,3028-3029,3033-3034,3038,3044-3045,3058,3168-3169,3174-3175,3182-3183,3192-3193,3198,3212-3213,3217,3231-3233,3243,3246-3247,3260,3299,3303-3304,3307,3313,3365,3420,3423-3424,3452-3453,3459,3463-3464,3473,3489
+src/screens/agent-usage.css
+  h_2f444dd408c3f2 15-17
+src/screens/agent-usage.tsx
+  h_2f444dd408c3f2 314-315,319,328,374,438,440-441,463,619,659-661,664,674,677,682,701,709,715,719,749-750,755,761,764,767,778,780-781,785,789,795,799,812,814-815,822,858,864,868-870,881-883,892,895,916-917,923,937-939,953-955,959,962
+src/screens/agents.css
+  h_2f444dd408c3f2 138,197
+src/screens/agents.tsx
+  h_2f444dd408c3f2 325,347-348,362,387,557-558,566-567,574,583,587-588,591,594,599,602,610,628,638,641-642,647,650,657,671,674,676,691-692,699,729-730,736-737,768,773,776,780-781,785,791,805,827-830,834,843,846,848,853,855,865,867,872,874,887-888,890,893,913,916,919,923,928,936,940,942,944,967,989-990,997,1001-1002,1006,1010,1020,1022,1029-1030,1033
+src/screens/ai-chat-agents.css
+  h_2f444dd408c3f2 27
+src/screens/ai-chat-revenue.css
+  h_2f444dd408c3f2 3,5,12,22-23,99,108
+src/screens/ai-chat-revenue.tsx
+  h_2f444dd408c3f2 104,132,157,160,383,392,416,418,421,424,426,428-430,434,443,445,448,454-455,459,463,466,472,552,556,560,562,565,581,593,596,598,612,624
+src/screens/ai-chat-spend.css
+  h_2f444dd408c3f2 3,5,8,10,34-35,132,141
+src/screens/ai-chat-spend.tsx
+  h_2f444dd408c3f2 186,215,240,243,290-295,297-299,302,304-306,309,323,336,339,349,357,360,588,597,621,623,626,629,631,633-635,639,648,650,653,659-660,664,668,671,677,757,761,765,767,770,786,798,801,803,817,829
+src/screens/ai-chat-workflow.css
+  h_2f444dd408c3f2 22,35,100,289,304
+src/screens/ai-chat-workflow.tsx
+  h_2f444dd408c3f2 149,430,544,574,585,596,638,673,1412,1443,1448,1458,1468,1498,1513,1549,1649,1655,1669,1680,1700,1710,1748,1769,1872,1891,1901,1928,1953,1998,2051,2062,2158,2174,2203,2254,2287
+src/screens/analytics.tsx
+  h_2f444dd408c3f2 130,189,200,202,204,224,236,251-252
+src/screens/app-shell-flat.tsx
+  h_2f444dd408c3f2 10,13
+src/screens/app-shell.tsx
+  h_2f444dd408c3f2 300,310,335-336,339,343-345,348,350,373,383,386,403,409,436,442,457,463,477,485,491,527,565,567,635,684-685,687,698,707,721,737-738,766,871,881,890,950,953,984,1004,1017,1029,1033,1054-1055,1067,1074,1076,1081
+src/screens/assistant-home.tsx
+  h_2f444dd408c3f2 163,183,185,273-274,358,362,376,389-390,414,420,427,437,444,459,479
+src/screens/assistant-overview.tsx
+  h_2f444dd408c3f2 52,76,78,123,146-147,154,178,186,190,195,200,207-209,214,222,225,240-241,246-247,251,257,261,272,279-281,286,294,297,313-314,318,324,328-329
+src/screens/brand-regions.css
+  h_2f444dd408c3f2 19
+src/screens/brand-regions.tsx
+  h_2f444dd408c3f2 300,1521,1534,1563,1619,1633,1744,1867,1917,1930,1958,1991
+src/screens/crm.tsx
+  h_2f444dd408c3f2 230,238,247,259-260,263,266,271,295,299,311-313,340,346,352,360
+src/screens/evals.tsx
+  h_2f444dd408c3f2 214,231,238,243,249,254-255,257,294,345,372,398
+src/screens/files.tsx
+  h_2f444dd408c3f2 152-153,172,177,184,186,195,215,230
+src/screens/folder.tsx
+  h_2f444dd408c3f2 90,95,99-100,129
+src/screens/inbox.css
+  h_2f444dd408c3f2 34-36,175-176
+src/screens/inbox.tsx
+  h_2f444dd408c3f2 1054-1055,1063,1074,1113,1123,1133-1134,1142,1148,1163,1179,1183,1193-1194,1198,1224,1249,1253,1260-1261,1267,1277,1279,1291,1296,1306-1307,1310,1328,1337,1341,1344,1352,1361,1370,1377,1381-1382,1392,1400,1402,1421,1427,1435,1439,1453,1467-1468,1470,1475,1493,1501-1502,1506,1523,1529-1530,1538,1540,1544,1546,1551,1558,1566,1576-1577,1579,1593-1594,1608,1612,1615-1616,1658,1660,1664,1698-1699,1704,1712,1721-1722,1730-1732,1735,1738,1741
+src/screens/integrations.tsx
+  h_2f444dd408c3f2 144-145,147,155,179,188-189,201,248,250,269,275
+src/screens/kanban.tsx
+  h_2f444dd408c3f2 197-198,202,206,311,337,339,358,374-375,393,402,409,412,415,418,426,438,441,451,458,470-471,485,514,520,535,540,543,549,552,569-570,575,578,580-581,585,601,609,685,692,707-708,715,718,724,745,751,826,828,831,909,922,929-930,936,947-948,951,957,959,985,992-993,999,1003,1011,1034-1035,1038,1120,1136,1159
+src/screens/onboarding-ready.tsx
+  h_2f444dd408c3f2 89,101,129,131,142
+src/screens/onboarding-tone.tsx
+  h_2f444dd408c3f2 122,126,131,138,145-146,149,153,167,196,208
+src/screens/onboarding-website.css
+  h_2f444dd408c3f2 195,227,259
+src/screens/onboarding.css
+  h_2f444dd408c3f2 21,23,201
+src/screens/onboarding.tsx
+  h_2f444dd408c3f2 275-276,280,285-286,291,314-315,319,374-375,378-379,381,385,392,414,421,425-426,435,442,446,461,469,472,479,484-485,487,489,499-500,559,564-565,568,574,611,615,658,663-664,668-669,672,682
+src/screens/settings-general.tsx
+  h_2f444dd408c3f2 104-105,108,114,126-127,132-133,148,156,174,213,216-217,223,231,247,251
+src/screens/settings-members.tsx
+  h_2f444dd408c3f2 210-212,216,223,238,249,262,274,285,288,296,300-301,332,340,351,363-364,375,379,398-399,436-437,454,458-459,475,486,493,498,521,534,536,548,550,565,581,585,595,599,616
+src/screens/settings-models.tsx
+  h_2f444dd408c3f2 280-281,283,287,298-299,315,334,373,376,379,394-395,401-402,417,421,443-444,453-455,459,467,471-472,476,530,556,560-562,568,572,588,601,648
+src/screens/settings-notifications.tsx
+  h_2f444dd408c3f2 87-88,90,95,101,109,126,131-132,134,143,151-152,163,172,190,194,198,208,213,233
+src/screens/settings-preferences.tsx
+  h_2f444dd408c3f2 149-150,152,156,158-159,173-174,190-191,203,221,245,250,260-261,274,293-294,297,311,316,318-319,329,333-334,336,348,353,355,364-365,376,401,408,414,432,438,461,463,470
+src/screens/settings-privacy.tsx
+  h_2f444dd408c3f2 120-121,123,128,135,162,168,189,199,218,222,226-227,235-236,252,274,277,292,294-296,303,330,335,348,351,377,379-381,389,396,413,428,431-432,451,457,462,468,491,504
+src/screens/settings-profile.tsx
+  h_2f444dd408c3f2 152-154,158,169,183,193-194,199-200,224,231,238,246,250,260,270-271,277,286,310,314-315,416,426,448
+src/screens/settings-security.tsx
+  h_2f444dd408c3f2 87,89,185-186,188,211,214,223,234,260,262-264,268,272,280,294,303,315,319,325,339,357,361,374,389,393,396,419,463,465,469,484,487-488,494,499,505,528,547,552,573,575
+src/screens/settings-subscription.tsx
+  h_2f444dd408c3f2 162-163,165-166,168,174,176,202-203,210-211,215,218,236,240-241,250,260,272,283,300-301,309,318,322,328,330,337,342,346,365,369,379,385,395,407,415,421,424,441,446,469,473,481,487,500,513,523,550,555,568-569,576,579,586,591-592,599,609,611,636-637,643,647-649,655,661-662,665,674,678,681,707
+src/screens/workflow-builder.css
+  h_2f444dd408c3f2 10,48,194,215,299
+src/screens/workflow-builder.tsx
+  h_2f444dd408c3f2 391,393,398,402,447,451,1289,1291,1397,1404,1415,1509,1537,1594,1609,1617,1636,1670-1671,1673,1710,1824,1842,1858-1859,1865,1870,1873,1880,1885,1890,1893,1898,1901,1906,1935,1942-1943,1946,1948,1953,1956,1999,2211-2212,2220,2224,2244-2245,2248,2286,2297,2299,2302,2305,2309-2310,2371,2376,2385,2417,2440,2454,2469,2478,2503,2524,2561-2562,2567,2571,2578,2581-2582,2593,2665,2676-2678,2689,2692,2697,2701,2713,2717,2725,2730,2740,2757,2759,2763,2777,2791,2794,2824,2833,2875,2881,2887,2893,2896,2911,2923
+src/styles/theme.css
+  h_2f444dd408c3f2 340-371
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "3a3eff01ca1972f25ed916f50a6aea0c80d9db16",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
