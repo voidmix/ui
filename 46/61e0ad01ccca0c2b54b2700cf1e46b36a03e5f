@@ -1,0 +1,16 @@
+src/preview/agent-router-demo.tsx
+  h_2f444dd408c3f2 1-254
+src/preview/demo.tsx
+  h_2f444dd408c3f2 10,256-258
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "4661e0ad01ccca0c2b54b2700cf1e46b36a03e5f",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
