@@ -1,0 +1,36 @@
+src/blocks/revenue-chat.css
+  h_2f444dd408c3f2 113
+src/blocks/revenue-chat.tsx
+  h_2f444dd408c3f2 280,302,335,362,364,366
+src/components/integration-picker-clean.tsx
+  h_2f444dd408c3f2 561
+src/screens/agent-handoffs.css
+  h_2f444dd408c3f2 93,95-96,98-100,132,177
+src/screens/agent-handoffs.tsx
+  h_2f444dd408c3f2 476-478,482,631-633
+src/screens/agent-thread.tsx
+  h_2f444dd408c3f2 1490
+src/screens/agent-tool-calls.css
+  h_2f444dd408c3f2 532
+src/screens/ai-chat-revenue.css
+  h_2f444dd408c3f2 84
+src/screens/ai-chat-revenue.tsx
+  h_2f444dd408c3f2 276,298,331,358,360,362
+src/screens/ai-chat-spend.css
+  h_2f444dd408c3f2 96
+src/screens/ai-chat-spend.tsx
+  h_2f444dd408c3f2 481,503,536,563,565,567
+src/screens/workflow-builder.css
+  h_2f444dd408c3f2 435
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "b2a7784ca0614aff949db6148ce315a541dfbc4b",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
