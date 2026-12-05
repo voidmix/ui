@@ -1,0 +1,1219 @@
+.gitignore
+  s_4586324a9ba05e::t_2d9c008b232fee 1-4
+LICENSE.kipivo
+  s_4586324a9ba05e::t_fca045d97415df 1-199
+README.md
+  s_4586324a9ba05e::t_37d1e00e35a621 1-61
+bun.lock
+  s_4586324a9ba05e::t_b0493b30d3b4eb 1-280
+components.json
+  s_4586324a9ba05e::t_8678fe2bc25328 1-21
+index.html
+  s_4586324a9ba05e::t_195f55e9d1303b 1-13
+package.json
+  s_4586324a9ba05e::t_73bf96ac14ffd3 1-56
+src/blocks/agent-gallery-clean.tsx
+  s_4586324a9ba05e::t_6930f9cfe97b44 1-433
+src/blocks/agent-gallery.tsx
+  s_4586324a9ba05e::t_88555d43393926 1-414
+src/blocks/app-directory-clean.tsx
+  s_4586324a9ba05e::t_9bb894116db78e 1-533
+src/blocks/app-directory.tsx
+  s_4586324a9ba05e::t_4a9ac595e4f6e2 1-463
+src/blocks/client-context-clean.tsx
+  s_4586324a9ba05e::t_c0cb94492b02f4 1-1200
+src/blocks/client-context.tsx
+  s_4586324a9ba05e::t_a2a67164f9ea11 1-1098
+src/blocks/invoice-credit-clean.tsx
+  s_4586324a9ba05e::t_2d7dbec0dcc6ea 1-479
+src/blocks/invoice-credit.tsx
+  s_4586324a9ba05e::t_b2a06699a1c358 1-403
+src/blocks/kpi-board-clean.tsx
+  s_4586324a9ba05e::t_64977f947ebe2c 1-455
+src/blocks/kpi-board.tsx
+  s_4586324a9ba05e::t_df65244e03756f 1-572
+src/blocks/live-session-clean.tsx
+  s_4586324a9ba05e::t_550c0680d3639c 1-99
+src/blocks/live-session.tsx
+  s_4586324a9ba05e::t_753f388635baf9 1-99
+src/blocks/logo-marquee-clean.tsx
+  s_4586324a9ba05e::t_4c743f977f496d 1-394
+src/blocks/logo-marquee.tsx
+  s_4586324a9ba05e::t_089232b5973030 1-373
+src/blocks/metrics-dashboard-clean.tsx
+  s_4586324a9ba05e::t_785a13cc42bfdf 1-434
+src/blocks/metrics-dashboard.tsx
+  s_4586324a9ba05e::t_cc8a3e4600e008 1-612
+src/blocks/mission-control-clean.tsx
+  s_4586324a9ba05e::t_cb98024514c3ac 1-232
+src/blocks/mission-control.tsx
+  s_4586324a9ba05e::t_28ad5be021af66 1-232
+src/blocks/mission-timeline-clean.tsx
+  s_4586324a9ba05e::t_17753d6a9d9ec4 1-238
+src/blocks/mission-timeline.tsx
+  s_4586324a9ba05e::t_3d7d3b200da1ba 1-238
+src/blocks/pricing-plans-clean.tsx
+  s_4586324a9ba05e::t_160e6556bcd540 1-458
+src/blocks/pricing-plans.tsx
+  s_4586324a9ba05e::t_1e75011c67ee30 1-422
+src/blocks/revenue-chat.tsx
+  s_4586324a9ba05e::t_c31225c2fc9151 1-628
+src/blocks/run-inspector-clean.tsx
+  s_4586324a9ba05e::t_203d351803543d 1-261
+src/blocks/run-inspector.tsx
+  s_4586324a9ba05e::t_4ef8447b5f7a5b 1-261
+src/blocks/task-board-clean.tsx
+  s_4586324a9ba05e::t_e7a88c139bd9c4 1-871
+src/blocks/task-board.tsx
+  s_4586324a9ba05e::t_994715c54614a5 1-624
+src/blocks/testimonial-wall-clean.tsx
+  s_4586324a9ba05e::t_da5d525cff0a87 1-439
+src/blocks/testimonial-wall.tsx
+  s_4586324a9ba05e::t_aecc40ffc8ccd7 1-435
+src/components/agent-branches-clean.tsx
+  s_4586324a9ba05e::t_c54f6bea227d63 1-14
+src/components/agent-branches.tsx
+  s_4586324a9ba05e::t_8b2d0758a2c0f2 1-14
+src/components/agent-checkpoints-clean.tsx
+  s_4586324a9ba05e::t_61c0d2bd245277 1-336
+src/components/agent-checkpoints.tsx
+  s_4586324a9ba05e::t_59fd34aef96c5f 1-336
+src/components/agent-crew-clean.tsx
+  s_4586324a9ba05e::t_dfbfb522a983c9 1-1023
+src/components/agent-crew.tsx
+  s_4586324a9ba05e::t_b37ecc646348c1 1-1025
+src/components/agent-cursors-clean.tsx
+  s_4586324a9ba05e::t_e88c5a7e398b69 1-1004
+src/components/agent-finder-clean.tsx
+  s_4586324a9ba05e::t_820a3b3a0dce8d 1-16
+src/components/agent-finder.tsx
+  s_4586324a9ba05e::t_125304c9757398 1-16
+src/components/agent-findings-clean.tsx
+  s_4586324a9ba05e::t_d6952c16e6eea2 1-288
+src/components/agent-findings.tsx
+  s_4586324a9ba05e::t_3ff3e8e636bea0 1-290
+src/components/agent-flame-graph-clean.tsx
+  s_4586324a9ba05e::t_7dc62198034148 1-15
+src/components/agent-flame-graph.tsx
+  s_4586324a9ba05e::t_ff5769d3059c6e 1-15
+src/components/agent-fleet-clean.tsx
+  s_4586324a9ba05e::t_5b4970ce4f3ff8 1-836
+src/components/agent-fleet.tsx
+  s_4586324a9ba05e::t_cd40b9dbf82fc7 1-842
+src/components/agent-graph-clean.tsx
+  s_4586324a9ba05e::t_5c2c26d4b034d0 1-1266
+src/components/agent-graph.tsx
+  s_4586324a9ba05e::t_ad7bc966ef4dcf 1-1258
+src/components/agent-handoff-clean.tsx
+  s_4586324a9ba05e::t_ccc3385268a7f4 1-732
+src/components/agent-handoff.tsx
+  s_4586324a9ba05e::t_06eacf82d5d79c 1-732
+src/components/agent-inbox-clean.tsx
+  s_4586324a9ba05e::t_ee5085926551cd 1-718
+src/components/agent-inbox.tsx
+  s_4586324a9ba05e::t_deca92a438c36b 1-744
+src/components/agent-issue-stack-clean.tsx
+  s_4586324a9ba05e::t_634a9e749a9044 1-14
+src/components/agent-issue-stack.tsx
+  s_4586324a9ba05e::t_0dabc6a52d8ef0 1-14
+src/components/agent-lanes-clean.tsx
+  s_4586324a9ba05e::t_bb67457cc3c176 1-585
+src/components/agent-lanes.tsx
+  s_4586324a9ba05e::t_6bc74c5f4baab8 1-585
+src/components/agent-ledger-clean.tsx
+  s_4586324a9ba05e::t_7006dc365e4c98 1-297
+src/components/agent-ledger.tsx
+  s_4586324a9ba05e::t_fc7e47b26e4f34 1-297
+src/components/agent-loop-clean.tsx
+  s_4586324a9ba05e::t_4e6fb61bc681c1 1-15
+src/components/agent-loop.tsx
+  s_4586324a9ba05e::t_23b1cf9bd7cc7c 1-15
+src/components/agent-metro-map-clean.tsx
+  s_4586324a9ba05e::t_97655ff23e0410 1-9
+src/components/agent-metro-map.tsx
+  s_4586324a9ba05e::t_45530c39b4b8af 1-9
+src/components/agent-monitor-clean.tsx
+  s_4586324a9ba05e::t_025206a276f786 1-616
+src/components/agent-monitor.tsx
+  s_4586324a9ba05e::t_afdd875c09e762 1-621
+src/components/agent-org-chart-clean.tsx
+  s_4586324a9ba05e::t_fda5eaeadb8b38 1-13
+src/components/agent-org-chart.tsx
+  s_4586324a9ba05e::t_a4eaca6a5e307e 1-13
+src/components/agent-overlap-map-clean.tsx
+  s_4586324a9ba05e::t_0acc2fc4a46fd9 1-15
+src/components/agent-overlap-map.tsx
+  s_4586324a9ba05e::t_d6ea9f5270717c 1-15
+src/components/agent-plan-clean.tsx
+  s_4586324a9ba05e::t_341c652a9acdc5 1-836
+src/components/agent-plan.tsx
+  s_4586324a9ba05e::t_6ae56486479784 1-831
+src/components/agent-queue-clean.tsx
+  s_4586324a9ba05e::t_7994125ee4ff56 1-1106
+src/components/agent-queue.tsx
+  s_4586324a9ba05e::t_5d51bdacaa91ab 1-1106
+src/components/agent-recap-clean.tsx
+  s_4586324a9ba05e::t_0ca3c6000872aa 1-475
+src/components/agent-recap.tsx
+  s_4586324a9ba05e::t_6bcd18d9e21706 1-477
+src/components/agent-router-clean.tsx
+  s_4586324a9ba05e::t_18b414d3cb5951 1-1116
+src/components/agent-router.tsx
+  s_4586324a9ba05e::t_28a67f7dfa621e 1-1120
+src/components/agent-sequence-clean.tsx
+  s_4586324a9ba05e::t_6502bb5a80d8ba 1-932
+src/components/agent-sequence.tsx
+  s_4586324a9ba05e::t_bde824637af013 1-932
+src/components/agent-state-machine.tsx
+  s_4586324a9ba05e::t_e463df4719ec45 1-553
+src/components/agent-steering-clean.tsx
+  s_4586324a9ba05e::t_78c2118329aa0e 1-732
+src/components/agent-steering.tsx
+  s_4586324a9ba05e::t_27940f2de3b0bf 1-717
+src/components/agent-timing-clean.tsx
+  s_4586324a9ba05e::t_11c717ae9edff0 1-12
+src/components/agent-timing.tsx
+  s_4586324a9ba05e::t_6f2f81329a5cfc 1-12
+src/components/agent-trail-clean.tsx
+  s_4586324a9ba05e::t_89530da5f3356e 1-616
+src/components/agent-trail.tsx
+  s_4586324a9ba05e::t_e2ee2597a489f4 1-618
+src/components/agent-tree-clean.tsx
+  s_4586324a9ba05e::t_fc69733a25d4c5 1-1047
+src/components/agent-tree.tsx
+  s_4586324a9ba05e::t_9de8310482a6fe 1-1050
+src/components/agent-workbench-clean.tsx
+  s_4586324a9ba05e::t_6bdf3c7506aa2a 1-15
+src/components/agent-workbench.tsx
+  s_4586324a9ba05e::t_9d4b4c78390f21 1-15
+src/components/ai-answer-clean.tsx
+  s_4586324a9ba05e::t_0ef3e9c01267c0 1-603
+src/components/ai-answer.tsx
+  s_4586324a9ba05e::t_87c3c24929048f 1-672
+src/components/approval-card-clean.tsx
+  s_4586324a9ba05e::t_0dc9e2739992ed 1-505
+src/components/approval-card.tsx
+  s_4586324a9ba05e::t_803f76d46fc152 1-507
+src/components/approval-gates-clean.tsx
+  s_4586324a9ba05e::t_00973584a2e09b 1-605
+src/components/approval-gates.tsx
+  s_4586324a9ba05e::t_00f3b365cc2004 1-605
+src/components/avatar-clean.tsx
+  s_4586324a9ba05e::t_8ceb08d9db51dd 1-224
+src/components/avatar.tsx
+  s_4586324a9ba05e::t_7452fc9208836a 1-224
+src/components/away-summary-clean.tsx
+  s_4586324a9ba05e::t_eede41813258e3 1-448
+src/components/away-summary.tsx
+  s_4586324a9ba05e::t_ba35567b674ad5 1-448
+src/components/badge-clean.tsx
+  s_4586324a9ba05e::t_7b62b2a5321c92 1-84
+src/components/badge.tsx
+  s_4586324a9ba05e::t_a1a84d2a6afcaf 1-84
+src/components/billing-schedule.tsx
+  s_4586324a9ba05e::t_47155ee9167acd 1-455
+src/components/breadcrumb-clean.tsx
+  s_4586324a9ba05e::t_f4297ec7a8f16c 1-369
+src/components/breadcrumb.tsx
+  s_4586324a9ba05e::t_f34816f6ed11d1 1-369
+src/components/breakdown-chart-clean.tsx
+  s_4586324a9ba05e::t_3be1f82b489df3 1-503
+src/components/breakdown-chart.tsx
+  s_4586324a9ba05e::t_76e7703b367d80 1-513
+src/components/button-clean.tsx
+  s_4586324a9ba05e::t_465976d27bd8ea 1-9
+src/components/button.tsx
+  s_4586324a9ba05e::t_e1b8a31c06b1bf 1-9
+src/components/card-clean.tsx
+  s_4586324a9ba05e::t_087b6ceb518461 1-74
+src/components/card.tsx
+  s_4586324a9ba05e::t_0a06f2be202219 1-80
+src/components/case-model-clean.tsx
+  s_4586324a9ba05e::t_202b54ac61048e 1-16
+src/components/case-model.tsx
+  s_4586324a9ba05e::t_27377a454580ea 1-16
+src/components/change-summary-clean.tsx
+  s_4586324a9ba05e::t_bada290b07d8fb 1-89
+src/components/change-summary.tsx
+  s_4586324a9ba05e::t_cda350f1d5e391 1-89
+src/components/chat-composer-clean.tsx
+  s_4586324a9ba05e::t_a753ad1eabe1b6 1-1109
+src/components/chat-composer.tsx
+  s_4586324a9ba05e::t_7b7f125ea99ec4 1-1169
+src/components/checkbox-clean.tsx
+  s_4586324a9ba05e::t_3bd15a63c82471 1-9
+src/components/checkbox.tsx
+  s_4586324a9ba05e::t_640e943a1c8311 1-9
+src/components/cited-answer-clean.tsx
+  s_4586324a9ba05e::t_b5187b3c27a705 1-634
+src/components/cited-answer.tsx
+  s_4586324a9ba05e::t_b00d14c42b30cd 1-566
+src/components/code-block-clean.tsx
+  s_4586324a9ba05e::t_bb1a43d11a0acc 1-291
+src/components/code-block.tsx
+  s_4586324a9ba05e::t_74ec8e05039954 1-291
+src/components/collaboration-stream-clean.tsx
+  s_4586324a9ba05e::t_0d29dcfd5a4b54 1-970
+src/components/collaboration-stream.tsx
+  s_4586324a9ba05e::t_e041054e36daf3 1-970
+src/components/color-picker-clean.tsx
+  s_4586324a9ba05e::t_a9dc4a7c2ff628 1-539
+src/components/color-picker.tsx
+  s_4586324a9ba05e::t_653e55704d1a13 1-539
+src/components/combobox-clean.tsx
+  s_4586324a9ba05e::t_f91b5243e4639e 1-9
+src/components/combobox.tsx
+  s_4586324a9ba05e::t_11e352ecb89101 1-9
+src/components/command-menu-clean.tsx
+  s_4586324a9ba05e::t_bf7d0c46e6eaf9 1-613
+src/components/command-menu.tsx
+  s_4586324a9ba05e::t_46b6928a5a0740 1-601
+src/components/comment-thread-clean.tsx
+  s_4586324a9ba05e::t_d405be69eb96f2 1-300
+src/components/comment-thread.tsx
+  s_4586324a9ba05e::t_1ce0082bb8f210 1-293
+src/components/comments-panel-clean.tsx
+  s_4586324a9ba05e::t_e72ce476bb2d2b 1-353
+src/components/comments-panel.tsx
+  s_4586324a9ba05e::t_473374b4a5953e 1-334
+src/components/commit-trail-clean.tsx
+  s_4586324a9ba05e::t_a3cae1e9f214e8 1-833
+src/components/commit-trail.tsx
+  s_4586324a9ba05e::t_071840a0659227 1-835
+src/components/compact-breakdown-clean.tsx
+  s_4586324a9ba05e::t_7c21f1d1d92d21 1-324
+src/components/compact-breakdown.tsx
+  s_4586324a9ba05e::t_24f3f6c807529f 1-324
+src/components/conflict-radar-clean.tsx
+  s_4586324a9ba05e::t_b40c5b5dd703c9 1-346
+src/components/conflict-radar.tsx
+  s_4586324a9ba05e::t_fbecc970edf278 1-348
+src/components/context-compaction-clean.tsx
+  s_4586324a9ba05e::t_05931597c9cf6f 1-12
+src/components/context-compaction.tsx
+  s_4586324a9ba05e::t_ceab69825c5fe5 1-12
+src/components/context-map-clean.tsx
+  s_4586324a9ba05e::t_18776975432617 1-620
+src/components/context-map.tsx
+  s_4586324a9ba05e::t_e92574d1a123d8 1-620
+src/components/context-menu-clean.tsx
+  s_4586324a9ba05e::t_f37ef3ff475158 1-9
+src/components/context-menu.tsx
+  s_4586324a9ba05e::t_8df82480302664 1-9
+src/components/context-window-clean.tsx
+  s_4586324a9ba05e::t_17af05fb01a157 1-605
+src/components/context-window.tsx
+  s_4586324a9ba05e::t_5e5110ec73c8a5 1-601
+src/components/cost-waterfall-clean.tsx
+  s_4586324a9ba05e::t_8346130ced2a68 1-694
+src/components/cost-waterfall.tsx
+  s_4586324a9ba05e::t_0433fdca6b406f 1-696
+src/components/critical-path-clean.tsx
+  s_4586324a9ba05e::t_60462a943ae15c 1-15
+src/components/critical-path.tsx
+  s_4586324a9ba05e::t_ed860b9f48172e 1-15
+src/components/data-table-clean.tsx
+  s_4586324a9ba05e::t_2599b4c7290faf 1-903
+src/components/data-table.tsx
+  s_4586324a9ba05e::t_8b8099d8daf52a 1-908
+src/components/date-picker-clean.tsx
+  s_4586324a9ba05e::t_c64ba0fe5e5920 1-475
+src/components/date-picker.tsx
+  s_4586324a9ba05e::t_5895291597888a 1-475
+src/components/date-range-picker-clean.tsx
+  s_4586324a9ba05e::t_21a9a0943dfa9d 1-525
+src/components/date-range-picker.tsx
+  s_4586324a9ba05e::t_ac4c02b4ef2e38 1-559
+src/components/decision-card-clean.tsx
+  s_4586324a9ba05e::t_27e566c2805d4e 1-428
+src/components/decision-card.tsx
+  s_4586324a9ba05e::t_e4e10a115ae330 1-428
+src/components/decision-inbox-clean.tsx
+  s_4586324a9ba05e::t_754cd4db2f85ea 1-139
+src/components/decision-inbox.tsx
+  s_4586324a9ba05e::t_c88fa7b8f60e09 1-139
+src/components/decision-loop-clean.tsx
+  s_4586324a9ba05e::t_1142a99a040cb2 1-16
+src/components/decision-loop.tsx
+  s_4586324a9ba05e::t_5ce0e2b5f87d34 1-16
+src/components/decision-pipeline-clean.tsx
+  s_4586324a9ba05e::t_671f2e70fd8bda 1-14
+src/components/decision-pipeline.tsx
+  s_4586324a9ba05e::t_482b55ae70b6c2 1-14
+src/components/decision-table-clean.tsx
+  s_4586324a9ba05e::t_71b7b0da5c4538 1-18
+src/components/decision-table.tsx
+  s_4586324a9ba05e::t_0e0df8133779ab 1-18
+src/components/decision-tree-clean.tsx
+  s_4586324a9ba05e::t_84909cbf947e58 1-818
+src/components/decision-tree.tsx
+  s_4586324a9ba05e::t_212c0e33d295c6 1-668
+src/components/deep-research-progress-clean.tsx
+  s_4586324a9ba05e::t_1bf08d35142dce 1-15
+src/components/deep-research-progress.tsx
+  s_4586324a9ba05e::t_ee422762a5daee 1-15
+src/components/delegate-board-clean.tsx
+  s_4586324a9ba05e::t_1324f53016ab3a 1-598
+src/components/delegate-board.tsx
+  s_4586324a9ba05e::t_959685e972bfe6 1-599
+src/components/dialog-clean.tsx
+  s_4586324a9ba05e::t_e8a171635b0b0a 1-13
+src/components/dialog.tsx
+  s_4586324a9ba05e::t_5bba21ec96d4d3 1-13
+src/components/diff-timeline-clean.tsx
+  s_4586324a9ba05e::t_58796c32196c24 1-548
+src/components/diff-timeline.tsx
+  s_4586324a9ba05e::t_ad43ed849b659f 1-551
+src/components/dropdown-menu-clean.tsx
+  s_4586324a9ba05e::t_39fcdc3c3f1e3a 1-9
+src/components/dropdown-menu.tsx
+  s_4586324a9ba05e::t_07f1b4ee3f8f6a 1-9
+src/components/dropzone-clean.tsx
+  s_4586324a9ba05e::t_a2e802db7fc63a 1-509
+src/components/dropzone.tsx
+  s_4586324a9ba05e::t_06184848312567 1-485
+src/components/email-draft-clean.tsx
+  s_4586324a9ba05e::t_b1d18140777187 1-405
+src/components/email-draft.tsx
+  s_4586324a9ba05e::t_7f559d54ab5f70 1-403
+src/components/empty-state-clean.tsx
+  s_4586324a9ba05e::t_b353cf936e3de6 1-69
+src/components/empty-state.tsx
+  s_4586324a9ba05e::t_9a95c9825b72fb 1-69
+src/components/experiment-card-clean.tsx
+  s_4586324a9ba05e::t_50a8b6b78c1821 1-445
+src/components/experiment-card.tsx
+  s_4586324a9ba05e::t_b3035e30dd5940 1-445
+src/components/extraction-review-clean.tsx
+  s_4586324a9ba05e::t_103d18e23efc01 1-9
+src/components/extraction-review.tsx
+  s_4586324a9ba05e::t_9625704cfe2550 1-9
+src/components/fallback-chain-clean.tsx
+  s_4586324a9ba05e::t_993aa04bfb9121 1-441
+src/components/fallback-chain.tsx
+  s_4586324a9ba05e::t_64dc832d0142d8 1-441
+src/components/fan-out-grid-clean.tsx
+  s_4586324a9ba05e::t_f41e04e325a979 1-343
+src/components/fan-out-grid.tsx
+  s_4586324a9ba05e::t_a4e1ddd61d2238 1-344
+src/components/filter-menu-clean.tsx
+  s_4586324a9ba05e::t_41ee3d90f8a356 1-313
+src/components/filter-menu.tsx
+  s_4586324a9ba05e::t_07b762c28be653 1-270
+src/components/flow-builder-clean.tsx
+  s_4586324a9ba05e::t_d83dd70f387a3c 1-753
+src/components/flow-builder.tsx
+  s_4586324a9ba05e::t_0ccec14afaf47c 1-753
+src/components/form-field-clean.tsx
+  s_4586324a9ba05e::t_3e20555cf858a2 1-138
+src/components/form-field.tsx
+  s_4586324a9ba05e::t_58b9f2494cf644 1-138
+src/components/guardrail-funnel-clean.tsx
+  s_4586324a9ba05e::t_6d3c353ecdfa9a 1-14
+src/components/guardrail-funnel.tsx
+  s_4586324a9ba05e::t_29eb51eef79c8e 1-14
+src/components/handoff-relay-clean.tsx
+  s_4586324a9ba05e::t_e315e29824faca 1-7
+src/components/handoff-relay.tsx
+  s_4586324a9ba05e::t_396c5fee331eaf 1-7
+src/components/handoff-swimlanes-clean.tsx
+  s_4586324a9ba05e::t_a97e20892bafcd 1-14
+src/components/handoff-swimlanes.tsx
+  s_4586324a9ba05e::t_018f13f6f95ebb 1-14
+src/components/hover-card-clean.tsx
+  s_4586324a9ba05e::t_fadd487973defc 1-10
+src/components/hover-card.tsx
+  s_4586324a9ba05e::t_ea56aa7ededb1b 1-70
+src/components/icon-button-clean.tsx
+  s_4586324a9ba05e::t_cb34e04f639a43 1-74
+src/components/icon-button.tsx
+  s_4586324a9ba05e::t_5010d805fc25ad 1-74
+src/components/inline-diff-clean.tsx
+  s_4586324a9ba05e::t_93b9b0419f88a2 1-629
+src/components/inline-diff.tsx
+  s_4586324a9ba05e::t_5fd8540ef4d0e3 1-632
+src/components/integration-picker-clean.tsx
+  s_4586324a9ba05e::t_2893263d8cf917 1-532
+src/components/integration-picker.tsx
+  s_4586324a9ba05e::t_9d3f17c5127156 1-518
+src/components/integration-settings-clean.tsx
+  s_4586324a9ba05e::t_6a24f49b562ffa 1-334
+src/components/integration-settings.tsx
+  s_4586324a9ba05e::t_f7e54adef8cd97 1-331
+src/components/internal/agent-branches.tsx
+  s_4586324a9ba05e::t_3b19d39bab3db1 1-944
+src/components/internal/agent-finder.tsx
+  s_4586324a9ba05e::t_65967fb9e2a493 1-2360
+src/components/internal/agent-flame-graph.tsx
+  s_4586324a9ba05e::t_b669e37b13c69f 1-1437
+src/components/internal/agent-issue-stack.tsx
+  s_4586324a9ba05e::t_6d6b3b51c35a93 1-756
+src/components/internal/agent-loop.tsx
+  s_4586324a9ba05e::t_ea0cecb5c04f47 1-1651
+src/components/internal/agent-metro-map.tsx
+  s_4586324a9ba05e::t_4b696006652ead 1-1369
+src/components/internal/agent-org-chart.tsx
+  s_4586324a9ba05e::t_e38e11cb6c15b9 1-1480
+src/components/internal/agent-overlap-map.tsx
+  s_4586324a9ba05e::t_d7005a12542174 1-785
+src/components/internal/agent-timing.tsx
+  s_4586324a9ba05e::t_b61d249a869787 1-1097
+src/components/internal/agent-workbench.tsx
+  s_4586324a9ba05e::t_c6e9e3912ce5bf 1-1161
+src/components/internal/case-model.tsx
+  s_4586324a9ba05e::t_cf65360a0c017d 1-1701
+src/components/internal/context-compaction.tsx
+  s_4586324a9ba05e::t_88a9fd73539dea 1-1106
+src/components/internal/critical-path.tsx
+  s_4586324a9ba05e::t_aa19819809ca37 1-1632
+src/components/internal/decision-loop.tsx
+  s_4586324a9ba05e::t_9adb5f3c56d021 1-1472
+src/components/internal/decision-pipeline.tsx
+  s_4586324a9ba05e::t_2bdc5451d5c95e 1-1151
+src/components/internal/decision-table.tsx
+  s_4586324a9ba05e::t_9b228c95a5444b 1-1139
+src/components/internal/deep-research-progress.tsx
+  s_4586324a9ba05e::t_302c12ba895d2c 1-1183
+src/components/internal/extraction-review.tsx
+  s_4586324a9ba05e::t_89677228487895 1-1083
+src/components/internal/guardrail-funnel.tsx
+  s_4586324a9ba05e::t_a0a2325c24e3f6 1-1088
+src/components/internal/handoff-relay.tsx
+  s_4586324a9ba05e::t_403d1c7f1d51ad 1-1703
+src/components/internal/handoff-swimlanes.tsx
+  s_4586324a9ba05e::t_6264931fa0e215 1-1294
+src/components/internal/metering-chart.tsx
+  s_4586324a9ba05e::t_bb54bdcdbb4003 1-579
+src/components/internal/model-router.tsx
+  s_4586324a9ba05e::t_3aaecc5112a79a 1-1045
+src/components/internal/petri-net.tsx
+  s_4586324a9ba05e::t_6a7ab1a3dada95 1-1076
+src/components/internal/prompt-history.tsx
+  s_4586324a9ba05e::t_7909833fd137b0 1-1301
+src/components/internal/rerank-list.tsx
+  s_4586324a9ba05e::t_b63713514308c0 1-662
+src/components/internal/response-stream.tsx
+  s_4586324a9ba05e::t_79799a96a99311 1-684
+src/components/internal/rewind-branches.tsx
+  s_4586324a9ba05e::t_d4b5e08bef88cc 1-999
+src/components/internal/source-map.tsx
+  s_4586324a9ba05e::t_fdd58a231b931f 1-857
+src/components/internal/threat-model.tsx
+  s_4586324a9ba05e::t_a114fd66408a2d 1-1380
+src/components/internal/token-flow.tsx
+  s_4586324a9ba05e::t_a6e9086ddde2bd 1-1892
+src/components/internal/tool-calls-network.tsx
+  s_4586324a9ba05e::t_e0d99a02939964 1-2240
+src/components/internal/use-petri-run.ts
+  s_4586324a9ba05e::t_f90271f6f77c6f 1-202
+src/components/internal/voice-session.tsx
+  s_4586324a9ba05e::t_b7f09c465dcb3f 1-1364
+src/components/judge-bracket-clean.tsx
+  s_4586324a9ba05e::t_2b2f6c27274b56 1-430
+src/components/judge-bracket.tsx
+  s_4586324a9ba05e::t_ffe2572684f2c5 1-430
+src/components/kbd-clean.tsx
+  s_4586324a9ba05e::t_0865852ebc04cd 1-110
+src/components/kbd.tsx
+  s_4586324a9ba05e::t_49141b4a138d6c 1-110
+src/components/kpi-chart-clean.tsx
+  s_4586324a9ba05e::t_029ab2b7f4d044 1-282
+src/components/kpi-chart.tsx
+  s_4586324a9ba05e::t_545d2f30ede45f 1-280
+src/components/memory-graph-clean.tsx
+  s_4586324a9ba05e::t_5c65a3fccc18f3 1-1551
+src/components/memory-graph.tsx
+  s_4586324a9ba05e::t_0d719b49e24bac 1-1551
+src/components/memory-panel-clean.tsx
+  s_4586324a9ba05e::t_4ceed19fef12fb 1-865
+src/components/memory-panel.tsx
+  s_4586324a9ba05e::t_1fe706e21e80ff 1-879
+src/components/message-actions-clean.tsx
+  s_4586324a9ba05e::t_cff00f583ab4a6 1-531
+src/components/message-actions.tsx
+  s_4586324a9ba05e::t_1b089659b48a37 1-525
+src/components/metering-chart-clean.tsx
+  s_4586324a9ba05e::t_1d06f536d6665a 1-12
+src/components/metering-chart.tsx
+  s_4586324a9ba05e::t_2170ff02be14a0 1-12
+src/components/model-picker-clean.tsx
+  s_4586324a9ba05e::t_84ec85703c1ad6 1-664
+src/components/model-picker.tsx
+  s_4586324a9ba05e::t_a8a35643b1d731 1-656
+src/components/model-router-clean.tsx
+  s_4586324a9ba05e::t_0263f9141a0aa8 1-15
+src/components/model-router.tsx
+  s_4586324a9ba05e::t_2a3fa755dc5edf 1-15
+src/components/model-usage-clean.tsx
+  s_4586324a9ba05e::t_43b1decf820b4e 1-378
+src/components/model-usage.tsx
+  s_4586324a9ba05e::t_9ee44a56311ce1 1-378
+src/components/notification-stack-clean.tsx
+  s_4586324a9ba05e::t_f4940c607bb7c8 1-215
+src/components/notification-stack.tsx
+  s_4586324a9ba05e::t_0fddb53f1557c3 1-215
+src/components/number-input-clean.tsx
+  s_4586324a9ba05e::t_e789e17b6ec3cc 1-381
+src/components/number-input.tsx
+  s_4586324a9ba05e::t_863727b032d63c 1-381
+src/components/otp-input-clean.tsx
+  s_4586324a9ba05e::t_43661fb534cee3 1-438
+src/components/otp-input.tsx
+  s_4586324a9ba05e::t_acb54c7a9b18c9 1-438
+src/components/pagination-clean.tsx
+  s_4586324a9ba05e::t_e2c45646a1d605 1-223
+src/components/pagination.tsx
+  s_4586324a9ba05e::t_ab041525249729 1-223
+src/components/parallel-attempts-clean.tsx
+  s_4586324a9ba05e::t_9289944d8460b1 1-212
+src/components/parallel-attempts.tsx
+  s_4586324a9ba05e::t_0fa481571b2943 1-212
+src/components/permission-request-clean.tsx
+  s_4586324a9ba05e::t_857a2f31d7c151 1-635
+src/components/permission-request.tsx
+  s_4586324a9ba05e::t_8c21aafd543eb8 1-635
+src/components/petri-net-clean.tsx
+  s_4586324a9ba05e::t_807e3fd9ffc46b 1-9
+src/components/petri-net.tsx
+  s_4586324a9ba05e::t_ef8af7759c6d07 1-9
+src/components/plan-vs-actual-clean.tsx
+  s_4586324a9ba05e::t_d46edba49cb99e 1-451
+src/components/plan-vs-actual.tsx
+  s_4586324a9ba05e::t_da01a246917e13 1-451
+src/components/popover-clean.tsx
+  s_4586324a9ba05e::t_6417492833b627 1-10
+src/components/popover.tsx
+  s_4586324a9ba05e::t_3d3ed9db15c579 1-113
+src/components/profile-menu-clean.tsx
+  s_4586324a9ba05e::t_db2d2a76e5be80 1-222
+src/components/profile-menu.tsx
+  s_4586324a9ba05e::t_f96227019d03fc 1-222
+src/components/progress-tracker-clean.tsx
+  s_4586324a9ba05e::t_ce4953b252b9d0 1-141
+src/components/progress-tracker.tsx
+  s_4586324a9ba05e::t_77dacc56b1927f 1-141
+src/components/project-card-clean.tsx
+  s_4586324a9ba05e::t_7a13b3d3b57522 1-562
+src/components/project-card.tsx
+  s_4586324a9ba05e::t_ceed344c7a7345 1-562
+src/components/prompt-history-clean.tsx
+  s_4586324a9ba05e::t_7618a5c2ea3202 1-9
+src/components/prompt-history.tsx
+  s_4586324a9ba05e::t_ef3fbcc1f06712 1-9
+src/components/prompt-library-clean.tsx
+  s_4586324a9ba05e::t_6ed1a354c510b6 1-656
+src/components/prompt-library.tsx
+  s_4586324a9ba05e::t_a9569a0f80ef56 1-654
+src/components/rate-limit-planner-clean.tsx
+  s_4586324a9ba05e::t_3d1bf8fb7eb77a 1-928
+src/components/rate-limit-planner.tsx
+  s_4586324a9ba05e::t_2fe5c000fd84b4 1-928
+src/components/rating-clean.tsx
+  s_4586324a9ba05e::t_8f9344511703b9 1-291
+src/components/rating.tsx
+  s_4586324a9ba05e::t_ac7e8963084892 1-291
+src/components/reaction-bar-clean.tsx
+  s_4586324a9ba05e::t_13d60ef19cf2c4 1-147
+src/components/reaction-bar.tsx
+  s_4586324a9ba05e::t_c2df679612e125 1-147
+src/components/reasoning-summary-clean.tsx
+  s_4586324a9ba05e::t_18a65d4e82c15e 1-598
+src/components/reasoning-summary.tsx
+  s_4586324a9ba05e::t_b0b0b6525e9d6d 1-598
+src/components/repo-map-clean.tsx
+  s_4586324a9ba05e::t_847a2b7d6109d4 1-469
+src/components/repo-map.tsx
+  s_4586324a9ba05e::t_1f1efba5fdfd57 1-469
+src/components/rerank-list-clean.tsx
+  s_4586324a9ba05e::t_d1b2c21db936b3 1-9
+src/components/rerank-list.tsx
+  s_4586324a9ba05e::t_b27c02515db4d6 1-9
+src/components/resizable-clean.tsx
+  s_4586324a9ba05e::t_9929a9a30052e1 1-375
+src/components/resizable.tsx
+  s_4586324a9ba05e::t_9c6ee6715873c8 1-375
+src/components/response-stream-clean.tsx
+  s_4586324a9ba05e::t_653fd90c84686b 1-12
+src/components/response-stream.tsx
+  s_4586324a9ba05e::t_f2e0d81cb63d56 1-12
+src/components/review-center-clean.tsx
+  s_4586324a9ba05e::t_847352c8d59b85 1-1260
+src/components/review-center.tsx
+  s_4586324a9ba05e::t_cba1e51af0bdc9 1-1260
+src/components/rewind-branches-clean.tsx
+  s_4586324a9ba05e::t_143a10b467a78f 1-15
+src/components/rewind-branches.tsx
+  s_4586324a9ba05e::t_148d34e394919b 1-15
+src/components/root-cause-tree-clean.tsx
+  s_4586324a9ba05e::t_c0427dcd15e64d 1-508
+src/components/root-cause-tree.tsx
+  s_4586324a9ba05e::t_3c22186cbe9f73 1-512
+src/components/run-controls-clean.tsx
+  s_4586324a9ba05e::t_3091a2a92ebb37 1-493
+src/components/run-controls.tsx
+  s_4586324a9ba05e::t_70c3a339ad363e 1-493
+src/components/running-now-clean.tsx
+  s_4586324a9ba05e::t_65f260721c8d5b 1-482
+src/components/running-now.tsx
+  s_4586324a9ba05e::t_548bf9a5e8998d 1-482
+src/components/scheduled-runs-clean.tsx
+  s_4586324a9ba05e::t_e18db519005dc0 1-957
+src/components/scheduled-runs.tsx
+  s_4586324a9ba05e::t_725e962c084b0b 1-957
+src/components/scroll-area-clean.tsx
+  s_4586324a9ba05e::t_0cc2ae1a4ff09b 1-215
+src/components/scroll-area.tsx
+  s_4586324a9ba05e::t_7ca99b0ef8f3e2 1-215
+src/components/segmented-control-clean.tsx
+  s_4586324a9ba05e::t_d5d8da07dcb996 1-9
+src/components/segmented-control.tsx
+  s_4586324a9ba05e::t_f4442bc7d96ce0 1-9
+src/components/select-clean.tsx
+  s_4586324a9ba05e::t_39786e7884137c 1-9
+src/components/select.tsx
+  s_4586324a9ba05e::t_8df9eabd414215 1-9
+src/components/separator-clean.tsx
+  s_4586324a9ba05e::t_19f8879c00fa2f 1-51
+src/components/separator.tsx
+  s_4586324a9ba05e::t_7b64a04070c6d7 1-51
+src/components/setup-guide-clean.tsx
+  s_4586324a9ba05e::t_da59436bb5bdb6 1-201
+src/components/setup-guide.tsx
+  s_4586324a9ba05e::t_1a917a414f7aac 1-195
+src/components/skeleton-clean.tsx
+  s_4586324a9ba05e::t_91937ea608c8fb 1-60
+src/components/skeleton.tsx
+  s_4586324a9ba05e::t_43b38d81acf661 1-60
+src/components/smart-recommendation-clean.tsx
+  s_4586324a9ba05e::t_089b423bdbf240 1-210
+src/components/smart-recommendation.tsx
+  s_4586324a9ba05e::t_3778da7eca746a 1-209
+src/components/source-map-clean.tsx
+  s_4586324a9ba05e::t_f4f8ade68dabaf 1-9
+src/components/source-map.tsx
+  s_4586324a9ba05e::t_4fe2b3fe0a1254 1-9
+src/components/spinner-clean.tsx
+  s_4586324a9ba05e::t_7e2ad4edad69f1 1-31
+src/components/spinner.tsx
+  s_4586324a9ba05e::t_a0a147149e2bfb 1-31
+src/components/stat-card-clean.tsx
+  s_4586324a9ba05e::t_7b5762e574dfea 1-214
+src/components/stat-card.tsx
+  s_4586324a9ba05e::t_a7dbfd2e43cac0 1-214
+src/components/stepper-form-clean.tsx
+  s_4586324a9ba05e::t_bee580bca753c3 1-825
+src/components/stepper-form.tsx
+  s_4586324a9ba05e::t_5be031766f86ec 1-815
+src/components/switch-clean.tsx
+  s_4586324a9ba05e::t_4abe329d840c42 1-9
+src/components/switch.tsx
+  s_4586324a9ba05e::t_56661aa0dca6ec 1-9
+src/components/tag-input-clean.tsx
+  s_4586324a9ba05e::t_e1fc952d0ef923 1-293
+src/components/tag-input.tsx
+  s_4586324a9ba05e::t_9061b3a1f6cf6f 1-293
+src/components/text-area-clean.tsx
+  s_4586324a9ba05e::t_47487bba3132a6 1-249
+src/components/text-area.tsx
+  s_4586324a9ba05e::t_60eef2953f6a66 1-249
+src/components/text-field-clean.tsx
+  s_4586324a9ba05e::t_a2b8abf9bd2476 1-284
+src/components/text-field.tsx
+  s_4586324a9ba05e::t_31055621a725a3 1-284
+src/components/thinking-loader-clean.tsx
+  s_4586324a9ba05e::t_d168527084a479 1-192
+src/components/thinking-loader.tsx
+  s_4586324a9ba05e::t_3f6a72942ebbd4 1-192
+src/components/thinking-state-clean.tsx
+  s_4586324a9ba05e::t_98aa4f4d0fad85 1-285
+src/components/thinking-state.tsx
+  s_4586324a9ba05e::t_50f79ba81cb39d 1-274
+src/components/threat-model-clean.tsx
+  s_4586324a9ba05e::t_b772945c94f869 1-16
+src/components/threat-model.tsx
+  s_4586324a9ba05e::t_92bb25f2b4ad2f 1-16
+src/components/time-picker-clean.tsx
+  s_4586324a9ba05e::t_88d394f3342135 1-509
+src/components/time-picker.tsx
+  s_4586324a9ba05e::t_c7a148a1814691 1-509
+src/components/tips-panel-clean.tsx
+  s_4586324a9ba05e::t_90d0aa658a06bf 1-111
+src/components/tips-panel.tsx
+  s_4586324a9ba05e::t_1c1746a1282095 1-111
+src/components/toaster-clean.tsx
+  s_4586324a9ba05e::t_15343ddbd50b68 1-663
+src/components/toaster.tsx
+  s_4586324a9ba05e::t_48f3960d16b458 1-663
+src/components/toggle-group-clean.tsx
+  s_4586324a9ba05e::t_28f99ad2ce47ad 1-9
+src/components/toggle-group.tsx
+  s_4586324a9ba05e::t_68f426145f7833 1-9
+src/components/token-flow-clean.tsx
+  s_4586324a9ba05e::t_7b13151284e5d8 1-17
+src/components/token-flow.tsx
+  s_4586324a9ba05e::t_a1a7659cf24591 1-17
+src/components/tool-access-map-clean.tsx
+  s_4586324a9ba05e::t_70901e60d26b45 1-732
+src/components/tool-access-map.tsx
+  s_4586324a9ba05e::t_9bcbef81d9720a 1-734
+src/components/tool-call-card-clean.tsx
+  s_4586324a9ba05e::t_87ec1523d53f3b 1-492
+src/components/tool-call-card.tsx
+  s_4586324a9ba05e::t_7acdceab53657e 1-491
+src/components/tool-calls-network-clean.tsx
+  s_4586324a9ba05e::t_0bfa044b27bc42 1-16
+src/components/tool-calls-network.tsx
+  s_4586324a9ba05e::t_8719fd4a9835c6 1-16
+src/components/tooltip-clean.tsx
+  s_4586324a9ba05e::t_18c2f526408ec8 1-10
+src/components/tooltip.tsx
+  s_4586324a9ba05e::t_f1d9d679b704d4 1-93
+src/components/trace-waterfall-clean.tsx
+  s_4586324a9ba05e::t_2e1ca9ee5616e0 1-724
+src/components/trace-waterfall.tsx
+  s_4586324a9ba05e::t_4f8360609de657 1-725
+src/components/tree-view-clean.tsx
+  s_4586324a9ba05e::t_67fbe0b1d5e0c5 1-335
+src/components/tree-view.tsx
+  s_4586324a9ba05e::t_06bf41fa7aec82 1-335
+src/components/trend-chart-clean.tsx
+  s_4586324a9ba05e::t_09e6ba4814697b 1-476
+src/components/trend-chart.tsx
+  s_4586324a9ba05e::t_04da105e2d5943 1-476
+src/components/usage-meter-clean.tsx
+  s_4586324a9ba05e::t_e36b07b0740ffa 1-640
+src/components/usage-meter.tsx
+  s_4586324a9ba05e::t_64718cf2a8021b 1-640
+src/components/voice-session-clean.tsx
+  s_4586324a9ba05e::t_439623303da8c5 1-14
+src/components/voice-session.tsx
+  s_4586324a9ba05e::t_917c216866c546 1-14
+src/components/writing-assistant-clean.tsx
+  s_4586324a9ba05e::t_4caca50a033735 1-380
+src/components/writing-assistant.tsx
+  s_4586324a9ba05e::t_91b8e319d612a2 1-357
+src/illustrations/agent-mode.tsx
+  s_4586324a9ba05e::t_49c4fafe0402c0 1-189
+src/illustrations/agent-team.tsx
+  s_4586324a9ba05e::t_b9726295980897 1-165
+src/illustrations/cover-flow.tsx
+  s_4586324a9ba05e::t_36db4de17b6ff0 1-443
+src/illustrations/empty-calendar.tsx
+  s_4586324a9ba05e::t_f9f8c03013d00d 1-114
+src/illustrations/enrichment-orbit.tsx
+  s_4586324a9ba05e::t_ad56889e932dd8 1-111
+src/illustrations/frost-cloud.tsx
+  s_4586324a9ba05e::t_1a703eef28e96e 1-271
+src/illustrations/ghosted-chat.tsx
+  s_4586324a9ba05e::t_6264637c5f7c72 1-80
+src/illustrations/glass-folder.tsx
+  s_4586324a9ba05e::t_52ee1625215626 1-63
+src/illustrations/glow-cloud.tsx
+  s_4586324a9ba05e::t_5fcac21cfe1837 1-275
+src/illustrations/glow-keyboard.tsx
+  s_4586324a9ba05e::t_84f1108a7a0ec6 1-561
+src/illustrations/inspect-agent-card.tsx
+  s_4586324a9ba05e::t_2de40329f5e43e 1-353
+src/illustrations/inspect-composer.tsx
+  s_4586324a9ba05e::t_a848e25bd8a8cb 1-474
+src/illustrations/integration-beam.tsx
+  s_4586324a9ba05e::t_11dbafbf3c8725 1-541
+src/illustrations/integration-flow.tsx
+  s_4586324a9ba05e::t_7c2accaf7ab2ac 1-350
+src/illustrations/integration-grid.tsx
+  s_4586324a9ba05e::t_92623aad529739 1-238
+src/illustrations/internal/model-orbit-logos.tsx
+  s_4586324a9ba05e::t_54dc0e14297738 1-93
+src/illustrations/layer-stack.tsx
+  s_4586324a9ba05e::t_3bd4d07b318927 1-153
+src/illustrations/lead-sourcing.tsx
+  s_4586324a9ba05e::t_55469f1e5fa004 1-291
+src/illustrations/logo-cluster.tsx
+  s_4586324a9ba05e::t_2538e937819912 1-124
+src/illustrations/model-menu.tsx
+  s_4586324a9ba05e::t_9ccdb5ce03852d 1-126
+src/illustrations/model-orbit.tsx
+  s_4586324a9ba05e::t_08a0a7fbeb9288 1-350
+src/illustrations/model-wheel.tsx
+  s_4586324a9ba05e::t_063c92611b1e5d 1-224
+src/illustrations/outreach-branches.tsx
+  s_4586324a9ba05e::t_62d905a2640653 1-296
+src/illustrations/progress-pill.tsx
+  s_4586324a9ba05e::t_b3d3a7f86952ab 1-136
+src/illustrations/project-flow.tsx
+  s_4586324a9ba05e::t_8ee66b97883b5b 1-602
+src/illustrations/region-dach.tsx
+  s_4586324a9ba05e::t_6428158ecd721a 1-461
+src/illustrations/side-folder.tsx
+  s_4586324a9ba05e::t_f62f5b1778f8fd 1-74
+src/illustrations/tab-overload.tsx
+  s_4586324a9ba05e::t_0e15867ce33b9a 1-105
+src/illustrations/team-invite.tsx
+  s_4586324a9ba05e::t_5f260689ce47f0 1-75
+src/illustrations/voice-capture.tsx
+  s_4586324a9ba05e::t_78fdc10ef94b10 1-134
+src/illustrations/voice-orb.tsx
+  s_4586324a9ba05e::t_cf48998ddbed16 1-329
+src/illustrations/world-map.tsx
+  s_4586324a9ba05e::t_c319dc0478e149 1-394
+src/index.ts
+  s_4586324a9ba05e::t_402beb8a12bfab 1-4
+src/lib/agent-state-machine-layout.ts
+  s_4586324a9ba05e::t_f9a0f4b5f0885a 1-234
+src/lib/agent-state-machine-model.ts
+  s_4586324a9ba05e::t_03f79e4a278185 1-67
+src/lib/motion-frame.ts
+  s_4586324a9ba05e::t_0105406acb613c 1-27
+src/lib/scroll-overflow.ts
+  s_4586324a9ba05e::t_61dad483f2faca 1-20
+src/lib/use-rule-card-position.ts
+  s_4586324a9ba05e::t_1bdd7d63fee39c 1-44
+src/lib/utils.ts
+  s_4586324a9ba05e::t_4aff8c4ec3f1ee 1-6
+src/main.tsx
+  s_4586324a9ba05e::t_b12cde97f10a1b 1-13
+src/motion/apricot-gradient.tsx
+  s_4586324a9ba05e::t_d17a48cb48cacc 1-11
+src/motion/blur-crossfade.tsx
+  s_4586324a9ba05e::t_1c2e37445de3b3 1-69
+src/motion/gradient-floor.tsx
+  s_4586324a9ba05e::t_d417c99d2baa8c 1-184
+src/motion/gradient-text.tsx
+  s_4586324a9ba05e::t_1a246c05cae5c9 1-82
+src/motion/grid-background.tsx
+  s_4586324a9ba05e::t_f20bd2bdfb9d46 1-76
+src/motion/iris-gradient.tsx
+  s_4586324a9ba05e::t_3cf01c67fa2727 1-11
+src/motion/lagoon-gradient.tsx
+  s_4586324a9ba05e::t_2ec44851236c7b 1-11
+src/motion/number-ticker.tsx
+  s_4586324a9ba05e::t_d03c9c29984735 1-143
+src/motion/shimmer-loader.tsx
+  s_4586324a9ba05e::t_41eb101e74cc96 1-71
+src/motion/text-reveal.tsx
+  s_4586324a9ba05e::t_7e71d303eda7fd 1-71
+src/motion/tilt-card.tsx
+  s_4586324a9ba05e::t_7e818f8bff2cc6 1-84
+src/preview/agent-state-machine-demo.tsx
+  s_4586324a9ba05e::t_21f1d836065bff 1-126
+src/preview/agent-time-split-demo.tsx
+  s_4586324a9ba05e::t_704b0089ad7a80 1-34
+src/preview/catalog.tsx
+  s_4586324a9ba05e::t_df13a5cf365cdd 1-305
+src/preview/data/blocks.json
+  s_4586324a9ba05e::t_3f7e8e1197c3ad 1-440
+src/preview/data/components.json
+  s_4586324a9ba05e::t_bc94f9ec12d4a9 1-2265
+src/preview/data/illustrations.json
+  s_4586324a9ba05e::t_d2a27b5bd0d575 1-44
+src/preview/demo.tsx
+  s_4586324a9ba05e::t_ba970cc1e139ce 1-330
+src/preview/entries.ts
+  s_4586324a9ba05e::t_d125ca9f22925f 1-123
+src/preview/latency-range-demo.tsx
+  s_4586324a9ba05e::t_38c65ad5479d62 1-45
+src/preview/official/agent-analytics.tsx
+  s_4586324a9ba05e::t_1eb68a094f8675 1-10
+src/preview/official/agent-branches.tsx
+  s_4586324a9ba05e::t_893114c7e6bf0f 1-19
+src/preview/official/agent-executions.tsx
+  s_4586324a9ba05e::t_3a89303d569aa4 1-5
+src/preview/official/agent-flame-graph.tsx
+  s_4586324a9ba05e::t_427460c0b65dc9 1-58
+src/preview/official/agent-guardrails.tsx
+  s_4586324a9ba05e::t_2545d39a6fce7f 1-5
+src/preview/official/agent-handoffs.tsx
+  s_4586324a9ba05e::t_0111c925651faa 1-5
+src/preview/official/agent-issue-stack.tsx
+  s_4586324a9ba05e::t_8393e136071dcb 1-33
+src/preview/official/agent-loop.tsx
+  s_4586324a9ba05e::t_8ec07cdb6bc674 1-79
+src/preview/official/agent-metro-map.tsx
+  s_4586324a9ba05e::t_dc529b740a83c0 1-59
+src/preview/official/agent-org-chart.tsx
+  s_4586324a9ba05e::t_05102523e17f99 1-48
+src/preview/official/agent-overlap-map.tsx
+  s_4586324a9ba05e::t_c7b4ffeacfae11 1-31
+src/preview/official/agent-releases.tsx
+  s_4586324a9ba05e::t_b293433739d495 1-5
+src/preview/official/agent-step-inspector.tsx
+  s_4586324a9ba05e::t_bb60296f62919f 1-5
+src/preview/official/agent-timing.tsx
+  s_4586324a9ba05e::t_f087005060e068 1-36
+src/preview/official/agent-workbench.tsx
+  s_4586324a9ba05e::t_19a8a136377025 1-39
+src/preview/official/ai-chat-workflow.tsx
+  s_4586324a9ba05e::t_c22b26d9b16f9c 1-6
+src/preview/official/apricot-gradient.tsx
+  s_4586324a9ba05e::t_c86302c3b7ab28 1-11
+src/preview/official/brand-regions.tsx
+  s_4586324a9ba05e::t_d8394b86f92fbd 1-5
+src/preview/official/case-model.tsx
+  s_4586324a9ba05e::t_e08e2a3c9c6c04 1-63
+src/preview/official/context-compaction.tsx
+  s_4586324a9ba05e::t_91d5498645fb64 1-50
+src/preview/official/critical-path.tsx
+  s_4586324a9ba05e::t_877b0627f0cdea 1-36
+src/preview/official/decision-loop.tsx
+  s_4586324a9ba05e::t_94cf3633249d53 1-55
+src/preview/official/decision-pipeline.tsx
+  s_4586324a9ba05e::t_fb265c60fbf9db 1-35
+src/preview/official/decision-table.tsx
+  s_4586324a9ba05e::t_f244a6e7321f09 1-63
+src/preview/official/deep-research-progress.tsx
+  s_4586324a9ba05e::t_8506bc9e981767 1-52
+src/preview/official/demo-glyph.tsx
+  s_4586324a9ba05e::t_19bca62e794656 1-26
+src/preview/official/extraction-review.tsx
+  s_4586324a9ba05e::t_3417249e4c563f 1-46
+src/preview/official/guardrail-funnel.tsx
+  s_4586324a9ba05e::t_5fe8bd1d657ece 1-23
+src/preview/official/handoff-relay.tsx
+  s_4586324a9ba05e::t_3c05fea8d252a3 1-20
+src/preview/official/handoff-swimlanes.tsx
+  s_4586324a9ba05e::t_3254ad9db823ee 1-36
+src/preview/official/iris-gradient.tsx
+  s_4586324a9ba05e::t_6148185d53cc72 1-11
+src/preview/official/lagoon-gradient.tsx
+  s_4586324a9ba05e::t_da65c4b1f70d18 1-11
+src/preview/official/metering-chart.tsx
+  s_4586324a9ba05e::t_6af85a6cc6bb98 1-24
+src/preview/official/model-router.tsx
+  s_4586324a9ba05e::t_cf15331aefc561 1-49
+src/preview/official/petri-net.tsx
+  s_4586324a9ba05e::t_fd135ea9fee721 1-52
+src/preview/official/prompt-history.tsx
+  s_4586324a9ba05e::t_82560207abdb09 1-33
+src/preview/official/rerank-list.tsx
+  s_4586324a9ba05e::t_78002af7a10ce7 1-45
+src/preview/official/response-stream.tsx
+  s_4586324a9ba05e::t_b105259e3de3e2 1-37
+src/preview/official/rewind-branches.tsx
+  s_4586324a9ba05e::t_11501def63a238 1-31
+src/preview/official/source-map.tsx
+  s_4586324a9ba05e::t_1a537352af904d 1-35
+src/preview/official/threat-model.tsx
+  s_4586324a9ba05e::t_a9b82dacd02a47 1-59
+src/preview/official/token-flow.tsx
+  s_4586324a9ba05e::t_43c4e16eaae375 1-37
+src/preview/official/tool-calls-network.tsx
+  s_4586324a9ba05e::t_9e866e3f6b9ada 1-45
+src/preview/official/voice-session.tsx
+  s_4586324a9ba05e::t_17ca37e2e8c614 1-26
+src/preview/sample-data.ts
+  s_4586324a9ba05e::t_6327a2871bb290 1-50
+src/preview/theme.ts
+  s_4586324a9ba05e::t_d431fde89c8a5e 1-30
+src/preview/tool-activity-demo.tsx
+  s_4586324a9ba05e::t_6b66b403ada7e4 1-53
+src/screens/agent-activity.tsx
+  s_4586324a9ba05e::t_4ce6170c954bab 1-939
+src/screens/agent-analytics.tsx
+  s_4586324a9ba05e::t_b5aa787714dc47 1-953
+src/screens/agent-chat-progress.tsx
+  s_4586324a9ba05e::t_9a31b62f8aa834 1-678
+src/screens/agent-chat-rail.tsx
+  s_4586324a9ba05e::t_e62d39ee100fc4 1-188
+src/screens/agent-chat.tsx
+  s_4586324a9ba05e::t_74e0a00d29a6ea 1-524
+src/screens/agent-executions.tsx
+  s_4586324a9ba05e::t_e3424f23f783d6 1-1672
+src/screens/agent-guardrails.tsx
+  s_4586324a9ba05e::t_8c71598060ecf7 1-1514
+src/screens/agent-handoffs.tsx
+  s_4586324a9ba05e::t_5a2ed0a6891e0f 1-1109
+src/screens/agent-inbox-board.tsx
+  s_4586324a9ba05e::t_1d3f5070101549 1-906
+src/screens/agent-memory.tsx
+  s_4586324a9ba05e::t_3c7cd9d76cead9 1-1398
+src/screens/agent-orchestration.tsx
+  s_4586324a9ba05e::t_63fb015d0edda4 1-2751
+src/screens/agent-permissions.tsx
+  s_4586324a9ba05e::t_aab7549fd88c38 1-1000
+src/screens/agent-releases.tsx
+  s_4586324a9ba05e::t_6177256ae83085 1-1377
+src/screens/agent-run-detail.tsx
+  s_4586324a9ba05e::t_fe85ccc0c8773b 1-617
+src/screens/agent-run.tsx
+  s_4586324a9ba05e::t_decdb6717daa10 1-626
+src/screens/agent-schedules.tsx
+  s_4586324a9ba05e::t_b7d33931345de3 1-1032
+src/screens/agent-skills.tsx
+  s_4586324a9ba05e::t_f6856b380f17e9 1-1956
+src/screens/agent-step-inspector.tsx
+  s_4586324a9ba05e::t_22422db91357cc 1-1629
+src/screens/agent-tasks.tsx
+  s_4586324a9ba05e::t_bdc0458f66b5ca 1-1383
+src/screens/agent-thread.tsx
+  s_4586324a9ba05e::t_9636b711965b25 1-2613
+src/screens/agent-tool-calls.tsx
+  s_4586324a9ba05e::t_1e4d5525a642b4 1-3503
+src/screens/agent-usage.tsx
+  s_4586324a9ba05e::t_55bfced627d303 1-970
+src/screens/agents.tsx
+  s_4586324a9ba05e::t_e895045d74f23b 1-1041
+src/screens/ai-chat-agents.tsx
+  s_4586324a9ba05e::t_ce2baa2fefbb61 1-453
+src/screens/ai-chat-revenue.tsx
+  s_4586324a9ba05e::t_279fa86db47c3f 1-630
+src/screens/ai-chat-spend.tsx
+  s_4586324a9ba05e::t_8ccc99ebd01b44 1-835
+src/screens/ai-chat-workflow.tsx
+  s_4586324a9ba05e::t_39de1ba8cecff2 1-2315
+src/screens/analytics.tsx
+  s_4586324a9ba05e::t_fd4f0c6b23f69e 1-294
+src/screens/app-shell-flat.tsx
+  s_4586324a9ba05e::t_481911ea142cb6 1-22
+src/screens/app-shell.tsx
+  s_4586324a9ba05e::t_de7802bfa21397 1-1084
+src/screens/assistant-home.tsx
+  s_4586324a9ba05e::t_9d86b54247357c 1-640
+src/screens/assistant-overview.tsx
+  s_4586324a9ba05e::t_209ec3374bc86c 1-345
+src/screens/brand-regions.tsx
+  s_4586324a9ba05e::t_1af840e0f31f44 1-2035
+src/screens/crm.tsx
+  s_4586324a9ba05e::t_3097eac0ab3eac 1-374
+src/screens/evals.tsx
+  s_4586324a9ba05e::t_faf7e9feac47a4 1-409
+src/screens/files.tsx
+  s_4586324a9ba05e::t_5457f27627514a 1-237
+src/screens/folder.tsx
+  s_4586324a9ba05e::t_b879d0b47c23dc 1-151
+src/screens/inbox.tsx
+  s_4586324a9ba05e::t_4d2d7941a329d1 1-1752
+src/screens/integrations.tsx
+  s_4586324a9ba05e::t_53dfb61dd07dca 1-279
+src/screens/internal/agent-run-chat-diagram.tsx
+  s_4586324a9ba05e::t_3cca38ec1104a9 1-533
+src/screens/internal/agent-run-chat-fixture.ts
+  s_4586324a9ba05e::t_fbecdfa29eefa5 1-218
+src/screens/internal/agent-run-chat-viewport.ts
+  s_4586324a9ba05e::t_2584099b9671bc 1-243
+src/screens/internal/app-shell-support.tsx
+  s_4586324a9ba05e::t_68c61077ec4438 1-238
+src/screens/internal/prompt-explorer-data.ts
+  s_4586324a9ba05e::t_61e066015d46e2 1-123
+src/screens/internal/prompt-explorer-results.tsx
+  s_4586324a9ba05e::t_0e3d0b84addd22 1-318
+src/screens/internal/workflow-example.ts
+  s_4586324a9ba05e::t_55bdcc7059aaca 1-222
+src/screens/kanban.tsx
+  s_4586324a9ba05e::t_b7255749afcc1c 1-1164
+src/screens/onboarding-brand.tsx
+  s_4586324a9ba05e::t_a2d0a7c521851f 1-177
+src/screens/onboarding-ready.tsx
+  s_4586324a9ba05e::t_1ffa43e546029c 1-149
+src/screens/onboarding-tone.tsx
+  s_4586324a9ba05e::t_ee28d3d0dff319 1-212
+src/screens/onboarding-website.tsx
+  s_4586324a9ba05e::t_5c551b24998528 1-786
+src/screens/onboarding.tsx
+  s_4586324a9ba05e::t_22da57e41f2baa 1-692
+src/screens/prompt-explorer.tsx
+  s_4586324a9ba05e::t_2d8684681e9c15 1-347
+src/screens/settings-general.tsx
+  s_4586324a9ba05e::t_f5921eac636ccc 1-262
+src/screens/settings-members.tsx
+  s_4586324a9ba05e::t_07bb4baace2cf1 1-632
+src/screens/settings-models.tsx
+  s_4586324a9ba05e::t_6a5989e894f6df 1-678
+src/screens/settings-notifications.tsx
+  s_4586324a9ba05e::t_c5f52a2efa0cf5 1-248
+src/screens/settings-preferences.tsx
+  s_4586324a9ba05e::t_a834fce9b610e3 1-487
+src/screens/settings-privacy.tsx
+  s_4586324a9ba05e::t_35b4ba1cde8f0f 1-516
+src/screens/settings-profile.tsx
+  s_4586324a9ba05e::t_a211d1c6fabc61 1-456
+src/screens/settings-security.tsx
+  s_4586324a9ba05e::t_2350fb8968e726 1-585
+src/screens/settings-subscription.tsx
+  s_4586324a9ba05e::t_cb6150b90a5541 1-711
+src/screens/workflow-builder.tsx
+  s_4586324a9ba05e::t_69248e34505f55 1-2940
+src/styles/affect-patterns.css
+  s_4586324a9ba05e::t_8def26ce6b60be 1-55527
+src/styles/foundation.css
+  s_4586324a9ba05e::t_f916de250b900c 1-10
+src/styles/index.css
+  s_4586324a9ba05e::t_1ee4824a0defca 1-5
+src/styles/patterns-components.css
+  s_4586324a9ba05e::t_b60087184b44e8 1-13440
+src/styles/patterns-motion.css
+  s_4586324a9ba05e::t_eb61c28c99b485 1-86
+src/styles/patterns-screens.css
+  s_4586324a9ba05e::t_c8170796f6e0cb 1-1428
+src/styles/theme.css
+  s_4586324a9ba05e::t_ce89d1f8d51351 1-312
+src/ui/affect-combobox.tsx
+  s_4586324a9ba05e::t_99996a625c1457 1-350
+src/ui/agent-chart-card.tsx
+  s_4586324a9ba05e::t_82e0cde6a3ecfd 1-97
+src/ui/agent-chart-tooltip.tsx
+  s_4586324a9ba05e::t_8d2ec87420786a 1-68
+src/ui/agent-state-machine-details.tsx
+  s_4586324a9ba05e::t_e2c80b64a80d49 1-210
+src/ui/context-menu.tsx
+  s_4586324a9ba05e::t_7b16ebe18326d5 1-394
+src/ui/latency-range.tsx
+  s_4586324a9ba05e::t_6ca1420a73d5ac 1-379
+src/ui/motion-root.tsx
+  s_4586324a9ba05e::t_fb7ae6c2141270 1-6
+src/ui/overlay-container.tsx
+  s_4586324a9ba05e::t_be7ad934720a4a 1-7
+src/ui/pilot/button.tsx
+  s_4586324a9ba05e::t_efc15cd3c61582 1-134
+src/ui/pilot/checkbox.tsx
+  s_4586324a9ba05e::t_a23596308d04e2 1-109
+src/ui/pilot/control-styles.ts
+  s_4586324a9ba05e::t_e1fce3e7ad71e7 1-13
+src/ui/pilot/dialog.tsx
+  s_4586324a9ba05e::t_e5a898234536ca 1-259
+src/ui/pilot/dropdown-menu.tsx
+  s_4586324a9ba05e::t_1b72dde9ac5547 1-304
+src/ui/pilot/input-change.ts
+  s_4586324a9ba05e::t_631c8686956218 1-19
+src/ui/pilot/pilot-example.tsx
+  s_4586324a9ba05e::t_4bc0208ea17f3c 1-91
+src/ui/pilot/segmented-control.tsx
+  s_4586324a9ba05e::t_07730dcbd35487 1-201
+src/ui/pilot/select.tsx
+  s_4586324a9ba05e::t_bfbb3abaabbbc5 1-179
+src/ui/pilot/switch.tsx
+  s_4586324a9ba05e::t_a720640291d823 1-105
+src/ui/pilot/toggle-group.tsx
+  s_4586324a9ba05e::t_a86a3aa5f9e619 1-115
+src/ui/pilot/unique-by-value.ts
+  s_4586324a9ba05e::t_58a9448c6b13b7 1-9
+src/ui/positioned-surface.ts
+  s_4586324a9ba05e::t_0ddae77b39cc69 1-13
+src/ui/streaming-caret.tsx
+  s_4586324a9ba05e::t_5013b7fde24a00 1-18
+src/ui/tool-activity.tsx
+  s_4586324a9ba05e::t_6b83585d904c1f 1-424
+src/ui/tooltip-provider.ts
+  s_4586324a9ba05e::t_55bd5bf89c85dd 1-3
+src/ui/warped-gradient.tsx
+  s_4586324a9ba05e::t_0e7236d9c68114 1-415
+tsconfig.json
+  s_4586324a9ba05e::t_a660a7a0fadf5c 1-18
+vite.config.ts
+  s_4586324a9ba05e::t_9a4ff708702196 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "08626c19cfbced7b45625276717499baf175943f",
+  "prompts": {},
+  "sessions": {
+    "s_4586324a9ba05e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a241dc-c6be-7052-9576-5b8e963d7ecc",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
