@@ -1,0 +1,36 @@
+src/preview/official/avatar.tsx
+  h_2f444dd408c3f2 1-40
+src/preview/official/badge.tsx
+  h_2f444dd408c3f2 1-45
+src/preview/official/button.tsx
+  h_2f444dd408c3f2 1-80
+src/preview/official/card.tsx
+  h_2f444dd408c3f2 1-67
+src/preview/official/checkbox.tsx
+  h_2f444dd408c3f2 1-65
+src/preview/official/dialog.tsx
+  h_2f444dd408c3f2 1-49
+src/preview/official/icon-button.tsx
+  h_2f444dd408c3f2 1-42
+src/preview/official/kbd.tsx
+  h_2f444dd408c3f2 1-28
+src/preview/official/skeleton.tsx
+  h_2f444dd408c3f2 1-72
+src/preview/official/spinner.tsx
+  h_2f444dd408c3f2 1-22
+src/preview/official/switch.tsx
+  h_2f444dd408c3f2 1-46
+src/preview/official/toaster.tsx
+  h_2f444dd408c3f2 1-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "63122ef7b2ce9f2a13aba7b805ecb24f0cbf505a",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
