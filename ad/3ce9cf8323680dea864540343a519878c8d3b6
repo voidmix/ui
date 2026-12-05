@@ -1,0 +1,42 @@
+src/preview/demo.tsx
+  h_2f444dd408c3f2 329-333
+src/preview/official/agent-team.tsx
+  h_2f444dd408c3f2 1-20
+src/preview/official/blur-crossfade.tsx
+  h_2f444dd408c3f2 1-41
+src/preview/official/cover-flow.tsx
+  h_2f444dd408c3f2 1-42
+src/preview/official/kpi-board.tsx
+  h_2f444dd408c3f2 1-79
+src/preview/official/live-session.tsx
+  h_2f444dd408c3f2 1-115
+src/preview/official/logo-marquee.tsx
+  h_2f444dd408c3f2 1-27
+src/preview/official/mission-control.tsx
+  h_2f444dd408c3f2 1-120
+src/preview/official/mission-timeline.tsx
+  h_2f444dd408c3f2 1-93
+src/preview/official/number-ticker.tsx
+  h_2f444dd408c3f2 1-38
+src/preview/official/run-inspector.tsx
+  h_2f444dd408c3f2 1-132
+src/preview/official/task-board.tsx
+  h_2f444dd408c3f2 1-59
+src/preview/official/team-invite.tsx
+  h_2f444dd408c3f2 1-19
+src/preview/official/testimonial-wall.tsx
+  h_2f444dd408c3f2 1-81
+src/preview/official/text-reveal.tsx
+  h_2f444dd408c3f2 1-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "ad3ce9cf8323680dea864540343a519878c8d3b6",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
