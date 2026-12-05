@@ -1,0 +1,36 @@
+src/preview/official/permission-request.tsx
+  h_2f444dd408c3f2 1-54
+src/preview/official/petri-net.tsx
+  h_2f444dd408c3f2 4,7,10-13,16,35-43,50,53-70,75-82
+src/preview/official/plan-vs-actual.tsx
+  h_2f444dd408c3f2 1-39
+src/preview/official/prompt-library.tsx
+  h_2f444dd408c3f2 1-67
+src/preview/official/rate-limit-planner.tsx
+  h_2f444dd408c3f2 1-38
+src/preview/official/reasoning-summary.tsx
+  h_2f444dd408c3f2 1-68
+src/preview/official/repo-map.tsx
+  h_2f444dd408c3f2 1-40
+src/preview/official/rerank-list.tsx
+  h_2f444dd408c3f2 2,5,9,14-16,22-24,28-36,38-40,43-97,104-110
+src/preview/official/response-stream.tsx
+  h_2f444dd408c3f2 1-2,6-7,10-11,13-28,30-42,44-45,47-73
+src/preview/official/review-center.tsx
+  h_2f444dd408c3f2 1-100
+src/preview/official/rewind-branches.tsx
+  h_2f444dd408c3f2 2,5,7,10-12,14,18,20,23-24,26-38,43-47
+src/preview/official/root-cause-tree.tsx
+  h_2f444dd408c3f2 1-87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "7ebc39e95ddb8f2bafb310f24d0303c1e6703676",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
