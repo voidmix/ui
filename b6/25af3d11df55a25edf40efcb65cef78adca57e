@@ -1,0 +1,30 @@
+src/preview/official/ai-answer.tsx
+  h_2f444dd408c3f2 1-92
+src/preview/official/approval-card.tsx
+  h_2f444dd408c3f2 1-65
+src/preview/official/approval-gates.tsx
+  h_2f444dd408c3f2 1-81
+src/preview/official/autonomy-dial.tsx
+  h_2f444dd408c3f2 1-32
+src/preview/official/away-summary.tsx
+  h_2f444dd408c3f2 1-105
+src/preview/official/change-summary.tsx
+  h_2f444dd408c3f2 1-17
+src/preview/official/cited-answer.tsx
+  h_2f444dd408c3f2 1-75
+src/preview/official/collaboration-stream.tsx
+  h_2f444dd408c3f2 1-107
+src/preview/official/commit-trail.tsx
+  h_2f444dd408c3f2 1-173
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "b625af3d11df55a25edf40efcb65cef78adca57e",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
