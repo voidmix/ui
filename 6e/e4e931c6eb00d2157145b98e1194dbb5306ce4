@@ -1,0 +1,18 @@
+src/components/agent-cursors.tsx
+  h_2f444dd408c3f2 629,657,792,798,836,913,915,1118,1189
+src/preview/agent-cursors-demo.tsx
+  h_2f444dd408c3f2 1-161
+src/preview/demo.tsx
+  h_2f444dd408c3f2 9,252-254
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "6ee4e931c6eb00d2157145b98e1194dbb5306ce4",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
