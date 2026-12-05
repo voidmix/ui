@@ -1,0 +1,18 @@
+src/components/agent-crew.tsx
+  h_2f444dd408c3f2 239-249,455,693,807-808,885,896,925,1018,1229
+src/preview/agent-crew-demo.tsx
+  h_2f444dd408c3f2 1-263
+src/preview/demo.tsx
+  h_2f444dd408c3f2 8,248-250
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "9222447e707b5ea286306d9ff0f13797243b7be7",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
