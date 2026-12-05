@@ -1,0 +1,124 @@
+package.json
+  h_2f444dd408c3f2 19-20,34-35
+scripts/audit.mjs
+  h_2f444dd408c3f2 1-114
+src/blocks/revenue-chat.tsx
+  h_2f444dd408c3f2 6,8,10-11,13-23,25-38,41,44-54,87-118,148,154-161,163-164,168-175,177-185,187-196,202-210,220-228,231-239,242-245,247-259,261-274,281-289,293-300,302-305,307-312,319-329,331-348,357,373-376,379-382,392-396,415-418,438-448,452-457,459,465-471,473,485,493-494,502,504,519-520,527,551,554,556,558,561-566,579-597,599-612,615-616,625-626,632-641,649-659,668,670-677,679-685,688,690-693,695-708,712-716,725-731,733-736,739-743,749-757,761-767,771-777,780-786,792-796,798,814-819,837-840,849-852,855-865,878-910,912,915-951,953-960,962-982,985-994
+src/components/agent-state-machine.tsx
+  h_2f444dd408c3f2 14,38-44,64,67-73,78-87,94-103,107-108,122-123,143-144,157-158,178-181,297-299,301,327-331,333-335,338-339,343,347,352-359,363-364,368-374,385-386,393-394,400-401,408-427,429-430,438-446,450-455,458-459,461-475,486-487,493-516,524-533,540-567,573-581,585-586,588,596-605,607,609,612-613,619-629,634-635,641-642,649-655,671,677-683,686,704-707,716-717
+src/components/avatar.tsx
+  h_2f444dd408c3f2 4-12,14,16-223,226-336
+src/components/badge.tsx
+  h_2f444dd408c3f2 3-5,7,9-139
+src/components/billing-schedule.tsx
+  h_2f444dd408c3f2 6,316,387
+src/components/button.tsx
+  h_2f444dd408c3f2 1,4-8,10-16,18-125
+src/components/card.tsx
+  h_2f444dd408c3f2 3-48,51-110,113-116,119-131
+src/components/checkbox.tsx
+  h_2f444dd408c3f2 1,4-10,12-18,20-106
+src/components/dialog.tsx
+  h_2f444dd408c3f2 1,4-20,22-26,28-249,252-253
+src/components/dropdown-menu.tsx
+  h_2f444dd408c3f2 1,4-9,11,13-297
+src/components/empty-state.tsx
+  h_2f444dd408c3f2 3-4,6,8-72,74-100
+src/components/form-field.tsx
+  h_2f444dd408c3f2 3-4,6-13,15-153,155-157
+src/components/pagination.tsx
+  h_2f444dd408c3f2 3-6,8-19,21-243
+src/components/progress-tracker.tsx
+  h_2f444dd408c3f2 3-4,6-11,13-192
+src/components/segmented-control.tsx
+  h_2f444dd408c3f2 3-10,12-21,23-198
+src/components/select.tsx
+  h_2f444dd408c3f2 1,4-10,12-18,20-175
+src/components/separator.tsx
+  h_2f444dd408c3f2 3-5,7-11,13-80
+src/components/skeleton.tsx
+  h_2f444dd408c3f2 3-4,6,8-50,53-77
+src/components/spinner.tsx
+  h_2f444dd408c3f2 3-4,6-9,11-33
+src/components/stat-card.tsx
+  h_2f444dd408c3f2 3-4,6-26,28-259
+src/components/switch.tsx
+  h_2f444dd408c3f2 3-7,9-14,16-101
+src/components/thinking-loader.tsx
+  h_2f444dd408c3f2 3-5,7-17,19-238
+src/components/toggle-group.tsx
+  h_2f444dd408c3f2 3-8,10-31,34-112
+src/hooks/index.ts
+  h_2f444dd408c3f2 1-6
+src/hooks/use-controllable-state.ts
+  h_2f444dd408c3f2 1,3,5,7,9,13-29,31,33-34
+src/hooks/use-copy-feedback.ts
+  h_2f444dd408c3f2 1,3-5,7-11,13-31,33-34
+src/hooks/use-element-size.ts
+  h_2f444dd408c3f2 1-34
+src/hooks/use-outside-pointer-down.ts
+  h_2f444dd408c3f2 1-28
+src/hooks/use-reduced-motion.ts
+  h_2f444dd408c3f2 1-22
+src/index.ts
+  h_2f444dd408c3f2 2-11
+src/preview/agent-mode-demo.tsx
+  h_2f444dd408c3f2 2,11
+src/preview/agent-state-machine-demo.tsx
+  h_2f444dd408c3f2 3
+src/preview/agent-steering-demo.tsx
+  h_2f444dd408c3f2 3-4
+src/preview/agent-time-split-demo.tsx
+  h_2f444dd408c3f2 3,26
+src/preview/catalog.tsx
+  h_2f444dd408c3f2 17
+src/preview/latency-range-demo.tsx
+  h_2f444dd408c3f2 3,36,42
+src/preview/official/decision-table.tsx
+  h_2f444dd408c3f2 8,50
+src/preview/official/response-stream.tsx
+  h_2f444dd408c3f2 1,11,20
+src/preview/pilot-example.tsx
+  h_2f444dd408c3f2 4-7
+src/preview/run-transit-demo.tsx
+  h_2f444dd408c3f2 3,30
+src/preview/run-window-demo.tsx
+  h_2f444dd408c3f2 2,22
+src/preview/token-budget-demo.tsx
+  h_2f444dd408c3f2 3,21
+src/preview/tool-activity-demo.tsx
+  h_2f444dd408c3f2 3,48,50
+src/screens/app-shell.tsx
+  h_2f444dd408c3f2 32,920
+src/ui/agent-chart-card.tsx
+  h_2f444dd408c3f2 5,49,71
+src/ui/agent-state-machine-details.tsx
+  h_2f444dd408c3f2 3,19-21,24,39-40,54,57,70,75,85-88,121-125,127-128,131-133,150-151,155-156,160,163,171,174,177,184,204-210,212-214
+src/ui/agent-time-split.tsx
+  h_2f444dd408c3f2 140-143,172-173,180-181,198
+src/ui/combobox.tsx
+  h_2f444dd408c3f2 10
+src/ui/control-button.tsx
+  h_2f444dd408c3f2 6
+src/ui/latency-range.tsx
+  h_2f444dd408c3f2 43-44,161,192-193,208-212,240-241,302,304-305,338
+src/ui/run-transit.tsx
+  h_2f444dd408c3f2 128-131,138-139,178-185,193
+src/ui/run-window.tsx
+  h_2f444dd408c3f2 251-254,300-304,317
+src/ui/token-budget.tsx
+  h_2f444dd408c3f2 39-40,143,199-203,224,291
+src/ui/tool-activity.tsx
+  h_2f444dd408c3f2 46-47,220,253-254,265,278-282,322-323,391
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "b3f646a12ac9ea07acc02719ce33ec5ac3c85ad4",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
