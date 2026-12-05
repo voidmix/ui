@@ -1,0 +1,312 @@
+src/examples/shimmer-loader.tsx
+  s_789c6865b73381::t_e0179678a2c33a 4
+  s_789c6865b73381::t_76a351bd423c42 1-3,5
+content/components/tooltip.mdx
+  s_789c6865b73381::t_e0179678a2c33a 7-9
+content/components/command-menu.mdx
+  s_789c6865b73381::t_e47bca75514baa 22
+  s_789c6865b73381::t_6ba21aed0fc866 20-21,23-28
+src/screens/app-shell.tsx
+  s_789c6865b73381::t_b39619348648ad 1236-1248
+  s_789c6865b73381::t_92a20ee8119b72 345
+  s_789c6865b73381::t_12777d2203510f 1255-1261
+content/components/rating.mdx
+  s_789c6865b73381::t_9fa22d7fd6735c 7-9
+src/examples/hover-card.tsx
+  s_789c6865b73381::t_e0179678a2c33a 6-19
+  s_789c6865b73381::t_76a351bd423c42 1-5,20
+tsconfig.json
+  s_789c6865b73381::t_bd7e3d1f33b3f0 21
+content/motion/grid-background.mdx
+  s_789c6865b73381::t_9fa22d7fd6735c 7-9
+content/components/pagination.mdx
+  s_789c6865b73381::t_e0179678a2c33a 7-9
+scripts/check-doc-examples.mjs
+  s_789c6865b73381::t_e0179678a2c33a 1-16,18-38
+  s_789c6865b73381::t_21dffc294f53d6 17
+src/components/chat-composer.tsx
+  s_789c6865b73381::t_7b4e711bd55e38 15,28-30,82-84,100
+  s_789c6865b73381::t_891506e13f9623 31,85
+  s_789c6865b73381::t_12777d2203510f 37-38,102-103
+  s_789c6865b73381::t_3b186ae0888408 101,104,106-107,164,224,227,234-239,653-654,765
+content/components/hover-card.mdx
+  s_789c6865b73381::t_e0179678a2c33a 7-9
+content/components/segmented-control.mdx
+  s_789c6865b73381::t_e0179678a2c33a 7-9
+src/examples/context-menu.tsx
+  s_789c6865b73381::t_76a351bd423c42 1-6,9-21,32
+  s_789c6865b73381::t_e0179678a2c33a 7-8,22-31
+src/components/response-stream.tsx
+  s_789c6865b73381::t_e0179678a2c33a 194-199
+  s_789c6865b73381::t_12777d2203510f 5,193,200,340,376-378,380
+content/components/select.mdx
+  s_789c6865b73381::t_e0179678a2c33a 7-9
+src/examples/tooltip.tsx
+  s_789c6865b73381::t_e0179678a2c33a 6-12
+  s_789c6865b73381::t_76a351bd423c42 1-5,13
+src/app.css
+  s_789c6865b73381::t_602f24bd1dc96b 1,6-8
+src/components/toaster.tsx
+  s_789c6865b73381::t_12777d2203510f 148,150
+  s_789c6865b73381::t_21dffc294f53d6 152
+  s_789c6865b73381::t_d1684c2e4f8c5c 101
+content/components/toggle-group.mdx
+  s_789c6865b73381::t_e0179678a2c33a 7-9
+src/examples/segmented-control.tsx
+  s_789c6865b73381::t_76a351bd423c42 1-3,13
+  s_789c6865b73381::t_e0179678a2c33a 4-12
+content/screens/app-shell-flat.mdx
+  s_789c6865b73381::t_e0179678a2c33a 8-10
+content/screens/app-shell.mdx
+  s_789c6865b73381::t_e0179678a2c33a 8-10
+src/examples/app-shell.tsx
+  s_789c6865b73381::t_76a351bd423c42 1-3,14
+  s_789c6865b73381::t_e0179678a2c33a 4-13
+src/examples/toggle-group.tsx
+  s_789c6865b73381::t_76a351bd423c42 1-3,15
+  s_789c6865b73381::t_e0179678a2c33a 4-14
+src/examples/command-menu.tsx
+  s_789c6865b73381::t_602f24bd1dc96b 8
+scripts/audit.mjs
+  s_789c6865b73381::t_602f24bd1dc96b 32-33
+scripts/generate-mdx.mjs
+  s_789c6865b73381::t_1f8e4285bbbf42 12
+src/styles/theme.css
+  s_789c6865b73381::t_12777d2203510f 273
+  s_789c6865b73381::t_92a20ee8119b72 326
+content/components/breadcrumb.mdx
+  s_789c6865b73381::t_e0179678a2c33a 7-9
+src/examples/case-model.tsx
+  s_789c6865b73381::t_bd7e3d1f33b3f0 268
+content/motion/shimmer-loader.mdx
+  s_789c6865b73381::t_e0179678a2c33a 7-9
+content/components/text-area.mdx
+  s_789c6865b73381::t_9fa22d7fd6735c 7-9
+content/motion/gradient-floor.mdx
+  s_789c6865b73381::t_9fa22d7fd6735c 7-9
+src/examples/combobox.tsx
+  s_789c6865b73381::t_76a351bd423c42 1-8,18
+  s_789c6865b73381::t_e0179678a2c33a 9-17
+src/components/judge-bracket.tsx
+  s_789c6865b73381::t_92a20ee8119b72 397,426
+src/examples/pagination.tsx
+  s_789c6865b73381::t_e0179678a2c33a 5-6
+  s_789c6865b73381::t_76a351bd423c42 1-4,7
+src/docs/preview.css
+  s_789c6865b73381::t_602f24bd1dc96b 1-11
+tests/ui/fixtures.tsx
+  s_789c6865b73381::t_c03d9d6fe8fb31 2,174-175,195-196,198
+  s_789c6865b73381::t_72738069153e2f 6-8,143-148,150-158,160-162,164-170,172-173,197,199-205,207
+  s_789c6865b73381::t_4c02cd9b59f6cd 176-194
+  s_789c6865b73381::t_7317ad6a034687 1,3-5,9-12,14-22,24-30,32-35,37-41,43-46,48-55,57-61,63-78,80-85,87-93,95-98,100-106,108,110-117,119-128,130-132,134-139,141-142,208-210
+  s_789c6865b73381::t_43d8fae7f4ed2d 13,23,31,36,42,47,56,62,79,86,94,99,107,109,118,129,133,140,149,159,163,171,206
+src/routes/__root.tsx
+  s_789c6865b73381::t_5fe8be4c67c183 5,28
+src/illustrations/model-menu.tsx
+  s_789c6865b73381::t_bd7e3d1f33b3f0 130
+src/components/dialog.tsx
+  s_789c6865b73381::t_e0179678a2c33a 175-179
+  s_789c6865b73381::t_12777d2203510f 114,126,135,150
+src/examples/rating.tsx
+  s_789c6865b73381::t_9fa22d7fd6735c 1-3,5
+  s_789c6865b73381::t_e70962aa89754e 4
+src/routes/api/search.ts
+  s_789c6865b73381::t_1f8e4285bbbf42 1-6
+README.md
+  s_789c6865b73381::t_bd7e3d1f33b3f0 16-17
+src/examples/number-input.tsx
+  s_789c6865b73381::t_9fa22d7fd6735c 1-3,5
+  s_789c6865b73381::t_965e5225858518 4
+content/components/chat-composer.mdx
+  s_789c6865b73381::t_e47bca75514baa 31
+  s_789c6865b73381::t_891506e13f9623 25
+  s_789c6865b73381::t_7b4e711bd55e38 22-24
+  s_789c6865b73381::t_276e9a2c47585a 20-21,26-30,32-36
+src/docs/demo.tsx
+  s_789c6865b73381::t_9fa22d7fd6735c 40,42
+  s_789c6865b73381::t_7b4e711bd55e38 2
+  s_789c6865b73381::t_5db3fe6e50c60a 57,61
+  s_789c6865b73381::t_602f24bd1dc96b 1
+  s_789c6865b73381::t_7229a81f57ba87 3
+content/components/scroll-area.mdx
+  s_789c6865b73381::t_9fa22d7fd6735c 7-9
+content/components/separator.mdx
+  s_789c6865b73381::t_9fa22d7fd6735c 7-9
+content/components/text-field.mdx
+  s_789c6865b73381::t_9fa22d7fd6735c 7-9
+src/examples/resizable.tsx
+  s_789c6865b73381::t_9fa22d7fd6735c 1-15
+src/screens/assistant-home.tsx
+  s_789c6865b73381::t_e0179678a2c33a 458-463
+content/components/popover.mdx
+  s_789c6865b73381::t_e0179678a2c33a 7-9
+src/examples/date-picker.tsx
+  s_789c6865b73381::t_9fa22d7fd6735c 1-3,5
+  s_789c6865b73381::t_f3122364ef33f6 4
+src/examples/breadcrumb.tsx
+  s_789c6865b73381::t_e0179678a2c33a 4-12
+  s_789c6865b73381::t_76a351bd423c42 1-3,13
+content/components/combobox.mdx
+  s_789c6865b73381::t_e0179678a2c33a 7-9
+src/examples/threat-model.tsx
+  s_789c6865b73381::t_bd7e3d1f33b3f0 93
+content/components/meta.json
+  s_789c6865b73381::t_1f8e4285bbbf42 3
+content/components/time-picker.mdx
+  s_789c6865b73381::t_9fa22d7fd6735c 7-9
+package.json
+  s_789c6865b73381::t_e0179678a2c33a 53
+  s_789c6865b73381::t_bd7e3d1f33b3f0 54
+  s_789c6865b73381::t_a633e502c3f4c7 83
+src/components/data-table.tsx
+  s_789c6865b73381::t_51e5987d1f91ad 70,157-164,169-173
+  s_789c6865b73381::t_21dffc294f53d6 67,146-148,165-168,174-175
+  s_789c6865b73381::t_e0179678a2c33a 68-69,314,320-323,390-393,466-471,700,727
+  s_789c6865b73381::t_b87fa3058566a9 71-74,140,149-152,176-181,206-207,214,234,247,272,311-312,728-733,764,777,917,958,981
+src/examples/form-field.tsx
+  s_789c6865b73381::t_e0179678a2c33a 6-10
+  s_789c6865b73381::t_76a351bd423c42 1-5,11
+src/screens/agent-chat-rail.tsx
+  s_789c6865b73381::t_e0179678a2c33a 225-228
+  s_789c6865b73381::t_12777d2203510f 222
+src/components/command-menu.tsx
+  s_789c6865b73381::t_602f24bd1dc96b 30-31,438,541,543,551
+content/components/resizable.mdx
+  s_789c6865b73381::t_9fa22d7fd6735c 7-9
+src/examples/select.tsx
+  s_789c6865b73381::t_76a351bd423c42 1-8,17
+  s_789c6865b73381::t_e0179678a2c33a 9-16
+src/examples/popover.tsx
+  s_789c6865b73381::t_76a351bd423c42 1,3-6,36
+  s_789c6865b73381::t_e0179678a2c33a 2,7-35
+src/screens/ai-chat-spend.tsx
+  s_789c6865b73381::t_5e84ee8ff2cacb 1337
+  s_789c6865b73381::t_12777d2203510f 879-884,910-911
+content/components/dropdown-menu.mdx
+  s_789c6865b73381::t_e0179678a2c33a 7-9
+src/examples/agent-crew.tsx
+  s_789c6865b73381::t_bd7e3d1f33b3f0 260
+src/examples/agent-sequence.tsx
+  s_789c6865b73381::t_bd7e3d1f33b3f0 157
+src/screens/crm.tsx
+  s_789c6865b73381::t_51e5987d1f91ad 4,366,396-398,518-519,527,556,570,572
+src/screens/ai-chat-revenue.tsx
+  s_789c6865b73381::t_12777d2203510f 518-523,549-550
+  s_789c6865b73381::t_5e84ee8ff2cacb 985
+src/docs/search.tsx
+  s_789c6865b73381::t_1f8e4285bbbf42 5
+  s_789c6865b73381::t_5fe8be4c67c183 4
+src/components/date-range-picker.tsx
+  s_789c6865b73381::t_51e5987d1f91ad 279-285,511-512,520-521
+src/components/agent-cursors.tsx
+  s_789c6865b73381::t_e47bca75514baa 911,917
+src/examples/text-field.tsx
+  s_789c6865b73381::t_9fa22d7fd6735c 1-7
+src/blocks/revenue-chat.tsx
+  s_789c6865b73381::t_5e84ee8ff2cacb 1100
+content/motion/gradient-text.mdx
+  s_789c6865b73381::t_e0179678a2c33a 7-9
+src/examples/agent-tree.tsx
+  s_789c6865b73381::t_bd7e3d1f33b3f0 438
+src/examples/separator.tsx
+  s_789c6865b73381::t_9fa22d7fd6735c 1-11
+src/hooks/use-controllable-state.ts
+  s_789c6865b73381::t_c03d9d6fe8fb31 18-19,30-32,36
+  s_789c6865b73381::t_4c02cd9b59f6cd 33-35
+src/screens/agent-chat-progress.tsx
+  s_789c6865b73381::t_12777d2203510f 392
+  s_789c6865b73381::t_891506e13f9623 582
+  s_789c6865b73381::t_c625142b53dc54 583-587
+src/examples/dropdown-menu.tsx
+  s_789c6865b73381::t_e0179678a2c33a 7-8,22-34
+  s_789c6865b73381::t_76a351bd423c42 1-6,9-21,35
+tests/ui/regressions.mjs
+  s_789c6865b73381::t_72738069153e2f 116-130
+  s_789c6865b73381::t_7317ad6a034687 1-7,9-20,22-31,36-50,52-67,69-78,81-86,88-92,94-108,110-111,131-146,148-165,167-173
+  s_789c6865b73381::t_bd7e3d1f33b3f0 8
+  s_789c6865b73381::t_e47bca75514baa 33-35,87
+  s_789c6865b73381::t_c03d9d6fe8fb31 112-115
+  s_789c6865b73381::t_8886b01186107d 21,32,51,68,79-80,93,109,147,166
+src/screens/agent-thread.tsx
+  s_789c6865b73381::t_7b4e711bd55e38 1206,1573,1630,1673,1728,1771,1874,2226-2228
+  s_789c6865b73381::t_12777d2203510f 1277-1278,1397-1398,1837-1841,1843,1979,1998
+  s_789c6865b73381::t_5fe8be4c67c183 1399-1412,1414-1419,1447-1449,1451
+  s_789c6865b73381::t_891506e13f9623 1836,1842,2225
+  s_789c6865b73381::t_8a9642ebff245e 1413,1450
+src/examples/app-shell-flat.tsx
+  s_789c6865b73381::t_e0179678a2c33a 4-17
+  s_789c6865b73381::t_76a351bd423c42 1-3,18
+src/examples/gradient-text.tsx
+  s_789c6865b73381::t_76a351bd423c42 1-3,5
+  s_789c6865b73381::t_e0179678a2c33a 4
+content/components/context-menu.mdx
+  s_789c6865b73381::t_e0179678a2c33a 7-9
+content/motion/tilt-card.mdx
+  s_789c6865b73381::t_9fa22d7fd6735c 7-9
+src/components/number-input.tsx
+  s_789c6865b73381::t_51e5987d1f91ad 135-137,144-145,350,424-425,435
+  s_789c6865b73381::t_5fe8be4c67c183 140-143
+  s_789c6865b73381::t_e0179678a2c33a 427-430,432-433
+src/examples/text-area.tsx
+  s_789c6865b73381::t_b39619348648ad 4-10
+  s_789c6865b73381::t_9fa22d7fd6735c 1-3,11
+src/examples/gradient-floor.tsx
+  s_789c6865b73381::t_9fa22d7fd6735c 1-3,5
+  s_789c6865b73381::t_237de8f4558ca7 4
+src/examples/scroll-area.tsx
+  s_789c6865b73381::t_9fa22d7fd6735c 1-16
+src/ui/combobox.tsx
+  s_789c6865b73381::t_e0179678a2c33a 175-177
+  s_789c6865b73381::t_12777d2203510f 209
+  s_789c6865b73381::t_5fe8be4c67c183 213
+content/components/date-picker.mdx
+  s_789c6865b73381::t_9fa22d7fd6735c 7-9
+src/examples/grid-background.tsx
+  s_789c6865b73381::t_9fa22d7fd6735c 1-3,5
+  s_789c6865b73381::t_d2280f28448b73 4
+src/examples/tilt-card.tsx
+  s_789c6865b73381::t_9fa22d7fd6735c 1-42
+src/examples/time-picker.tsx
+  s_789c6865b73381::t_9fa22d7fd6735c 1-3,5
+  s_789c6865b73381::t_883c0b7619ca4e 4
+content/index.mdx
+  s_789c6865b73381::t_1f8e4285bbbf42 10-14
+src/screens/app-shell.css
+  s_789c6865b73381::t_12777d2203510f 11-13,15-17
+  s_789c6865b73381::t_92a20ee8119b72 1319-1323,1663-1666
+  s_789c6865b73381::t_b39619348648ad 296,434
+  s_789c6865b73381::t_bd7e3d1f33b3f0 14
+  s_789c6865b73381::t_ce260c612f826d 1667
+src/components/resizable.tsx
+  s_789c6865b73381::t_1f8e4285bbbf42 100-108,113-120,122-127,236,262,409
+  s_789c6865b73381::t_e0179678a2c33a 109-112,121,269-282,429-456
+content/components/number-input.mdx
+  s_789c6865b73381::t_9fa22d7fd6735c 7-9
+content/components/form-field.mdx
+  s_789c6865b73381::t_e0179678a2c33a 7-9
+src/screens/agents.css
+  s_789c6865b73381::t_12777d2203510f 12-14
+src/docs/component-preview.tsx
+  s_789c6865b73381::t_e0179678a2c33a 38-46,106-107,126,128,131-133,135-137,151-177,179-186,201-207,210-235,238-241
+  s_789c6865b73381::t_d02ce8413323f0 3,37,47-48,62,108,124,139,187,189,196,198-200,208-209,242
+  s_789c6865b73381::t_602f24bd1dc96b 9,17-20
+  s_789c6865b73381::t_9fa22d7fd6735c 85,99,178,236
+bun.lock
+  s_789c6865b73381::t_1e929ef6a89a1b 32,807-810
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "cbf84ad0c13308b6de48b8627fc158859e743f4e",
+  "prompts": {},
+  "sessions": {
+    "s_789c6865b73381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2472a-af00-7422-829a-3e82e89b3de3",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
