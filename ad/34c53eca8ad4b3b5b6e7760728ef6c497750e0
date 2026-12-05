@@ -1,0 +1,36 @@
+src/preview/official/agent-metro-map.tsx
+  h_2f444dd408c3f2 1,3,7-8,16-19,21,23-30,33,37,40,46,54,63-86,88-105
+src/preview/official/agent-org-chart.tsx
+  h_2f444dd408c3f2 1-3,7,19-25,32,35,38,47,49-50,54-92,95-147
+src/preview/official/agent-workbench.tsx
+  h_2f444dd408c3f2 1,3,7,12-13,21-36,40-41,43-44,48-54,56-81
+src/preview/official/decision-loop.tsx
+  h_2f444dd408c3f2 1,18-53,72,75,86
+src/preview/official/demo-glyph.tsx
+  h_2f444dd408c3f2 2-160
+src/preview/official/guardrail-funnel.tsx
+  h_2f444dd408c3f2 1,5-30,33,35-42
+src/preview/official/handoff-relay.tsx
+  h_2f444dd408c3f2 2,6-9,13-19,23-30
+src/preview/official/handoff-swimlanes.tsx
+  h_2f444dd408c3f2 1,3,7,9-10,20,22-24,30-54,56-72
+src/preview/official/prompt-history.tsx
+  h_2f444dd408c3f2 1,3,6,13,17,19-25,31-43,47,50-55
+src/preview/official/source-map.tsx
+  h_2f444dd408c3f2 13,15-29,35-41
+src/preview/official/threat-model.tsx
+  h_2f444dd408c3f2 1,3,7,20-28,31,33,36,62-76,81-108
+src/preview/official/tool-calls-network.tsx
+  h_2f444dd408c3f2 1,8,16-17,21-22,26-27,31-45,49,51-130,132-134,139-147
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "ad34c53eca8ad4b3b5b6e7760728ef6c497750e0",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
