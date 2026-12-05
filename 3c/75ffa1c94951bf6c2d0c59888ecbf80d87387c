@@ -1,0 +1,604 @@
+src/blocks/agent-gallery-clean.css
+  h_2f444dd408c3f2 128,274
+src/blocks/agent-gallery.css
+  h_2f444dd408c3f2 12,15
+src/blocks/app-directory-clean.css
+  h_2f444dd408c3f2 7,14
+src/blocks/app-directory.css
+  h_2f444dd408c3f2 8,19
+src/blocks/client-context-clean.css
+  h_2f444dd408c3f2 9,22,25,27,128,179,200
+src/blocks/client-context.css
+  h_2f444dd408c3f2 11,21,29,32,34,109,157
+src/blocks/invoice-credit-clean.css
+  h_2f444dd408c3f2 87
+src/blocks/invoice-credit.css
+  h_2f444dd408c3f2 6
+src/blocks/kpi-board-clean.css
+  h_2f444dd408c3f2 9
+src/blocks/kpi-board.css
+  h_2f444dd408c3f2 8,15,22
+src/blocks/metrics-dashboard.css
+  h_2f444dd408c3f2 30,172
+src/blocks/revenue-chat.css
+  h_2f444dd408c3f2 7,9,16,26-27,128,137
+src/blocks/task-board.css
+  h_2f444dd408c3f2 12,23
+src/components/agent-branches-clean.css
+  h_2f444dd408c3f2 75,110,115
+src/components/agent-branches.css
+  h_2f444dd408c3f2 81,116,122
+src/components/agent-checkpoints-clean.css
+  h_2f444dd408c3f2 9-10,107
+src/components/agent-checkpoints.css
+  h_2f444dd408c3f2 9-10,111
+src/components/agent-crew-clean.css
+  h_2f444dd408c3f2 2,27,38,128,140,159,202
+src/components/agent-crew.css
+  h_2f444dd408c3f2 2,30,41,133,145,164,207
+src/components/agent-cursors-clean.css
+  h_2f444dd408c3f2 6,139,183,185,190,201,205,274
+src/components/agent-cursors.css
+  h_2f444dd408c3f2 9-11,34,147,189,203,207
+src/components/agent-finder-clean.css
+  h_2f444dd408c3f2 30
+src/components/agent-finder.css
+  h_2f444dd408c3f2 25,210
+src/components/agent-findings-clean.css
+  h_2f444dd408c3f2 2,108,122
+src/components/agent-findings.css
+  h_2f444dd408c3f2 2,111,126
+src/components/agent-flame-graph-clean.css
+  h_2f444dd408c3f2 6,19,35,38,105,158-159,171
+src/components/agent-flame-graph.css
+  h_2f444dd408c3f2 13,27,30,109,165-166,178,181
+src/components/agent-fleet-clean.css
+  h_2f444dd408c3f2 6,20,33,40,42,172
+src/components/agent-fleet.css
+  h_2f444dd408c3f2 6,23,36,44,46,176
+src/components/agent-graph-clean.css
+  h_2f444dd408c3f2 7-8,12-13,17,25,38,43-44
+src/components/agent-graph.css
+  h_2f444dd408c3f2 7,9,13,17,25,38,43-44
+src/components/agent-handoff-clean.css
+  h_2f444dd408c3f2 7,30,38,55,154
+src/components/agent-handoff.css
+  h_2f444dd408c3f2 7,30,38,55,153
+src/components/agent-inbox-clean.css
+  h_2f444dd408c3f2 2,74
+src/components/agent-inbox.css
+  h_2f444dd408c3f2 2,93
+src/components/agent-issue-stack-clean.css
+  h_2f444dd408c3f2 77
+src/components/agent-issue-stack.css
+  h_2f444dd408c3f2 92
+src/components/agent-lanes-clean.css
+  h_2f444dd408c3f2 112
+src/components/agent-lanes.css
+  h_2f444dd408c3f2 115
+src/components/agent-ledger-clean.css
+  h_2f444dd408c3f2 8,76,105
+src/components/agent-ledger.css
+  h_2f444dd408c3f2 8,81,109
+src/components/agent-loop-clean.css
+  h_2f444dd408c3f2 9,90,98-99,135
+src/components/agent-loop.css
+  h_2f444dd408c3f2 102,110-111,148,196
+src/components/agent-metro-map-clean.css
+  h_2f444dd408c3f2 8,12-13,79,87
+src/components/agent-metro-map.css
+  h_2f444dd408c3f2 9-10,90,98,133
+src/components/agent-monitor-clean.css
+  h_2f444dd408c3f2 41,95,97,122,125
+src/components/agent-monitor.css
+  h_2f444dd408c3f2 43,94,123,126
+src/components/agent-org-chart-clean.css
+  h_2f444dd408c3f2 7,18,24,26,28,89,93-94,172
+src/components/agent-org-chart.css
+  h_2f444dd408c3f2 6,12,16,86,93,97-98,181-182
+src/components/agent-overlap-map-clean.css
+  h_2f444dd408c3f2 58-59,79
+src/components/agent-overlap-map.css
+  h_2f444dd408c3f2 70-71,75,91,110
+src/components/agent-plan-clean.css
+  h_2f444dd408c3f2 18,426
+src/components/agent-plan.css
+  h_2f444dd408c3f2 17
+src/components/agent-queue-clean.css
+  h_2f444dd408c3f2 13,28,35,200
+src/components/agent-queue.css
+  h_2f444dd408c3f2 13,28,36,201
+src/components/agent-recap-clean.css
+  h_2f444dd408c3f2 18,31
+src/components/agent-recap.css
+  h_2f444dd408c3f2 19,31
+src/components/agent-router-clean.css
+  h_2f444dd408c3f2 2,38,136,150,163,239
+src/components/agent-router.css
+  h_2f444dd408c3f2 2,37,142,157,172,248
+src/components/agent-sequence-clean.css
+  h_2f444dd408c3f2 80
+src/components/agent-sequence.css
+  h_2f444dd408c3f2 81
+src/components/agent-state-machine.css
+  h_2f444dd408c3f2 58,66-67,118
+src/components/agent-steering-clean.css
+  h_2f444dd408c3f2 88,90,100
+src/components/agent-steering.css
+  h_2f444dd408c3f2 81,83,91
+src/components/agent-timing-clean.css
+  h_2f444dd408c3f2 9,23,66
+src/components/agent-timing.css
+  h_2f444dd408c3f2 59,64,94
+src/components/agent-trail-clean.css
+  h_2f444dd408c3f2 13,19,37,126
+src/components/agent-trail.css
+  h_2f444dd408c3f2 14,20,38,130
+src/components/agent-tree-clean.css
+  h_2f444dd408c3f2 6,25,96,146
+src/components/agent-tree.css
+  h_2f444dd408c3f2 6,28,91,138
+src/components/agent-workbench-clean.css
+  h_2f444dd408c3f2 7,17-18,77
+src/components/agent-workbench.css
+  h_2f444dd408c3f2 7,14-15,84
+src/components/ai-answer-clean.css
+  h_2f444dd408c3f2 186
+src/components/ai-answer.css
+  h_2f444dd408c3f2 216
+src/components/approval-card-clean.css
+  h_2f444dd408c3f2 6,291,348
+src/components/approval-card.css
+  h_2f444dd408c3f2 5,287,344
+src/components/approval-gates-clean.css
+  h_2f444dd408c3f2 22,48
+src/components/approval-gates.css
+  h_2f444dd408c3f2 22,50
+src/components/away-summary-clean.css
+  h_2f444dd408c3f2 12,23,81,85,91
+src/components/away-summary.css
+  h_2f444dd408c3f2 12,23,86,90,96
+src/components/billing-schedule-clean.css
+  h_2f444dd408c3f2 14,197
+src/components/billing-schedule.css
+  h_2f444dd408c3f2 9
+src/components/breakdown-chart-clean.css
+  h_2f444dd408c3f2 18,28,32
+src/components/breakdown-chart.css
+  h_2f444dd408c3f2 14,25
+src/components/case-model-clean.css
+  h_2f444dd408c3f2 92,184
+src/components/case-model.css
+  h_2f444dd408c3f2 96,190
+src/components/change-summary-clean.css
+  h_2f444dd408c3f2 7
+src/components/change-summary.css
+  h_2f444dd408c3f2 7
+src/components/chat-composer-clean.css
+  h_2f444dd408c3f2 187
+src/components/chat-composer.css
+  h_2f444dd408c3f2 295
+src/components/cited-answer-clean.css
+  h_2f444dd408c3f2 6,19,26,114
+src/components/cited-answer.css
+  h_2f444dd408c3f2 6,15,22,96
+src/components/collaboration-stream-clean.css
+  h_2f444dd408c3f2 15,43-44,54,119,122,199
+src/components/collaboration-stream.css
+  h_2f444dd408c3f2 16,45-46,56,124,127,203
+src/components/comment-thread-clean.css
+  h_2f444dd408c3f2 84,153
+src/components/comment-thread.css
+  h_2f444dd408c3f2 15,64
+src/components/comments-panel-clean.css
+  h_2f444dd408c3f2 13,18,25,28,126
+src/components/comments-panel.css
+  h_2f444dd408c3f2 10,14,19,22
+src/components/commit-trail-clean.css
+  h_2f444dd408c3f2 24,147
+src/components/commit-trail.css
+  h_2f444dd408c3f2 22,163
+src/components/conflict-radar-clean.css
+  h_2f444dd408c3f2 7,31,34,37,39,87
+src/components/conflict-radar.css
+  h_2f444dd408c3f2 7,31,34,37,39,95
+src/components/context-compaction-clean.css
+  h_2f444dd408c3f2 16,31,93,105
+src/components/context-compaction.css
+  h_2f444dd408c3f2 19,92,101,117
+src/components/context-map-clean.css
+  h_2f444dd408c3f2 2,13,15,18,121
+src/components/context-map.css
+  h_2f444dd408c3f2 2,13,15,18,125
+src/components/context-window-clean.css
+  h_2f444dd408c3f2 7,14-16,119,140
+src/components/context-window.css
+  h_2f444dd408c3f2 7,14-16,106
+src/components/cost-waterfall-clean.css
+  h_2f444dd408c3f2 6,19,25,36-37,39,186-187,194
+src/components/cost-waterfall.css
+  h_2f444dd408c3f2 6,19,26,37-38,188-189,196
+src/components/critical-path-clean.css
+  h_2f444dd408c3f2 21
+src/components/critical-path.css
+  h_2f444dd408c3f2 20
+src/components/data-table-clean.css
+  h_2f444dd408c3f2 23
+src/components/data-table.css
+  h_2f444dd408c3f2 20
+src/components/date-picker-clean.css
+  h_2f444dd408c3f2 10,12,19,90,94
+src/components/date-picker.css
+  h_2f444dd408c3f2 13,20,90,94
+src/components/decision-inbox-clean.css
+  h_2f444dd408c3f2 13,51,53,86
+src/components/decision-inbox.css
+  h_2f444dd408c3f2 10,72
+src/components/decision-loop-clean.css
+  h_2f444dd408c3f2 35,122,142
+src/components/decision-loop.css
+  h_2f444dd408c3f2 34,132,140,153
+src/components/decision-pipeline-clean.css
+  h_2f444dd408c3f2 9,22,26,110
+src/components/decision-pipeline.css
+  h_2f444dd408c3f2 9,20,24,121
+src/components/decision-table-clean.css
+  h_2f444dd408c3f2 21-22,28,35,80,124,146
+src/components/decision-table.css
+  h_2f444dd408c3f2 13-14,17,23,82,135,158
+src/components/decision-tree-clean.css
+  h_2f444dd408c3f2 13,39,48,53,118
+src/components/decision-tree.css
+  h_2f444dd408c3f2 10,31,41,46,111
+src/components/deep-research-progress-clean.css
+  h_2f444dd408c3f2 22,80,125
+src/components/deep-research-progress.css
+  h_2f444dd408c3f2 11,76,134
+src/components/delegate-board-clean.css
+  h_2f444dd408c3f2 10,26,34-35
+src/components/delegate-board.css
+  h_2f444dd408c3f2 10,26,34-35
+src/components/diff-timeline-clean.css
+  h_2f444dd408c3f2 23,32,156,193
+src/components/diff-timeline.css
+  h_2f444dd408c3f2 23,31,160,198
+src/components/dropzone-clean.css
+  h_2f444dd408c3f2 149
+src/components/email-draft-clean.css
+  h_2f444dd408c3f2 12,22,25,28,33,36
+src/components/email-draft.css
+  h_2f444dd408c3f2 23,27,33
+src/components/experiment-card-clean.css
+  h_2f444dd408c3f2 13,27,112
+src/components/experiment-card.css
+  h_2f444dd408c3f2 14,28,99
+src/components/extraction-review-clean.css
+  h_2f444dd408c3f2 15,72,88,129
+src/components/extraction-review.css
+  h_2f444dd408c3f2 12,78,95,138
+src/components/fallback-chain-clean.css
+  h_2f444dd408c3f2 16,21,28,35,113-115
+src/components/fallback-chain.css
+  h_2f444dd408c3f2 16,20,27,34,128-130
+src/components/fan-out-grid-clean.css
+  h_2f444dd408c3f2 6,19
+src/components/fan-out-grid.css
+  h_2f444dd408c3f2 6,25
+src/components/filter-menu.css
+  h_2f444dd408c3f2 11
+src/components/flow-builder-clean.css
+  h_2f444dd408c3f2 20,34,37-38,145,148,174,186,221
+src/components/flow-builder.css
+  h_2f444dd408c3f2 15,25,27,150,153,179,192,219,230
+src/components/guardrail-funnel-clean.css
+  h_2f444dd408c3f2 32,40,95
+src/components/guardrail-funnel.css
+  h_2f444dd408c3f2 92,119,133
+src/components/handoff-relay-clean.css
+  h_2f444dd408c3f2 6,33,38,120,127,173
+src/components/handoff-relay.css
+  h_2f444dd408c3f2 6,34,39,127,134,180
+src/components/handoff-swimlanes-clean.css
+  h_2f444dd408c3f2 8,16,87,95-97
+src/components/handoff-swimlanes.css
+  h_2f444dd408c3f2 14,99,107-109,164
+src/components/inline-diff-clean.css
+  h_2f444dd408c3f2 138
+src/components/inline-diff.css
+  h_2f444dd408c3f2 77
+src/components/integration-settings-clean.css
+  h_2f444dd408c3f2 15,18,20,22,26,224
+src/components/integration-settings.css
+  h_2f444dd408c3f2 11,14,18,22
+src/components/judge-bracket-clean.css
+  h_2f444dd408c3f2 6,24,90,115,132
+src/components/judge-bracket.css
+  h_2f444dd408c3f2 6,24,93,118,135
+src/components/kpi-chart-clean.css
+  h_2f444dd408c3f2 13
+src/components/kpi-chart.css
+  h_2f444dd408c3f2 16
+src/components/memory-graph-clean.css
+  h_2f444dd408c3f2 105,114
+src/components/memory-graph.css
+  h_2f444dd408c3f2 104,114
+src/components/memory-panel-clean.css
+  h_2f444dd408c3f2 6,12,116,142
+src/components/memory-panel.css
+  h_2f444dd408c3f2 6,10,98,117
+src/components/message-actions-clean.css
+  h_2f444dd408c3f2 6,108,128
+src/components/message-actions.css
+  h_2f444dd408c3f2 6,101,119
+src/components/metering-chart-clean.css
+  h_2f444dd408c3f2 13
+src/components/metering-chart.css
+  h_2f444dd408c3f2 13
+src/components/model-picker-clean.css
+  h_2f444dd408c3f2 6,8,118
+src/components/model-picker.css
+  h_2f444dd408c3f2 6,8,104
+src/components/model-router-clean.css
+  h_2f444dd408c3f2 7,126
+src/components/model-router.css
+  h_2f444dd408c3f2 7,134
+src/components/number-input-clean.css
+  h_2f444dd408c3f2 10
+src/components/number-input.css
+  h_2f444dd408c3f2 11
+src/components/pagination-clean.tsx
+  h_2f444dd408c3f2 3,5,7-8
+src/components/pagination.tsx
+  h_2f444dd408c3f2 3,5,7-8
+src/components/parallel-attempts-clean.css
+  h_2f444dd408c3f2 12,17,21,90
+src/components/parallel-attempts.css
+  h_2f444dd408c3f2 12,17,21,89
+src/components/permission-request-clean.css
+  h_2f444dd408c3f2 7,16,28,37
+src/components/permission-request.css
+  h_2f444dd408c3f2 7,15,28,38
+src/components/petri-net-clean.css
+  h_2f444dd408c3f2 78,104
+src/components/petri-net.css
+  h_2f444dd408c3f2 83,114
+src/components/plan-vs-actual-clean.css
+  h_2f444dd408c3f2 21-22,97,141,156,158,163,165
+src/components/progress-tracker-clean.tsx
+  h_2f444dd408c3f2 3,5,7-8
+src/components/progress-tracker.tsx
+  h_2f444dd408c3f2 3,5,7-8
+src/components/project-card-clean.css
+  h_2f444dd408c3f2 117
+src/components/project-card.css
+  h_2f444dd408c3f2 97
+src/components/prompt-history-clean.css
+  h_2f444dd408c3f2 12-13,86,102,129
+src/components/prompt-history.css
+  h_2f444dd408c3f2 5-6,108,138,167
+src/components/prompt-library-clean.css
+  h_2f444dd408c3f2 6,31,131
+src/components/prompt-library.css
+  h_2f444dd408c3f2 6,29,120
+src/components/rate-limit-planner-clean.css
+  h_2f444dd408c3f2 34
+src/components/rate-limit-planner.css
+  h_2f444dd408c3f2 34
+src/components/reasoning-summary-clean.css
+  h_2f444dd408c3f2 3,71,81,93
+src/components/reasoning-summary.css
+  h_2f444dd408c3f2 3,69,80,93
+src/components/repo-map-clean.css
+  h_2f444dd408c3f2 8,87
+src/components/repo-map.css
+  h_2f444dd408c3f2 73,86
+src/components/rerank-list-clean.css
+  h_2f444dd408c3f2 69,74,80,95,102
+src/components/rerank-list.css
+  h_2f444dd408c3f2 74,79,87,110,117
+src/components/response-stream-clean.css
+  h_2f444dd408c3f2 10,21,84
+src/components/response-stream.css
+  h_2f444dd408c3f2 10,21,86
+src/components/review-center-clean.css
+  h_2f444dd408c3f2 12,62,70,170,198
+src/components/review-center.css
+  h_2f444dd408c3f2 12,62,70,170,198
+src/components/rewind-branches-clean.css
+  h_2f444dd408c3f2 15-16,72,85,88,118,124,133
+src/components/rewind-branches.css
+  h_2f444dd408c3f2 11-12,78,92,95,125,132,141
+src/components/root-cause-tree-clean.css
+  h_2f444dd408c3f2 6,22,77,109
+src/components/root-cause-tree.css
+  h_2f444dd408c3f2 6,24,82,114
+src/components/run-controls-clean.css
+  h_2f444dd408c3f2 19-20,41-42,158
+src/components/run-controls.css
+  h_2f444dd408c3f2 19-20,40-41,157
+src/components/running-now-clean.css
+  h_2f444dd408c3f2 13
+src/components/running-now.css
+  h_2f444dd408c3f2 13
+src/components/scheduled-runs-clean.css
+  h_2f444dd408c3f2 7,35
+src/components/scheduled-runs.css
+  h_2f444dd408c3f2 115,160
+src/components/smart-recommendation-clean.css
+  h_2f444dd408c3f2 8,11,17
+src/components/smart-recommendation.css
+  h_2f444dd408c3f2 7,13
+src/components/source-map-clean.css
+  h_2f444dd408c3f2 5-6,21,77,82,110
+src/components/source-map.css
+  h_2f444dd408c3f2 4-5,86,91,119,122
+src/components/stat-card-clean.tsx
+  h_2f444dd408c3f2 3,5,7-8
+src/components/stat-card.tsx
+  h_2f444dd408c3f2 3,5,7-8
+src/components/stepper-form-clean.css
+  h_2f444dd408c3f2 27,99
+src/components/stepper-form.css
+  h_2f444dd408c3f2 28,101
+src/components/tag-input-clean.css
+  h_2f444dd408c3f2 9
+src/components/tag-input.css
+  h_2f444dd408c3f2 11
+src/components/text-area-clean.css
+  h_2f444dd408c3f2 9
+src/components/text-area.css
+  h_2f444dd408c3f2 11
+src/components/text-field-clean.css
+  h_2f444dd408c3f2 11,13
+src/components/text-field.css
+  h_2f444dd408c3f2 13,15
+src/components/thinking-loader-clean.tsx
+  h_2f444dd408c3f2 3,5,7-8
+src/components/thinking-loader.tsx
+  h_2f444dd408c3f2 3,5,7-8
+src/components/thinking-state-clean.css
+  h_2f444dd408c3f2 73,140,217
+src/components/thinking-state.css
+  h_2f444dd408c3f2 107,171
+src/components/threat-model-clean.css
+  h_2f444dd408c3f2 82
+src/components/threat-model.css
+  h_2f444dd408c3f2 84
+src/components/time-picker-clean.css
+  h_2f444dd408c3f2 9,13-14,86
+src/components/time-picker.css
+  h_2f444dd408c3f2 10,14-15,88
+src/components/tips-panel-clean.css
+  h_2f444dd408c3f2 11,14
+src/components/tips-panel.css
+  h_2f444dd408c3f2 7,9
+src/components/toaster-clean.css
+  h_2f444dd408c3f2 94,100
+src/components/toaster.css
+  h_2f444dd408c3f2 89,95
+src/components/token-flow-clean.css
+  h_2f444dd408c3f2 13,18,27,30,110
+src/components/token-flow.css
+  h_2f444dd408c3f2 15,20,30,33,117
+src/components/tool-access-map-clean.css
+  h_2f444dd408c3f2 6,20,22,47,162
+src/components/tool-access-map.css
+  h_2f444dd408c3f2 6,21,23,48,165
+src/components/tool-call-card-clean.css
+  h_2f444dd408c3f2 30,107,194
+src/components/tool-call-card.css
+  h_2f444dd408c3f2 29,91,171
+src/components/tool-calls-network-clean.css
+  h_2f444dd408c3f2 22,27,40-41,46,55,179-180,185,198,213-214,221
+src/components/tool-calls-network.css
+  h_2f444dd408c3f2 21,26,36-37,42,50,190-191,196,211,226-227,234
+src/components/trace-waterfall-clean.css
+  h_2f444dd408c3f2 6,15-17,30,34,169-170,184
+src/components/trace-waterfall.css
+  h_2f444dd408c3f2 6,15-16,30,34,175-176,191
+src/components/trend-chart-clean.css
+  h_2f444dd408c3f2 7,10
+src/components/trend-chart.css
+  h_2f444dd408c3f2 11,14
+src/components/voice-session-clean.css
+  h_2f444dd408c3f2 117
+src/components/voice-session.css
+  h_2f444dd408c3f2 120
+src/components/writing-assistant-clean.css
+  h_2f444dd408c3f2 12,17,108
+src/components/writing-assistant.css
+  h_2f444dd408c3f2 9,13
+src/illustrations/inspect-agent-card.css
+  h_2f444dd408c3f2 2
+src/illustrations/progress-pill.css
+  h_2f444dd408c3f2 59
+src/illustrations/project-flow.css
+  h_2f444dd408c3f2 302,570
+src/illustrations/project-flow.tsx
+  h_2f444dd408c3f2 332,592
+src/illustrations/region-dach.css
+  h_2f444dd408c3f2 43
+src/illustrations/voice-capture.css
+  h_2f444dd408c3f2 11
+src/illustrations/world-map.css
+  h_2f444dd408c3f2 43
+src/screens/agent-chat.css
+  h_2f444dd408c3f2 178
+src/screens/agent-executions.css
+  h_2f444dd408c3f2 18,107-109,130,152
+src/screens/agent-guardrails.css
+  h_2f444dd408c3f2 23,30,35,151
+src/screens/agent-handoffs.css
+  h_2f444dd408c3f2 141
+src/screens/agent-inbox-board.css
+  h_2f444dd408c3f2 94,106
+src/screens/agent-memory.css
+  h_2f444dd408c3f2 18,134
+src/screens/agent-orchestration.css
+  h_2f444dd408c3f2 9,40,250,311-312,334
+src/screens/agent-releases.css
+  h_2f444dd408c3f2 149
+src/screens/agent-run-detail.css
+  h_2f444dd408c3f2 22,99,108-109,121
+src/screens/agent-run.css
+  h_2f444dd408c3f2 27,29,87
+src/screens/agent-schedules.css
+  h_2f444dd408c3f2 22
+src/screens/agent-skills.css
+  h_2f444dd408c3f2 3,27,32,129,211
+src/screens/agent-step-inspector.css
+  h_2f444dd408c3f2 6,12,77
+src/screens/agent-tasks.css
+  h_2f444dd408c3f2 99
+src/screens/agent-thread.css
+  h_2f444dd408c3f2 20,22,42,76,78,160,172,178
+src/screens/agent-tool-calls.css
+  h_2f444dd408c3f2 10,52,212,327,366
+src/screens/agent-usage.css
+  h_2f444dd408c3f2 15-17
+src/screens/agents.css
+  h_2f444dd408c3f2 138,197
+src/screens/ai-chat-agents.css
+  h_2f444dd408c3f2 27
+src/screens/ai-chat-revenue.css
+  h_2f444dd408c3f2 3,5,12,22-23,99,108
+src/screens/ai-chat-spend.css
+  h_2f444dd408c3f2 3,5,8,10,34-35,132,141
+src/screens/ai-chat-workflow.css
+  h_2f444dd408c3f2 22,35,100,289,304
+src/screens/brand-regions.css
+  h_2f444dd408c3f2 19
+src/screens/inbox.css
+  h_2f444dd408c3f2 34-36,175-176
+src/screens/onboarding-website.css
+  h_2f444dd408c3f2 195,227,259
+src/screens/onboarding.css
+  h_2f444dd408c3f2 21,23,201
+src/screens/workflow-builder.css
+  h_2f444dd408c3f2 10,48,194,215,299
+src/styles/theme.css
+  h_2f444dd408c3f2 351-363
+src/ui/pilot/avatar.tsx
+  h_2f444dd408c3f2 338
+src/ui/pilot/pagination.tsx
+  h_2f444dd408c3f2 1-252
+src/ui/pilot/progress-tracker.tsx
+  h_2f444dd408c3f2 1-219
+src/ui/pilot/spinner.tsx
+  h_2f444dd408c3f2 23-24
+src/ui/pilot/stat-card.tsx
+  h_2f444dd408c3f2 1-282
+src/ui/pilot/thinking-loader.tsx
+  h_2f444dd408c3f2 1-256
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "3c75ffa1c94951bf6c2d0c59888ecbf80d87387c",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
