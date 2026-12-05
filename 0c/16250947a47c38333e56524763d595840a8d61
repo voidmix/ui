@@ -1,0 +1,28 @@
+src/preview/official/agent-handoff.tsx
+  h_2f444dd408c3f2 1-174
+src/preview/official/agent-inbox.tsx
+  h_2f444dd408c3f2 1-142
+src/preview/official/agent-issue-stack.tsx
+  h_2f444dd408c3f2 1,6,17,26,31-78,82-113
+src/preview/official/agent-lanes.tsx
+  h_2f444dd408c3f2 1-108
+src/preview/official/agent-ledger.tsx
+  h_2f444dd408c3f2 1-86
+src/preview/official/agent-monitor.tsx
+  h_2f444dd408c3f2 1-189
+src/preview/official/agent-overlap-map.tsx
+  h_2f444dd408c3f2 5-15,18,21-40,42,49-98,101,104,108-117
+src/preview/official/agent-plan.tsx
+  h_2f444dd408c3f2 1-103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "0c16250947a47c38333e56524763d595840a8d61",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
