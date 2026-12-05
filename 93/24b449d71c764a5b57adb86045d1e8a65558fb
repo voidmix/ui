@@ -1,0 +1,32 @@
+src/preview/official/compact-breakdown.tsx
+  h_2f444dd408c3f2 1-73
+src/preview/official/conflict-radar.tsx
+  h_2f444dd408c3f2 1-107
+src/preview/official/context-compaction.tsx
+  h_2f444dd408c3f2 3,6-21,25-34,39-41,47,50,54-62,65,68-88
+src/preview/official/context-map.tsx
+  h_2f444dd408c3f2 1-102
+src/preview/official/context-window.tsx
+  h_2f444dd408c3f2 1-72
+src/preview/official/cost-waterfall.tsx
+  h_2f444dd408c3f2 1-141
+src/preview/official/critical-path.tsx
+  h_2f444dd408c3f2 5,7-14,17-29,33-37
+src/preview/official/decision-card.tsx
+  h_2f444dd408c3f2 1-109
+src/preview/official/decision-inbox.tsx
+  h_2f444dd408c3f2 1-40
+src/preview/official/decision-pipeline.tsx
+  h_2f444dd408c3f2 5,12,19-22,31-66,70-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "9324b449d71c764a5b57adb86045d1e8a65558fb",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
