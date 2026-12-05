@@ -1,0 +1,20 @@
+src/components/agent-branches.tsx
+  h_2f444dd408c3f2 782,806,810,854
+src/preview/catalog.tsx
+  h_2f444dd408c3f2 270-278
+src/preview/demo.tsx
+  h_2f444dd408c3f2 336-340
+src/preview/official/agent-branches.tsx
+  h_2f444dd408c3f2 5-10,14-26,30-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "5e3b1586fce9bea4370123b81d9f69662a3e10b5",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
