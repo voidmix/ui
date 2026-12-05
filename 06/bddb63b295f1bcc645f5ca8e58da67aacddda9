@@ -1,0 +1,16 @@
+src/preview/agent-sequence-demo.tsx
+  h_2f444dd408c3f2 1-184
+src/preview/demo.tsx
+  h_2f444dd408c3f2 11,260-262
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "06bddb63b295f1bcc645f5ca8e58da67aacddda9",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
