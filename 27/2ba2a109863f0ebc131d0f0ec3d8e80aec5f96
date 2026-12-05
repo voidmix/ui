@@ -1,0 +1,16 @@
+src/components/case-model.tsx
+  h_2f444dd408c3f2 155,1306,1499
+src/preview/official/case-model.tsx
+  h_2f444dd408c3f2 1-3,6-13,15-24,26-56,58-131,134-196,199-262,267-268,270-283
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "272ba2a109863f0ebc131d0f0ec3d8e80aec5f96",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
