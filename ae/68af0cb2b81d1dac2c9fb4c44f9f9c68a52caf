@@ -1,0 +1,14 @@
+src/preview/official/guardrail-funnel.tsx
+  h_2f444dd408c3f2 550,556
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "ae68af0cb2b81d1dac2c9fb4c44f9f9c68a52caf",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
