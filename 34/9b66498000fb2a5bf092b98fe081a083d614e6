@@ -1,0 +1,26 @@
+src/components/agent-cursors.tsx
+  h_2f444dd408c3f2 629,1189
+src/components/agent-router.tsx
+  h_2f444dd408c3f2 1418,1428,1463
+src/components/agent-tree.tsx
+  h_2f444dd408c3f2 424-434
+src/components/memory-graph.tsx
+  h_2f444dd408c3f2 771,781,816
+src/preview/data/rich-agent-fixtures.ts
+  h_2f444dd408c3f2 1-1491
+src/preview/data/rich-workflow-fixtures.ts
+  h_2f444dd408c3f2 1-1486
+src/preview/sample-data.ts
+  h_2f444dd408c3f2 4-5,11-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "349b66498000fb2a5bf092b98fe081a083d614e6",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
