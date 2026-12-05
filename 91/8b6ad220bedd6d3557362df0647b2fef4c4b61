@@ -1,0 +1,32 @@
+src/preview/official/decision-table.tsx
+  h_2f444dd408c3f2 8,11,14-15,18-31,34-38,42-73,75-109,114-115,118,121,123-126,128-129
+src/preview/official/decision-tree.tsx
+  h_2f444dd408c3f2 1-112
+src/preview/official/deep-research-progress.tsx
+  h_2f444dd408c3f2 1,6,13-15,22,27-42,47-48,50-83,87-105,109-117,119-136
+src/preview/official/delegate-board.tsx
+  h_2f444dd408c3f2 1-86
+src/preview/official/diff-timeline.tsx
+  h_2f444dd408c3f2 1-97
+src/preview/official/experiment-card.tsx
+  h_2f444dd408c3f2 1-60
+src/preview/official/extraction-review.tsx
+  h_2f444dd408c3f2 1-2,6,12-13,15-19,21,34-86,90-91,93-103
+src/preview/official/fallback-chain.tsx
+  h_2f444dd408c3f2 1-82
+src/preview/official/fan-out-grid.tsx
+  h_2f444dd408c3f2 1-113
+src/preview/official/flow-builder.tsx
+  h_2f444dd408c3f2 1-108
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "918b6ad220bedd6d3557362df0647b2fef4c4b61",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
