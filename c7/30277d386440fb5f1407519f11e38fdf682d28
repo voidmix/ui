@@ -1,0 +1,46 @@
+scripts/audit.mjs
+  h_2f444dd408c3f2 73-81
+src/components/agent-flame-graph.tsx
+  h_2f444dd408c3f2 1106
+src/components/agent-monitor.tsx
+  h_2f444dd408c3f2 81
+src/components/agent-org-chart.tsx
+  h_2f444dd408c3f2 194
+src/components/agent-router.tsx
+  h_2f444dd408c3f2 4,137-138,153,305,388-389,412-413,486,706,819,867,897,940,1021-1057,1118,1132,1168,1609
+src/components/agent-steering.tsx
+  h_2f444dd408c3f2 583
+src/components/agent-tree.tsx
+  h_2f444dd408c3f2 157
+src/components/agent-workbench.tsx
+  h_2f444dd408c3f2 124
+src/components/case-model.tsx
+  h_2f444dd408c3f2 1484
+src/components/context-window.tsx
+  h_2f444dd408c3f2 395
+src/components/cost-waterfall.tsx
+  h_2f444dd408c3f2 192
+src/components/fallback-chain.tsx
+  h_2f444dd408c3f2 103,106
+src/components/memory-graph.tsx
+  h_2f444dd408c3f2 149
+src/components/tool-calls-network.tsx
+  h_2f444dd408c3f2 226
+src/components/trace-waterfall.tsx
+  h_2f444dd408c3f2 142
+src/preview/agent-router-demo.tsx
+  h_2f444dd408c3f2 7-35,42-47,50-51,53-55,57,60-63,65-66,72-74,79-91,94-97,100-103,107-108,110,112-116,120,122-126,128-130,133-141,144-145,147-152,156-173,177-178,182-187,189-191,194,198-225,228,231-234,236-239,242-254,256-265,286,298-306,308,322-329,332,334
+src/preview/agent-sequence-demo.tsx
+  h_2f444dd408c3f2 154
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "c730277d386440fb5f1407519f11e38fdf682d28",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
