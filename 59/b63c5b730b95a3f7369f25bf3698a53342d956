@@ -1,0 +1,45 @@
+.dockerignore
+  s_789c6865b73381::t_0b149c15aa7d61 7
+README.md
+  s_789c6865b73381::t_77b1168468ec7f 16
+.oxfmtrc.json
+  s_789c6865b73381::t_77b1168468ec7f 6
+.gitignore
+  s_789c6865b73381::t_0b149c15aa7d61 3
+src/routes/__root.tsx
+  s_789c6865b73381::t_0b149c15aa7d61 3
+package.json
+  s_789c6865b73381::t_77b1168468ec7f 48-49
+  s_789c6865b73381::t_73fff75c6a9082 79
+src/health.ts
+  s_789c6865b73381::t_0b149c15aa7d61 1-3
+scripts/audit.mjs
+  s_789c6865b73381::t_f18f8d21f74141 24-26,29-33,39-56
+.oxlintrc.json
+  s_789c6865b73381::t_77b1168468ec7f 6
+src/routes/index.tsx
+  s_789c6865b73381::t_77b1168468ec7f 18-27
+Dockerfile
+  s_789c6865b73381::t_0b149c15aa7d61 11-15,19
+vite.config.ts
+  s_789c6865b73381::t_0b149c15aa7d61 8,46,59-62,69-81,88
+  s_789c6865b73381::t_77b1168468ec7f 44,58,63-68
+bun.lock
+  s_789c6865b73381::t_141e76cc44e096 29,512-513,534-535,586-587,782-783,788-789,856-857
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "59b63c5b730b95a3f7369f25bf3698a53342d956",
+  "prompts": {},
+  "sessions": {
+    "s_789c6865b73381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2472a-af00-7422-829a-3e82e89b3de3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
