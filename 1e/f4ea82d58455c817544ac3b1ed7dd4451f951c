@@ -1,0 +1,22 @@
+.dockerignore
+  h_f0766e80fd3864 1-8
+Caddyfile
+  h_f0766e80fd3864 1-29
+Dockerfile
+  h_f0766e80fd3864 1-19
+railway.json
+  h_f0766e80fd3864 1-13
+vite.config.ts
+  h_f0766e80fd3864 37-42,44-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "1ef4ea82d58455c817544ac3b1ed7dd4451f951c",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
