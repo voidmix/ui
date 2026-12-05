@@ -1,0 +1,32 @@
+src/components/icon-button-clean.tsx
+  h_2f444dd408c3f2 3,5,17-39,51,55-71,73-75,82-83,89-93
+src/components/kbd-clean.tsx
+  h_2f444dd408c3f2 4,17-20,22,25-26,28-62,91-105,109-121,133,145
+src/components/number-input-clean.tsx
+  h_2f444dd408c3f2 4,29-46,107-112,121,188,194-197,221-227,236,241-245,248-249,252,256,262-272,274-284,293,337-341,343-359,363-372,380-381,417
+src/components/rating-clean.tsx
+  h_2f444dd408c3f2 4,34,40-63,85-92,98-106,108-109,132-140,152-154,158,166,176,182-185,187-196,208-224,229,231-237,239-246,250-254,279,287-293,296-320,328-331,335,337-357,359-378,393,395-411,413-421
+src/components/text-area-clean.tsx
+  h_2f444dd408c3f2 5,61,70-72,92,110,131,136-140,143-144,147,150-162,171,181-183,197-202,207,212,214-217,224-234,240,243-250,270
+src/components/text-field-clean.tsx
+  h_2f444dd408c3f2 4,21-47,94-96,105,107-111,134-138,141,146-150,153-154,157,161,167-179,182-196,207,216-218,232-238,240-247,249-250,252-292,295,301-311,319-326,373-377
+src/screens/kanban.css
+  h_2f444dd408c3f2 152-154
+src/screens/settings-models.css
+  h_2f444dd408c3f2 62
+src/screens/settings-profile.css
+  h_2f444dd408c3f2 60
+src/screens/workflow-builder.css
+  h_2f444dd408c3f2 422-423
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "805e70dc77ff4ee9fd7a2163521710cd07151cc2",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
