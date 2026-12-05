@@ -1,0 +1,34 @@
+src/preview/official/inline-diff.tsx
+  h_2f444dd408c3f2 1-20
+src/preview/official/integration-picker.tsx
+  h_2f444dd408c3f2 1-106
+src/preview/official/integration-settings.tsx
+  h_2f444dd408c3f2 1-25
+src/preview/official/judge-bracket.tsx
+  h_2f444dd408c3f2 1-71
+src/preview/official/memory-graph.tsx
+  h_2f444dd408c3f2 1-129
+src/preview/official/memory-panel.tsx
+  h_2f444dd408c3f2 1-32
+src/preview/official/metering-chart.tsx
+  h_2f444dd408c3f2 1-3,6-28,30-42,44-63
+src/preview/official/model-picker.tsx
+  h_2f444dd408c3f2 1-69
+src/preview/official/model-router.tsx
+  h_2f444dd408c3f2 5,30-36,39-42,47-56
+src/preview/official/model-usage.tsx
+  h_2f444dd408c3f2 1-105
+src/preview/official/parallel-attempts.tsx
+  h_2f444dd408c3f2 1-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "d778659c4bd464ad6046777b9bba9c1eb665c770",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
