@@ -1,0 +1,18 @@
+src/components/agent-recap.tsx
+  h_2f444dd408c3f2 70-71,245,267,400,437,439,457,485,507-509
+src/preview/agent-recap-demo.tsx
+  h_2f444dd408c3f2 1-227
+src/preview/demo.tsx
+  h_2f444dd408c3f2 10,332-334
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "f388c00ecf0136e66cd2c8a24446cb491254b293",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
