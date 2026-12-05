@@ -1,0 +1,42 @@
+src/preview/official/billing-schedule.tsx
+  h_2f444dd408c3f2 1-20
+src/preview/official/breakdown-chart.tsx
+  h_2f444dd408c3f2 1-50
+src/preview/official/chat-composer.tsx
+  h_2f444dd408c3f2 1-18
+src/preview/official/code-block.tsx
+  h_2f444dd408c3f2 1-30
+src/preview/official/color-picker.tsx
+  h_2f444dd408c3f2 1-55
+src/preview/official/command-menu.tsx
+  h_2f444dd408c3f2 1-14
+src/preview/official/comment-thread.tsx
+  h_2f444dd408c3f2 1-56
+src/preview/official/comments-panel.tsx
+  h_2f444dd408c3f2 1-48
+src/preview/official/data-table.tsx
+  h_2f444dd408c3f2 1-71
+src/preview/official/date-range-picker.tsx
+  h_2f444dd408c3f2 1-21
+src/preview/official/dropzone.tsx
+  h_2f444dd408c3f2 1-16
+src/preview/official/email-draft.tsx
+  h_2f444dd408c3f2 1-20
+src/preview/official/empty-state.tsx
+  h_2f444dd408c3f2 1-36
+src/preview/official/filter-menu.tsx
+  h_2f444dd408c3f2 1-58
+src/preview/official/kpi-chart.tsx
+  h_2f444dd408c3f2 1-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "8ea392bb35852e4b5be716570832114735d0a0bc",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
