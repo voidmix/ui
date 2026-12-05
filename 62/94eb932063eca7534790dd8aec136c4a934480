@@ -1,0 +1,16 @@
+src/preview/entries.ts
+  h_2f444dd408c3f2 98
+src/routes/index.tsx
+  h_2f444dd408c3f2 5,17-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "6294eb932063eca7534790dd8aec136c4a934480",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
