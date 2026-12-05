@@ -1,0 +1,36 @@
+src/components/agent-branches-clean.tsx
+  h_2f444dd408c3f2 3-7,9-18,20-1060
+src/components/agent-finder-clean.tsx
+  h_2f444dd408c3f2 3-2397
+src/components/agent-flame-graph-clean.tsx
+  h_2f444dd408c3f2 3-1542
+src/components/agent-issue-stack-clean.tsx
+  h_2f444dd408c3f2 3-16,18-112,114-623,625-843
+src/components/agent-loop-clean.tsx
+  h_2f444dd408c3f2 3-1749
+src/components/agent-metro-map-clean.tsx
+  h_2f444dd408c3f2 3-16,18-29,31-1412
+src/components/agent-org-chart-clean.tsx
+  h_2f444dd408c3f2 3-1585
+src/components/agent-overlap-map-clean.tsx
+  h_2f444dd408c3f2 3-867
+src/components/agent-timing-clean.tsx
+  h_2f444dd408c3f2 3-12,14-24,26-1055
+src/components/agent-workbench-clean.tsx
+  h_2f444dd408c3f2 3-1173
+src/components/case-model-clean.tsx
+  h_2f444dd408c3f2 3-1760
+src/components/context-compaction-clean.tsx
+  h_2f444dd408c3f2 3-15,17-99,101-1065,1067-1072
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "bda838bfc3789829397ac9f61b996b328e6b129a",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
