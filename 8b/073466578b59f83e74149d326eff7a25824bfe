@@ -1,0 +1,614 @@
+content/blocks/agent-gallery.mdx
+  h_2f444dd408c3f2 1-22
+content/blocks/agent-overview.mdx
+  h_2f444dd408c3f2 1-12
+content/blocks/app-directory.mdx
+  h_2f444dd408c3f2 1-23
+content/blocks/client-context.mdx
+  h_2f444dd408c3f2 1-22
+content/blocks/invoice-credit.mdx
+  h_2f444dd408c3f2 1-28
+content/blocks/kpi-board.mdx
+  h_2f444dd408c3f2 1-35
+content/blocks/live-session.mdx
+  h_2f444dd408c3f2 1-33
+content/blocks/logo-marquee.mdx
+  h_2f444dd408c3f2 1-27
+content/blocks/meta.json
+  h_2f444dd408c3f2 1-22
+content/blocks/metrics-dashboard.mdx
+  h_2f444dd408c3f2 1-27
+content/blocks/mission-control.mdx
+  h_2f444dd408c3f2 1-30
+content/blocks/mission-timeline.mdx
+  h_2f444dd408c3f2 1-31
+content/blocks/pricing-plans.mdx
+  h_2f444dd408c3f2 1-23
+content/blocks/revenue-chat.mdx
+  h_2f444dd408c3f2 1-22
+content/blocks/run-inspector.mdx
+  h_2f444dd408c3f2 1-27
+content/blocks/task-board.mdx
+  h_2f444dd408c3f2 1-24
+content/blocks/testimonial-wall.mdx
+  h_2f444dd408c3f2 1-23
+content/components/agent-branches.mdx
+  h_2f444dd408c3f2 1-27
+content/components/agent-checkpoints.mdx
+  h_2f444dd408c3f2 1-25
+content/components/agent-crew.mdx
+  h_2f444dd408c3f2 1-27
+content/components/agent-cursors.mdx
+  h_2f444dd408c3f2 1-36
+content/components/agent-finder.mdx
+  h_2f444dd408c3f2 1-27
+content/components/agent-findings.mdx
+  h_2f444dd408c3f2 1-24
+content/components/agent-flame-graph.mdx
+  h_2f444dd408c3f2 1-34
+content/components/agent-fleet.mdx
+  h_2f444dd408c3f2 1-28
+content/components/agent-graph.mdx
+  h_2f444dd408c3f2 1-27
+content/components/agent-handoff.mdx
+  h_2f444dd408c3f2 1-23
+content/components/agent-inbox.mdx
+  h_2f444dd408c3f2 1-29
+content/components/agent-issue-stack.mdx
+  h_2f444dd408c3f2 1-24
+content/components/agent-lanes.mdx
+  h_2f444dd408c3f2 1-27
+content/components/agent-ledger.mdx
+  h_2f444dd408c3f2 1-27
+content/components/agent-loop.mdx
+  h_2f444dd408c3f2 1-28
+content/components/agent-metro-map.mdx
+  h_2f444dd408c3f2 1-24
+content/components/agent-monitor.mdx
+  h_2f444dd408c3f2 1-37
+content/components/agent-org-chart.mdx
+  h_2f444dd408c3f2 1-23
+content/components/agent-overlap-map.mdx
+  h_2f444dd408c3f2 1-29
+content/components/agent-plan.mdx
+  h_2f444dd408c3f2 1-27
+content/components/agent-queue.mdx
+  h_2f444dd408c3f2 1-37
+content/components/agent-recap.mdx
+  h_2f444dd408c3f2 1-30
+content/components/agent-router.mdx
+  h_2f444dd408c3f2 1-26
+content/components/agent-sequence.mdx
+  h_2f444dd408c3f2 1-25
+content/components/agent-state-machine.mdx
+  h_2f444dd408c3f2 1-12
+content/components/agent-steering.mdx
+  h_2f444dd408c3f2 1-34
+content/components/agent-time-split.mdx
+  h_2f444dd408c3f2 1-12
+content/components/agent-timing.mdx
+  h_2f444dd408c3f2 1-24
+content/components/agent-trail.mdx
+  h_2f444dd408c3f2 1-26
+content/components/agent-tree.mdx
+  h_2f444dd408c3f2 1-30
+content/components/agent-workbench.mdx
+  h_2f444dd408c3f2 1-26
+content/components/ai-answer.mdx
+  h_2f444dd408c3f2 1-31
+content/components/approval-card.mdx
+  h_2f444dd408c3f2 1-40
+content/components/approval-gates.mdx
+  h_2f444dd408c3f2 1-23
+content/components/autonomy-dial.mdx
+  h_2f444dd408c3f2 1-27
+content/components/avatar.mdx
+  h_2f444dd408c3f2 1-26
+content/components/away-summary.mdx
+  h_2f444dd408c3f2 1-30
+content/components/badge.mdx
+  h_2f444dd408c3f2 1-24
+content/components/billing-schedule.mdx
+  h_2f444dd408c3f2 1-25
+content/components/breadcrumb.mdx
+  h_2f444dd408c3f2 1-20
+content/components/breakdown-chart.mdx
+  h_2f444dd408c3f2 1-25
+content/components/button.mdx
+  h_2f444dd408c3f2 1-22
+content/components/card.mdx
+  h_2f444dd408c3f2 1-20
+content/components/case-model.mdx
+  h_2f444dd408c3f2 1-32
+content/components/change-summary.mdx
+  h_2f444dd408c3f2 1-22
+content/components/chat-composer.mdx
+  h_2f444dd408c3f2 1-28
+content/components/checkbox.mdx
+  h_2f444dd408c3f2 1-22
+content/components/cited-answer.mdx
+  h_2f444dd408c3f2 1-25
+content/components/code-block.mdx
+  h_2f444dd408c3f2 1-28
+content/components/collaboration-stream.mdx
+  h_2f444dd408c3f2 1-31
+content/components/color-picker.mdx
+  h_2f444dd408c3f2 1-26
+content/components/combobox.mdx
+  h_2f444dd408c3f2 1-12
+content/components/command-menu.mdx
+  h_2f444dd408c3f2 1-23
+content/components/comment-thread.mdx
+  h_2f444dd408c3f2 1-24
+content/components/comments-panel.mdx
+  h_2f444dd408c3f2 1-24
+content/components/commit-trail.mdx
+  h_2f444dd408c3f2 1-35
+content/components/compact-breakdown.mdx
+  h_2f444dd408c3f2 1-28
+content/components/conflict-radar.mdx
+  h_2f444dd408c3f2 1-24
+content/components/context-compaction.mdx
+  h_2f444dd408c3f2 1-26
+content/components/context-map.mdx
+  h_2f444dd408c3f2 1-31
+content/components/context-menu.mdx
+  h_2f444dd408c3f2 1-12
+content/components/context-window.mdx
+  h_2f444dd408c3f2 1-29
+content/components/cost-waterfall.mdx
+  h_2f444dd408c3f2 1-33
+content/components/critical-path.mdx
+  h_2f444dd408c3f2 1-4,6,8,10-12,14,16-25
+content/components/data-table.mdx
+  h_2f444dd408c3f2 1-26
+content/components/date-picker.mdx
+  h_2f444dd408c3f2 1-40
+content/components/date-range-picker.mdx
+  h_2f444dd408c3f2 1-29
+content/components/decision-card.mdx
+  h_2f444dd408c3f2 1-24
+content/components/decision-inbox.mdx
+  h_2f444dd408c3f2 1-20
+content/components/decision-loop.mdx
+  h_2f444dd408c3f2 1-28
+content/components/decision-pipeline.mdx
+  h_2f444dd408c3f2 1-21
+content/components/decision-table.mdx
+  h_2f444dd408c3f2 1-31
+content/components/decision-tree.mdx
+  h_2f444dd408c3f2 1-23
+content/components/deep-research-progress.mdx
+  h_2f444dd408c3f2 1-28
+content/components/delegate-board.mdx
+  h_2f444dd408c3f2 1-28
+content/components/dialog.mdx
+  h_2f444dd408c3f2 1-22
+content/components/diff-timeline.mdx
+  h_2f444dd408c3f2 1-25
+content/components/dropdown-menu.mdx
+  h_2f444dd408c3f2 1-31
+content/components/dropzone.mdx
+  h_2f444dd408c3f2 1-24
+content/components/email-draft.mdx
+  h_2f444dd408c3f2 1-29
+content/components/empty-state.mdx
+  h_2f444dd408c3f2 1-23
+content/components/experiment-card.mdx
+  h_2f444dd408c3f2 1-35
+content/components/extraction-review.mdx
+  h_2f444dd408c3f2 1-25
+content/components/fallback-chain.mdx
+  h_2f444dd408c3f2 1-25
+content/components/fan-out-grid.mdx
+  h_2f444dd408c3f2 1-27
+content/components/filter-menu.mdx
+  h_2f444dd408c3f2 1-25
+content/components/flow-builder.mdx
+  h_2f444dd408c3f2 1-31
+content/components/form-field.mdx
+  h_2f444dd408c3f2 1-27
+content/components/guardrail-funnel.mdx
+  h_2f444dd408c3f2 1-28
+content/components/handoff-relay.mdx
+  h_2f444dd408c3f2 1-28
+content/components/handoff-swimlanes.mdx
+  h_2f444dd408c3f2 1-26
+content/components/hover-card.mdx
+  h_2f444dd408c3f2 1-29
+content/components/icon-button.mdx
+  h_2f444dd408c3f2 1-22
+content/components/inline-diff.mdx
+  h_2f444dd408c3f2 1-25
+content/components/integration-picker.mdx
+  h_2f444dd408c3f2 1-28
+content/components/integration-settings.mdx
+  h_2f444dd408c3f2 1-28
+content/components/judge-bracket.mdx
+  h_2f444dd408c3f2 1-25
+content/components/kbd.mdx
+  h_2f444dd408c3f2 1-20
+content/components/kpi-chart.mdx
+  h_2f444dd408c3f2 1-28
+content/components/latency-range.mdx
+  h_2f444dd408c3f2 1-12
+content/components/memory-graph.mdx
+  h_2f444dd408c3f2 1-32
+content/components/memory-panel.mdx
+  h_2f444dd408c3f2 1-34
+content/components/message-actions.mdx
+  h_2f444dd408c3f2 1-34
+content/components/meta.json
+  h_2f444dd408c3f2 1-178
+content/components/metering-chart.mdx
+  h_2f444dd408c3f2 1-32
+content/components/model-picker.mdx
+  h_2f444dd408c3f2 1-36
+content/components/model-router.mdx
+  h_2f444dd408c3f2 1-26
+content/components/model-usage.mdx
+  h_2f444dd408c3f2 1-25
+content/components/notification-stack.mdx
+  h_2f444dd408c3f2 1-20
+content/components/number-input.mdx
+  h_2f444dd408c3f2 1-34
+content/components/otp-input.mdx
+  h_2f444dd408c3f2 1-35
+content/components/pagination.mdx
+  h_2f444dd408c3f2 1-27
+content/components/parallel-attempts.mdx
+  h_2f444dd408c3f2 1-24
+content/components/permission-request.mdx
+  h_2f444dd408c3f2 1-36
+content/components/petri-net.mdx
+  h_2f444dd408c3f2 1-25
+content/components/plan-vs-actual.mdx
+  h_2f444dd408c3f2 1-24
+content/components/popover.mdx
+  h_2f444dd408c3f2 1-30
+content/components/profile-menu.mdx
+  h_2f444dd408c3f2 1-23
+content/components/progress-tracker.mdx
+  h_2f444dd408c3f2 1-23
+content/components/project-card.mdx
+  h_2f444dd408c3f2 1-32
+content/components/prompt-history.mdx
+  h_2f444dd408c3f2 1-28
+content/components/prompt-library.mdx
+  h_2f444dd408c3f2 1-26
+content/components/rate-limit-planner.mdx
+  h_2f444dd408c3f2 1-31
+content/components/rating.mdx
+  h_2f444dd408c3f2 1-23
+content/components/reaction-bar.mdx
+  h_2f444dd408c3f2 1-21
+content/components/reasoning-summary.mdx
+  h_2f444dd408c3f2 1-27
+content/components/repo-map.mdx
+  h_2f444dd408c3f2 1-23
+content/components/rerank-list.mdx
+  h_2f444dd408c3f2 1-22
+content/components/resizable.mdx
+  h_2f444dd408c3f2 1-20
+content/components/response-stream.mdx
+  h_2f444dd408c3f2 1-33
+content/components/review-center.mdx
+  h_2f444dd408c3f2 1-34
+content/components/rewind-branches.mdx
+  h_2f444dd408c3f2 1-24
+content/components/root-cause-tree.mdx
+  h_2f444dd408c3f2 1-22
+content/components/run-controls.mdx
+  h_2f444dd408c3f2 1-41
+content/components/run-transit.mdx
+  h_2f444dd408c3f2 1-12
+content/components/run-window.mdx
+  h_2f444dd408c3f2 1-12
+content/components/running-now.mdx
+  h_2f444dd408c3f2 1-28
+content/components/scheduled-runs.mdx
+  h_2f444dd408c3f2 1-33
+content/components/scroll-area.mdx
+  h_2f444dd408c3f2 1-23
+content/components/segmented-control.mdx
+  h_2f444dd408c3f2 1-29
+content/components/select.mdx
+  h_2f444dd408c3f2 1-35
+content/components/separator.mdx
+  h_2f444dd408c3f2 1-20
+content/components/setup-guide.mdx
+  h_2f444dd408c3f2 1-23
+content/components/skeleton.mdx
+  h_2f444dd408c3f2 1-21
+content/components/smart-recommendation.mdx
+  h_2f444dd408c3f2 1-23
+content/components/source-map.mdx
+  h_2f444dd408c3f2 1-24
+content/components/spinner.mdx
+  h_2f444dd408c3f2 1-19
+content/components/stat-card.mdx
+  h_2f444dd408c3f2 1-36
+content/components/stepper-form.mdx
+  h_2f444dd408c3f2 1-27
+content/components/switch.mdx
+  h_2f444dd408c3f2 1-21
+content/components/tag-input.mdx
+  h_2f444dd408c3f2 1-36
+content/components/text-area.mdx
+  h_2f444dd408c3f2 1-30
+content/components/text-field.mdx
+  h_2f444dd408c3f2 1-29
+content/components/thinking-loader.mdx
+  h_2f444dd408c3f2 1-26
+content/components/thinking-state.mdx
+  h_2f444dd408c3f2 1-23
+content/components/threat-model.mdx
+  h_2f444dd408c3f2 1-25
+content/components/time-picker.mdx
+  h_2f444dd408c3f2 1-38
+content/components/tips-panel.mdx
+  h_2f444dd408c3f2 1-22
+content/components/toaster.mdx
+  h_2f444dd408c3f2 1-30
+content/components/toggle-group.mdx
+  h_2f444dd408c3f2 1-12
+content/components/token-budget.mdx
+  h_2f444dd408c3f2 1-12
+content/components/token-flow.mdx
+  h_2f444dd408c3f2 1-29
+content/components/tool-access-map.mdx
+  h_2f444dd408c3f2 1-26
+content/components/tool-activity.mdx
+  h_2f444dd408c3f2 1-12
+content/components/tool-call-card.mdx
+  h_2f444dd408c3f2 1-33
+content/components/tool-calls-network.mdx
+  h_2f444dd408c3f2 1-28
+content/components/tooltip.mdx
+  h_2f444dd408c3f2 1-28
+content/components/trace-waterfall.mdx
+  h_2f444dd408c3f2 1-31
+content/components/tree-view.mdx
+  h_2f444dd408c3f2 1-29
+content/components/trend-chart.mdx
+  h_2f444dd408c3f2 1-34
+content/components/usage-meter.mdx
+  h_2f444dd408c3f2 1-34
+content/components/voice-session.mdx
+  h_2f444dd408c3f2 1-34
+content/components/writing-assistant.mdx
+  h_2f444dd408c3f2 1-26
+content/illustrations/agent-mode.mdx
+  h_2f444dd408c3f2 1-23
+content/illustrations/agent-team.mdx
+  h_2f444dd408c3f2 1-21
+content/illustrations/cover-flow.mdx
+  h_2f444dd408c3f2 1-33
+content/illustrations/empty-calendar.mdx
+  h_2f444dd408c3f2 1-19
+content/illustrations/enrichment-orbit.mdx
+  h_2f444dd408c3f2 1-19
+content/illustrations/frost-cloud.mdx
+  h_2f444dd408c3f2 1-22
+content/illustrations/ghosted-chat.mdx
+  h_2f444dd408c3f2 1-19
+content/illustrations/glass-folder.mdx
+  h_2f444dd408c3f2 1-19
+content/illustrations/glow-cloud.mdx
+  h_2f444dd408c3f2 1-22
+content/illustrations/glow-keyboard.mdx
+  h_2f444dd408c3f2 1-22
+content/illustrations/inspect-agent-card.mdx
+  h_2f444dd408c3f2 1-25
+content/illustrations/inspect-composer.mdx
+  h_2f444dd408c3f2 1-26
+content/illustrations/integration-beam.mdx
+  h_2f444dd408c3f2 1-22
+content/illustrations/integration-flow.mdx
+  h_2f444dd408c3f2 1-20
+content/illustrations/integration-grid.mdx
+  h_2f444dd408c3f2 1-22
+content/illustrations/layer-stack.mdx
+  h_2f444dd408c3f2 1-22
+content/illustrations/lead-sourcing.mdx
+  h_2f444dd408c3f2 1-19
+content/illustrations/logo-cluster.mdx
+  h_2f444dd408c3f2 1-19
+content/illustrations/meta.json
+  h_2f444dd408c3f2 1-37
+content/illustrations/model-menu.mdx
+  h_2f444dd408c3f2 1-24
+content/illustrations/model-orbit.mdx
+  h_2f444dd408c3f2 1-22
+content/illustrations/model-wheel.mdx
+  h_2f444dd408c3f2 1-21
+content/illustrations/outreach-branches.mdx
+  h_2f444dd408c3f2 1-19
+content/illustrations/progress-pill.mdx
+  h_2f444dd408c3f2 1-25
+content/illustrations/project-flow.mdx
+  h_2f444dd408c3f2 1-20
+content/illustrations/region-dach.mdx
+  h_2f444dd408c3f2 1-23
+content/illustrations/side-folder.mdx
+  h_2f444dd408c3f2 1-19
+content/illustrations/tab-overload.mdx
+  h_2f444dd408c3f2 1-19
+content/illustrations/team-invite.mdx
+  h_2f444dd408c3f2 1-20
+content/illustrations/voice-capture.mdx
+  h_2f444dd408c3f2 1-20
+content/illustrations/voice-orb.mdx
+  h_2f444dd408c3f2 1-27
+content/illustrations/world-map.mdx
+  h_2f444dd408c3f2 1-23
+content/meta.json
+  h_2f444dd408c3f2 2-13
+content/motion/apricot-gradient.mdx
+  h_2f444dd408c3f2 1-12
+content/motion/blur-crossfade.mdx
+  h_2f444dd408c3f2 1-25
+content/motion/gradient-floor.mdx
+  h_2f444dd408c3f2 1-21
+content/motion/gradient-text.mdx
+  h_2f444dd408c3f2 1-23
+content/motion/grid-background.mdx
+  h_2f444dd408c3f2 1-25
+content/motion/iris-gradient.mdx
+  h_2f444dd408c3f2 1-12
+content/motion/lagoon-gradient.mdx
+  h_2f444dd408c3f2 1-12
+content/motion/meta.json
+  h_2f444dd408c3f2 1-17
+content/motion/number-ticker.mdx
+  h_2f444dd408c3f2 1-23
+content/motion/shimmer-loader.mdx
+  h_2f444dd408c3f2 1-20
+content/motion/text-reveal.mdx
+  h_2f444dd408c3f2 1-25
+content/motion/tilt-card.mdx
+  h_2f444dd408c3f2 1-23
+content/screens/agent-activity.mdx
+  h_2f444dd408c3f2 1-28
+content/screens/agent-analytics.mdx
+  h_2f444dd408c3f2 1-28
+content/screens/agent-chat-progress.mdx
+  h_2f444dd408c3f2 1-20
+content/screens/agent-chat-rail.mdx
+  h_2f444dd408c3f2 1-19
+content/screens/agent-chat.mdx
+  h_2f444dd408c3f2 1-13
+content/screens/agent-executions.mdx
+  h_2f444dd408c3f2 1-30
+content/screens/agent-guardrails.mdx
+  h_2f444dd408c3f2 1-33
+content/screens/agent-handoffs.mdx
+  h_2f444dd408c3f2 1-30
+content/screens/agent-inbox-board.mdx
+  h_2f444dd408c3f2 1-30
+content/screens/agent-memory.mdx
+  h_2f444dd408c3f2 1-34
+content/screens/agent-orchestration.mdx
+  h_2f444dd408c3f2 1-34
+content/screens/agent-permissions.mdx
+  h_2f444dd408c3f2 1-29
+content/screens/agent-releases.mdx
+  h_2f444dd408c3f2 1-34
+content/screens/agent-run-detail.mdx
+  h_2f444dd408c3f2 1-26
+content/screens/agent-run.mdx
+  h_2f444dd408c3f2 1-28
+content/screens/agent-schedules.mdx
+  h_2f444dd408c3f2 1-28
+content/screens/agent-skills.mdx
+  h_2f444dd408c3f2 1-27
+content/screens/agent-step-inspector.mdx
+  h_2f444dd408c3f2 1-24
+content/screens/agent-tasks.mdx
+  h_2f444dd408c3f2 1-33
+content/screens/agent-thread.mdx
+  h_2f444dd408c3f2 1-46
+content/screens/agent-tool-calls.mdx
+  h_2f444dd408c3f2 1-36
+content/screens/agent-usage.mdx
+  h_2f444dd408c3f2 1-35
+content/screens/agents.mdx
+  h_2f444dd408c3f2 1-27
+content/screens/ai-chat-agents.mdx
+  h_2f444dd408c3f2 1-25
+content/screens/ai-chat-revenue.mdx
+  h_2f444dd408c3f2 1-23
+content/screens/ai-chat-spend.mdx
+  h_2f444dd408c3f2 1-23
+content/screens/ai-chat-workflow.mdx
+  h_2f444dd408c3f2 1-27
+content/screens/analytics.mdx
+  h_2f444dd408c3f2 1-22
+content/screens/app-shell-flat.mdx
+  h_2f444dd408c3f2 1-13
+content/screens/app-shell.mdx
+  h_2f444dd408c3f2 1-43
+content/screens/assistant-home.mdx
+  h_2f444dd408c3f2 1-20
+content/screens/assistant-overview.mdx
+  h_2f444dd408c3f2 1-20
+content/screens/brand-regions.mdx
+  h_2f444dd408c3f2 1-29
+content/screens/crm.mdx
+  h_2f444dd408c3f2 1-20
+content/screens/evals.mdx
+  h_2f444dd408c3f2 1-23
+content/screens/files.mdx
+  h_2f444dd408c3f2 1-20
+content/screens/folder.mdx
+  h_2f444dd408c3f2 1-20
+content/screens/inbox.mdx
+  h_2f444dd408c3f2 1-36
+content/screens/integrations.mdx
+  h_2f444dd408c3f2 1-19
+content/screens/kanban.mdx
+  h_2f444dd408c3f2 1-22
+content/screens/meta.json
+  h_2f444dd408c3f2 1-62
+content/screens/onboarding-brand.mdx
+  h_2f444dd408c3f2 1-32
+content/screens/onboarding-ready.mdx
+  h_2f444dd408c3f2 1-37
+content/screens/onboarding-tone.mdx
+  h_2f444dd408c3f2 1-37
+content/screens/onboarding-website.mdx
+  h_2f444dd408c3f2 1-31
+content/screens/onboarding.mdx
+  h_2f444dd408c3f2 1-21
+content/screens/prompt-explorer.mdx
+  h_2f444dd408c3f2 1-27
+content/screens/settings-general.mdx
+  h_2f444dd408c3f2 1-22
+content/screens/settings-members.mdx
+  h_2f444dd408c3f2 1-24
+content/screens/settings-models.mdx
+  h_2f444dd408c3f2 1-25
+content/screens/settings-notifications.mdx
+  h_2f444dd408c3f2 1-21
+content/screens/settings-preferences.mdx
+  h_2f444dd408c3f2 1-23
+content/screens/settings-privacy.mdx
+  h_2f444dd408c3f2 1-24
+content/screens/settings-profile.mdx
+  h_2f444dd408c3f2 1-21
+content/screens/settings-security.mdx
+  h_2f444dd408c3f2 1-24
+content/screens/settings-subscription.mdx
+  h_2f444dd408c3f2 1-20
+content/screens/workflow-builder.mdx
+  h_2f444dd408c3f2 1-29
+package.json
+  h_2f444dd408c3f2 31
+scripts/generate-mdx.mjs
+  h_2f444dd408c3f2 1-426
+src/docs/component-preview.tsx
+  h_2f444dd408c3f2 3,10,16,66,76,101-102,104-108,113,120,123,137,139-145,148,152,188,200,208,216
+src/docs/source.ts
+  h_2f444dd408c3f2 2,6,10
+src/routeTree.gen.ts
+  h_2f444dd408c3f2 13,22-26,40,46,53,59,61-62,67,81-87,107
+src/routes/$.tsx
+  h_2f444dd408c3f2 8-11,23,28,31,35,42,51,57,60-61,64
+src/routes/index.tsx
+  h_2f444dd408c3f2 3-9,11-40,52-59,61-62,66-71,73-76,79,82-83,86-87
+src/routes/preview/$section/$slug.tsx
+  h_2f444dd408c3f2 2,7
+vite.config.ts
+  h_2f444dd408c3f2 2,12,14-20,22-32,34,38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "8b073466578b59f83e74149d326eff7a25824bfe",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
