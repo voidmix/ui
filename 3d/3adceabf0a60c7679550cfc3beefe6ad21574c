@@ -1,0 +1,42 @@
+src/preview/official/message-actions.tsx
+  h_2f444dd408c3f2 1-52
+src/preview/official/notification-stack.tsx
+  h_2f444dd408c3f2 1-37
+src/preview/official/otp-input.tsx
+  h_2f444dd408c3f2 1-59
+src/preview/official/profile-menu.tsx
+  h_2f444dd408c3f2 1-19
+src/preview/official/progress-tracker.tsx
+  h_2f444dd408c3f2 1-26
+src/preview/official/project-card.tsx
+  h_2f444dd408c3f2 1-34
+src/preview/official/reaction-bar.tsx
+  h_2f444dd408c3f2 1-18
+src/preview/official/setup-guide.tsx
+  h_2f444dd408c3f2 1-40
+src/preview/official/stat-card.tsx
+  h_2f444dd408c3f2 1-124
+src/preview/official/stepper-form.tsx
+  h_2f444dd408c3f2 1-134
+src/preview/official/tag-input.tsx
+  h_2f444dd408c3f2 1-22
+src/preview/official/thinking-loader.tsx
+  h_2f444dd408c3f2 1-19
+src/preview/official/tips-panel.tsx
+  h_2f444dd408c3f2 1-62
+src/preview/official/tree-view.tsx
+  h_2f444dd408c3f2 1-73
+src/preview/official/trend-chart.tsx
+  h_2f444dd408c3f2 1-108
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "3d3adceabf0a60c7679550cfc3beefe6ad21574c",
+  "prompts": {},
+  "humans": {
+    "h_2f444dd408c3f2": {
+      "author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
