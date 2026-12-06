@@ -1,0 +1,121 @@
+packages/uikit/src/ui/agent-chart-tooltip.tsx
+  s_789c6865b73381::t_1f78d5c4888b57 3
+packages/uikit/src/ui/agent-state-machine-details.tsx
+  s_789c6865b73381::t_1f78d5c4888b57 1
+packages/uikit/src/ui/combobox.tsx
+  s_789c6865b73381::t_1f78d5c4888b57 3
+  s_789c6865b73381::t_9c0eb629052839 4
+packages/uikit/src/ui/motion-root.tsx
+  s_789c6865b73381::t_1f78d5c4888b57 1-3,7-30
+packages/uikit/src/components/switch.tsx
+  s_789c6865b73381::t_1f78d5c4888b57 3-4,62,89
+packages/uikit/src/components/popover.tsx
+  s_789c6865b73381::t_1f78d5c4888b57 3,8,80
+packages/uikit/src/ui/context-menu.tsx
+  s_789c6865b73381::t_1f78d5c4888b57 3,289
+packages/uikit/src/ui/positioned-surface.ts
+  s_789c6865b73381::t_1f78d5c4888b57 6-7
+packages/uikit/src/ui/motion-utils.ts
+  s_789c6865b73381::t_1f78d5c4888b57 1-19
+  s_789c6865b73381::t_bfb69801c1c12b 20-21
+packages/uikit/src/components/dialog.tsx
+  s_789c6865b73381::t_1f78d5c4888b57 4-5,65,67
+packages/uikit/src/ui/tooltip-provider.ts
+  s_789c6865b73381::t_1f78d5c4888b57 1
+packages/uikit/src/components/toggle-group.tsx
+  s_789c6865b73381::t_1f78d5c4888b57 3-4
+packages/uikit/src/components/checkbox.tsx
+  s_789c6865b73381::t_1f78d5c4888b57 4
+packages/uikit/src/components/color-picker.tsx
+  s_789c6865b73381::t_1f78d5c4888b57 3,14,170
+packages/uikit/src/components/select.tsx
+  s_789c6865b73381::t_1f78d5c4888b57 4,145
+packages/uikit/package.json
+  s_789c6865b73381::t_1f78d5c4888b57 25,27-28,47
+packages/uikit/src/components/breadcrumb.tsx
+  s_789c6865b73381::t_1f78d5c4888b57 3,16,237
+packages/uikit/src/components/tooltip.tsx
+  s_789c6865b73381::t_1f78d5c4888b57 3,8,71
+packages/uikit/src/illustrations/model-orbit.tsx
+  s_789c6865b73381::t_1f78d5c4888b57 4
+packages/uikit/src/index.ts
+  s_789c6865b73381::t_1f78d5c4888b57 12
+packages/uikit/src/components/agent-state-machine.tsx
+  s_789c6865b73381::t_1f78d5c4888b57 3
+packages/uikit/src/components/dropdown-menu.tsx
+  s_789c6865b73381::t_1f78d5c4888b57 4,221
+packages/uikit/src/components/hover-card.tsx
+  s_789c6865b73381::t_1f78d5c4888b57 3,7,54
+packages/uikit/src/components/date-range-picker.tsx
+  s_789c6865b73381::t_1f78d5c4888b57 3,8,445
+packages/uikit/src/components/time-picker.tsx
+  s_789c6865b73381::t_1f78d5c4888b57 3,16,491
+packages/uikit/src/components/date-picker.tsx
+  s_789c6865b73381::t_1f78d5c4888b57 3,16,444
+content/meta.json
+  s_789c6865b73381::t_03adff1d3e32de 7
+content/motion/auto-height.mdx
+  s_789c6865b73381::t_946ccb7829f619 1-25
+content/motion/highlight.mdx
+  s_789c6865b73381::t_b250ad82c38b93 1-16
+content/motion/meta.json
+  s_789c6865b73381::t_406c94011ce12e 2,6,11,16
+content/motion/sliding-number.mdx
+  s_789c6865b73381::t_07043146e9a5e6 1-30
+packages/uikit/src/icons/check.tsx
+  s_789c6865b73381::t_399e28d5099e0e 1-57
+packages/uikit/src/icons/copy-01.tsx
+  s_789c6865b73381::t_0d80780f6beb3f 1-71
+packages/uikit/src/icons/delete-02.tsx
+  s_789c6865b73381::t_aaf3d7a06fdd87 1-84
+packages/uikit/src/icons/index.ts
+  s_789c6865b73381::t_72e24deafdfe98 1-24
+packages/uikit/src/icons/moon-02.tsx
+  s_789c6865b73381::t_8ffa221c4cc3d7 1-57
+packages/uikit/src/icons/notification-01.tsx
+  s_789c6865b73381::t_8522b1d19fd7cf 1-77
+packages/uikit/src/icons/panel-left-close.tsx
+  s_789c6865b73381::t_e9b54aa335b9a7 1-71
+packages/uikit/src/icons/panel-left-open.tsx
+  s_789c6865b73381::t_c1d2a24fae66b9 1-71
+packages/uikit/src/icons/refresh.tsx
+  s_789c6865b73381::t_b1c458a3b9a964 1-64
+packages/uikit/src/icons/search-01.tsx
+  s_789c6865b73381::t_f43bca876a9563 1-67
+packages/uikit/src/icons/settings-02.tsx
+  s_789c6865b73381::t_04b723ea8bd9fc 1-71
+packages/uikit/src/icons/sparkles.tsx
+  s_789c6865b73381::t_1dbfbde1c7aed0 1-73
+packages/uikit/src/icons/sun-03.tsx
+  s_789c6865b73381::t_46e7f745f2ac2e 1-71
+packages/uikit/src/motion/auto-height.tsx
+  s_789c6865b73381::t_53e72bae4f9223 1-25
+packages/uikit/src/motion/highlight.tsx
+  s_789c6865b73381::t_a3d87d30084305 1-22
+packages/uikit/src/motion/sliding-number.tsx
+  s_789c6865b73381::t_38c1a5768207d0 1-34
+scripts/generate-mdx.mjs
+  s_789c6865b73381::t_c3a07abfb48263 340
+src/examples/highlight.tsx
+  s_789c6865b73381::t_1e1c2e26188c70 1-70
+src/examples/sliding-number.tsx
+  s_789c6865b73381::t_2c212b3ec591b5 1-54
+src/routes/$.tsx
+  s_789c6865b73381::t_919a023e5955b9 15,40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "c483c65aeba2b759e34d976b6aa1550f101ef72c",
+  "prompts": {},
+  "sessions": {
+    "s_789c6865b73381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2472a-af00-7422-829a-3e82e89b3de3",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
