@@ -1,0 +1,229 @@
+packages/uikit/src/components/tool-call-card.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 328
+packages/uikit/src/components/agent-fleet.tsx
+  s_789c6865b73381::t_0934edf12bc54a 841-875,877-885
+  s_789c6865b73381::t_669e206c2bf0e9 886-892,894-901,1040
+packages/uikit/src/components/judge-bracket.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 451,674
+  s_789c6865b73381::t_8f3dbea6c3dbbd 377,519-520,548,564-565
+packages/uikit/src/components/agent-router.tsx
+  s_789c6865b73381::t_8f3dbea6c3dbbd 873
+  s_789c6865b73381::t_e70859aeff1354 867
+packages/uikit/src/components/agent-checkpoints.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 496
+  s_789c6865b73381::t_8dafa0880c6126 419,494
+packages/uikit/src/components/comments-panel.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 297
+packages/uikit/src/components/agent-monitor.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 657,708,716,768,894,991,1025,1163
+packages/uikit/src/components/decision-table.tsx
+  s_789c6865b73381::t_e70859aeff1354 914-915
+  s_789c6865b73381::t_f46d6254b055d2 916-917
+packages/uikit/src/components/agent-steering.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 598,675
+packages/uikit/src/components/prompt-history.tsx
+  s_789c6865b73381::t_1654adabfab55f 1149
+  s_789c6865b73381::t_e65f2c7c2c8550 837,1041,1050,1236,1266,1289
+packages/uikit/src/components/run-controls.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 599
+packages/uikit/src/components/running-now.tsx
+  s_789c6865b73381::t_059a4e0b93074c 305,500
+packages/uikit/src/components/agent-overlap-map.tsx
+  s_789c6865b73381::t_059a4e0b93074c 568,637
+tests/ui/accessibility.mjs
+  s_789c6865b73381::t_d36bdfd645a17a 1-8,12-23,33-58,77-107
+  s_789c6865b73381::t_9f9214a185f39c 9-11,27-30,59-76
+  s_789c6865b73381::t_f88107984aa4f0 24-26,31-32
+packages/uikit/src/components/agent-workbench.tsx
+  s_789c6865b73381::t_8f3dbea6c3dbbd 468
+packages/uikit/src/components/handoff-swimlanes.tsx
+  s_789c6865b73381::t_8dafa0880c6126 720,725,1056,1060-1061,1087,1089
+  s_789c6865b73381::t_4009a5ca31c53b 872
+  s_789c6865b73381::t_8f3dbea6c3dbbd 873,1096
+  s_789c6865b73381::t_9f9214a185f39c 838-840,1058
+  s_789c6865b73381::t_059a4e0b93074c 1097
+packages/uikit/src/components/agent-org-chart.tsx
+  s_789c6865b73381::t_059a4e0b93074c 895
+packages/uikit/src/components/review-center.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 521,533,1535,1689
+  s_789c6865b73381::t_059a4e0b93074c 479
+packages/uikit/src/components/context-map.tsx
+  s_789c6865b73381::t_1654adabfab55f 694,697-698,748,767
+  s_789c6865b73381::t_94d64410b6e9e1 768
+packages/uikit/src/components/agent-state-machine.tsx
+  s_789c6865b73381::t_059a4e0b93074c 623
+  s_789c6865b73381::t_6ed90f9b2b4b9f 721
+packages/uikit/src/components/agent-tree.tsx
+  s_789c6865b73381::t_8dafa0880c6126 128
+  s_789c6865b73381::t_8f3dbea6c3dbbd 814-815,846
+  s_789c6865b73381::t_059a4e0b93074c 1092
+packages/uikit/src/components/commit-trail.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 690,893,1121,1127,1146,1157
+  s_789c6865b73381::t_1654adabfab55f 354
+packages/uikit/src/components/rerank-list.tsx
+  s_789c6865b73381::t_1654adabfab55f 416
+packages/uikit/src/components/text-field.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 349
+packages/uikit/src/components/decision-pipeline.tsx
+  s_789c6865b73381::t_e70859aeff1354 695,701,707,715
+packages/uikit/src/components/rate-limit-planner.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 858,1097,1362,1382,1402,1428
+packages/uikit/src/components/guardrail-funnel.tsx
+  s_789c6865b73381::t_059a4e0b93074c 646
+  s_789c6865b73381::t_e65f2c7c2c8550 995
+packages/uikit/src/components/agent-recap.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 407,457,544
+packages/uikit/src/components/memory-graph.tsx
+  s_789c6865b73381::t_059a4e0b93074c 1804,1911,1991
+packages/uikit/src/components/agent-crew.tsx
+  s_789c6865b73381::t_059a4e0b93074c 642,813,941
+packages/uikit/src/components/agent-findings.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 325,341,533,540
+  s_789c6865b73381::t_c4a79ebb97453e 138
+packages/uikit/src/components/agent-sequence.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 349
+packages/uikit/src/components/agent-issue-stack.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 263,366,433,492
+packages/uikit/src/components/project-card.tsx
+  s_789c6865b73381::t_e6f11376343050 237
+  s_789c6865b73381::t_8dafa0880c6126 579
+  s_789c6865b73381::t_1654adabfab55f 239
+packages/uikit/src/components/petri-net.tsx
+  s_789c6865b73381::t_059a4e0b93074c 891
+packages/uikit/src/components/email-draft.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 483
+packages/uikit/src/components/agent-queue.tsx
+  s_789c6865b73381::t_8f3dbea6c3dbbd 1189,1236
+  s_789c6865b73381::t_059a4e0b93074c 1190
+packages/uikit/src/components/agent-handoff.tsx
+  s_789c6865b73381::t_059a4e0b93074c 771
+  s_789c6865b73381::t_8dafa0880c6126 867,886
+packages/uikit/src/components/repo-map.tsx
+  s_789c6865b73381::t_1654adabfab55f 572
+packages/uikit/src/components/cited-answer.tsx
+  s_789c6865b73381::t_059a4e0b93074c 620
+packages/uikit/src/components/comment-thread.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 199
+packages/uikit/src/components/agent-trail.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 436,495
+  s_789c6865b73381::t_059a4e0b93074c 587
+packages/uikit/src/components/source-map.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 894
+  s_789c6865b73381::t_059a4e0b93074c 869
+packages/uikit/src/components/agent-flame-graph.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 1241
+  s_789c6865b73381::t_059a4e0b93074c 1433
+packages/uikit/src/components/code-block.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 196
+packages/uikit/src/components/usage-meter.tsx
+  s_789c6865b73381::t_e70859aeff1354 801
+src/examples/color-picker.tsx
+  s_789c6865b73381::t_1654adabfab55f 47
+packages/uikit/src/components/inline-diff.tsx
+  s_789c6865b73381::t_059a4e0b93074c 592
+packages/uikit/src/components/trace-waterfall.tsx
+  s_789c6865b73381::t_059a4e0b93074c 379
+packages/uikit/src/components/handoff-relay.tsx
+  s_789c6865b73381::t_059a4e0b93074c 966
+  s_789c6865b73381::t_80ad83d8c0c26c 942
+packages/uikit/src/components/thinking-state.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 138
+packages/uikit/src/components/token-flow.tsx
+  s_789c6865b73381::t_059a4e0b93074c 1605
+packages/uikit/src/components/model-picker.tsx
+  s_789c6865b73381::t_059a4e0b93074c 298
+packages/uikit/src/components/conflict-radar.tsx
+  s_789c6865b73381::t_64621e74b6c7ab 464-475,487,584,590
+  s_789c6865b73381::t_7810ae81d4a063 593,597,601
+packages/uikit/src/components/agent-timing.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 648,1027
+packages/uikit/src/components/collaboration-stream.tsx
+  s_789c6865b73381::t_4009a5ca31c53b 654
+  s_789c6865b73381::t_64621e74b6c7ab 5,616,1156,1165,1220-1221
+  s_789c6865b73381::t_e65f2c7c2c8550 846,934
+  s_789c6865b73381::t_f88107984aa4f0 605-607
+  s_789c6865b73381::t_6ed90f9b2b4b9f 948,1177
+packages/uikit/src/components/text-area.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 275
+packages/uikit/src/components/billing-schedule.tsx
+  s_789c6865b73381::t_6ed90f9b2b4b9f 662,688,691
+  s_789c6865b73381::t_099fbdbdb58f01 692-693
+packages/uikit/src/components/decision-tree.tsx
+  s_789c6865b73381::t_059a4e0b93074c 891,985
+  s_789c6865b73381::t_8dafa0880c6126 913,1219
+packages/uikit/src/components/extraction-review.tsx
+  s_789c6865b73381::t_8f3dbea6c3dbbd 687,727,739,742,1030
+packages/uikit/src/components/deep-research-progress.tsx
+  s_789c6865b73381::t_8dafa0880c6126 91
+  s_789c6865b73381::t_059a4e0b93074c 855
+  s_789c6865b73381::t_e70859aeff1354 1069-1073
+  s_789c6865b73381::t_1cbbc336aadd56 1017
+packages/uikit/src/components/decision-loop.tsx
+  s_789c6865b73381::t_e70859aeff1354 1392
+packages/uikit/src/components/parallel-attempts.tsx
+  s_789c6865b73381::t_1654adabfab55f 205
+packages/uikit/src/components/delegate-board.tsx
+  s_789c6865b73381::t_1654adabfab55f 558-559
+  s_789c6865b73381::t_e65f2c7c2c8550 695
+packages/uikit/src/components/integration-settings.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 358
+  s_789c6865b73381::t_6ed90f9b2b4b9f 462,488,494
+packages/uikit/src/components/rewind-branches.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 727
+packages/uikit/src/components/scheduled-runs.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 1029,1079
+  s_789c6865b73381::t_e6f11376343050 1139-1140
+  s_789c6865b73381::t_1654adabfab55f 1128
+  s_789c6865b73381::t_1d14e5bd817c87 1141-1150,1152-1177,1179-1197
+packages/uikit/src/components/case-model.tsx
+  s_789c6865b73381::t_1654adabfab55f 1160
+  s_789c6865b73381::t_e70859aeff1354 1240
+  s_789c6865b73381::t_8dafa0880c6126 169,823,1242
+  s_789c6865b73381::t_4aa94f6c72be73 1243-1247
+packages/uikit/src/components/tree-view.tsx
+  s_789c6865b73381::t_4009a5ca31c53b 217,238,246
+packages/uikit/src/components/reasoning-summary.tsx
+  s_789c6865b73381::t_6ed90f9b2b4b9f 469
+packages/uikit/src/components/approval-gates.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 1084
+packages/uikit/src/components/agent-loop.tsx
+  s_789c6865b73381::t_059a4e0b93074c 1220,1367,1441
+packages/uikit/src/components/agent-branches.tsx
+  s_789c6865b73381::t_1654adabfab55f 994
+  s_789c6865b73381::t_e65f2c7c2c8550 874
+packages/uikit/src/components/tool-access-map.tsx
+  s_789c6865b73381::t_059a4e0b93074c 893
+packages/uikit/src/ui/agent-time-split.tsx
+  s_789c6865b73381::t_6ed90f9b2b4b9f 240
+packages/uikit/src/components/diff-timeline.tsx
+  s_789c6865b73381::t_e65f2c7c2c8550 951,959
+packages/uikit/src/components/root-cause-tree.tsx
+  s_789c6865b73381::t_059a4e0b93074c 456
+packages/uikit/src/components/breakdown-chart.tsx
+  s_789c6865b73381::t_6ed90f9b2b4b9f 579
+  s_789c6865b73381::t_8dafa0880c6126 384-387,583-585
+packages/uikit/src/components/ai-answer.tsx
+  s_789c6865b73381::t_1654adabfab55f 789
+  s_789c6865b73381::t_059a4e0b93074c 779
+  s_789c6865b73381::t_bc9c0aefa603db 790-791
+packages/uikit/src/components/cost-waterfall.tsx
+  s_789c6865b73381::t_059a4e0b93074c 920
+packages/uikit/src/components/away-summary.tsx
+  s_789c6865b73381::t_a4e0647fa1228a 548-549
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "437e2508a2fc7e143e10c874f94c6a4dad1c4f15",
+  "prompts": {},
+  "sessions": {
+    "s_789c6865b73381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2472a-af00-7422-829a-3e82e89b3de3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
