@@ -1,0 +1,413 @@
+content/components/agent-handoff.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/model-picker.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+packages/uikit/src/screens/workflow-builder.tsx
+  s_789c6865b73381::t_6cfe8c2db11e93 961-962,1029,1033-1035,1039-1050
+  s_789c6865b73381::t_6062cf4cd1eeee 1051-1058,1082
+content/components/autonomy-dial.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/comments-panel.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/delegate-board.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/select.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-branches.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/kbd.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/voice-session.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/judge-bracket.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-org-chart.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/comment-thread.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-state-machine.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/rewind-branches.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-router.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/root-cause-tree.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/combobox.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/review-center.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/setup-guide.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/project-card.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/writing-assistant.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+packages/uikit/src/components/root-cause-tree.tsx
+  s_789c6865b73381::t_6cfe8c2db11e93 806
+  s_789c6865b73381::t_4664782de0089d 301,304,803
+  s_789c6865b73381::t_adb9fc72f33eb4 583
+content/components/breakdown-chart.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+scripts/preview-descriptions.json
+  s_789c6865b73381::t_a45849764d2a0d 7,67
+  s_789c6865b73381::t_352fba9992f794 1-6,8-66,68-181
+content/components/rerank-list.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-trail.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/model-router.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/experiment-card.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/separator.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/checkbox.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/extraction-review.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-fleet.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/context-window.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/run-window.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/tips-panel.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/scroll-area.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+src/docs/component-preview.tsx
+  s_789c6865b73381::t_6cfe8c2db11e93 19
+  s_789c6865b73381::t_bd1a3c3ff9d07e 108-138
+  s_789c6865b73381::t_4d8ae5c4674cac 139-143,151,212,216
+content/components/form-field.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+packages/uikit/src/components/agent-sequence.tsx
+  s_789c6865b73381::t_6cfe8c2db11e93 1125,1255
+content/components/cost-waterfall.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+scripts/check-doc-examples.mjs
+  s_789c6865b73381::t_436e2c8bbedecb 8-19
+  s_789c6865b73381::t_3bfe39e24aab59 20-25
+src/examples/segmented-control.tsx
+  s_789c6865b73381::t_adb9fc72f33eb4 10,18
+  s_789c6865b73381::t_2372c3fc3cbc9c 19-28
+content/components/agent-cursors.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/prompt-history.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-inbox.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/smart-recommendation.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/toaster.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-steering.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+tests/ui/preview-design.mjs
+  s_789c6865b73381::t_deb1a09cded8ac 1-163
+content/components/context-compaction.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/pagination.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-loop.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/resizable.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/skeleton.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/stepper-form.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+packages/uikit/src/components/diff-timeline.tsx
+  s_789c6865b73381::t_4664782de0089d 480,486
+  s_789c6865b73381::t_6cfe8c2db11e93 277,529,707,801
+content/components/decision-tree.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/progress-tracker.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/repo-map.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/date-picker.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/dropzone.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/threat-model.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/tool-activity.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/away-summary.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/fallback-chain.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/response-stream.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/billing-schedule.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/petri-net.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-timing.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-sequence.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/code-block.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/popover.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-queue.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/filter-menu.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/chat-composer.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/fan-out-grid.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/deep-research-progress.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/handoff-swimlanes.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/approval-gates.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/decision-inbox.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-lanes.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/ai-answer.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/badge.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/flow-builder.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/decision-card.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/plan-vs-actual.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/token-flow.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-overlap-map.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/reaction-bar.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-plan.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-checkpoints.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-flame-graph.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/commit-trail.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/segmented-control.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/message-actions.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/button.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/conflict-radar.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/decision-pipeline.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/latency-range.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/memory-graph.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/context-menu.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/run-transit.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/decision-table.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/switch.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+src/routes/$.tsx
+  s_789c6865b73381::t_4664782de0089d 38
+content/components/dialog.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/inline-diff.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+src/docs/screen-preview.tsx
+  s_789c6865b73381::t_875e4d882001ba 39-40
+  s_789c6865b73381::t_a45849764d2a0d 31
+  s_789c6865b73381::t_6cfe8c2db11e93 32-37,43,60-62,65,67,69-70,72-73
+  s_789c6865b73381::t_a57f4db69de0b0 38,41-42,44-59,63-64,66,68,71
+content/components/agent-metro-map.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-tree.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/context-map.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/date-range-picker.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/thinking-state.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/compact-breakdown.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/tool-call-card.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/tree-view.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/text-area.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/hover-card.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/collaboration-stream.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/guardrail-funnel.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/icon-button.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/toggle-group.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/screens/workflow-builder.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-monitor.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/card.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/trend-chart.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/time-picker.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-graph.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/change-summary.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+packages/uikit/src/components/decision-table.tsx
+  s_789c6865b73381::t_6cfe8c2db11e93 252,403,855-856,896,1020,1088,1120-1121
+content/components/avatar.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/case-model.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/breadcrumb.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/cited-answer.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/critical-path.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+src/examples/icon-button.tsx
+  s_789c6865b73381::t_352fba9992f794 16-20,24-26,28-36,38,40-41,57-60,66-71,74,77-78,85-86,88-89,96-97,103-107,112-113,117-120,125-135,137-138,155-156,160-167,171-175,177-183
+  s_789c6865b73381::t_507cfdeb525f0c 37,61-65,121-124,139-154,157,159,176
+  s_789c6865b73381::t_4664782de0089d 158
+  s_789c6865b73381::t_485c3a38f6664e 10,12-15,21-22,39,42-53,55-56,136,168-170,184
+content/components/agent-ledger.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/diff-timeline.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/dropdown-menu.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/integration-settings.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/number-input.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/color-picker.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/metering-chart.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/parallel-attempts.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/permission-request.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/memory-panel.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+src/examples/agent-checkpoints.tsx
+  s_789c6865b73381::t_adb9fc72f33eb4 2,90-95,132-159
+  s_789c6865b73381::t_d58f54e02d03e3 160-165
+content/components/prompt-library.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/reasoning-summary.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/notification-stack.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/model-usage.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/scheduled-runs.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/run-controls.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/rating.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/data-table.mdx
+  s_789c6865b73381::t_a45849764d2a0d 3
+src/examples/use-preview-steps.ts
+  s_789c6865b73381::t_adb9fc72f33eb4 31
+content/components/empty-state.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/kpi-chart.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+packages/uikit/src/components/segmented-control.tsx
+  s_789c6865b73381::t_adb9fc72f33eb4 95-116,251-252
+content/components/approval-card.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/spinner.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/tag-input.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/running-now.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/token-budget.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/tool-calls-network.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/tool-access-map.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-findings.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/integration-picker.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/stat-card.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-recap.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-finder.mdx
+  s_789c6865b73381::t_a45849764d2a0d 3
+content/components/thinking-loader.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/tooltip.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/screens/agent-activity.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/text-field.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/rate-limit-planner.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/handoff-relay.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+scripts/generate-mdx.mjs
+  s_789c6865b73381::t_507cfdeb525f0c 6-8,394-395
+content/components/agent-workbench.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-crew.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/email-draft.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/profile-menu.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/source-map.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/trace-waterfall.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/otp-input.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-time-split.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/decision-loop.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/agent-issue-stack.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+content/components/usage-meter.mdx
+  s_789c6865b73381::t_352fba9992f794 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "9171acebff9e7a2301fe196ffb1ea1d117177e12",
+  "prompts": {},
+  "sessions": {
+    "s_789c6865b73381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2472a-af00-7422-829a-3e82e89b3de3",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
