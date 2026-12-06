@@ -1,0 +1,23 @@
+tests/ui/theme.mjs
+  s_789c6865b73381::t_bf975999ed156d 94-101
+packages/uikit/src/screens/workflow-builder.css
+  s_789c6865b73381::t_cc754a67462a5e 29
+  s_789c6865b73381::t_bf975999ed156d 1585-1586,1589-1592
+  s_789c6865b73381::t_4f500d5904d4a8 1593
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "7680755e8cb93fdac8a1f1682ef2202ba770aa0d",
+  "prompts": {},
+  "sessions": {
+    "s_789c6865b73381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2472a-af00-7422-829a-3e82e89b3de3",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
