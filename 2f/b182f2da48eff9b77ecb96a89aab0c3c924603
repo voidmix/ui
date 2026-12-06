@@ -1,0 +1,88 @@
+packages/uikit/src/screens/settings-subscription.css
+  s_789c6865b73381::t_391db97b5dce50 415
+tests/ui/theme.html
+  s_789c6865b73381::t_4867f5c58e8f8c 20-25,67-81
+  s_789c6865b73381::t_7565349efa2e8d 12
+packages/uikit/src/screens/app-shell.tsx
+  s_789c6865b73381::t_f97a1c2024be09 41,255-257,347-358,373,398,433-434,480,492-493,495-539,542,545-546,548,550-563,565-568,570,591-594,604-605,628,674-675,713-714,732,874-875,936-955,957,959-962
+  s_789c6865b73381::t_817d0c7ad09797 494,733,794
+  s_789c6865b73381::t_8720d7a49d6514 564,569,956,958
+packages/uikit/src/screens/app-shell.css
+  s_789c6865b73381::t_7119959581a7a4 4-9
+  s_789c6865b73381::t_391db97b5dce50 14-21,501,510,1044,1049,1064,1577
+  s_789c6865b73381::t_33b66d16acf936 482
+  s_789c6865b73381::t_817d0c7ad09797 39-40,525,527,540-545,547-589,1298
+packages/uikit/src/screens/kanban.tsx
+  s_789c6865b73381::t_391db97b5dce50 1456
+packages/uikit/src/screens/settings-profile.css
+  s_789c6865b73381::t_391db97b5dce50 79-80
+packages/uikit/src/screens/workflow-builder.css
+  s_789c6865b73381::t_817d0c7ad09797 445-454
+  s_789c6865b73381::t_391db97b5dce50 987
+packages/uikit/src/screens/agent-releases.css
+  s_789c6865b73381::t_7565349efa2e8d 553-557,559
+  s_789c6865b73381::t_391db97b5dce50 560-564
+src/docs/component-preview.tsx
+  s_789c6865b73381::t_fdf27d51eee4e0 165
+  s_789c6865b73381::t_03f59b8f81370d 19,113-116,146-148,151,168-170,207-212,215-242,265
+packages/uikit/src/screens/agent-activity.css
+  s_789c6865b73381::t_391db97b5dce50 264,462
+packages/uikit/src/screens/agent-releases.tsx
+  s_789c6865b73381::t_391db97b5dce50 788
+packages/uikit/src/components/agent-lanes.tsx
+  s_789c6865b73381::t_7119959581a7a4 436,448-453,466-469,481-484
+packages/uikit/src/components/decision-table.tsx
+  s_789c6865b73381::t_391db97b5dce50 689
+packages/uikit/src/screens/onboarding.css
+  s_789c6865b73381::t_391db97b5dce50 698
+packages/uikit/src/screens/settings-preferences.css
+  s_789c6865b73381::t_391db97b5dce50 124
+packages/uikit/src/screens/settings-privacy.css
+  s_789c6865b73381::t_391db97b5dce50 100,104
+packages/uikit/src/components/tag-input.tsx
+  s_789c6865b73381::t_391db97b5dce50 279
+packages/uikit/src/screens/kanban.css
+  s_789c6865b73381::t_391db97b5dce50 759,762-764,767-773,782-783,786-788
+packages/uikit/src/screens/onboarding.tsx
+  s_789c6865b73381::t_391db97b5dce50 839
+packages/uikit/src/screens/settings-subscription.tsx
+  s_789c6865b73381::t_881f77f8ab8997 653-655
+packages/uikit/src/components/handoff-swimlanes.tsx
+  s_789c6865b73381::t_7119959581a7a4 865-868
+packages/uikit/src/screens/settings-members.tsx
+  s_789c6865b73381::t_391db97b5dce50 678,929
+tests/ui/preview.mjs
+  s_789c6865b73381::t_f42d6a4a13da1c 1-62
+tests/ui/theme.mjs
+  s_789c6865b73381::t_6c9b14a82e4770 165-168
+  s_789c6865b73381::t_4867f5c58e8f8c 78,84-85,87-88,120-148,150-164,169-180,182
+  s_789c6865b73381::t_88c34a50d2cda4 149
+packages/uikit/src/screens/agents.tsx
+  s_789c6865b73381::t_391db97b5dce50 1220
+packages/uikit/src/screens/settings-general.css
+  s_789c6865b73381::t_391db97b5dce50 74-75
+src/docs/demo.tsx
+  s_789c6865b73381::t_bee10d9aa680df 55
+src/docs/screen-preview.tsx
+  s_789c6865b73381::t_c783e8a2d1f7b9 1-138
+src/routes/$.tsx
+  s_789c6865b73381::t_e7eb5b61cea517 1,47
+src/routes/preview/$section/$slug.tsx
+  s_789c6865b73381::t_ff5f611a02effb 1,7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "2fb182f2da48eff9b77ecb96a89aab0c3c924603",
+  "prompts": {},
+  "sessions": {
+    "s_789c6865b73381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2472a-af00-7422-829a-3e82e89b3de3",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
