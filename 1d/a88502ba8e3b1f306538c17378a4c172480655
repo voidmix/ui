@@ -1,0 +1,41 @@
+packages/uikit/src/screens/agent-analytics.css
+  s_789c6865b73381::t_cd8c321fde6fd3 345-349
+packages/uikit/src/screens/agent-chat.tsx
+  s_789c6865b73381::t_f6cf9740a2a721 5,543,545,556-557,559-560,563
+packages/uikit/src/screens/agent-handoffs.css
+  s_789c6865b73381::t_e8914e0c81d04d 450-454
+packages/uikit/src/screens/agent-schedules.tsx
+  s_789c6865b73381::t_b8a8325fffb0a9 5,1231-1233,1235-1237
+packages/uikit/src/screens/agent-skills.tsx
+  s_789c6865b73381::t_9ab0640063b94b 6,1118-1120,1122-1124
+packages/uikit/src/screens/ai-chat-agents.tsx
+  s_789c6865b73381::t_820729544b6354 15
+packages/uikit/src/screens/ai-chat-spend.tsx
+  s_789c6865b73381::t_23bdcee100e29f 5,600,602-607
+packages/uikit/src/screens/brand-regions.css
+  s_789c6865b73381::t_4d9e4c47a41cbe 328-332
+packages/uikit/src/screens/kanban.tsx
+  s_789c6865b73381::t_378765a693521b 5,1612,1614,1617,1619-1620,1625
+packages/uikit/src/screens/onboarding-tone.tsx
+  s_789c6865b73381::t_afe3af5127ab36 6,234-236,238-240
+packages/uikit/src/screens/onboarding.tsx
+  s_789c6865b73381::t_1796f08e4fa6d1 13,576-579,582-583
+scripts/audit.mjs
+  s_789c6865b73381::t_5706e16cf5bdfe 147-180,188
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "1da88502ba8e3b1f306538c17378a4c172480655",
+  "prompts": {},
+  "sessions": {
+    "s_789c6865b73381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2472a-af00-7422-829a-3e82e89b3de3",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
