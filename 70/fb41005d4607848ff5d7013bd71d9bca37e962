@@ -1,0 +1,34 @@
+tests/ui/theme.mjs
+  s_789c6865b73381::t_dd76aa3389327f 86-88,93,110
+  s_789c6865b73381::t_9ba2a91e2b2d35 75-85,94-108
+  s_789c6865b73381::t_06c5a562289d2f 89-92
+packages/uikit/src/screens/workflow-builder.css
+  s_789c6865b73381::t_ae67f2b495e8ac 444,448-451,1584-1586
+  s_789c6865b73381::t_dd76aa3389327f 53-54
+packages/uikit/src/screens/workflow-builder.tsx
+  s_789c6865b73381::t_ae67f2b495e8ac 1841,1844-1849,1853,1860,2195-2196,2198-2202,2207
+  s_789c6865b73381::t_dd76aa3389327f 2197,2303
+src/docs/component-preview.tsx
+  s_789c6865b73381::t_ae67f2b495e8ac 156
+tests/ui/theme.html
+  s_789c6865b73381::t_9ba2a91e2b2d35 18,62,68-70
+  s_789c6865b73381::t_b3777829a30be7 63-67
+packages/uikit/src/screens/app-shell.tsx
+  s_789c6865b73381::t_ae67f2b495e8ac 354,366
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "70fb41005d4607848ff5d7013bd71d9bca37e962",
+  "prompts": {},
+  "sessions": {
+    "s_789c6865b73381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2472a-af00-7422-829a-3e82e89b3de3",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
