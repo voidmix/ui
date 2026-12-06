@@ -1,0 +1,75 @@
+content/blocks/index.mdx
+  s_789c6865b73381::t_e473472cc39cb4 1-22
+content/blocks/meta.json
+  s_789c6865b73381::t_d13cd9588f8d42 5,14-23
+content/components/button.mdx
+  s_789c6865b73381::t_0e3856489c7ec3 14,16-23,26-27
+content/components/command-menu.mdx
+  s_789c6865b73381::t_b15301c4a64370 14-46,57
+content/components/dialog.mdx
+  s_789c6865b73381::t_ba10a3a1b05b09 14-16,18-72,75-76,79-88
+content/components/drawer.mdx
+  s_789c6865b73381::t_fcde9f5ae741a1 14-15,20-21,23-30,37
+content/components/index.mdx
+  s_789c6865b73381::t_7c04198fadf5cb 1-42
+content/components/meta.json
+  s_789c6865b73381::t_f9e90aedead9ba 5-85,102-118,134-157,159-170,186
+content/components/tree-view.mdx
+  s_789c6865b73381::t_db0fbc6022554f 14-44,47-48
+content/illustrations/index.mdx
+  s_789c6865b73381::t_3e0a04e7712c4c 1-18
+content/illustrations/meta.json
+  s_789c6865b73381::t_1a875f6c1dbe21 5,12-18,27-34
+content/index.mdx
+  s_789c6865b73381::t_2ff0f67fd4c380 8
+content/installation.mdx
+  s_789c6865b73381::t_a6b6f776740e15 12-14,18,21,24,27,33,56-66
+content/motion/index.mdx
+  s_789c6865b73381::t_6872b05872de77 1-18
+content/motion/meta.json
+  s_789c6865b73381::t_cf7d1e851ac553 5,12-21
+content/screens/index.mdx
+  s_789c6865b73381::t_ea94003b1298db 1-22
+content/screens/meta.json
+  s_789c6865b73381::t_9aa9627fb68947 5,24-50,64
+scripts/catalog-groups.json
+  s_789c6865b73381::t_d57baf56f8edd2 1-333
+scripts/check-doc-examples.mjs
+  s_789c6865b73381::t_b3a355537a8990 27,39-42,44,57
+scripts/generate-mdx.mjs
+  s_789c6865b73381::t_cec873deddb698 9-11,18,25-26,33,40,47,341-376,415-416,424
+src/docs/catalog.tsx
+  s_789c6865b73381::t_db2cc59210bb6f 1-65
+src/docs/component-preview.tsx
+  s_789c6865b73381::t_c8d7e043eb74d4 9,155-159,165-167,180-184,201,204-223,228,235-251
+src/docs/search-ranking.ts
+  s_789c6865b73381::t_9bd9b7b8ef5e4a 1-99
+src/routes/$.tsx
+  s_789c6865b73381::t_b8438d0ea5f646 14,41-43
+src/routes/api/search.ts
+  s_789c6865b73381::t_ece6c68837f588 2,5
+src/routes/index.tsx
+  s_789c6865b73381::t_c6bdd7639127c7 13,38
+tests/ui/docs.mjs
+  s_789c6865b73381::t_0bf679f310ce3d 1-85
+tests/ui/preview.mjs
+  s_789c6865b73381::t_a454e391745f3b 29-30
+vite.config.ts
+  s_789c6865b73381::t_4d2034c093a077 41-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "6e283ebfac28541e6881fb0716aae71ac7213bcc",
+  "prompts": {},
+  "sessions": {
+    "s_789c6865b73381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2472a-af00-7422-829a-3e82e89b3de3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+.github/workflows/production-e2e.yml
+  s_789c6865b73381::t_7da4f69da02caf 1-34
+.github/workflows/railway-smoke.yml
+  s_789c6865b73381::t_ab3a03e4a93448 1-28
+README.md
+  s_789c6865b73381::t_dca091a690aea2 14,20-25
+package.json
+  s_789c6865b73381::t_049c701e46b6af 21-22
+src/health.ts
+  s_789c6865b73381::t_57d1a38bd9362a 2-5
+tests/smoke/site.mjs
+  s_789c6865b73381::t_9b1bc15f887770 1-63
+tests/ui/first-paint.mjs
+  s_789c6865b73381::t_da093c5a45e475 1-72
+tests/ui/production.mjs
+  s_789c6865b73381::t_1bb7458a3902f1 1-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "3dd1354748cd44ea25474b0e7f9665c1b6077bc0",
+  "prompts": {},
+  "sessions": {
+    "s_789c6865b73381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2472a-af00-7422-829a-3e82e89b3de3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
