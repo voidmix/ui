@@ -1,0 +1,647 @@
+packages/uikit/src/components/extraction-review.tsx
+  s_789c6865b73381::t_2257b932837c20 1-1075
+packages/uikit/src/components/decision-loop.tsx
+  s_789c6865b73381::t_3d94b9ae4b4cca 1-1597
+.oxfmtrc.json
+  s_789c6865b73381::t_087e3cdac4a64c 1-12
+content/screens/index.mdx
+  s_789c6865b73381::t_365bebf789fe57 1-22
+packages/uikit/src/screens/agent-chat-rail.tsx
+  s_789c6865b73381::t_d9e9e2acd5a60a 1-240
+packages/uikit/src/styles/foundation.css
+  s_4586324a9ba05e::t_1ecc4af7485157 1-10
+packages/uikit/src/screens/agent-handoffs.css
+  s_789c6865b73381::t_d126f25393ffca 1-600
+packages/uikit/src/components/toaster.tsx
+  s_789c6865b73381::t_328ad1f9e80578 1-849
+packages/uikit/src/motion/text-reveal.tsx
+  s_4586324a9ba05e::t_99dd57d38f5aae 1-71
+content/screens/meta.json
+  s_789c6865b73381::t_b2c4ec16ee3d97 1-66
+packages/uikit/src/components/handoff-swimlanes.tsx
+  s_789c6865b73381::t_8de9c1465107ba 1-1451
+packages/uikit/src/components/drawer.tsx
+  s_789c6865b73381::t_def90fafda5620 1-161
+packages/uikit/src/icons/check.tsx
+  s_789c6865b73381::t_5a8d5da11d5086 1-57
+packages/uikit/src/screens/agents.tsx
+  s_789c6865b73381::t_210f897486e737 1-1634
+packages/uikit/src/screens/agent-releases.css
+  s_789c6865b73381::t_147df91afb481b 1-611
+packages/uikit/src/components/decision-table.tsx
+  s_789c6865b73381::t_d95bc7eb50296e 1-1143
+packages/uikit/src/components/project-card.tsx
+  s_789c6865b73381::t_295533931990d1 1-785
+packages/uikit/src/components/segmented-control.tsx
+  s_789c6865b73381::t_ed6ac7ff0910d2 1-288
+packages/uikit/src/illustrations/frost-cloud.css
+  s_789c6865b73381::t_e58e03830e13dc 1-101
+packages/uikit/src/screens/onboarding-tone.tsx
+  s_789c6865b73381::t_2d1872b603b74c 1-242
+packages/uikit/src/screens/agent-run.css
+  s_789c6865b73381::t_96ddf9fa2471ec 1-310
+packages/uikit/src/screens/agents.css
+  s_789c6865b73381::t_c1d1a62e2b7c5b 1-952
+packages/uikit/src/components/agent-checkpoints.tsx
+  s_789c6865b73381::t_49f169c346cc7d 1-525
+packages/uikit/src/screens/settings-privacy.css
+  s_789c6865b73381::t_4284f76533eec3 1-107
+packages/uikit/src/components/text-area.tsx
+  s_789c6865b73381::t_d5668a1fc36302 1-323
+packages/uikit/src/components/agent-lanes.tsx
+  s_789c6865b73381::t_5590c88b604467 1-633
+packages/uikit/src/ui/streaming-caret.tsx
+  s_4586324a9ba05e::t_5d418b097b2f5f 1-18
+packages/uikit/src/components/decision-pipeline.tsx
+  s_789c6865b73381::t_8641730fd8829f 1-1241
+packages/uikit/src/illustrations/team-invite.css
+  s_789c6865b73381::t_df5588f6a07534 1-324
+packages/uikit/src/components/breadcrumb.tsx
+  s_789c6865b73381::t_664285502ddab4 1-382
+packages/uikit/src/components/toggle-group.tsx
+  s_789c6865b73381::t_dcf72f1eb65784 1-141
+packages/uikit/src/components/agent-loop.tsx
+  s_789c6865b73381::t_dc71379c513478 1-1752
+content/meta.json
+  s_789c6865b73381::t_d85849a15ea222 1-15
+packages/uikit/src/components/case-model.tsx
+  s_789c6865b73381::t_47e833fa75f194 1-1766
+packages/uikit/src/screens/agent-inbox-board.css
+  s_789c6865b73381::t_6f4f936404f331 1-786
+packages/uikit/src/screens/analytics.css
+  s_789c6865b73381::t_84abeb35328eab 1-261
+packages/uikit/src/screens/workflow-builder.tsx
+  s_789c6865b73381::t_a6bc1305d3e819 1-4571
+packages/uikit/src/components/hover-card.tsx
+  s_789c6865b73381::t_c062247a62194b 1-65
+packages/uikit/src/components/form-field.tsx
+  s_789c6865b73381::t_94ed8280e86e76 1-172
+packages/uikit/src/screens/agent-skills.tsx
+  s_789c6865b73381::t_0a33c51ef90fa6 1-2018
+packages/uikit/src/components/cited-answer.tsx
+  s_789c6865b73381::t_08f39cde23c0fc 1-852
+packages/uikit/src/screens/onboarding.tsx
+  s_789c6865b73381::t_75cd17640f213a 1-1025
+packages/uikit/src/components/tree-view.tsx
+  s_789c6865b73381::t_e605527cca3cec 1-415
+src/docs/screen-preview.tsx
+  s_789c6865b73381::t_ddbee6eb83e035 1-181
+packages/uikit/src/components/memory-graph.tsx
+  s_789c6865b73381::t_40af6c8dabe4c9 1-2482
+src/docs/search-ranking.ts
+  s_3800ea5f296df3::t_bfafd33ea87cb4 1-99
+packages/uikit/LICENSE.kipivo
+  s_789c6865b73381::t_58b36dd26509c8 1-199
+packages/uikit/src/ui/warped-gradient.tsx
+  s_789c6865b73381::t_85bc60d0516fc3 1-412
+packages/uikit/src/screens/app-shell.css
+  s_789c6865b73381::t_de8a6fe18e1f3d 1-1766
+packages/uikit/src/components/stepper-form.tsx
+  s_789c6865b73381::t_d8ce7c566b5dbf 1-1210
+packages/uikit/src/lib/agent-state-machine-model.ts
+  s_4586324a9ba05e::t_6db2b77ec97543 1-67
+packages/uikit/src/screens/agent-orchestration.tsx
+  s_789c6865b73381::t_a3d7d1f7ef4c30 1-4256
+src/docs/search.tsx
+  s_789c6865b73381::t_7f402a350fd43e 1-6
+packages/uikit/src/components/agent-issue-stack.tsx
+  s_789c6865b73381::t_e7a1baabd88e96 1-843
+packages/uikit/src/components/petri-net.tsx
+  s_789c6865b73381::t_02112a3a0c84fa 1-1084
+scripts/audit.mjs
+  s_789c6865b73381::t_f4e5cefb354271 1-189
+packages/uikit/src/illustrations/cover-flow.css
+  s_789c6865b73381::t_67935c5b29b6d6 1-272
+packages/uikit/src/components/away-summary.tsx
+  s_789c6865b73381::t_6c2995b4b0cf95 1-641
+packages/uikit/src/illustrations/integration-flow.css
+  s_789c6865b73381::t_a8a5be3fbe7ddf 1-853
+tests/ui/preview-design.mjs
+  s_789c6865b73381::t_95317b84e68d1b 1-206
+packages/uikit/src/components/agent-timing.tsx
+  s_789c6865b73381::t_9f865515403163 1-1056
+packages/uikit/src/components/parallel-attempts.tsx
+  s_789c6865b73381::t_f66dc09ba11cfc 1-355
+packages/uikit/src/components/trace-waterfall.tsx
+  s_789c6865b73381::t_4ddc844df2e1ad 1-1143
+packages/uikit/src/components/agent-cursors.tsx
+  s_789c6865b73381::t_dbd70fd2a8c131 1-1458
+packages/uikit/src/components/repo-map.tsx
+  s_789c6865b73381::t_c51a7404f28b59 1-706
+packages/uikit/src/components/date-picker.tsx
+  s_789c6865b73381::t_ec21711b2df5c6 1-667
+packages/uikit/src/components/response-stream.tsx
+  s_789c6865b73381::t_f83609fe9db83a 1-691
+packages/uikit/src/components/dropdown-menu.tsx
+  s_789c6865b73381::t_ff760d5a826949 1-367
+scripts/preview-descriptions.json
+  s_789c6865b73381::t_709c1e73342053 1-181
+packages/uikit/src/illustrations/enrichment-orbit.css
+  s_789c6865b73381::t_8bcfdd605a3663 1-58
+packages/uikit/src/illustrations/voice-capture.css
+  s_789c6865b73381::t_4c3f233b184db2 1-156
+packages/uikit/src/icons/sun-03.tsx
+  s_789c6865b73381::t_ab00ab09f42dfa 1-71
+packages/uikit/src/screens/workflow-builder.css
+  s_789c6865b73381::t_bf5060ce726044 1-1723
+packages/uikit/src/screens/crm.tsx
+  s_789c6865b73381::t_b02a782f19d25d 1-675
+packages/uikit/src/screens/internal/onboarding-preview.tsx
+  s_789c6865b73381::t_8253f46ca36eb7 1-502
+tests/ui/docs.mjs
+  s_789c6865b73381::t_73cd5e78b2c05c 1-85
+packages/uikit/src/styles/prompt-glow.css
+  s_789c6865b73381::t_d81e5157c8734c 1-84
+packages/uikit/src/components/conflict-radar.tsx
+  s_789c6865b73381::t_7443a28117df55 1-713
+packages/uikit/src/components/deep-research-progress.tsx
+  s_789c6865b73381::t_f23a1606e2d41e 1-1173
+packages/uikit/src/screens/onboarding-tone.css
+  s_789c6865b73381::t_d8dcbe3c627425 1-135
+packages/uikit/src/components/decision-tree.tsx
+  s_789c6865b73381::t_4c93d323ca6c38 1-1329
+packages/uikit/src/styles/index.css
+  s_789c6865b73381::t_99ebbaa2b83762 1-3
+.dockerignore
+  s_789c6865b73381::t_8da7783f4fbaa2 1-9
+packages/uikit/src/illustrations/glow-cloud.css
+  s_789c6865b73381::t_75192cc531bd07 1-95
+packages/uikit/src/ui/run-window.tsx
+  s_789c6865b73381::t_b54284522c6a51 1-468
+packages/uikit/src/components/agent-router.tsx
+  s_789c6865b73381::t_fd033fadef2328 1-1967
+packages/uikit/src/screens/agent-guardrails.css
+  s_789c6865b73381::t_d45bc156f4cbf9 1-763
+packages/uikit/src/screens/settings-subscription.tsx
+  s_789c6865b73381::t_cee0c31c9e303b 1-1055
+packages/uikit/src/components/usage-meter.tsx
+  s_789c6865b73381::t_d0685f81a4be6a 1-916
+content/components/index.mdx
+  s_789c6865b73381::t_df1197c42afc4c 1-42
+packages/uikit/src/screens/onboarding-ready.tsx
+  s_789c6865b73381::t_80972811131f3f 1-159
+packages/uikit/src/illustrations/project-flow.tsx
+  s_789c6865b73381::t_459b7febc9178b 1-633
+packages/uikit/src/components/prompt-history.tsx
+  s_789c6865b73381::t_f6be0e7cf844cb 1-1305
+packages/uikit/src/screens/evals.css
+  s_789c6865b73381::t_ed23d1dea50503 1-521
+packages/uikit/src/illustrations/tab-overload.css
+  s_789c6865b73381::t_2a473cdf6eb737 1-105
+packages/uikit/src/components/agent-tree.tsx
+  s_789c6865b73381::t_d9d5a30149c57b 1-1152
+packages/uikit/src/ui/agent-chart-tooltip.tsx
+  s_789c6865b73381::t_429d093bc486f6 1-72
+packages/uikit/src/illustrations/region-dach.css
+  s_789c6865b73381::t_7a409fbbd340b6 1-217
+packages/uikit/src/screens/agent-memory.css
+  s_789c6865b73381::t_d94f3318ae76f0 1-757
+content/illustrations/index.mdx
+  s_789c6865b73381::t_0a1774b4917bd4 1-18
+packages/uikit/src/hooks/use-controllable-state.ts
+  s_789c6865b73381::t_134593ae9ad7f3 1-43
+packages/uikit/src/screens/internal/app-shell-support.tsx
+  s_789c6865b73381::t_4db75e9091edce 1-541
+packages/uikit/src/screens/agent-permissions.css
+  s_789c6865b73381::t_376e33d30c3fe4 1-463
+packages/uikit/src/illustrations/model-orbit.tsx
+  s_789c6865b73381::t_e47eddc333b3f5 1-472
+packages/uikit/src/components/agent-state-machine.tsx
+  s_789c6865b73381::t_1e4a42a0974127 1-782
+tests/ui/production.mjs
+  s_789c6865b73381::t_8f76c753a63a4c 1-51
+packages/uikit/src/components/billing-schedule.tsx
+  s_789c6865b73381::t_946b664ce148b9 1-734
+packages/uikit/src/screens/settings-members.css
+  s_789c6865b73381::t_dd08b62e247e2f 1-358
+packages/uikit/src/components/breakdown-chart.tsx
+  s_789c6865b73381::t_2f3dbaec63e4f3 1-732
+packages/uikit/src/screens/settings-general.css
+  s_789c6865b73381::t_9206b5b000ec18 1-173
+packages/uikit/src/illustrations/voice-capture.tsx
+  s_789c6865b73381::t_a8a3e42057b439 1-152
+packages/uikit/src/components/command-menu.tsx
+  s_789c6865b73381::t_7ee8ab12db519c 1-495
+packages/uikit/src/components/scheduled-runs.tsx
+  s_789c6865b73381::t_11c5d3c6ec5794 1-1345
+content/motion/index.mdx
+  s_789c6865b73381::t_27e46ff5c77e4f 1-18
+packages/uikit/src/illustrations/glass-folder.css
+  s_789c6865b73381::t_c5439e5a74f1cf 1-114
+vite.config.ts
+  s_3800ea5f296df3::t_89a29a2445dab3 1-89
+content/motion/meta.json
+  s_789c6865b73381::t_f6490daecd51da 1-23
+packages/uikit/src/screens/agent-orchestration.css
+  s_789c6865b73381::t_f65cf699744a8a 1-1378
+packages/uikit/src/icons/delete-02.tsx
+  s_789c6865b73381::t_36bf2a4bbe6ccc 1-84
+packages/uikit/src/components/select.tsx
+  s_789c6865b73381::t_aa9aada6caf263 1-195
+packages/uikit/src/icons/copy-01.tsx
+  s_789c6865b73381::t_fe1eb3950fd112 1-71
+packages/uikit/src/screens/agent-skills.css
+  s_789c6865b73381::t_8f9c0041237b23 1-871
+packages/uikit/src/motion/lagoon-gradient.tsx
+  s_4586324a9ba05e::t_24a287fdfdfa89 1-11
+content/blocks/index.mdx
+  s_789c6865b73381::t_d0625f386b669f 1-22
+packages/uikit/src/screens/agent-usage.css
+  s_789c6865b73381::t_aabdda601a1ed1 1-543
+packages/uikit/src/screens/ai-chat-spend.css
+  s_789c6865b73381::t_77bbdbeff81a13 1-602
+packages/uikit/src/components/time-picker.tsx
+  s_789c6865b73381::t_0fc40e7932fd68 1-614
+packages/uikit/src/icons/notification-01.tsx
+  s_789c6865b73381::t_eb71e2142368b5 1-77
+packages/uikit/src/screens/ai-chat-revenue.tsx
+  s_789c6865b73381::t_4e77b900e2e1ba 1-998
+packages/uikit/src/components/date-range-picker.tsx
+  s_789c6865b73381::t_5508ef80557196 1-776
+packages/uikit/src/screens/assistant-overview.css
+  s_789c6865b73381::t_aae6c0c5a8d73b 1-270
+packages/uikit/src/components/guardrail-funnel.tsx
+  s_789c6865b73381::t_e3054e130545e9 1-1028
+packages/uikit/components.json
+  s_789c6865b73381::t_65dfbb3b5edd1d 1-21
+packages/uikit/src/screens/internal/onboarding-frame.css
+  s_789c6865b73381::t_6aa317f3ae4507 1-997
+packages/uikit/src/screens/ai-chat-agents.tsx
+  s_789c6865b73381::t_ca48e26f467aa4 1-470
+packages/uikit/src/screens/onboarding.css
+  s_789c6865b73381::t_05d5e0ad55bfc2 1-714
+packages/uikit/src/illustrations/integration-grid.css
+  s_789c6865b73381::t_43d1218fd43891 1-105
+packages/uikit/src/ui/command-menu-data.tsx
+  s_789c6865b73381::t_76c3686a8bbf9e 1-306
+packages/uikit/src/illustrations/integration-beam.css
+  s_789c6865b73381::t_64b25ffa9f3f2f 1-361
+packages/uikit/src/components/tooltip.tsx
+  s_789c6865b73381::t_c5f960e2fc641c 1-86
+packages/uikit/src/illustrations/model-menu.tsx
+  s_789c6865b73381::t_c6ce9db64d038d 1-166
+packages/uikit/src/components/rewind-branches.tsx
+  s_789c6865b73381::t_6de16e47aff04e 1-1164
+packages/uikit/src/components/source-map.tsx
+  s_789c6865b73381::t_5561d06ddd1bb4 1-984
+src/docs/demo.tsx
+  s_789c6865b73381::t_80bb153f351b54 1-67
+packages/uikit/src/components/number-input.tsx
+  s_789c6865b73381::t_7af6a320156f6a 1-489
+packages/uikit/src/screens/agent-run-detail.css
+  s_789c6865b73381::t_70f4ca1d62d644 1-541
+tests/ui/accessibility.mjs
+  s_789c6865b73381::t_42fd5293c1a74c 1-107
+packages/uikit/src/illustrations/logo-cluster.css
+  s_789c6865b73381::t_bf3507ce15ed57 1-156
+packages/uikit/src/components/agent-org-chart.tsx
+  s_789c6865b73381::t_e71dfff1b28f61 1-1561
+packages/uikit/src/components/checkbox.tsx
+  s_789c6865b73381::t_a874abeacb90fd 1-134
+packages/uikit/src/motion/highlight.tsx
+  s_789c6865b73381::t_d5be21e5472e79 1-22
+packages/uikit/src/screens/agent-chat.css
+  s_789c6865b73381::t_e7f345127160fe 1-602
+tests/ui/component-previews.mjs
+  s_789c6865b73381::t_7cd19d380cae4b 1-265
+packages/uikit/src/components/judge-bracket.tsx
+  s_789c6865b73381::t_3157f9fee3b284 1-721
+packages/uikit/src/components/collaboration-stream.tsx
+  s_789c6865b73381::t_aa1ad37ef74ce1 1-1384
+packages/uikit/src/icons/panel-left-close.tsx
+  s_789c6865b73381::t_f12481ea9e53d3 1-71
+packages/uikit/src/screens/ai-chat-workflow.css
+  s_789c6865b73381::t_cd4a22732d4e85 1-1386
+packages/uikit/src/screens/crm.css
+  s_789c6865b73381::t_f77532d47187ac 1-332
+tests/ui/drawer.mjs
+  s_789c6865b73381::t_3a0347225c05eb 1-134
+scripts/catalog-groups.json
+  s_789c6865b73381::t_f8736e8ef9702d 1-333
+.gitignore
+  s_789c6865b73381::t_919b099b0d4b53 1-7
+src/docs/entries.ts
+  s_789c6865b73381::t_9402750b30ce2b 1-99
+packages/uikit/src/components/comments-panel.tsx
+  s_789c6865b73381::t_6802925da2584d 1-512
+packages/uikit/src/motion/number-ticker.tsx
+  s_4586324a9ba05e::t_4f727cc4276d69 1-143
+packages/uikit/src/components/agent-trail.tsx
+  s_789c6865b73381::t_54bfc9e16b4fa9 1-1033
+packages/uikit/src/screens/settings-security.css
+  s_789c6865b73381::t_3c05ecc3f1415f 1-157
+packages/uikit/src/ui/tooltip-provider.ts
+  s_789c6865b73381::t_7d3f9b66953714 1-3
+tests/ui/drawer.html
+  s_789c6865b73381::t_0766919df0587a 1-19
+packages/uikit/src/ui/workspace-commands.tsx
+  s_789c6865b73381::t_e88ba1dec8728e 1-12
+packages/uikit/src/screens/agent-step-inspector.css
+  s_789c6865b73381::t_f42c15e0f38011 1-841
+packages/uikit/src/icons/settings-02.tsx
+  s_789c6865b73381::t_81d17e76eadf42 1-71
+packages/uikit/src/ui/agent-time-split.tsx
+  s_789c6865b73381::t_2e0b1c1049f0dc 1-284
+packages/uikit/src/illustrations/voice-orb.css
+  s_789c6865b73381::t_9c5ce1bf85736f 1-98
+src/routes/$.tsx
+  s_789c6865b73381::t_5d9d4adf5a347d 1-77
+packages/uikit/src/components/agent-overlap-map.tsx
+  s_789c6865b73381::t_cc18a43b8d9968 1-859
+packages/uikit/src/illustrations/model-wheel.css
+  s_789c6865b73381::t_8df62f7ecc29ab 1-63
+packages/uikit/src/screens/onboarding-brand.tsx
+  s_789c6865b73381::t_d40bd3417d458b 1-167
+packages/uikit/src/screens/ai-chat-agents.css
+  s_789c6865b73381::t_2d2093292a56c5 1-686
+packages/uikit/src/components/run-controls.tsx
+  s_789c6865b73381::t_61c3cd2ef834cf 1-856
+packages/uikit/src/components/comment-thread.tsx
+  s_789c6865b73381::t_08ff53d87902db 1-470
+packages/uikit/src/components/approval-gates.tsx
+  s_789c6865b73381::t_ce62274ce826ec 1-1147
+packages/uikit/src/illustrations/model-menu.css
+  s_789c6865b73381::t_3c417f0cbea8bf 1-141
+packages/uikit/src/components/tag-input.tsx
+  s_789c6865b73381::t_2b13a16f5598db 1-381
+src/routes/api/search.ts
+  s_3800ea5f296df3::t_dfba7f8b2ceb8b 1-6
+packages/uikit/src/screens/agent-tool-calls.tsx
+  s_789c6865b73381::t_c113e8d15ea047 1-4589
+packages/uikit/src/components/popover.tsx
+  s_789c6865b73381::t_a2fb6bfa682bbb 1-106
+packages/uikit/src/screens/agent-chat-progress.tsx
+  s_789c6865b73381::t_ce4618fc46a968 1-989
+packages/uikit/src/components/tool-access-map.tsx
+  s_789c6865b73381::t_c636ff8c5d607b 1-1201
+packages/uikit/src/motion/gradient-floor.tsx
+  s_4586324a9ba05e::t_ea6eda52b0d52a 1-184
+packages/uikit/src/screens/ai-chat-spend.tsx
+  s_789c6865b73381::t_50e36a57e5683a 1-1349
+packages/uikit/src/screens/agent-schedules.css
+  s_789c6865b73381::t_fe6cdba8f660df 1-504
+packages/uikit/src/illustrations/lead-sourcing.css
+  s_789c6865b73381::t_3b82c08d00d746 1-21
+packages/uikit/src/components/agent-crew.tsx
+  s_789c6865b73381::t_6a508226d1cd97 1-1634
+src/routes/preview/$section/$slug.tsx
+  s_789c6865b73381::t_615e2b8dd83b2b 1-35
+packages/uikit/src/screens/internal/prompt-explorer-data.ts
+  s_4586324a9ba05e::t_b7ae67546fc84a 1-123
+packages/uikit/src/screens/agent-releases.tsx
+  s_789c6865b73381::t_ab14ab7186b6e8 1-1298
+packages/uikit/src/motion/auto-height.tsx
+  s_789c6865b73381::t_5ff6b028379f6e 1-25
+packages/uikit/src/components/reasoning-summary.tsx
+  s_789c6865b73381::t_731e15f4676921 1-806
+packages/uikit/src/screens/agent-chat.tsx
+  s_789c6865b73381::t_080810eec556a1 1-836
+packages/uikit/src/illustrations/project-flow.css
+  s_789c6865b73381::t_bc977aad990a65 1-1010
+packages/uikit/src/illustrations/ghosted-chat.css
+  s_789c6865b73381::t_b2a49a9ca54e91 1-206
+packages/uikit/src/components/pagination.tsx
+  s_789c6865b73381::t_8864edeed8abe2 1-283
+packages/uikit/src/screens/brand-regions.css
+  s_789c6865b73381::t_61da503c9805e3 1-418
+content/components/meta.json
+  s_789c6865b73381::t_5fc42782f4b49c 1-188
+packages/uikit/src/components/commit-trail.tsx
+  s_789c6865b73381::t_d2387b3df64abe 1-1312
+packages/uikit/src/ui/motion-root.tsx
+  s_789c6865b73381::t_5905e9ca89551b 1-31
+packages/uikit/src/illustrations/outreach-branches.css
+  s_789c6865b73381::t_46b4ae17dd8893 1-94
+src/routes/index.tsx
+  s_3800ea5f296df3::t_b5545594b50eb9 1-93
+packages/uikit/src/components/chat-composer.tsx
+  s_789c6865b73381::t_e5e51549382fb2 1-1213
+packages/uikit/src/screens/kanban.css
+  s_789c6865b73381::t_f26f5cdbb9e3b6 1-840
+packages/uikit/src/illustrations/inspect-composer.css
+  s_789c6865b73381::t_237b95652584bd 1-443
+packages/uikit/src/icons/sparkles.tsx
+  s_789c6865b73381::t_c99b5ab739693c 1-73
+packages/uikit/src/illustrations/agent-team.css
+  s_789c6865b73381::t_bdf51e72cb509a 1-283
+tests/ui/preview.mjs
+  s_789c6865b73381::t_05da0b7480ac03 1-174
+tsconfig.json
+  s_789c6865b73381::t_8144bb7317cb12 1-27
+packages/uikit/src/screens/onboarding-website.tsx
+  s_789c6865b73381::t_62f51892ae7cd3 1-192
+packages/uikit/src/components/rate-limit-planner.tsx
+  s_789c6865b73381::t_de708060487d02 1-1481
+packages/uikit/src/motion/iris-gradient.tsx
+  s_4586324a9ba05e::t_48c7bbbb14d0d8 1-11
+packages/uikit/src/illustrations/inspect-agent-card.css
+  s_789c6865b73381::t_a8be3b30e900d6 1-455
+tests/ui/theme.mjs
+  s_789c6865b73381::t_fe1d4d39d3fae3 1-226
+packages/uikit/src/components/agent-flame-graph.tsx
+  s_789c6865b73381::t_1cb469cbc519e4 1-1536
+packages/uikit/src/components/delegate-board.tsx
+  s_789c6865b73381::t_1148687f85210e 1-851
+packages/uikit/src/motion/apricot-gradient.tsx
+  s_4586324a9ba05e::t_44faf57a6448d3 1-11
+content/illustrations/meta.json
+  s_789c6865b73381::t_1b2adf2b1e505d 1-40
+content/blocks/meta.json
+  s_789c6865b73381::t_a0672b313ffc38 1-26
+packages/uikit/src/screens/agent-executions.css
+  s_789c6865b73381::t_2fea91ef50db31 1-587
+packages/uikit/src/ui/overlay-container.tsx
+  s_789c6865b73381::t_dfdce8d28d1ae9 1-34
+packages/uikit/src/screens/agent-activity.css
+  s_789c6865b73381::t_ff460c963ca75b 1-506
+packages/uikit/src/components/agent-monitor.tsx
+  s_789c6865b73381::t_80c14a7b6cc4e3 1-1180
+packages/uikit/src/lib/utils.ts
+  s_4586324a9ba05e::t_be852cfc2c57df 1-6
+packages/uikit/src/motion/blur-crossfade.tsx
+  s_4586324a9ba05e::t_5389e1f3baf5eb 1-69
+packages/uikit/src/screens/settings-subscription.css
+  s_789c6865b73381::t_ade6ed79a04c4e 1-618
+packages/uikit/src/components/context-map.tsx
+  s_789c6865b73381::t_932d6d7fb405ad 1-1017
+packages/uikit/src/screens/settings-profile.css
+  s_789c6865b73381::t_057d109e6365d6 1-181
+packages/uikit/src/components/resizable.tsx
+  s_789c6865b73381::t_231d10f57a90ae 1-542
+packages/uikit/src/components/cost-waterfall.tsx
+  s_789c6865b73381::t_daae7d04d9a93b 1-1120
+packages/uikit/src/screens/settings-members.tsx
+  s_789c6865b73381::t_66514d7ac8db0b 1-986
+packages/uikit/src/illustrations/world-map.css
+  s_789c6865b73381::t_1288a7fff75843 1-216
+packages/uikit/src/components/inline-diff.tsx
+  s_789c6865b73381::t_c7867fa4a40ffa 1-847
+packages/uikit/src/motion/gradient-text.tsx
+  s_4586324a9ba05e::t_0623370a97e2f5 1-82
+tests/ui/interaction-hardening.mjs
+  s_789c6865b73381::t_7f09f3ff7b2923 1-209
+packages/uikit/src/icons/moon-02.tsx
+  s_789c6865b73381::t_e924bd53ae16d6 1-57
+packages/uikit/src/components/ai-answer.tsx
+  s_789c6865b73381::t_e8e4b6a80b82e1 1-815
+packages/uikit/src/icons/refresh.tsx
+  s_789c6865b73381::t_43f4b7f12d8d01 1-64
+packages/uikit/src/components/agent-queue.tsx
+  s_789c6865b73381::t_b2d203d6470f92 1-1879
+packages/uikit/src/motion/sliding-number.tsx
+  s_789c6865b73381::t_c0a97a474df68d 1-34
+packages/uikit/src/components/running-now.tsx
+  s_789c6865b73381::t_40ba65a7eb70df 1-708
+packages/uikit/src/screens/kanban.tsx
+  s_789c6865b73381::t_b8504ce86831e4 1-1924
+packages/uikit/src/screens/agent-tasks.css
+  s_789c6865b73381::t_98bcf1dee18e0c 1-594
+packages/uikit/src/components/review-center.tsx
+  s_789c6865b73381::t_2b04a44fb6c9ed 1-1841
+packages/uikit/src/motion/shimmer-loader.tsx
+  s_4586324a9ba05e::t_6f3cd5edad4354 1-71
+packages/uikit/src/components/thinking-state.tsx
+  s_789c6865b73381::t_6629ee267ca2e8 1-414
+packages/uikit/src/components/agent-steering.tsx
+  s_789c6865b73381::t_c51ca0529dbead 1-760
+packages/uikit/src/screens/assistant-home.tsx
+  s_789c6865b73381::t_589fa22da1dfcb 1-783
+packages/uikit/src/illustrations/progress-pill.css
+  s_789c6865b73381::t_d9a6e91cfa1c41 1-234
+packages/uikit/src/screens/agent-thread.tsx
+  s_789c6865b73381::t_2aa86be9e101fa 1-4001
+packages/uikit/src/illustrations/empty-calendar.css
+  s_789c6865b73381::t_0148d2cdc3fc9b 1-119
+packages/uikit/src/styles/patterns-motion.css
+  s_789c6865b73381::t_92457b5b9cc2c0 1-125
+packages/uikit/src/screens/internal/workflow-example.ts
+  s_4586324a9ba05e::t_6e5f8f8a540e5d 1-222
+packages/uikit/src/components/dialog.tsx
+  s_789c6865b73381::t_4eebf575178d01 1-273
+packages/uikit/src/ui/onboarding-provider.tsx
+  s_789c6865b73381::t_70c2b1ce34764a 1-38
+packages/uikit/src/screens/internal/onboarding.tsx
+  s_789c6865b73381::t_3f60846135624c 1-242
+packages/uikit/src/styles/theme.css
+  s_789c6865b73381::t_18fa5721deea70 1-465
+packages/uikit/src/screens/ai-chat-revenue.css
+  s_789c6865b73381::t_fbc8f6151a955f 1-440
+packages/uikit/src/screens/agent-chat-progress.css
+  s_789c6865b73381::t_8c2580068fa13f 1-406
+packages/uikit/src/screens/agent-thread.css
+  s_789c6865b73381::t_2bf0d983ec9c05 1-1303
+packages/uikit/src/components/agent-recap.tsx
+  s_789c6865b73381::t_90bce6d4d21eec 1-699
+packages/uikit/src/screens/agent-schedules.tsx
+  s_789c6865b73381::t_5d5d07c4064acb 1-1468
+packages/uikit/src/components/integration-settings.tsx
+  s_789c6865b73381::t_3ce8f9ac9d57cc 1-582
+packages/uikit/src/components/data-table.tsx
+  s_789c6865b73381::t_dc9c804a1740eb 1-1180
+LICENSE.kipivo
+  s_4586324a9ba05e::t_d7dd265661618e 1-199
+packages/uikit/src/components/agent-workbench.tsx
+  s_789c6865b73381::t_7ebcbd1ad09c20 1-1166
+packages/uikit/src/icons/search-01.tsx
+  s_789c6865b73381::t_fe882564fe9ef8 1-67
+packages/uikit/src/components/model-picker.tsx
+  s_789c6865b73381::t_560c9fa8c4c34f 1-882
+packages/uikit/src/components/agent-sequence.tsx
+  s_789c6865b73381::t_26723642b01112 1-1329
+packages/uikit/src/icons/index.ts
+  s_789c6865b73381::t_8b50b1ce16ef1e 1-24
+packages/uikit/src/screens/onboarding-website.css
+  s_789c6865b73381::t_53405736b5c88b 1
+packages/uikit/src/components/token-flow.tsx
+  s_789c6865b73381::t_9dbf49766d3c76 1-1890
+packages/uikit/src/components/dropzone.tsx
+  s_789c6865b73381::t_6b3fbf6fa1afe1 1-814
+packages/uikit/src/screens/settings-preferences.css
+  s_789c6865b73381::t_7cb40f90f0c888 1-137
+content/index.mdx
+  s_3800ea5f296df3::t_a323cdb69a1a7f 1-16
+packages/uikit/src/components/agent-findings.tsx
+  s_789c6865b73381::t_93b1825705e0e9 1-552
+packages/uikit/src/illustrations/layer-stack.css
+  s_789c6865b73381::t_6308787e5aad43 1-177
+tests/ui/first-paint.mjs
+  s_789c6865b73381::t_36648b52bcc20a 1-72
+packages/uikit/tsconfig.json
+  s_789c6865b73381::t_8c96205bca1ce8 1-9
+packages/uikit/src/ui/agent-state-machine-details.tsx
+  s_789c6865b73381::t_a8bc51c27e87f1 1-251
+packages/uikit/src/components/email-draft.tsx
+  s_789c6865b73381::t_4ab03415e4accb 1-629
+packages/uikit/src/components/agent-fleet.tsx
+  s_789c6865b73381::t_d42c85526520bd 1-1255
+packages/uikit/src/screens/internal/workspace-search.tsx
+  s_789c6865b73381::t_c0cc42aca1aff4 1-63
+packages/uikit/src/components/diff-timeline.tsx
+  s_789c6865b73381::t_a6e0b4dbaa8f27 1-1004
+packages/uikit/src/components/switch.tsx
+  s_789c6865b73381::t_2d940ee22b2a82 1-113
+packages/uikit/src/screens/folder.css
+  s_789c6865b73381::t_c4e3724044309c 1-113
+packages/uikit/src/components/agent-branches.tsx
+  s_789c6865b73381::t_0f9d0305ce6db1 1-1058
+packages/uikit/src/components/otp-input.tsx
+  s_789c6865b73381::t_8398abd7f957f8 1-566
+packages/uikit/src/screens/agent-analytics.css
+  s_789c6865b73381::t_4bf825cfa95aa4 1-408
+packages/uikit/src/components/handoff-relay.tsx
+  s_789c6865b73381::t_ed2ccffabef8c1 1-1330
+packages/uikit/src/screens/inbox.css
+  s_789c6865b73381::t_955cee97d12cad 1-803
+packages/uikit/src/components/color-picker.tsx
+  s_789c6865b73381::t_d1281d80c7113c 1-642
+packages/uikit/src/lib/scroll-overflow.ts
+  s_4586324a9ba05e::t_0bf3b420d0e816 1-20
+packages/uikit/src/components/agent-handoff.tsx
+  s_789c6865b73381::t_085976e85c52b4 1-1220
+packages/uikit/src/screens/agent-tool-calls.css
+  s_789c6865b73381::t_94646e9ff84f45 1-1828
+packages/uikit/src/icons/panel-left-open.tsx
+  s_789c6865b73381::t_28b7862e843d7e 1-71
+packages/uikit/src/illustrations/glow-keyboard.css
+  s_789c6865b73381::t_35cdc5c2030e43 1-429
+packages/uikit/src/components/tool-call-card.tsx
+  s_789c6865b73381::t_a2b5328c432647 1-633
+packages/uikit/src/components/rerank-list.tsx
+  s_789c6865b73381::t_7455490fc8e0dc 1-728
+packages/uikit/src/components/text-field.tsx
+  s_789c6865b73381::t_91b2c557bb048b 1-444
+packages/uikit/src/ui/positioned-surface.ts
+  s_789c6865b73381::t_2df9d1695f8084 1-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "5aeba39647ce2862ca4cd1f56e8460b747f40843",
+  "prompts": {},
+  "sessions": {
+    "s_3800ea5f296df3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22b9c-94fe-7281-882e-77b9b45b4574",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_4586324a9ba05e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a241dc-c6be-7052-9576-5b8e963d7ecc",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "heixing <heixing@xiaohongshu.com>"
+    },
+    "s_789c6865b73381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2472a-af00-7422-829a-3e82e89b3de3",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
