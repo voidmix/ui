@@ -1,0 +1,50 @@
+src/cmdk-base/root.tsx
+  s_789c6865b73381::t_e56a583c726c1e 155,179-374,376,380,384,392,412,432,491,503,529,558,567
+  s_789c6865b73381::t_33b67dfecdbb85 1-154,156-178,375,377-379,381-383,385-391,393-411,413-431,433-490,492-502,504-528,530-557,559-566,568-580
+tests/ui/regressions.mjs
+  s_789c6865b73381::t_d015e1b484efa6 191-215
+  s_789c6865b73381::t_7e1e3aa2a8fd35 185-190,216
+README.md
+  s_789c6865b73381::t_eff07246049f08 44-45
+tests/ui/fixtures.tsx
+  s_789c6865b73381::t_d015e1b484efa6 202,206,215-249,288-289
+  s_789c6865b73381::t_895e96f76c2621 6,199-201,203-205,207-214
+bun.lock
+  s_789c6865b73381::t_01172c7f49cad1 9
+content/components/command-menu.mdx
+  s_789c6865b73381::t_653e0ddb155570 3,22-45
+package.json
+  s_789c6865b73381::t_764f2e0f434f3a 7,26,62
+src/cmdk-base/LICENSE
+  s_789c6865b73381::t_4d2414a1837154 1-10
+src/cmdk-base/README.md
+  s_789c6865b73381::t_133e2c3dabecfc 1-7
+src/cmdk-base/command-score.ts
+  s_789c6865b73381::t_b3b9c388000168 1-173
+src/cmdk-base/context.ts
+  s_789c6865b73381::t_6106181e8801df 1-98
+src/cmdk-base/index.ts
+  s_789c6865b73381::t_806e25ed8c5292 1-36
+src/cmdk-base/parts.tsx
+  s_789c6865b73381::t_59e3065543e37b 1-351
+src/cmdk-base/types.ts
+  s_789c6865b73381::t_bec0926bd6a465 1-149
+src/components/command-menu.tsx
+  s_789c6865b73381::t_4d07b9b83d4b73 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "b6c162f3fe453d5e0bd8304a39d3eb02eb4d4deb",
+  "prompts": {},
+  "sessions": {
+    "s_789c6865b73381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2472a-af00-7422-829a-3e82e89b3de3",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
