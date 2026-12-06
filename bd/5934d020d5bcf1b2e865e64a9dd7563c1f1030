@@ -1,0 +1,24 @@
+packages/uikit/src/screens/app-shell.css
+  s_789c6865b73381::t_5e6fac4c514264 100,594,597-600
+tests/ui/regressions.mjs
+  s_789c6865b73381::t_d5af4b41346469 114-116
+  s_789c6865b73381::t_6a2c423b7edc75 117-130
+packages/uikit/src/screens/app-shell.tsx
+  s_789c6865b73381::t_5e6fac4c514264 504-506,851
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "bd5934d020d5bcf1b2e865e64a9dd7563c1f1030",
+  "prompts": {},
+  "sessions": {
+    "s_789c6865b73381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2472a-af00-7422-829a-3e82e89b3de3",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
