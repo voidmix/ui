@@ -1,0 +1,23 @@
+packages/uikit/src/components/decision-table.tsx
+  s_789c6865b73381::t_f6bc80bac4cfae 726,1054-1057
+packages/uikit/src/components/reasoning-summary.tsx
+  s_789c6865b73381::t_ab5d238e329394 337,537,550
+tests/ui/component-previews.mjs
+  s_789c6865b73381::t_14b92225561d6c 145-182
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "c0ea2b96f72c8691c57eb33cf1d28f768a3495b2",
+  "prompts": {},
+  "sessions": {
+    "s_789c6865b73381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2472a-af00-7422-829a-3e82e89b3de3",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
