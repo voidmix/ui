@@ -1,0 +1,63 @@
+packages/uikit/src/components/agent-crew.tsx
+  s_789c6865b73381::t_6eb63332bfe00a 645
+  s_789c6865b73381::t_380597d48355c1 525,529-530,568-572,585,591-595,612,633,1531,1536-1540
+packages/uikit/src/components/tag-input.tsx
+  s_789c6865b73381::t_1f6ec70bdb886c 158,160,208,294,324-325,344
+  s_789c6865b73381::t_794a39d6ac01ee 369
+packages/uikit/src/components/usage-meter.tsx
+  s_789c6865b73381::t_380597d48355c1 565
+packages/cmdk/src/root.tsx
+  s_789c6865b73381::t_f9d929a5f81fd8 175
+  s_789c6865b73381::t_899edf82b40aaf 180
+packages/uikit/src/components/otp-input.tsx
+  s_789c6865b73381::t_794a39d6ac01ee 142,292,349-350,477
+packages/uikit/src/components/scheduled-runs.tsx
+  s_789c6865b73381::t_0790f771002df6 861,870
+tests/ui/regressions.mjs
+  s_789c6865b73381::t_3710a38603db76 99-101,108
+  s_789c6865b73381::t_fc8f252bcfe3ad 102-103
+  s_789c6865b73381::t_f06e7609ea8faa 104-107
+src/examples/dialog.tsx
+  s_789c6865b73381::t_56d785bcf0605e 1,18-29,35,40,57-64,107-110
+src/examples/otp-input.tsx
+  s_789c6865b73381::t_794a39d6ac01ee 30
+packages/uikit/src/ui/run-window.tsx
+  s_789c6865b73381::t_380597d48355c1 379,405,407,409,425,433
+src/docs/component-preview.tsx
+  s_789c6865b73381::t_0790f771002df6 39,41,48-59,214,276-277
+  s_789c6865b73381::t_574e53026cb19c 42-47,72
+tests/ui/component-previews.mjs
+  s_789c6865b73381::t_3710a38603db76 24
+packages/uikit/src/components/project-card.tsx
+  s_789c6865b73381::t_0790f771002df6 516,523
+  s_789c6865b73381::t_380597d48355c1 560,573,575,596
+packages/uikit/src/components/command-menu.tsx
+  s_789c6865b73381::t_f9d929a5f81fd8 23,157-221,223-224,226-228,230,237,241,262,264,277,287,302,307,310-311,348,382
+  s_789c6865b73381::t_899edf82b40aaf 222,225,263,265-266
+packages/uikit/src/components/stepper-form.tsx
+  s_789c6865b73381::t_794a39d6ac01ee 895
+packages/uikit/src/components/form-field.tsx
+  s_789c6865b73381::t_794a39d6ac01ee 159
+tests/ui/interaction-hardening.mjs
+  s_789c6865b73381::t_6eb63332bfe00a 21,83,122-132,150,179
+  s_789c6865b73381::t_6ecc4651c9cb4d 1-20,22-82,84-121,133-149,151-178,180-209
+packages/uikit/src/components/dropzone.tsx
+  s_789c6865b73381::t_56d785bcf0605e 438-439,538-549,551,591-592,594,597,615-616,618,624,714,731-734
+  s_789c6865b73381::t_574e53026cb19c 595
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "8e65f2d5d5164dff8acebf969094756cfc1a8d82",
+  "prompts": {},
+  "sessions": {
+    "s_789c6865b73381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2472a-af00-7422-829a-3e82e89b3de3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
