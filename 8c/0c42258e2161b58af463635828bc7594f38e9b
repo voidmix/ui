@@ -1,0 +1,56 @@
+packages/uikit/src/screens/onboarding-tone.css
+  s_789c6865b73381::t_ceacbfb92dbd96 104
+packages/uikit/src/screens/internal/onboarding.tsx
+  s_789c6865b73381::t_ceacbfb92dbd96 1-2,5-6,8-242
+  s_789c6865b73381::t_aaaf28aee0eb45 3-4,7
+packages/uikit/src/ui/onboarding-provider.tsx
+  s_789c6865b73381::t_ceacbfb92dbd96 1-38
+tests/ui/regressions.mjs
+  s_789c6865b73381::t_aaaf28aee0eb45 43
+  s_789c6865b73381::t_9ffc290ef53234 40-42,44-62
+packages/uikit/src/index.ts
+  s_789c6865b73381::t_ceacbfb92dbd96 15
+packages/uikit/src/screens/onboarding-tone.tsx
+  s_789c6865b73381::t_ceacbfb92dbd96 12
+  s_789c6865b73381::t_aaaf28aee0eb45 9,13
+  s_789c6865b73381::t_f8a49292a67e32 4,23,65,83
+packages/uikit/src/screens/onboarding-website.css
+  s_789c6865b73381::t_aaaf28aee0eb45 1
+content/screens/onboarding-ready.mdx
+  s_789c6865b73381::t_ceacbfb92dbd96 25-39
+packages/uikit/src/screens/onboarding-ready.tsx
+  s_789c6865b73381::t_aaaf28aee0eb45 10,14
+  s_789c6865b73381::t_ceacbfb92dbd96 13
+  s_789c6865b73381::t_2a000d8f3e9f1d 16,57,109
+packages/uikit/src/screens/onboarding-brand.tsx
+  s_789c6865b73381::t_aaaf28aee0eb45 5-13
+  s_789c6865b73381::t_7ecafd8de56a40 3,14-15,36,109
+packages/uikit/src/screens/internal/onboarding-frame.css
+  s_789c6865b73381::t_aaaf28aee0eb45 1-997
+packages/uikit/src/screens/onboarding-website.tsx
+  s_789c6865b73381::t_ceacbfb92dbd96 2-3,13
+  s_789c6865b73381::t_aaaf28aee0eb45 5-12,14
+  s_789c6865b73381::t_ab5c73c3146e8c 15-16,40,118
+packages/uikit/src/screens/internal/onboarding-preview.tsx
+  s_789c6865b73381::t_aaaf28aee0eb45 1-502
+tests/ui/fixtures.tsx
+  s_789c6865b73381::t_8b68875825c9f7 18-30,296
+tests/uikit/package.mjs
+  s_789c6865b73381::t_6724673eacbc54 56-67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "8c0c42258e2161b58af463635828bc7594f38e9b",
+  "prompts": {},
+  "sessions": {
+    "s_789c6865b73381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2472a-af00-7422-829a-3e82e89b3de3",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
