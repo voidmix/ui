@@ -1,0 +1,67 @@
+.oxlintrc.json
+  s_789c6865b73381::t_b3641e2636efdc 38-41
+  s_789c6865b73381::t_5d356399f4da50 15-17,48-59
+package.json
+  s_789c6865b73381::t_b3641e2636efdc 23,25-28
+  s_789c6865b73381::t_a4bf839976bcb9 2,6-7,14,34
+scripts/audit.mjs
+  s_789c6865b73381::t_5eba920d7315ec 17
+  s_789c6865b73381::t_c654f883a31c95 15,18-19,62-64
+packages/uikit/README.md
+  s_789c6865b73381::t_5eba920d7315ec 23-25
+  s_789c6865b73381::t_bfa534fc747c1e 1-22,26-43
+tests/uikit/package.mjs
+  s_789c6865b73381::t_b3641e2636efdc 1-72
+Dockerfile
+  s_789c6865b73381::t_7d4581d0a7efa9 7
+README.md
+  s_789c6865b73381::t_c3536e9f0bf8d7 20,22-24,26
+bun.lock
+  s_789c6865b73381::t_9fdd1d7afad4fa 6,11,35-42,48-49,53-60,65,936-937
+content/installation.mdx
+  s_789c6865b73381::t_6e6251ce8c6b74 25-26,29
+content/theming.mdx
+  s_789c6865b73381::t_c8ac9823c16aab 8
+packages/uikit/LICENSE.kipivo
+  s_789c6865b73381::t_a033c6e805078a 1-199
+packages/uikit/package.json
+  s_789c6865b73381::t_39315d4345e41e 1-59
+packages/uikit/src/cmdk-base/index.ts
+  s_789c6865b73381::t_767062f38bec07 3
+packages/uikit/tsconfig.json
+  s_789c6865b73381::t_c3097d37f5f2f6 1-9
+scripts/generate-mdx.mjs
+  s_789c6865b73381::t_c7daa51c2f2c68 357
+scripts/pack-uikit.mjs
+  s_789c6865b73381::t_4e800b46bd525d 1-45
+src/app.css
+  s_789c6865b73381::t_79189ec6d6ad87 4
+src/docs/component-preview.tsx
+  s_789c6865b73381::t_8e98ab2e364a1a 16
+src/docs/entries.ts
+  s_789c6865b73381::t_ee2d5946c0ee14 25,54
+src/docs/preview.css
+  s_789c6865b73381::t_906edff71bf14e 3,5-10
+tests/ui/drawer.html
+  s_789c6865b73381::t_f633daa028f574 13
+tests/ui/fixtures.tsx
+  s_789c6865b73381::t_7c9bc26d99f494 2,4-5,7-16
+tsconfig.json
+  s_789c6865b73381::t_ff29bc900c3eed 19-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "2a7ccb910e2b98a969704bf45f887a8f791f5977",
+  "prompts": {},
+  "sessions": {
+    "s_789c6865b73381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2472a-af00-7422-829a-3e82e89b3de3",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
