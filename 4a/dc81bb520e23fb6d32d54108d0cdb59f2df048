@@ -1,0 +1,61 @@
+package.json
+  s_789c6865b73381::t_16398c55a9701b 29
+scripts/pack-starter.mjs
+  s_789c6865b73381::t_4645ec3825cd17 19-27
+  s_789c6865b73381::t_16398c55a9701b 1-18,28-42
+examples/vite-starter/src/main.tsx
+  s_789c6865b73381::t_16398c55a9701b 1-17,23-25,29-88,92-120
+  s_789c6865b73381::t_4645ec3825cd17 18-22,26-28,89-91
+examples/vite-starter/README.md
+  s_789c6865b73381::t_16398c55a9701b 1-24
+content/screens/workflow-builder.mdx
+  s_789c6865b73381::t_bf76e73f2ff756 7-8,21,23-24,28-29,31-62,65-66,68-69,76,81-82
+  s_789c6865b73381::t_4645ec3825cd17 30,73-75,77-80,83-86
+  s_789c6865b73381::t_3f0c46247c4595 27,67
+  s_789c6865b73381::t_7cf9e200273aa2 25-26
+  s_789c6865b73381::t_d869cfd9177992 70
+content/theming.mdx
+  s_789c6865b73381::t_c5c415027b347d 10,12,14,16,18,20-41
+examples/vite-starter/src/styles.css
+  s_789c6865b73381::t_16398c55a9701b 1-7
+examples/vite-starter/package.json
+  s_789c6865b73381::t_16398c55a9701b 1-22,26-27
+  s_789c6865b73381::t_4645ec3825cd17 23-25
+examples/vite-starter/tsconfig.json
+  s_789c6865b73381::t_16398c55a9701b 1-14
+content/screens/agent-activity.mdx
+  s_789c6865b73381::t_4645ec3825cd17 85-98
+  s_789c6865b73381::t_7cf9e200273aa2 27-28
+  s_789c6865b73381::t_bf76e73f2ff756 7-8,21,23-26,29-80
+examples/vite-starter/vite.config.ts
+  s_789c6865b73381::t_7cf9e200273aa2 7-14
+  s_789c6865b73381::t_16398c55a9701b 1-6,15
+content/installation.mdx
+  s_789c6865b73381::t_c5c415027b347d 6,8,10-17,19-21,24,27-31,34,37-39,43-51,55,61,65,72
+  s_789c6865b73381::t_7cf9e200273aa2 41-42
+  s_789c6865b73381::t_9d8a073082bde9 40
+packages/uikit/README.md
+  s_789c6865b73381::t_c5c415027b347d 5-6
+examples/vite-starter/index.html
+  s_789c6865b73381::t_16398c55a9701b 1-12
+examples/vite-starter/.gitignore
+  s_789c6865b73381::t_3f0c46247c4595 1-2
+README.md
+  s_789c6865b73381::t_c5c415027b347d 33-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "4adc81bb520e23fb6d32d54108d0cdb59f2df048",
+  "prompts": {},
+  "sessions": {
+    "s_789c6865b73381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2472a-af00-7422-829a-3e82e89b3de3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
