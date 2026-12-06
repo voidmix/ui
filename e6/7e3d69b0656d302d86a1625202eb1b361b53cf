@@ -1,0 +1,32 @@
+packages/uikit/src/blocks/revenue-chat.tsx
+  h_f0766e80fd3864 3,17-18,823-834,855-865
+packages/uikit/src/components/code-block.tsx
+  h_f0766e80fd3864 3,5-6,116-122,124-125,128-147
+packages/uikit/src/screens/agent-analytics.tsx
+  h_f0766e80fd3864 4-5,524-535
+packages/uikit/src/screens/app-shell.tsx
+  h_f0766e80fd3864 4,40-42,398-410,466-481,537-550,586-597,601-620
+packages/uikit/src/screens/settings-general.tsx
+  h_f0766e80fd3864 4,6,10-11,341,343-344,346,348-349,351-352,354-399
+packages/uikit/src/screens/settings-preferences.tsx
+  h_f0766e80fd3864 24-25,494-519
+packages/uikit/src/screens/settings-privacy.tsx
+  h_f0766e80fd3864 4,22-24,606-627,670-676,699-712
+packages/uikit/src/ui/context-menu.tsx
+  h_f0766e80fd3864 413-418,427-432,440-441
+tests/ui/fixtures.tsx
+  h_f0766e80fd3864 10,34,328,402-418
+tests/ui/regressions.mjs
+  h_f0766e80fd3864 346-355
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "e67e3d69b0656d302d86a1625202eb1b361b53cf",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
