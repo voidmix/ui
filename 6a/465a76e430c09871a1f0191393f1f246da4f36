@@ -1,0 +1,21 @@
+tests/ui/preview.mjs
+  s_789c6865b73381::t_27de6d4615cae3 149-158,160-163
+src/examples/root-cause-tree.tsx
+  s_789c6865b73381::t_fc4ca99e812b45 130-131,133-136,145,148,151,157-159,167,174
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "6a465a76e430c09871a1f0191393f1f246da4f36",
+  "prompts": {},
+  "sessions": {
+    "s_789c6865b73381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2472a-af00-7422-829a-3e82e89b3de3",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
