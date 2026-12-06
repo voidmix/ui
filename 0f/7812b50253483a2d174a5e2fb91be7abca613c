@@ -1,0 +1,23 @@
+src/docs/component-preview.tsx
+  s_789c6865b73381::t_de86ee58a6b331 108-109,138
+  s_789c6865b73381::t_2c4fa66e2c50aa 111-114
+tests/ui/preview-design.mjs
+  s_789c6865b73381::t_de86ee58a6b331 144-149,151-160,169-176,190-191
+  s_789c6865b73381::t_2c4fa66e2c50aa 150,161-168
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "0f7812b50253483a2d174a5e2fb91be7abca613c",
+  "prompts": {},
+  "sessions": {
+    "s_789c6865b73381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2472a-af00-7422-829a-3e82e89b3de3",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
