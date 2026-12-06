@@ -1,0 +1,21 @@
+tests/cmdk/package.mjs
+  s_789c6865b73381::t_964c0336065107 41
+tests/uikit/package.mjs
+  s_789c6865b73381::t_d59650ddd082c4 60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "9e6c38915659d217b910342917155ae5821e6c84",
+  "prompts": {},
+  "sessions": {
+    "s_789c6865b73381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2472a-af00-7422-829a-3e82e89b3de3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
