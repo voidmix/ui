@@ -1,0 +1,44 @@
+README.md
+  h_f0766e80fd3864 28
+bun.lock
+  h_f0766e80fd3864 42
+content/components/command-menu.mdx
+  h_f0766e80fd3864 55
+package.json
+  h_f0766e80fd3864 13,24
+packages/uikit/README.md
+  h_f0766e80fd3864 3,27
+packages/uikit/package.json
+  h_f0766e80fd3864 46
+packages/uikit/src/cmdk-base/collection.ts
+  h_f0766e80fd3864 1-2
+packages/uikit/src/cmdk-base/context.ts
+  h_f0766e80fd3864 2
+packages/uikit/src/cmdk-base/index.ts
+  h_f0766e80fd3864 3-49
+packages/uikit/src/cmdk-base/order.ts
+  h_f0766e80fd3864 1
+packages/uikit/src/cmdk-base/parts.tsx
+  h_f0766e80fd3864 7,15,25
+packages/uikit/src/cmdk-base/root.tsx
+  h_f0766e80fd3864 16-21
+scripts/pack-uikit.mjs
+  h_f0766e80fd3864 48
+tests/cmdk/consumer.tsx
+  h_f0766e80fd3864 2
+tests/cmdk/package.mjs
+  h_f0766e80fd3864 13-15,17-19,23-25,33,38,44-45,49-50,85,90,110,114-115,120,352-355
+tests/uikit/package.mjs
+  h_f0766e80fd3864 27-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "babe01b9bfb86c977fa6b7f6b67bf27bea115772",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
