@@ -1,0 +1,19 @@
+packages/uikit/src/components/root-cause-tree.tsx
+  s_789c6865b73381::t_42d9ee70b66579 44-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "5659749388021a82db199912abc3d786aca65420",
+  "prompts": {},
+  "sessions": {
+    "s_789c6865b73381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2472a-af00-7422-829a-3e82e89b3de3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
