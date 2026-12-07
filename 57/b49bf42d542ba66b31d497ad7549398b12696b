@@ -1,0 +1,31 @@
+apps/docs/content/blocks/meta.json
+  s_11de7c4f641bdd::t_7dbae8ad833bab 2
+apps/docs/content/components/meta.json
+  s_11de7c4f641bdd::t_7c43c80eef1c2f 2
+apps/docs/content/illustrations/meta.json
+  s_11de7c4f641bdd::t_ecf9d095323697 2
+apps/docs/content/motion/meta.json
+  s_11de7c4f641bdd::t_7b92c6a4821385 2
+apps/docs/content/screens/meta.json
+  s_11de7c4f641bdd::t_0553482c5e827b 2
+scripts/generate-mdx.mjs
+  s_11de7c4f641bdd::t_22c95d1aeef2d1 423
+tests/ui/docs.mjs
+  s_11de7c4f641bdd::t_a617b172a5e53e 32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "57b49bf42d542ba66b31d497ad7549398b12696b",
+  "prompts": {},
+  "sessions": {
+    "s_11de7c4f641bdd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24bc0-c7c4-7022-a439-c16ffa13d653",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
