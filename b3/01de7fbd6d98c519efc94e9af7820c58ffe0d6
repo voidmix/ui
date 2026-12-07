@@ -1,0 +1,14 @@
+packages/ui/README.md
+  h_f0766e80fd3864 21,30-54,57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "b301de7fbd6d98c519efc94e9af7820c58ffe0d6",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
