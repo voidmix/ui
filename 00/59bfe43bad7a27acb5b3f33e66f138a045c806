@@ -1,0 +1,25 @@
+apps/docs/src/docs/button-shadow-preview.tsx
+  s_11de7c4f641bdd::t_a671cb24368f54 1-30
+tests/ui/docs.mjs
+  s_11de7c4f641bdd::t_a671cb24368f54 78-102
+apps/docs/src/docs/component-preview.tsx
+  s_11de7c4f641bdd::t_a671cb24368f54 27,259-265
+apps/docs/src/docs/button-preview.css
+  s_11de7c4f641bdd::t_a671cb24368f54 1-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "0059bfe43bad7a27acb5b3f33e66f138a045c806",
+  "prompts": {},
+  "sessions": {
+    "s_11de7c4f641bdd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24bc0-c7c4-7022-a439-c16ffa13d653",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
