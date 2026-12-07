@@ -1,0 +1,21 @@
+scripts/audit.mjs
+  s_eee6ce96b99dab::t_4af1c800609fe5 33-35
+scripts/size.mjs
+  s_eee6ce96b99dab::t_2d423afbd2acba 83-91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "e079dfcfac3d7b52331eba2761c4ccdadfa5b020",
+  "prompts": {},
+  "sessions": {
+    "s_eee6ce96b99dab": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23fa4-e060-71d1-8025-72a393d2681b",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
