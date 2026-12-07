@@ -1,0 +1,53 @@
+apps/docs/content/meta.json
+  s_2b799d08deda7c::t_9472222be8eeb0 2
+apps/docs/shadow-styles.ts
+  s_2b799d08deda7c::t_3b0bf2c11439c8 11-20,85-87,183,185,238,293-297,300-304
+apps/docs/src/docs/screen-preview.tsx
+  s_2b799d08deda7c::t_3730c422f1f4e3 42
+apps/docs/src/docs/shadow-preview.tsx
+  s_2b799d08deda7c::t_8138e665a4e3e8 77,84-96,102-103,120,122,135-138
+apps/docs/src/health.ts
+  s_2b799d08deda7c::t_a717483d264d1d 4
+apps/docs/src/routes/docs.$.tsx
+  s_2b799d08deda7c::t_d579bd0d3d4093 29
+apps/docs/src/routes/docs.index.tsx
+  s_2b799d08deda7c::t_8c7cb41eabc75e 25
+apps/docs/src/routes/index.tsx
+  s_2b799d08deda7c::t_d051d16931d38c 1
+apps/docs/vite.config.ts
+  s_2b799d08deda7c::t_966292c5f92928 49
+examples/vite-starter/index.html
+  s_2b799d08deda7c::t_fb685ebfd3a0ad 6
+package.json
+  s_2b799d08deda7c::t_0467645ae4bbe9 25-26,28
+scripts/audit.mjs
+  s_2b799d08deda7c::t_59613a7c60eb9f 46-48
+scripts/generate-mdx.mjs
+  s_2b799d08deda7c::t_bebefbe9b20046 384
+scripts/pack-starter.mjs
+  s_2b799d08deda7c::t_23f9d61f43bc45 29
+scripts/pack-ui.mjs
+  s_2b799d08deda7c::t_799f3811f406b6 58
+scripts/size.mjs
+  s_2b799d08deda7c::t_c76850940f5f32 149,155-160
+tests/pkg/package.mjs
+  s_2b799d08deda7c::t_4efb7b3f24de55 10,113
+tests/smoke/site.mjs
+  s_2b799d08deda7c::t_c5e75e55cc438d 22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "5dba15fa2f97fb15124a8bc1418f0fb8a07efd2b",
+  "prompts": {},
+  "sessions": {
+    "s_2b799d08deda7c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24f78-89c3-70a3-9dd4-7feafc7a1a22",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
