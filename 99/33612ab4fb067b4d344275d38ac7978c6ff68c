@@ -1,0 +1,14 @@
+scripts/pack-ui.mjs
+  h_f0766e80fd3864 22-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "9933612ab4fb067b4d344275d38ac7978c6ff68c",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
