@@ -1,0 +1,20 @@
+.changeset/luminous-theme.md
+  h_f0766e80fd3864 1-5
+apps/docs/src/docs/home-page.tsx
+  h_f0766e80fd3864 157,159,163,169,244
+packages/ui/src/styles/theme.css
+  h_f0766e80fd3864 169-188,190-216,223-269,276-322
+tests/ui/regressions.mjs
+  h_f0766e80fd3864 51,56,58-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "884907e7f306a3b8f70084a9b2bb6b1473788198",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
