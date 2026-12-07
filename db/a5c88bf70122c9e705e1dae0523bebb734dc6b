@@ -1,0 +1,38 @@
+apps/docs/src/docs/component-preview.tsx
+  s_b9bc6a05c58bf6::t_3dd771f795139a 18,20,192,194,198,213,215-217,219,222,266-269
+  s_11de7c4f641bdd::t_c6e9f9114511fc 159-162,228-231,243-244
+apps/docs/src/routes/docs.$.tsx
+  s_b9bc6a05c58bf6::t_3dd771f795139a 3,12,33
+apps/docs/src/docs/layout.shared.tsx
+  s_b9bc6a05c58bf6::t_3dd771f795139a 1,3,25-32,35-44
+  s_11de7c4f641bdd::t_a5ac9049f18c6e 45
+apps/docs/src/app.css
+  s_b9bc6a05c58bf6::t_3dd771f795139a 31-32,39-50,52-65
+  s_b9bc6a05c58bf6::t_89810c93a65f5d 51
+apps/docs/src/routes/docs.index.tsx
+  s_b9bc6a05c58bf6::t_3dd771f795139a 2,10,29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "dba5c88bf70122c9e705e1dae0523bebb734dc6b",
+  "prompts": {},
+  "sessions": {
+    "s_11de7c4f641bdd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24bc0-c7c4-7022-a439-c16ffa13d653",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_b9bc6a05c58bf6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c26-ed2f-7c92-8b37-6a2861b0a096",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
