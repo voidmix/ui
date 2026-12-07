@@ -1,0 +1,29 @@
+apps/docs/src/app.css
+  s_22c25f4771bfe5::t_3c21e2f756591f 12-13
+apps/docs/src/docs/home-page.tsx
+  s_eee6ce96b99dab::t_555775c0a2e882 2-7,11-13,16-22,25-27,53-98,111-150,158-185,187-253,255,259-260,262,268-269,278-306,309,318,325,330-336,340-348,353-354,356,366,383,385,387,414-450,452-481
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "48bf6c1bab8470f0a2d42599a74d2053919cc3d5",
+  "prompts": {},
+  "sessions": {
+    "s_22c25f4771bfe5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24f72-0550-7f92-b10a-8d548707f51d",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_eee6ce96b99dab": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23fa4-e060-71d1-8025-72a393d2681b",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
