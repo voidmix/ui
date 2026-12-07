@@ -1,0 +1,49 @@
+apps/docs/src/docs/standalone-demo.tsx
+  s_11de7c4f641bdd::t_ceb106c8054d96 1-44
+tests/ui/preview.mjs
+  s_11de7c4f641bdd::t_cdd2776f256367 171,173-175,177
+  s_11de7c4f641bdd::t_8be49e178b43bd 88,172
+packages/ui/src/components/button.tsx
+  s_11de7c4f641bdd::t_45909135b5a8e9 7,19,25-29,40-41,70,100,117
+apps/docs/src/routes/preview/$section/$slug.tsx
+  s_11de7c4f641bdd::t_4a096559ef8861 3,5,19
+  s_11de7c4f641bdd::t_ceb106c8054d96 6,10,14,39-43
+  s_11de7c4f641bdd::t_ae42a9438b8099 23
+apps/docs/src/docs/component-preview.tsx
+  s_11de7c4f641bdd::t_c6e9f9114511fc 18,146-150
+  s_11de7c4f641bdd::t_ceb106c8054d96 301,303
+  s_11de7c4f641bdd::t_94f39add6bb29f 234-239,268,271-273,276,278-281,304-312,314-318
+tests/ui/first-paint.mjs
+  s_11de7c4f641bdd::t_2e26eaf483614f 42-44
+  s_11de7c4f641bdd::t_4a096559ef8861 9-10,41,45-50
+apps/docs/preview-styles.ts
+  s_11de7c4f641bdd::t_4a096559ef8861 1-26,33-40,44-47,49-51,55-57,61-66
+  s_11de7c4f641bdd::t_cdd2776f256367 41-43
+  s_11de7c4f641bdd::t_ae42a9438b8099 27-29,48,52-54,58-60
+  s_11de7c4f641bdd::t_f8c3714aa2d830 30-32
+apps/docs/src/preview-styles.d.ts
+  s_11de7c4f641bdd::t_4a096559ef8861 1-4
+apps/docs/src/docs/demo.tsx
+  s_11de7c4f641bdd::t_ceb106c8054d96 1,39-47,49,70
+apps/docs/vite.config.ts
+  s_11de7c4f641bdd::t_4a096559ef8861 10,65
+apps/docs/content/components/button.mdx
+  s_11de7c4f641bdd::t_dedd86061f3127 30-32,34-36
+  s_11de7c4f641bdd::t_45909135b5a8e9 33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "fb8afb6e5bbf56c8a54626fddd8045eb151bb2cb",
+  "prompts": {},
+  "sessions": {
+    "s_11de7c4f641bdd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24bc0-c7c4-7022-a439-c16ffa13d653",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
