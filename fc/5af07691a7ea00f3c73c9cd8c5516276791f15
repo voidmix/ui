@@ -1,0 +1,208 @@
+packages/ui/src/components/agent-queue.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 14,1057
+packages/ui/src/components/data-table.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 15,1016
+packages/ui/src/components/away-summary.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 4,332,453
+packages/ui/src/components/agent-finder.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 17,962,1147,1323,2134,2191,2317
+packages/ui/src/components/flow-builder.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 14,838
+  s_11de7c4f641bdd::t_151ca501665b50 827-830
+packages/ui/src/components/petri-net.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 5,618
+packages/ui/src/components/rate-limit-planner.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 14,498,540
+packages/ui/src/blocks/task-board.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 5,62,80,236
+  s_11de7c4f641bdd::t_151ca501665b50 202-203
+packages/ui/src/components/breakdown-chart.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 4
+  s_11de7c4f641bdd::t_151ca501665b50 551-552
+packages/ui/src/components/decision-pipeline.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 4,510
+packages/ui/src/components/voice-session.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 12,432,445
+packages/ui/src/components/approval-gates.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 12,580
+packages/ui/src/components/case-model.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 15,958
+  s_11de7c4f641bdd::t_151ca501665b50 966
+packages/ui/src/components/toggle-group.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 6,137
+apps/docs/src/docs/shadow-preview.tsx
+  s_11de7c4f641bdd::t_151ca501665b50 9-12
+  s_11de7c4f641bdd::t_e8f22a8ae46678 1-4,6-7,13-55
+  s_11de7c4f641bdd::t_cf024c088e5d87 56-58
+packages/ui/src/components/agent-lanes.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 13,213
+packages/ui/src/components/model-router.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 13,463
+packages/ui/src/components/email-draft.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 5,140
+packages/ui/src/components/handoff-swimlanes.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 13,503
+packages/ui/src/components/inline-diff.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 13,457
+packages/ui/src/components/review-center.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 16,701,713
+packages/ui/src/components/critical-path.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 13,978
+  s_11de7c4f641bdd::t_151ca501665b50 981-982
+packages/ui/src/blocks/app-directory.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 13,99,124
+packages/ui/src/components/deep-research-progress.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 5,576
+packages/ui/src/components/memory-panel.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 14,880
+packages/ui/src/components/scheduled-runs.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 14,529,585
+packages/ui/src/components/smart-recommendation.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 5,84
+packages/ui/src/ui/context-menu.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 25,108
+packages/ui/src/components/agent-monitor.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 14,410
+packages/ui/src/components/agent-metro-map.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 13,423
+packages/ui/src/components/agent-plan.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 12,259,343
+packages/ui/src/blocks/kpi-board.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 4,308
+tests/ui/docs.mjs
+  s_11de7c4f641bdd::t_e8f22a8ae46678 98
+  s_11de7c4f641bdd::t_1d7a6a83030385 129-135
+  s_11de7c4f641bdd::t_24347c6e5f5ea4 103-123,128
+  s_11de7c4f641bdd::t_51a8f663e8907e 124-127
+  s_11de7c4f641bdd::t_597fba1d98531b 136-138
+packages/ui/src/components/otp-input.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 13,206
+packages/ui/src/components/toaster.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 17,735,754-755,774
+packages/ui/src/components/agent-trail.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 5,396
+packages/ui/src/components/agent-router.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 15,810
+packages/ui/src/components/context-map.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 13,318
+packages/ui/src/components/delegate-board.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 15,407
+packages/ui/src/components/profile-menu.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 4,71
+packages/ui/src/components/context-compaction.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 12,525
+packages/ui/src/components/agent-loop.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 15,612
+packages/ui/src/components/agent-graph.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 13,783
+packages/ui/src/components/decision-card.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 12,268,316
+  s_11de7c4f641bdd::t_151ca501665b50 249
+packages/ui/src/components/run-controls.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 5,330-331,342
+packages/ui/src/components/token-flow.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 13,977
+packages/ui/src/components/writing-assistant.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 5,111
+packages/ui/src/components/commit-trail.tsx
+  s_11de7c4f641bdd::t_151ca501665b50 1216-1219
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 13,1232
+packages/ui/src/components/handoff-relay.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 14,490,499
+packages/ui/src/components/threat-model.tsx
+  s_11de7c4f641bdd::t_151ca501665b50 873
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 12,860
+packages/ui/src/components/decision-loop.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 12,915
+packages/ui/src/components/decision-table.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 13,598
+packages/ui/src/components/model-picker.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 14,475,481
+packages/ui/src/components/response-stream.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 5,326
+packages/ui/src/components/agent-tree.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 5,396
+packages/ui/src/components/running-now.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 13,141,252
+apps/docs/src/examples/tree-view.tsx
+  s_11de7c4f641bdd::t_7bb7abe2119735 3
+packages/ui/src/components/agent-overlap-map.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 5,415
+packages/ui/src/hooks/use-outside-pointer-down.ts
+  s_11de7c4f641bdd::t_24347c6e5f5ea4 2,19-20
+packages/ui/src/components/agent-recap.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 5,196
+packages/ui/src/components/integration-settings.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 5
+  s_11de7c4f641bdd::t_151ca501665b50 467-468
+packages/ui/src/lib/dom.ts
+  s_11de7c4f641bdd::t_e68b6024a8b18e 1-19
+  s_11de7c4f641bdd::t_be1a99e9d6f569 20-21
+packages/ui/src/components/approval-card.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 5,246
+packages/ui/src/components/agent-sequence.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 15,573
+packages/ui/src/components/agent-org-chart.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 13,689
+packages/ui/src/components/billing-schedule.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 4,667
+packages/ui/src/components/decision-tree.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 15,336
+packages/ui/src/illustrations/region-dach.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 3,302
+packages/ui/src/components/chat-composer.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 14,744
+packages/ui/src/components/project-card.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 14,336
+packages/ui/src/components/comments-panel.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 4,80
+packages/ui/src/components/agent-flame-graph.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 13,717,788,855
+packages/ui/src/components/pagination.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 11,105
+packages/ui/src/components/agent-handoff.tsx
+  s_11de7c4f641bdd::t_151ca501665b50 609
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 12,460
+packages/ui/src/components/agent-fleet.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 14,437
+packages/ui/src/blocks/client-context.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 12,407,431
+packages/ui/src/components/tree-view.tsx
+  s_11de7c4f641bdd::t_51a8f663e8907e 124-129
+packages/ui/src/illustrations/world-map.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 3,296
+packages/ui/src/components/agent-crew.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 14,587,1533
+packages/ui/src/components/trace-waterfall.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 13,781
+apps/docs/src/docs/shadow-preview.css
+  s_11de7c4f641bdd::t_e8f22a8ae46678 2,5-9
+packages/ui/src/components/agent-workbench.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 13,446
+packages/ui/src/components/collaboration-stream.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 13,534,567,1328
+packages/ui/src/components/memory-graph.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 15,660
+packages/ui/src/blocks/revenue-chat.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 12,519
+apps/docs/src/docs/component-preview.tsx
+  s_11de7c4f641bdd::t_e8f22a8ae46678 27,259,261
+packages/ui/src/components/experiment-card.tsx
+  s_11de7c4f641bdd::t_e5b2654b1cf1db 13,244
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "fc5af07691a7ea00f3c73c9cd8c5516276791f15",
+  "prompts": {},
+  "sessions": {
+    "s_11de7c4f641bdd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24bc0-c7c4-7022-a439-c16ffa13d653",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
