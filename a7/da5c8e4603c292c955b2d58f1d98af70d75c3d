@@ -1,0 +1,22 @@
+apps/docs/package.json
+  h_f0766e80fd3864 16-17
+apps/docs/src/app.css
+  h_f0766e80fd3864 6-29,88-104
+apps/docs/src/docs/home-page.tsx
+  h_f0766e80fd3864 2,8,17,192,316-317,319-323,325,330,332,339,358,363-374,380-383,420-421
+apps/docs/src/docs/home-showcase.tsx
+  h_f0766e80fd3864 3-5,12-15,106-126,197,200,255-412
+bun.lock
+  h_f0766e80fd3864 34-35,219-222
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "a7da5c8e4603c292c955b2d58f1d98af70d75c3d",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
