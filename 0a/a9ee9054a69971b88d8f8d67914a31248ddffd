@@ -1,0 +1,25 @@
+.changeset/README.md
+  s_2b799d08deda7c::t_acfaacf6df4995 1-5
+.changeset/config.json
+  s_2b799d08deda7c::t_5ccf4b58091de1 1-11
+README.md
+  s_2b799d08deda7c::t_616b39e5877ff0 81-88
+scripts/release-ui.mjs
+  s_2b799d08deda7c::t_550ce5c957c64a 1-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "0aa9ee9054a69971b88d8f8d67914a31248ddffd",
+  "prompts": {},
+  "sessions": {
+    "s_2b799d08deda7c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24f78-89c3-70a3-9dd4-7feafc7a1a22",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
