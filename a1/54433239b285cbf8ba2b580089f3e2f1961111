@@ -1,0 +1,39 @@
+apps/docs/src/docs/catalog.tsx
+  s_b9bc6a05c58bf6::t_a348b1b642f667 1-2,4-5,27,30-41,44,60,69-72,74-80
+apps/docs/src/docs/component-preview.tsx
+  s_b9bc6a05c58bf6::t_0579a61870a341 5,23,157,162-166,230,242,256-259,310-331,336-339,358
+apps/docs/src/docs/home-page.tsx
+  s_b9bc6a05c58bf6::t_4128e6e1a4f14e 1,55,62,83,85-86,90,119,127,150,152-153,178,184
+apps/docs/src/docs/icons-gallery.tsx
+  s_b9bc6a05c58bf6::t_c35846d7c50256 7-8,90-93
+apps/docs/src/docs/not-found.tsx
+  s_b9bc6a05c58bf6::t_314f3a24b5ab0d 2-4,8-44
+apps/docs/src/docs/screen-preview.tsx
+  s_b9bc6a05c58bf6::t_db74c2a4007a67 3-4,76-80
+apps/docs/src/docs/shadow-preview.tsx
+  s_b9bc6a05c58bf6::t_4c9f7ce5db2403 133
+apps/docs/src/routes/docs.$.tsx
+  s_b9bc6a05c58bf6::t_02f23e3b33dc81 54
+apps/docs/src/routes/docs.index.tsx
+  s_b9bc6a05c58bf6::t_a443fc1d1eea3b 46
+apps/docs/src/routes/preview/$section/$slug.tsx
+  s_b9bc6a05c58bf6::t_ba6238d64a3007 40
+tests/smoke/site.mjs
+  s_b9bc6a05c58bf6::t_90ad3f18fab2df 53-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "a154433239b285cbf8ba2b580089f3e2f1961111",
+  "prompts": {},
+  "sessions": {
+    "s_b9bc6a05c58bf6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c26-ed2f-7c92-8b37-6a2861b0a096",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
