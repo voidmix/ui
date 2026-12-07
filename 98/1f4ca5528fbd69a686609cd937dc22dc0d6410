@@ -1,0 +1,797 @@
+apps/docs/content/screens/brand-regions.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 16
+packages/ui/src/components/agent-trail.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 9
+packages/ui/src/components/prompt-history.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 18,212
+packages/ui/src/internal/use-rolling.ts
+  s_03836ad2431aa4::t_fa5a4c67692232 1-33
+apps/docs/src/screens/assistant-home.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 4-6,30,39
+apps/docs/content/screens/agent-skills.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+apps/docs/src/screens/files.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-316
+packages/ui/src/components/agent-lanes.tsx
+  s_03836ad2431aa4::t_4d16251843c4d1 15
+apps/docs/content/screens/ai-chat-revenue.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+packages/ui/src/components/metering-chart.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 15
+packages/ui/src/components/rewind-branches.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 10,140
+apps/docs/content/screens/app-shell.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 16,25
+apps/docs/src/screens/internal/onboarding-preview.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-502
+packages/ui/src/components/tool-call-card.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 15
+packages/ui/src/components/case-model.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 21-22,191
+apps/docs/src/screens/agent-skills.css
+  s_03836ad2431aa4::t_a45c329da62eba 1
+apps/docs/src/screens/agents.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 5,48-52,54-62,267,303-308,423,580
+  s_03836ad2431aa4::t_f5db8fd32e3d41 3,53,566
+apps/docs/src/screens/settings-security.css
+  s_03836ad2431aa4::t_a45c329da62eba 1
+packages/ui/src/components/stat-card.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 12,37
+apps/docs/src/screens/ai-chat-agents.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-470
+packages/ui/src/internal/integration-logos.tsx
+  s_03836ad2431aa4::t_4d16251843c4d1 1-141
+apps/docs/src/screens/ai-chat-workflow.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-1386
+scripts/generate-mdx.mjs
+  s_03836ad2431aa4::t_6aef01bba83b9f 427
+  s_03836ad2431aa4::t_897a3f523e4f92 313
+  s_03836ad2431aa4::t_a45c329da62eba 362-364,366,407-410,450-451,465,488
+  s_03836ad2431aa4::t_b987296f95626f 365
+apps/docs/src/screens/agent-activity.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-506
+apps/docs/src/screens/agent-step-inspector.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 6,8,31,68-69,438,444
+packages/ui/src/internal/glyph.tsx
+  s_03836ad2431aa4::t_6aef01bba83b9f 1-23
+  s_03836ad2431aa4::t_282835e73f4ad3 24-29
+packages/ui/src/components/email-draft.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 5,9
+  s_03836ad2431aa4::t_a5e4b420bbf80e 3
+packages/ui/src/components/context-window.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 15-16,73
+apps/docs/src/screens/agent-chat.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-830
+packages/ui/src/ui/context-menu.tsx
+  s_03836ad2431aa4::t_6aef01bba83b9f 29,31,390,442
+packages/ui/src/illustrations/progress-pill.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 3,29
+packages/ui/src/illustrations/glow-cloud.tsx
+  s_03836ad2431aa4::t_2f7b09db91ce19 4-5,35
+  s_03836ad2431aa4::t_e5a71a422f8e8f 36
+apps/docs/src/examples/app-shell-flat.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1
+packages/ui/src/components/trace-waterfall.tsx
+  s_03836ad2431aa4::t_4d16251843c4d1 18
+  s_03836ad2431aa4::t_fa5a4c67692232 17,121
+packages/ui/src/internal/pixel-pattern.ts
+  s_03836ad2431aa4::t_fa5a4c67692232 1-20
+apps/docs/src/screens/agent-executions.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-587
+apps/docs/src/screens/ai-chat-spend.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 5,14-16,27-31,33-34,577,593,787,793,816,827-828,857-858,888,890,892,975
+  s_03836ad2431aa4::t_15f06278b69a08 32
+apps/docs/src/screens/app-shell.css
+  s_03836ad2431aa4::t_a45c329da62eba 1
+apps/docs/src/screens/integrations.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-219
+packages/ui/src/components/agent-sequence.tsx
+  s_03836ad2431aa4::t_4d16251843c4d1 21
+  s_03836ad2431aa4::t_fa5a4c67692232 19-20,127
+packages/ui/src/components/threat-model.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 19-20,125
+apps/docs/src/screens/agent-step-inspector.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-841
+packages/ui/src/internal/use-inspect-selection.ts
+  s_03836ad2431aa4::t_2f7b09db91ce19 1-119
+apps/docs/src/screens/internal/workflow-example.ts
+  s_03836ad2431aa4::t_a45c329da62eba 1-222
+apps/docs/src/screens/onboarding-tone.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-242
+apps/docs/content/screens/settings-preferences.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 16
+apps/docs/src/examples/agent-releases.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1
+apps/docs/src/screens/prompt-explorer.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 3,18-21
+packages/ui/src/components/trend-chart.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 14,55
+packages/ui/src/components/voice-session.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 17-18,257
+apps/docs/src/screens/kanban.css
+  s_03836ad2431aa4::t_a45c329da62eba 1,518,522,526
+packages/ui/src/components/autonomy-dial.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 7
+packages/ui/src/components/flow-builder.tsx
+  s_03836ad2431aa4::t_2f7b09db91ce19 18,306
+  s_03836ad2431aa4::t_fa5a4c67692232 17,289
+packages/ui/src/components/reasoning-summary.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 15-16,164
+apps/docs/content/screens/assistant-home.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+apps/docs/src/examples/agent-analytics.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1
+apps/docs/src/screens/agent-guardrails.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-763
+apps/docs/src/screens/settings-general.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-405
+packages/ui/src/components/review-center.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 19
+packages/ui/src/components/message-actions.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 14
+apps/docs/content/screens/evals.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+apps/docs/content/screens/folder.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+packages/ui/src/illustrations/model-menu.tsx
+  s_03836ad2431aa4::t_4d16251843c4d1 3
+apps/docs/content/screens/agent-executions.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 16
+packages/ui/src/components/repo-map.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 7,116
+apps/docs/content/screens/app-shell-flat.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 16
+apps/docs/package.json
+  s_03836ad2431aa4::t_a45c329da62eba 15,21-22
+apps/docs/src/screens/agent-tasks.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 7,41
+  s_03836ad2431aa4::t_eb1afcda14b333 3-5,632,740,995
+apps/docs/content/screens/settings-subscription.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+packages/ui/src/components/approval-gates.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 15
+packages/ui/src/components/chat-composer.tsx
+  s_03836ad2431aa4::t_4d16251843c4d1 18-20,548,566
+apps/docs/src/screens/settings-models.css
+  s_03836ad2431aa4::t_a45c329da62eba 197
+apps/docs/src/docs/standalone-demo.tsx
+  s_03836ad2431aa4::t_897a3f523e4f92 10
+apps/docs/content/screens/onboarding-ready.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22,29
+apps/docs/src/screens/agent-chat-progress.css
+  s_03836ad2431aa4::t_a45c329da62eba 1,159
+apps/docs/src/screens/agent-activity.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 6,38-42,44
+  s_03836ad2431aa4::t_b3bedfdb54c6ed 3-4,43,313,315,383,562
+apps/docs/src/screens/internal/app-shell-support.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-541
+  s_03836ad2431aa4::t_eb88def86e4dad 542-549
+apps/docs/content/screens/ai-chat-agents.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+apps/docs/src/screens/agent-releases.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-611
+packages/ui/src/components/agent-workbench.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 17-18,132
+apps/docs/content/screens/kanban.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+packages/ui/src/components/agent-router.tsx
+  s_03836ad2431aa4::t_2f7b09db91ce19 21
+  s_03836ad2431aa4::t_fa5a4c67692232 19-20,391
+packages/ui/src/illustrations/frost-cloud.tsx
+  s_03836ad2431aa4::t_2f7b09db91ce19 4-5,35
+  s_03836ad2431aa4::t_6ea4cd8b772e2f 36
+apps/docs/content/screens/settings-security.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+apps/docs/src/examples/agent-handoffs.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1
+apps/docs/src/screens/agent-chat-progress.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 5,22-23,25,27-28
+apps/docs/src/screens/agent-handoffs.css
+  s_03836ad2431aa4::t_a45c329da62eba 1,119,248,252,260,263,268-269,273,276,282,289,397,529
+packages/ui/src/components/agent-fleet.tsx
+  s_03836ad2431aa4::t_4d16251843c4d1 22
+  s_03836ad2431aa4::t_fa5a4c67692232 20-21,256
+packages/ui/src/components/agent-finder.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 23,294
+apps/docs/src/screens/agent-run-detail.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 5,38-40,399,412,578
+  s_03836ad2431aa4::t_b251811b4354d0 3,6,564
+.oxlintrc.json
+  s_03836ad2431aa4::t_a45c329da62eba 52-53
+packages/ui/src/internal/model-logos.tsx
+  s_03836ad2431aa4::t_4d16251843c4d1 1-47
+apps/docs/content/screens/agent-inbox-board.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+packages/ui/src/components/decision-pipeline.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 14
+apps/docs/content/screens/agent-usage.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+apps/docs/content/screens/inbox.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+packages/ui/src/internal/use-cloud-motion.ts
+  s_03836ad2431aa4::t_2f7b09db91ce19 1-187
+apps/docs/src/screens/analytics.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-402
+apps/docs/src/screens/settings-notifications.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-427
+packages/ui/src/components/data-table.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 18
+apps/docs/content/screens/analytics.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+packages/ui/src/components/comments-panel.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 3,6
+apps/docs/content/screens/agent-tasks.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+apps/docs/content/screens/settings-notifications.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+apps/docs/src/screens/onboarding.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 13,30-31,40
+packages/ui/src/styles/patterns.css
+  s_03836ad2431aa4::t_a45c329da62eba 1
+packages/ui/src/components/badge.tsx
+  s_03836ad2431aa4::t_6aef01bba83b9f 4,6,8,114
+packages/ui/src/components/decision-loop.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 18-19,120,200
+packages/ui/src/illustrations/outreach-branches.tsx
+  s_03836ad2431aa4::t_4d16251843c4d1 5,148
+packages/ui/src/illustrations/world-map.tsx
+  s_03836ad2431aa4::t_4d16251843c4d1 7
+apps/docs/src/screens/agent-tool-calls.css
+  s_03836ad2431aa4::t_a45c329da62eba 1,402,873,1637,1641,1683-1684
+apps/docs/src/screens/onboarding-brand.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-167
+apps/docs/src/screens/agent-run-detail.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-541
+apps/docs/src/screens/agent-usage.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-1494
+apps/docs/src/screens/onboarding-ready.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-159
+apps/docs/src/screens/folder.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-113
+apps/docs/src/screens/settings-models.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 4,20-24,44-45,52
+apps/docs/content/screens/agent-thread.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+apps/docs/content/screens/agent-chat-rail.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+packages/ui/src/components/memory-panel.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 16-17
+packages/ui/src/components/usage-meter.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 8
+packages/ui/src/components/cost-waterfall.tsx
+  s_03836ad2431aa4::t_4d16251843c4d1 16
+  s_03836ad2431aa4::t_fa5a4c67692232 15,146
+apps/docs/src/screens/internal/agent-run-chat-viewport.ts
+  s_03836ad2431aa4::t_a45c329da62eba 1-274
+apps/docs/src/screens/prompt-explorer.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-5
+apps/docs/content/screens/workflow-builder.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 12
+  s_03836ad2431aa4::t_721708ca735b01 30
+packages/ui/src/components/rate-limit-planner.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 17,190
+apps/docs/src/screens/settings-security.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-936
+packages/ui/src/components/away-summary.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 7
+apps/docs/src/screens/agent-schedules.css
+  s_03836ad2431aa4::t_a45c329da62eba 1
+packages/ui/src/illustrations/lead-sourcing.tsx
+  s_03836ad2431aa4::t_4d16251843c4d1 5,206
+apps/docs/src/screens/assistant-overview.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-270
+apps/docs/content/screens/agent-handoffs.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 16
+apps/docs/src/screens/agent-analytics.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 5-6,20,36,49-51,53
+  s_03836ad2431aa4::t_341107b2ba0064 52
+apps/docs/src/examples/agent-executions.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1
+packages/ui/src/components/icon-button.tsx
+  s_03836ad2431aa4::t_6aef01bba83b9f 4,6,8,74
+apps/docs/content/screens/ai-chat-workflow.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 16
+apps/docs/content/screens/integrations.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+apps/docs/src/screens/agent-releases.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 4-5,7,57-58,333
+apps/docs/src/screens/ai-chat-workflow.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 16-20,32,52,86-87,137,143
+  s_03836ad2431aa4::t_7ef1899289659b 15
+apps/docs/src/screens/onboarding-ready.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-74
+packages/ui/src/components/experiment-card.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 16
+packages/ui/src/components/agent-steering.tsx
+  s_03836ad2431aa4::t_4d16251843c4d1 11
+  s_03836ad2431aa4::t_fa5a4c67692232 9-10,86,100
+apps/docs/content/screens/crm.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+apps/docs/src/docs/llms.ts
+  s_03836ad2431aa4::t_a45c329da62eba 45-46,65-67
+apps/docs/src/screens/agent-run.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-771
+apps/docs/src/screens/onboarding-website.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-189
+apps/docs/src/screens/agent-run.css
+  s_03836ad2431aa4::t_a45c329da62eba 1
+apps/docs/content/screens/ai-chat-spend.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+apps/docs/src/screens/settings-preferences.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-137
+apps/docs/src/screens/agent-schedules.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 5,7-8,35
+  s_03836ad2431aa4::t_6f99ca5ca32ce4 3,406,534
+apps/docs/src/screens/agent-tool-calls.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 3,14,27,57,73-81,208,214,965
+  s_03836ad2431aa4::t_5f9d27868a6670 4-12,1327
+apps/docs/src/screens/ai-chat-spend.css
+  s_03836ad2431aa4::t_a45c329da62eba 1,189,306
+packages/ui/src/components/source-map.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 8,135
+apps/docs/src/screens/app-shell.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-1692
+apps/docs/src/screens/agent-memory.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 6,47
+  s_03836ad2431aa4::t_21edb391745043 3-4,543,927
+packages/ui/src/components/agent-state-machine.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 17,59
+apps/docs/content/screens/agent-analytics.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 16
+apps/docs/content/screens/onboarding.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+scripts/audit.mjs
+  s_03836ad2431aa4::t_a45c329da62eba 155,178
+apps/docs/content/screens/onboarding-website.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+packages/ui/src/components/agent-timing.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 13,185
+packages/ui/src/components/response-stream.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 10,124
+apps/docs/content/screens/agent-activity.mdx
+  s_03836ad2431aa4::t_721708ca735b01 37
+  s_03836ad2431aa4::t_a45c329da62eba 12
+packages/ui/src/components/run-controls.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 8,133
+packages/ui/src/components/handoff-swimlanes.tsx
+  s_03836ad2431aa4::t_4d16251843c4d1 19
+  s_03836ad2431aa4::t_fa5a4c67692232 18,204
+apps/docs/src/screens/assistant-overview.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-557
+packages/ui/src/components/agent-tree.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 12-13,314
+packages/ui/src/components/delegate-board.tsx
+  s_03836ad2431aa4::t_4d16251843c4d1 20
+  s_03836ad2431aa4::t_fa5a4c67692232 19,85
+  s_03836ad2431aa4::t_28e837388eb11b 3
+apps/docs/src/examples/settings-preferences.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 2
+packages/ui/src/components/agent-metro-map.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 18,186
+  s_03836ad2431aa4::t_4d16251843c4d1 19
+packages/ui/src/illustrations/inspect-composer.tsx
+  s_03836ad2431aa4::t_2f7b09db91ce19 3,184
+  s_03836ad2431aa4::t_4d16251843c4d1 2,4-5,162,164
+packages/ui/src/components/memory-graph.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 18-19,164
+  s_03836ad2431aa4::t_2f7b09db91ce19 20
+  s_03836ad2431aa4::t_4d16251843c4d1 21
+apps/docs/src/screens/internal/workspace-search.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-63
+apps/docs/src/screens/inbox.css
+  s_03836ad2431aa4::t_a45c329da62eba 1
+apps/docs/src/examples/agent-guardrails.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1
+apps/docs/src/screens/agent-thread.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 6,17,42-43,64-65,640,724
+  s_03836ad2431aa4::t_5c98fc8bc7bfe8 3-4,1214
+packages/ui/src/components/comment-thread.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 3,5
+packages/ui/src/components/collaboration-stream.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 16-17,72,340
+packages/ui/src/components/commit-trail.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 17-18,210
+packages/ui/src/components/agent-overlap-map.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 9,175
+apps/docs/src/screens/agent-inbox-board.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 5,8,41-44,229,231-232,246
+  s_03836ad2431aa4::t_e8614f48246a4f 3,497
+apps/docs/src/screens/agent-orchestration.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 14,27,84-85
+  s_03836ad2431aa4::t_9dc2570e7e98d3 3-12,1528
+apps/docs/src/screens/settings-members.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-358
+packages/ui/src/components/agent-plan.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 15-16,87
+packages/ui/src/internal/copy-text.ts
+  s_03836ad2431aa4::t_fa5a4c67692232 1-21
+packages/ui/src/blocks/revenue-chat.tsx
+  s_03836ad2431aa4::t_627acdf4d016e0 17,23-35,41-50,53-54,162,299-302,326-328
+  s_03836ad2431aa4::t_fa5a4c67692232 21-22
+  s_03836ad2431aa4::t_14e35ca4f4c338 355,459
+apps/docs/src/screens/agent-tasks.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-594
+apps/docs/src/screens/agent-usage.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-543
+apps/docs/src/screens/settings-profile.css
+  s_03836ad2431aa4::t_a45c329da62eba 171-172
+packages/ui/src/components/ai-answer.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 6
+packages/ui/src/components/compact-breakdown.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 6,42
+packages/ui/src/components/agent-crew.tsx
+  s_03836ad2431aa4::t_2f7b09db91ce19 21,1047
+  s_03836ad2431aa4::t_fa5a4c67692232 19-20,632
+packages/ui/src/components/extraction-review.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 10,147
+packages/ui/src/components/otp-input.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 16
+packages/ui/src/components/permission-request.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 6,48
+apps/docs/src/screens/agent-executions.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 16-21,31,63-64,632
+apps/docs/content/screens/agent-guardrails.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 16
+apps/docs/src/screens/agent-guardrails.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 4-5,7,57-59,360
+packages/ui/src/components/dropzone.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 6
+apps/docs/src/screens/agent-skills.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 6,9,57-58
+  s_03836ad2431aa4::t_0a6e30609b6609 3-4,472,526,666
+apps/docs/src/screens/settings-profile.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-733
+packages/ui/src/internal/revenue-chart.ts
+  s_03836ad2431aa4::t_627acdf4d016e0 1-283
+  s_03836ad2431aa4::t_b015e2f5b9c42e 284-287
+apps/docs/content/screens/agent-memory.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+packages/ui/src/ui/agent-pixel-mark.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 4,20
+packages/ui/src/components/handoff-relay.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 19-20,168
+apps/docs/src/screens/brand-regions.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-1988
+apps/docs/src/screens/settings-privacy.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-803
+packages/ui/src/components/stepper-form.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 20
+packages/ui/src/components/guardrail-funnel.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 17-18,198
+  s_03836ad2431aa4::t_bf2a0d68aa6da1 3
+packages/ui/src/components/dropdown-menu.tsx
+  s_03836ad2431aa4::t_6aef01bba83b9f 18,20
+apps/docs/content/screens/agents.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+apps/docs/src/screens/settings-privacy.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-107
+apps/docs/src/screens/agent-chat.css
+  s_03836ad2431aa4::t_a45c329da62eba 1
+packages/ui/src/motion/gradient-floor.tsx
+  s_03836ad2431aa4::t_2f7b09db91ce19 7
+packages/ui/src/internal/inline-icons.tsx
+  s_03836ad2431aa4::t_4d16251843c4d1 1-103,106,110-113,115,117-118,120-122,131-134,143,146-148,150-153,155-156,159-162,164-166,169-170,173-176,178-180,182-183,189-190,195-196
+  s_03836ad2431aa4::t_ff67c467e71e23 104-105
+  s_03836ad2431aa4::t_bff5821f609c31 107-109
+  s_03836ad2431aa4::t_860709b4e3a999 114
+  s_03836ad2431aa4::t_81102fa170172b 116
+  s_03836ad2431aa4::t_af508e7a416d0e 119
+  s_03836ad2431aa4::t_ec38c056c931b8 123-125,128-130
+  s_03836ad2431aa4::t_4c305523144894 135-137,140-142
+  s_03836ad2431aa4::t_01381d0cbfb0f5 144-145
+  s_03836ad2431aa4::t_85775de8c97f8b 149
+  s_03836ad2431aa4::t_79f67412668a25 154
+  s_03836ad2431aa4::t_2654159eef0197 157-158
+  s_03836ad2431aa4::t_308df277cfa210 163
+  s_03836ad2431aa4::t_b00b233f4eea10 167-168
+  s_03836ad2431aa4::t_a153451ac55a49 171-172
+  s_03836ad2431aa4::t_c5c212ffccb42b 177
+  s_03836ad2431aa4::t_c7402cb89c8fb1 181
+  s_03836ad2431aa4::t_3050b25a5343c5 184-188
+  s_03836ad2431aa4::t_ad8f6d7e6bef7c 191-194
+apps/docs/src/examples/app-shell.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1
+apps/docs/src/screens/ai-chat-revenue.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 13-15,26-41,43-52,55-56,128,203,209,232,243-244,273-274,304,306,308,391
+packages/ui/src/components/agent-handoff.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 16
+apps/docs/src/screens/integrations.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+packages/ui/src/components/rerank-list.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 7,83
+packages/ui/src/components/integration-picker.tsx
+  s_03836ad2431aa4::t_4d16251843c4d1 23
+packages/ui/src/components/billing-schedule.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 3,7
+apps/docs/content/screens/onboarding-tone.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+apps/docs/src/screens/agent-permissions.css
+  s_03836ad2431aa4::t_a45c329da62eba 1
+apps/docs/src/screens/workflow-builder.css
+  s_03836ad2431aa4::t_a45c329da62eba 1,1392
+packages/ui/src/components/tool-calls-network.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 20-21,187,703
+apps/docs/content/screens/settings-privacy.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+apps/docs/src/examples/brand-regions.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1
+apps/docs/src/screens/internal/onboarding.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 5,9-10,211
+packages/ui/src/components/petri-net.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 12-13,140
+apps/docs/preview-styles.ts
+  s_03836ad2431aa4::t_a45c329da62eba 8,60,63-64
+  s_03836ad2431aa4::t_ebd276fb110be4 61-62
+packages/ui/package.json
+  s_03836ad2431aa4::t_a45c329da62eba 4,60
+packages/ui/src/illustrations/region-dach.tsx
+  s_03836ad2431aa4::t_4d16251843c4d1 7
+packages/ui/src/components/avatar.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 13,167
+apps/docs/src/docs/screen-preview.css
+  s_03836ad2431aa4::t_a45c329da62eba 5
+apps/docs/src/screens/files.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-78
+apps/docs/content/screens/agent-chat.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+packages/ui/src/components/breakdown-chart.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 3,7
+apps/docs/src/screens/app-shell-flat.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-34
+apps/docs/src/screens/settings-subscription.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-1051
+packages/ui/src/components/code-block.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 9
+packages/ui/src/components/agent-issue-stack.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 17,180
+apps/docs/src/screens/agent-thread.css
+  s_03836ad2431aa4::t_a45c329da62eba 1,938,983
+packages/ui/src/components/agent-loop.tsx
+  s_03836ad2431aa4::t_4d16251843c4d1 23,290
+  s_03836ad2431aa4::t_fa5a4c67692232 22,271
+packages/ui/src/internal/reduced-motion.ts
+  s_03836ad2431aa4::t_fa5a4c67692232 1-10
+apps/docs/content/screens/agent-chat-progress.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+packages/ui/src/components/model-picker.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 17
+apps/docs/content/screens/settings-profile.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+packages/ui/src/blocks/app-directory.tsx
+  s_03836ad2431aa4::t_4d16251843c4d1 16
+  s_03836ad2431aa4::t_2f7b09db91ce19 15
+packages/ui/src/illustrations/voice-orb.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 5
+apps/docs/src/screens/internal/agent-run-chat-diagram.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 30,53
+  s_03836ad2431aa4::t_bc3ae71e3d9bd2 3
+apps/docs/src/screens/settings-preferences.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-841
+packages/ui/src/components/prompt-library.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 17
+packages/ui/src/components/agent-flame-graph.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 18,364
+apps/docs/src/screens/agent-inbox-board.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-786
+packages/ui/src/internal/use-smooth-height.ts
+  s_03836ad2431aa4::t_fa5a4c67692232 1-23
+apps/docs/content/screens/agent-orchestration.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+apps/docs/src/screens/agent-chat-rail.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-240
+packages/ui/src/internal/use-now.ts
+  s_03836ad2431aa4::t_fa5a4c67692232 1-24
+  s_03836ad2431aa4::t_33ee7e2c95134a 25
+apps/docs/src/screens/crm.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 28-31,33,46
+  s_03836ad2431aa4::t_19a0758b52423c 32
+packages/ui/src/components/empty-state.tsx
+  s_03836ad2431aa4::t_6aef01bba83b9f 3,5,7,50
+packages/ui/src/components/tag-input.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 14
+apps/docs/content/screens/settings-members.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+packages/ui/src/components/deep-research-progress.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 11-12,157
+  s_03836ad2431aa4::t_9a179780084aa7 3
+packages/ui/src/components/breadcrumb.tsx
+  s_03836ad2431aa4::t_6aef01bba83b9f 16,18
+packages/ui/src/components/decision-table.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 18-19,300
+packages/ui/src/blocks/kpi-board.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 8
+apps/docs/src/screens/ai-chat-agents.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-686
+apps/docs/content/screens/agent-run.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+apps/docs/src/screens/agent-handoffs.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 4,40,52,324,456,461,611
+apps/docs/src/screens/ai-chat-revenue.css
+  s_03836ad2431aa4::t_a45c329da62eba 1,145,189,262,392
+packages/ui/src/components/model-router.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 19
+  s_03836ad2431aa4::t_eeae0495db3453 3
+apps/docs/src/screens/brand-regions.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-418
+apps/docs/src/screens/agent-permissions.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 45,59-62,64
+  s_03836ad2431aa4::t_45e5a53ee291aa 3,63,622
+apps/docs/src/screens/kanban.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 4,6,17,44-47,334
+apps/docs/content/screens/agent-step-inspector.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 16
+apps/docs/src/docs/component-preview.tsx
+  s_03836ad2431aa4::t_897a3f523e4f92 104-105
+packages/ui/src/internal/chat-logos.tsx
+  s_03836ad2431aa4::t_4d16251843c4d1 1-144
+  s_03836ad2431aa4::t_1d2c842710e196 145-162
+apps/docs/content/screens/assistant-overview.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+apps/docs/src/screens/internal/onboarding-frame.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-997
+apps/docs/src/screens/settings-members.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-987
+packages/ui/src/ui/command-menu-data.tsx
+  s_03836ad2431aa4::t_4d16251843c4d1 4-5
+packages/ui/src/components/tool-access-map.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 11
+apps/docs/src/screens/evals.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-835
+packages/ui/src/components/critical-path.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 18-19,245,250
+apps/docs/content/screens/files.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+apps/docs/content/screens/settings-general.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+packages/ui/src/components/agent-queue.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 17,133
+.impeccable/config.json
+  s_03836ad2431aa4::t_31e9f36e417eb5 9
+  s_03836ad2431aa4::t_6ebbe668a174a6 1-8,10-15
+apps/docs/src/screens/internal/prompt-explorer-results.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-326
+apps/docs/src/screens/agent-orchestration.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-1378
+apps/docs/src/screens/evals.css
+  s_03836ad2431aa4::t_a45c329da62eba 1
+apps/docs/content/screens/agent-tool-calls.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+packages/ui/src/illustrations/inspect-agent-card.tsx
+  s_03836ad2431aa4::t_2f7b09db91ce19 2-3,205
+  s_03836ad2431aa4::t_4d16251843c4d1 4-6
+packages/ui/src/components/agent-org-chart.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 18-19,125,799
+apps/docs/src/screens/internal/prompt-explorer-data.ts
+  s_03836ad2431aa4::t_a45c329da62eba 1-123
+apps/docs/content/screens/agent-run-detail.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+apps/docs/content/screens/agent-permissions.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+apps/docs/src/screens/inbox.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 7,19,36,55
+  s_03836ad2431aa4::t_37b4a030f412eb 3-5,776,1102
+packages/ui/src/components/context-compaction.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 18-19,149
+  s_03836ad2431aa4::t_dda47344ccddec 3
+packages/ui/src/illustrations/agent-mode.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 7,92
+packages/ui/src/internal/gradient-path.ts
+  s_03836ad2431aa4::t_2f7b09db91ce19 1-58
+apps/docs/src/screens/agent-analytics.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-408
+apps/docs/src/screens/agents.css
+  s_03836ad2431aa4::t_a45c329da62eba 1
+packages/ui/src/components/token-flow.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 19-20,256
+  s_03836ad2431aa4::t_23b808beeab19a 3
+packages/ui/src/components/model-usage.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 16
+  s_03836ad2431aa4::t_cfbe762200b640 3
+apps/docs/src/docs/entries.ts
+  s_03836ad2431aa4::t_897a3f523e4f92 12,14,99
+  s_03836ad2431aa4::t_a45c329da62eba 24-27,55
+apps/docs/src/screens/agent-memory.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-757
+packages/ui/src/components/filter-menu.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 3,6
+apps/docs/src/screens/internal/is-typing.ts
+  s_03836ad2431aa4::t_a45c329da62eba 1-5
+apps/docs/src/screens/settings-notifications.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-77
+apps/docs/content/screens/agent-schedules.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+apps/docs/src/screens/internal/agent-run-chat-fixture.ts
+  s_03836ad2431aa4::t_a45c329da62eba 1-223
+apps/docs/src/screens/workflow-builder.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 5,17,70-73,89,483,831
+  s_03836ad2431aa4::t_b68d46e204fff8 3,1085
+packages/ui/src/components/agent-findings.tsx
+  s_03836ad2431aa4::t_4d16251843c4d1 8
+apps/docs/content/screens/prompt-explorer.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+packages/ui/src/blocks/client-context.tsx
+  s_03836ad2431aa4::t_6aef01bba83b9f 797
+  s_03836ad2431aa4::t_f1606c6d69e8e3 1265
+packages/ui/src/components/decision-tree.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 18
+apps/docs/src/examples/ai-chat-workflow.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-2
+apps/docs/src/screens/settings-subscription.css
+  s_03836ad2431aa4::t_a45c329da62eba 1
+apps/docs/src/screens/folder.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1-247
+apps/docs/content/screens/onboarding-brand.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+packages/ui/src/components/agent-branches.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 10,126
+apps/docs/content/screens/index.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 8-9
+apps/docs/content/screens/settings-models.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 10,22
+packages/ui/src/illustrations/glow-keyboard.tsx
+  s_03836ad2431aa4::t_2f7b09db91ce19 5,242-243,502,509
+  s_03836ad2431aa4::t_9d415e798276d9 510-514
+apps/docs/content/screens/agent-releases.mdx
+  s_03836ad2431aa4::t_a45c329da62eba 16
+apps/docs/src/examples/agent-step-inspector.tsx
+  s_03836ad2431aa4::t_a45c329da62eba 1
+packages/ui/src/components/diff-timeline.tsx
+  s_03836ad2431aa4::t_fa5a4c67692232 17,49,87
+packages/ui/src/components/agent-inbox.tsx
+  s_03836ad2431aa4::t_4d16251843c4d1 10
+  s_03836ad2431aa4::t_fa5a4c67692232 8-9,99,105
+apps/docs/src/screens/settings-general.css
+  s_03836ad2431aa4::t_a45c329da62eba 1-173
+.changeset/quiet-clouds-share.md
+  s_03836ad2431aa4::t_1a3d1435880b19 1-7
+AGENTS.md
+  s_03836ad2431aa4::t_7d4e9121bf1993 15-16
+README.md
+  s_03836ad2431aa4::t_e5e61eca9536cf 43,135-141
+apps/docs/src/screens/internal/accessibility.ts
+  s_03836ad2431aa4::t_4164643cb7326c 1-20
+apps/docs/src/screens/internal/canvas.ts
+  s_03836ad2431aa4::t_42fa893b9806c2 1-90
+apps/docs/src/screens/internal/format.ts
+  s_03836ad2431aa4::t_a6e8761681680f 1-48
+bun.lock
+  s_03836ad2431aa4::t_abbe90071f008c 32,39
+package.json
+  s_03836ad2431aa4::t_6b635a15d6a105 21
+packages/ui/README.md
+  s_03836ad2431aa4::t_85522f9ec3712b 7,80-82
+packages/ui/skills/voidmix-ui/SKILL.md
+  s_03836ad2431aa4::t_5e512e6da63b3b 3,8,28
+packages/ui/src/internal/values.ts
+  s_03836ad2431aa4::t_4f4e8730e06aca 1-30
+tests/pkg/package.mjs
+  s_03836ad2431aa4::t_5c93330f6eaa21 25-34,79-81,83
+tests/smoke/site.mjs
+  s_03836ad2431aa4::t_952a711c52ca20 72-83
+tests/ui/fixtures.tsx
+  s_03836ad2431aa4::t_64685ba7197c0f 25-26,37
+tests/ui/onboarding.tsx
+  s_03836ad2431aa4::t_7648704563be82 1-34
+tests/ui/regressions.mjs
+  s_03836ad2431aa4::t_c97ef9205be8a6 42-44,46,123
+tests/ui/theme.css
+  s_03836ad2431aa4::t_98236eee410549 1-3
+tests/ui/theme.html
+  s_03836ad2431aa4::t_5f08f83d5b2744 12,19-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "981f4ca5528fbd69a686609cd937dc22dc0d6410",
+  "prompts": {},
+  "sessions": {
+    "s_03836ad2431aa4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2508f-d712-7b52-bc1b-3368a5da43fc",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
