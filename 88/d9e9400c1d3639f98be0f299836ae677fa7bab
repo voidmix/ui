@@ -1,0 +1,35 @@
+.github/workflows/release.yml
+  s_be0cafefd5c0be::t_02013ae3949b95 5-6,37-40,42-63
+AGENTS.md
+  s_be0cafefd5c0be::t_dc3b17ca8d3db1 11
+README.md
+  s_be0cafefd5c0be::t_ede81f9b1d3064 81-89
+package.json
+  s_2b799d08deda7c::t_da7e7df91c365a 30
+scripts/release-ui.mjs
+  s_be0cafefd5c0be::t_e930be7db81889 12-20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "88d9e9400c1d3639f98be0f299836ae677fa7bab",
+  "prompts": {},
+  "sessions": {
+    "s_2b799d08deda7c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24f78-89c3-70a3-9dd4-7feafc7a1a22",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_be0cafefd5c0be": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a176ee-3d90-7a50-b1c2-93b35b041162",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
