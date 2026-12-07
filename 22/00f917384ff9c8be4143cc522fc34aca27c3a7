@@ -1,0 +1,27 @@
+packages/ui/package.json
+  s_11de7c4f641bdd::t_3585226622503f 7
+tests/uikit/package.mjs
+  s_11de7c4f641bdd::t_3585226622503f 26
+README.md
+  s_11de7c4f641bdd::t_60114ecf3f9eee 101
+packages/ui/src/components/handoff-relay.tsx
+  s_11de7c4f641bdd::t_60114ecf3f9eee 120
+packages/ui/README.md
+  s_11de7c4f641bdd::t_60114ecf3f9eee 29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "2200f917384ff9c8be4143cc522fc34aca27c3a7",
+  "prompts": {},
+  "sessions": {
+    "s_11de7c4f641bdd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24bc0-c7c4-7022-a439-c16ffa13d653",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
