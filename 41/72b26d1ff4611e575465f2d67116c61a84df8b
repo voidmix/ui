@@ -1,0 +1,14 @@
+.github/workflows/release.yml
+  h_f0766e80fd3864 36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "4172b26d1ff4611e575465f2d67116c61a84df8b",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
