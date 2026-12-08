@@ -1,0 +1,23 @@
+apps/docs/content/meta.json
+  s_e0bd0fb827d6c3::t_13577ed7edc84a 8
+apps/docs/src/docs/llms.ts
+  s_e0bd0fb827d6c3::t_c00a4924a618ee 27-31
+scripts/generate-mdx.mjs
+  s_e0bd0fb827d6c3::t_f4e2da6e76c851 392
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "d2d1f65a7d7c5ab696b898e89efb6a2d31622567",
+  "prompts": {},
+  "sessions": {
+    "s_e0bd0fb827d6c3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25482-70cc-73c2-8502-805c5543afc8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
