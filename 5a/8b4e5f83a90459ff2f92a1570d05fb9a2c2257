@@ -1,0 +1,28 @@
+.github/assets/logo-dark.svg
+  h_f0766e80fd3864 1-15
+.github/assets/logo-light.svg
+  h_f0766e80fd3864 1-15
+README.md
+  h_f0766e80fd3864 9-15
+apps/docs/public/favicon.svg
+  h_f0766e80fd3864 1-7
+apps/docs/public/logo-mark.svg
+  h_f0766e80fd3864 1-12
+apps/docs/public/logo.svg
+  h_f0766e80fd3864 1-23
+apps/docs/src/docs/layout.shared.tsx
+  h_f0766e80fd3864 27-35,39
+apps/docs/src/routes/__root.tsx
+  h_f0766e80fd3864 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "5a8b4e5f83a90459ff2f92a1570d05fb9a2c2257",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
