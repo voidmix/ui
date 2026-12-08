@@ -1,0 +1,26 @@
+README.md
+  h_f0766e80fd3864 49
+apps/docs/src/catalog-counts.d.ts
+  h_f0766e80fd3864 1-7
+apps/docs/src/docs/home-page.tsx
+  h_f0766e80fd3864 37,43,49,55,61,419-421
+apps/docs/src/docs/home-showcase.tsx
+  h_f0766e80fd3864 181,310-311,319
+apps/docs/src/docs/source.ts
+  h_f0766e80fd3864 52,69
+apps/docs/vite.config.ts
+  h_f0766e80fd3864 43-58,75-77
+packages/ui/README.md
+  h_f0766e80fd3864 92-93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "9890af6b3e792f61d102a3d1013bcb139f66a247",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
