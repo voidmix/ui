@@ -1,0 +1,19 @@
+apps/docs/src/docs/layout.shared.tsx
+  s_77fbd70a9ac22e::t_1e5df229908fe6 67,69-86,94,115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "6769339890dc13e8946798ac6015d7b46be07c29",
+  "prompts": {},
+  "sessions": {
+    "s_77fbd70a9ac22e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2549e-f545-7da0-8353-cc7ed505d5bd",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
