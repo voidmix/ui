@@ -1,0 +1,14 @@
+apps/docs/src/app.css
+  h_f0766e80fd3864 96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "b647a380f1800c2c4c75311df6fa920d6f2ed619",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
