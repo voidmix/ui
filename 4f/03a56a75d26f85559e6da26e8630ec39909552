@@ -1,0 +1,16 @@
+apps/docs/public/favicon.svg
+  h_f0766e80fd3864 3-16
+apps/docs/src/routes/__root.tsx
+  h_f0766e80fd3864 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "4f03a56a75d26f85559e6da26e8630ec39909552",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
