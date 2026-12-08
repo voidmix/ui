@@ -1,0 +1,23 @@
+README.md
+  s_bae8b817d9a245::t_c28a14665ccb16 66,105,124
+apps/docs/content/installation.mdx
+  s_bae8b817d9a245::t_39546cb256b3f2 80
+apps/docs/content/mcp.mdx
+  s_bae8b817d9a245::t_622fd5cf1bbdb6 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "d7ecb4dd7dbe0c9a885e6af62e0e8f05c02473f5",
+  "prompts": {},
+  "sessions": {
+    "s_bae8b817d9a245": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2551b-7114-70b0-aa01-a47d89ef6ad3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
