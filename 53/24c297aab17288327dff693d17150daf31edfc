@@ -1,0 +1,48 @@
+.changeset/bright-folders-open.md
+  s_03836ad2431aa4::t_98537e30ffa6a2 1-5
+apps/docs/content/screens/files.mdx
+  s_03836ad2431aa4::t_0bfa72d2140c3f 9
+  s_03836ad2431aa4::t_e8a8859182af74 10-22,25-36,44-48,56
+  s_03836ad2431aa4::t_851258258b3a8f 52-55
+apps/docs/content/screens/app-shell.mdx
+  s_03836ad2431aa4::t_ea28c48c7a7a73 15-18,20,27,29
+scripts/check-doc-examples.mjs
+  s_03836ad2431aa4::t_ea28c48c7a7a73 49
+  s_03836ad2431aa4::t_8cf8a56eca123c 4,47-48,61
+apps/docs/src/screens/folder.tsx
+  s_03836ad2431aa4::t_851258258b3a8f 166-168,176-178
+  s_03836ad2431aa4::t_98537e30ffa6a2 7-8,10-11,14,126,156,188,239
+apps/docs/screen-sources.ts
+  s_03836ad2431aa4::t_ea28c48c7a7a73 12,65,107,135,138-139,148-149,151-152,156
+  s_03836ad2431aa4::t_8cf8a56eca123c 5,10-11,58,62-64,102-106,136-137,150
+apps/docs/screen-source-files.ts
+  s_03836ad2431aa4::t_8cf8a56eca123c 16-18,20-79,81,85,94,171,175-177,181,187,190-191,196
+apps/docs/content/screens/folder.mdx
+  s_03836ad2431aa4::t_0bfa72d2140c3f 9
+  s_03836ad2431aa4::t_e8a8859182af74 10-21,24-41,49-53,57-61
+tests/ui/docs.mjs
+  s_03836ad2431aa4::t_0bfa72d2140c3f 175-181,199-200,214-228,235-245,250-253,260
+  s_03836ad2431aa4::t_b5e2d0acef3e63 182-198,201-213,254
+  s_03836ad2431aa4::t_9064f5c37145b1 229-234
+  s_03836ad2431aa4::t_851258258b3a8f 246-249
+apps/docs/src/screens/files.tsx
+  s_03836ad2431aa4::t_98537e30ffa6a2 5,179,213,216-217,263,294-299
+packages/ui/src/icons/index.ts
+  s_03836ad2431aa4::t_98537e30ffa6a2 16,21,23,31,40,43,45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "5324c297aab17288327dff693d17150daf31edfc",
+  "prompts": {},
+  "sessions": {
+    "s_03836ad2431aa4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2508f-d712-7b52-bc1b-3368a5da43fc",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
