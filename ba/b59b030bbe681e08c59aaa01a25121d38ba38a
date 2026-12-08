@@ -1,0 +1,22 @@
+apps/docs/src/docs/layout.shared.tsx
+  h_f0766e80fd3864 3-4,6-24,49-54
+apps/docs/src/docs/source.ts
+  h_f0766e80fd3864 1,12-77
+apps/docs/src/routes/docs.$.tsx
+  h_f0766e80fd3864 13,24
+apps/docs/src/routes/docs.index.tsx
+  h_f0766e80fd3864 11,20
+tests/ui/preview.mjs
+  h_f0766e80fd3864 29-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "bab59b030bbe681e08c59aaa01a25121d38ba38a",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
