@@ -1,0 +1,19 @@
+apps/docs/content/installation.mdx
+  s_e0bd0fb827d6c3::t_82a1f28ec249aa 92,95,101-128
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "8f0cf0a6854eeb32e88b194d6e68658387b59741",
+  "prompts": {},
+  "sessions": {
+    "s_e0bd0fb827d6c3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25482-70cc-73c2-8502-805c5543afc8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
