@@ -1,0 +1,24 @@
+apps/docs/screen-sources.ts
+  h_f0766e80fd3864 2-3,11-51,81,97-109,115-117,120-130,187,192-202
+apps/docs/shadcn-registry.ts
+  h_f0766e80fd3864 233,393
+apps/docs/src/routeTree.gen.ts
+  h_f0766e80fd3864 20,63-67,82,94,107,121,133,145,158,221-227,246
+apps/docs/src/routes/r.$.ts
+  h_f0766e80fd3864 1-25
+apps/docs/src/screen-sources.d.ts
+  h_f0766e80fd3864 5-8
+apps/docs/vite.config.ts
+  h_f0766e80fd3864 82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "ca42c60a8598fddaa9cd1d9acc88de9459ee8273",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
