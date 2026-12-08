@@ -1,0 +1,37 @@
+.github/assets/logo-dark.svg
+  s_e0bd0fb827d6c3::t_8b39f71d519812 1-30,32,34-35,37-38,40
+.github/assets/logo-light.svg
+  s_e0bd0fb827d6c3::t_c395bfd2e99ad7 1-30,32,34-35,37-38,40
+apps/docs/public/favicon.svg
+  s_bae8b817d9a245::t_3746b7396c5aa0 2-23
+apps/docs/public/logo-mark.svg
+  s_bae8b817d9a245::t_941e92be53e863 2-28
+apps/docs/public/logo.svg
+  s_e0bd0fb827d6c3::t_6f1da8b6be37c2 1,8-36,38,40-41,43-44,46
+apps/docs/src/docs/layout.shared.tsx
+  s_e0bd0fb827d6c3::t_30b4d123105328 7,27-28,31-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "ea1083349420b038c2bd04cdc2e4853acfc559bc",
+  "prompts": {},
+  "sessions": {
+    "s_bae8b817d9a245": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2551b-7114-70b0-aa01-a47d89ef6ad3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_e0bd0fb827d6c3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25482-70cc-73c2-8502-805c5543afc8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
