@@ -1,0 +1,27 @@
+apps/docs/content/installation.mdx
+  s_b9bc6a05c58bf6::t_4ff08f04e1b1fe 76-77,87
+apps/docs/src/docs/component-install-bar.tsx
+  s_b9bc6a05c58bf6::t_7f99666b528174 4,7-9,24-30,43-45,47,67-73,75-88,104,113-115,117,126-131
+apps/docs/src/docs/component-preview.tsx
+  s_b9bc6a05c58bf6::t_cdf7193ef49367 23,206-223,225-230,232-233,235-245,247-259,263-269,271-290,292-310
+apps/docs/src/docs/screen-bulk-actions.tsx
+  s_b9bc6a05c58bf6::t_5c718fca1c879c 1-119
+apps/docs/src/docs/screen-source-tabs.tsx
+  s_b9bc6a05c58bf6::t_205ec41ecc107d 2,6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "c238f523a79984b52a7ababc0f02458dc5ddeda3",
+  "prompts": {},
+  "sessions": {
+    "s_b9bc6a05c58bf6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c26-ed2f-7c92-8b37-6a2861b0a096",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
