@@ -1,0 +1,73 @@
+apps/docs/content/blocks/api-key-manager.mdx
+  s_b7dbdf999dfbe4::t_f19a0379a1c422 1-34
+apps/docs/content/blocks/changelog-feed.mdx
+  s_b7dbdf999dfbe4::t_886145fe5a7e16 1-32
+apps/docs/content/blocks/hero-section.mdx
+  s_b7dbdf999dfbe4::t_dc92dbe17992f7 1-36
+apps/docs/content/blocks/meta.json
+  s_77fbd70a9ac22e::t_b547da2c84e8f1 19,24,28,31-32
+apps/docs/content/blocks/site-footer.mdx
+  s_b7dbdf999dfbe4::t_a8e73630b2c304 1-34
+apps/docs/content/blocks/site-header.mdx
+  s_b7dbdf999dfbe4::t_33f4bc68674fc0 1-34
+apps/docs/content/components/artifact-preview.mdx
+  s_b7dbdf999dfbe4::t_407049c3166b4c 1-31
+apps/docs/content/components/floating-action-bar.mdx
+  s_b7dbdf999dfbe4::t_f73b58a598ffbe 1-32
+apps/docs/content/components/mention-composer.mdx
+  s_b7dbdf999dfbe4::t_2bc8ba9ba588b4 1-31
+apps/docs/content/components/meta.json
+  s_77fbd70a9ac22e::t_72a78d20624a19 11,73,80,164
+apps/docs/content/components/terminal-log.mdx
+  s_b7dbdf999dfbe4::t_75fa9bce5801e9 1-33
+apps/docs/src/app.css
+  s_b7dbdf999dfbe4::t_b6c9ceca449015 92-108
+apps/docs/src/docs/catalog.tsx
+  s_b7dbdf999dfbe4::t_3cb332ee3d4457 60,70,74-79,84
+packages/ui/src/blocks/api-key-manager.tsx
+  s_b7dbdf999dfbe4::t_d2a7f58aa1cce9 1-304
+packages/ui/src/blocks/changelog-feed.tsx
+  s_b7dbdf999dfbe4::t_4ecf9c9920932c 1-197
+packages/ui/src/blocks/hero-section.tsx
+  s_b7dbdf999dfbe4::t_69b890d6a2d801 1-214
+packages/ui/src/blocks/site-footer.tsx
+  s_77fbd70a9ac22e::t_96824d6a90d36a 1-164
+packages/ui/src/blocks/site-header.tsx
+  s_77fbd70a9ac22e::t_8859ec2f7ce6d0 1-242
+packages/ui/src/components/artifact-preview.tsx
+  s_b7dbdf999dfbe4::t_f672f4b3280743 1-250
+packages/ui/src/components/floating-action-bar.tsx
+  s_b7dbdf999dfbe4::t_190943cbb6cb27 1-228
+packages/ui/src/components/mention-composer.tsx
+  s_b7dbdf999dfbe4::t_7b67f16c35a136 1-305
+packages/ui/src/components/terminal-log.tsx
+  s_b7dbdf999dfbe4::t_7ab5ad96679329 1-305
+scripts/catalog-groups.json
+  s_77fbd70a9ac22e::t_35fdc0d61ccf09 9,75,82,169,211-216,218,222,225-226
+scripts/preview-descriptions.json
+  s_77fbd70a9ac22e::t_4a7f1a78344091 37,91,108,157
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "7fe56dc78a8d1b4dc183ae6eac03a06e5c2b3cb5",
+  "prompts": {},
+  "sessions": {
+    "s_77fbd70a9ac22e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2549e-f545-7da0-8353-cc7ed505d5bd",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_b7dbdf999dfbe4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a254ab-2463-71e2-83f1-9fbed1607257",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
