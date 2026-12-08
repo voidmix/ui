@@ -1,0 +1,29 @@
+.github/assets/logo-dark.svg
+  s_e0bd0fb827d6c3::t_4e7e096294dcdd 1,5-10,15-16,19-20,26,28-29,31
+.github/assets/logo-light.svg
+  s_e0bd0fb827d6c3::t_54578b597ff824 1,5-10,15-16,19-20,26,28-29,31
+apps/docs/public/favicon.svg
+  s_e0bd0fb827d6c3::t_2a85941d935867 3-11,13-23
+apps/docs/public/logo-mark.svg
+  s_e0bd0fb827d6c3::t_795aceb5fca216 2-9,13-18,23,27
+apps/docs/public/logo.svg
+  s_e0bd0fb827d6c3::t_7725f2ebc386e9 1,4,7,13-18,23-24,27-28,32,36-37,39
+apps/docs/src/docs/layout.shared.tsx
+  s_e0bd0fb827d6c3::t_c783e91e6788df 32,34-39,42,45,49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "9a8dbb6830604dc22e229f61760169083fb97593",
+  "prompts": {},
+  "sessions": {
+    "s_e0bd0fb827d6c3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25482-70cc-73c2-8502-805c5543afc8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
