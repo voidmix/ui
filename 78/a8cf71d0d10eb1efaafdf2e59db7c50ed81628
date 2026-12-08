@@ -1,0 +1,45 @@
+apps/docs/content/blocks/auth-card.mdx
+  s_be0cafefd5c0be::t_7669f11f6cc0d8 1-37
+apps/docs/content/blocks/cta-banner.mdx
+  s_be0cafefd5c0be::t_5cff0e73ad141a 1-38
+apps/docs/content/blocks/faq-section.mdx
+  s_be0cafefd5c0be::t_25a7b20250f9b1 1-36
+apps/docs/content/blocks/feature-bento.mdx
+  s_be0cafefd5c0be::t_e298daeef0fb52 1-32
+apps/docs/content/blocks/meta.json
+  s_b9bc6a05c58bf6::t_6ebc408f73cdfb 20,23-25
+apps/docs/src/app.css
+  s_be0cafefd5c0be::t_dc1ab12d25ba4d 143-148
+apps/docs/src/docs/component-preview.tsx
+  s_be0cafefd5c0be::t_1f8da058a5cb96 5-15,40-47,50-57,220-222,265-322,371-383,399-404,410-415
+apps/docs/src/docs/registry-source-tabs.tsx
+  s_be0cafefd5c0be::t_287f35fbb042df 38-39,43-44,78-85
+apps/docs/src/docs/screen-source-tabs.tsx
+  s_be0cafefd5c0be::t_94e1427d8fdce9 5-15,19-27
+packages/ui/src/blocks/cta-banner.tsx
+  s_b9bc6a05c58bf6::t_558484eee90883 1-217
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "78a8cf71d0d10eb1efaafdf2e59db7c50ed81628",
+  "prompts": {},
+  "sessions": {
+    "s_b9bc6a05c58bf6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c26-ed2f-7c92-8b37-6a2861b0a096",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_be0cafefd5c0be": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a176ee-3d90-7a50-b1c2-93b35b041162",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
