@@ -1,0 +1,68 @@
+tests/ui/docs.mjs
+  s_03836ad2431aa4::t_53455fad98e4d1 182,191-195,199-207
+  s_03836ad2431aa4::t_31b95cbfc2eac4 196-197
+  s_03836ad2431aa4::t_0be4920e7994f2 198
+  s_03836ad2431aa4::t_c90d11d420c5c7 174-177
+  s_b9bc6a05c58bf6::t_58332f354ab504 208-209
+apps/docs/src/screens/app-shell-flat.tsx
+  s_03836ad2431aa4::t_31b95cbfc2eac4 3
+apps/docs/src/screens/internal/workspace-search.tsx
+  s_03836ad2431aa4::t_0be4920e7994f2 32
+  s_03836ad2431aa4::t_31b95cbfc2eac4 5
+packages/ui/src/icons/index.ts
+  s_03836ad2431aa4::t_31b95cbfc2eac4 13-44
+apps/docs/content/icons.mdx
+  s_03836ad2431aa4::t_31b95cbfc2eac4 32,35
+  s_03836ad2431aa4::t_0be4920e7994f2 30-31,33-34,36-46
+apps/docs/app-shell-flat-source.ts
+  s_03836ad2431aa4::t_2d2b3e7ad38686 1-65,71-82,86-117,121-127,131-133,135-138,140-146
+  s_03836ad2431aa4::t_533634709f8568 66-70,83-85
+  s_03836ad2431aa4::t_61dbe5a775c744 118-120,128-130,134,139
+scripts/check-doc-examples.mjs
+  s_03836ad2431aa4::t_74a927624807e6 47-50,61-62
+  s_03836ad2431aa4::t_8a17909871ced4 4,7-9,51-60
+apps/docs/src/screens/app-shell.tsx
+  s_03836ad2431aa4::t_31b95cbfc2eac4 18,30-31,33-34,36,44,1251,1545
+  s_03836ad2431aa4::t_0be4920e7994f2 42-43,86,90,92,1383,1494,1591
+tests/pkg/package.mjs
+  s_03836ad2431aa4::t_31b95cbfc2eac4 91,99-101
+  s_03836ad2431aa4::t_0be4920e7994f2 112,120
+apps/docs/src/screens/internal/app-shell-support.tsx
+  s_03836ad2431aa4::t_8a17909871ced4 8,172
+  s_03836ad2431aa4::t_ce2890f7e182c0 476
+  s_03836ad2431aa4::t_31b95cbfc2eac4 19
+  s_03836ad2431aa4::t_0be4920e7994f2 16,18,92,234,396,486,497
+apps/docs/screen-sources.ts
+  s_03836ad2431aa4::t_849090c07e67b2 5,10-11,57,59-60,99-102,125,127-128,143-147
+  s_03836ad2431aa4::t_37b56b2975bd6c 61-62,130-135
+.changeset/blue-folders-open.md
+  s_03836ad2431aa4::t_0be4920e7994f2 1-4
+  s_03836ad2431aa4::t_31b95cbfc2eac4 5
+apps/docs/content/screens/app-shell-flat.mdx
+  s_03836ad2431aa4::t_849090c07e67b2 15-16,18,20
+  s_03836ad2431aa4::t_31b95cbfc2eac4 17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "7e1cceea1c4d92ca7f6eb82d52dc3a4ca1aa5b42",
+  "prompts": {},
+  "sessions": {
+    "s_03836ad2431aa4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2508f-d712-7b52-bc1b-3368a5da43fc",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_b9bc6a05c58bf6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c26-ed2f-7c92-8b37-6a2861b0a096",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
