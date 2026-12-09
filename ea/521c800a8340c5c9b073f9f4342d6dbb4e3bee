@@ -1,0 +1,29 @@
+apps/docs/content/native/components/index.mdx
+  s_77fbd70a9ac22e::t_4a0875ca0d9e46 1-29
+apps/docs/content/native/components/meta.json
+  s_77fbd70a9ac22e::t_2e6e9d498b0710 1-21
+apps/docs/content/native/installation.mdx
+  s_77fbd70a9ac22e::t_5d5e6085491aab 1-79
+apps/docs/content/native/meta.json
+  s_77fbd70a9ac22e::t_f5ebc3e9596e24 1-4
+apps/docs/src/docs/llms.ts
+  s_77fbd70a9ac22e::t_00c253e061c0bf 105-117
+scripts/check-doc-examples.mjs
+  s_77fbd70a9ac22e::t_e64b583d41d56b 20,22,97,118-124,143-170,172,177
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "ea521c800a8340c5c9b073f9f4342d6dbb4e3bee",
+  "prompts": {},
+  "sessions": {
+    "s_77fbd70a9ac22e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2549e-f545-7da0-8353-cc7ed505d5bd",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
