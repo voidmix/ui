@@ -1,0 +1,62 @@
+apps/docs/content/native/components/approval-card.mdx
+  h_f0766e80fd3864 6-7
+apps/docs/content/native/components/badge.mdx
+  h_f0766e80fd3864 6-7
+apps/docs/content/native/components/button.mdx
+  h_f0766e80fd3864 6-7
+apps/docs/content/native/components/card.mdx
+  h_f0766e80fd3864 6-7
+apps/docs/content/native/components/checkbox.mdx
+  h_f0766e80fd3864 6-7
+apps/docs/content/native/components/list-row.mdx
+  h_f0766e80fd3864 6-7
+apps/docs/content/native/components/separator.mdx
+  h_f0766e80fd3864 6-7
+apps/docs/content/native/components/spinner.mdx
+  h_f0766e80fd3864 6-7
+apps/docs/content/native/components/switch.mdx
+  h_f0766e80fd3864 6-7
+apps/docs/content/native/components/text-field.mdx
+  h_f0766e80fd3864 6-7
+apps/docs/content/native/components/text.mdx
+  h_f0766e80fd3864 6-7
+apps/docs/content/native/index.mdx
+  h_f0766e80fd3864 6-7
+apps/docs/package.json
+  h_f0766e80fd3864 22-24
+apps/docs/src/docs/native-preview-stage.tsx
+  h_f0766e80fd3864 1-45
+apps/docs/src/docs/native-preview.css
+  h_f0766e80fd3864 1-24
+apps/docs/src/docs/native-preview.tsx
+  h_f0766e80fd3864 1-164
+apps/docs/src/docs/react-native-web.d.ts
+  h_f0766e80fd3864 1
+apps/docs/src/docs/rnw-bridge.tsx
+  h_f0766e80fd3864 1-48
+apps/docs/src/docs/rnw-ordered-sheet.ts
+  h_f0766e80fd3864 1-53
+apps/docs/src/docs/uniwind-shim.ts
+  h_f0766e80fd3864 1-8
+apps/docs/src/native-examples/index.tsx
+  h_f0766e80fd3864 1-458
+apps/docs/src/routes/docs.$.tsx
+  h_f0766e80fd3864 20,107
+apps/docs/vite.config.ts
+  h_f0766e80fd3864 83-84,88-102
+bun.lock
+  h_f0766e80fd3864 39,41,708-709,714-715,802-805,866-867,874-875,1126-1127,1138-1139,1174-1175,1196-1197,1262-1263,1300-1301,1322-1323,1336-1337,1386-1387,1392-1393,1460-1461,1478-1483
+tsconfig.json
+  h_f0766e80fd3864 16-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "dd31a1184170d6379a8df80fac695c0afc680b47",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
