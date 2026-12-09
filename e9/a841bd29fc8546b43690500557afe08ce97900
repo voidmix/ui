@@ -1,0 +1,16 @@
+apps/docs/content/native/meta.json
+  h_f0766e80fd3864 3
+apps/docs/src/docs/native-preview.css
+  h_f0766e80fd3864 3-4,14-19,21-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "e9a841bd29fc8546b43690500557afe08ce97900",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
