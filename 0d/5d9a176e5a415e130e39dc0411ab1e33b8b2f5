@@ -1,0 +1,29 @@
+apps/docs/src/docs/component-preview.tsx
+  s_77fbd70a9ac22e::t_957bcc70d0ae34 217
+tests/ui/docs.mjs
+  s_e0bd0fb827d6c3::t_1837bd9ae83fd0 159,432
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "0d5d9a176e5a415e130e39dc0411ab1e33b8b2f5",
+  "prompts": {},
+  "sessions": {
+    "s_77fbd70a9ac22e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2549e-f545-7da0-8353-cc7ed505d5bd",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_e0bd0fb827d6c3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25482-70cc-73c2-8502-805c5543afc8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
