@@ -1,0 +1,54 @@
+tests/ui/docs.mjs
+  s_d90f4cbf773bff::t_404ae8706bb776 226,356,377,392,406,490
+tests/pkg/package.mjs
+  s_d90f4cbf773bff::t_6d2cc9a5bdf569 90,104,106
+apps/docs/src/docs/llms.ts
+  s_d90f4cbf773bff::t_de42a9fdf28e82 2,83
+apps/docs/shadcn-registry.ts
+  s_d90f4cbf773bff::t_de42a9fdf28e82 272,330
+tests/smoke/site.mjs
+  s_d90f4cbf773bff::t_6d2cc9a5bdf569 76-77,127-128,130,133,140-141,145
+  s_d90f4cbf773bff::t_f9a615529a773b 135-136
+scripts/catalog-identity.ts
+  s_d90f4cbf773bff::t_de42a9fdf28e82 3,23-24
+apps/docs/src/docs/search-ranking.ts
+  s_d90f4cbf773bff::t_de42a9fdf28e82 33,38
+apps/docs/src/docs/entries.ts
+  s_d90f4cbf773bff::t_de42a9fdf28e82 2,52
+scripts/catalog-metadata.ts
+  s_d90f4cbf773bff::t_de42a9fdf28e82 1,12
+.changeset/quiet-exports-align.md
+  s_d90f4cbf773bff::t_6d2cc9a5bdf569 2,5
+tests/ui/preview.mjs
+  s_d90f4cbf773bff::t_404ae8706bb776 22,47,91
+apps/docs/src/routes/preview/$section/$slug.tsx
+  s_d90f4cbf773bff::t_de42a9fdf28e82 12
+tests/ui/first-paint.mjs
+  s_d90f4cbf773bff::t_404ae8706bb776 9,11,42
+tests/ui/preview-design.mjs
+  s_d90f4cbf773bff::t_404ae8706bb776 195-196,201
+apps/docs/src/routes/docs.$.tsx
+  s_d90f4cbf773bff::t_de42a9fdf28e82 19,28
+scripts/check-doc-examples.mjs
+  s_d90f4cbf773bff::t_6d2cc9a5bdf569 1,54,64-65,83-84
+tests/ui/component-previews.mjs
+  s_d90f4cbf773bff::t_404ae8706bb776 38,58,101,110
+.changeset/silver-names-align.md
+  s_d90f4cbf773bff::t_6d2cc9a5bdf569 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "417af0f5e9448e9f17c129dd3e54bb498b482b76",
+  "prompts": {},
+  "sessions": {
+    "s_d90f4cbf773bff": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25606-04a0-71d2-b9db-5f732bd16e09",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
