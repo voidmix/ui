@@ -1,0 +1,77 @@
+AGENTS.md
+  s_77fbd70a9ac22e::t_b9dafac75b8efa 15-16
+package.json
+  s_77fbd70a9ac22e::t_75ca698a695221 20-22,25,27
+packages/ui-native/LICENSE
+  s_77fbd70a9ac22e::t_52d460289dcb65 1-199
+packages/ui-native/package.json
+  s_77fbd70a9ac22e::t_3099b9d4d84163 1-72
+packages/ui-native/src/components/approval-card.tsx
+  s_77fbd70a9ac22e::t_263056d4d05931 1-312
+packages/ui-native/src/components/badge.tsx
+  s_77fbd70a9ac22e::t_aa5ff4008fc77c 1-178
+packages/ui-native/src/components/button.tsx
+  s_77fbd70a9ac22e::t_3edfad8eddb4a2 1-171
+packages/ui-native/src/components/card.tsx
+  s_77fbd70a9ac22e::t_da982c41796e94 1-155
+packages/ui-native/src/components/checkbox.tsx
+  s_77fbd70a9ac22e::t_b39569db52ffc8 1-130
+packages/ui-native/src/components/list-row.tsx
+  s_2efc6799ae9a2e::t_7f6f8e24a5d53f 1-178
+packages/ui-native/src/components/separator.tsx
+  s_2efc6799ae9a2e::t_890a44a895c297 1-59
+packages/ui-native/src/components/spinner.tsx
+  s_2efc6799ae9a2e::t_2c5b79f0a9cf3b 1-46
+packages/ui-native/src/components/switch.tsx
+  s_77fbd70a9ac22e::t_b9b39a2e4c5615 1-127
+packages/ui-native/src/components/text-field.tsx
+  s_77fbd70a9ac22e::t_0657e70551e2a3 1-165
+packages/ui-native/src/components/text.tsx
+  s_77fbd70a9ac22e::t_d27f2c4d38d1d4 1-74
+packages/ui-native/src/hooks/index.ts
+  s_77fbd70a9ac22e::t_0dbaba22a0a1ee 1
+packages/ui-native/src/hooks/use-controllable-state.ts
+  s_2efc6799ae9a2e::t_baad3a2502c07c 1-44
+packages/ui-native/src/index.ts
+  s_2efc6799ae9a2e::t_96af279b85e6c4 1-15
+packages/ui-native/src/lib/format.ts
+  s_77fbd70a9ac22e::t_b570f0abde632b 1-25
+packages/ui-native/src/styles/index.css
+  s_77fbd70a9ac22e::t_ff310305f01fb3 1-3
+packages/ui-native/src/styles/palettes.css
+  s_77fbd70a9ac22e::t_e50a446c275ca4 1-209
+packages/ui-native/src/styles/theme.css
+  s_77fbd70a9ac22e::t_e00d05598b5f20 1-124
+packages/ui-native/src/theme/provider.tsx
+  s_2efc6799ae9a2e::t_c09470245d7426 1-166
+packages/ui-native/src/tokens/colors.ts
+  s_77fbd70a9ac22e::t_70d99b323beda5 1-370
+scripts/check-native-tokens.mjs
+  s_77fbd70a9ac22e::t_858ef6a0467164 1-164
+tests/native/ui-native.test.ts
+  s_2efc6799ae9a2e::t_d38b00a83e6a96 1-148
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "f40aa16fede58715f19d04bfcdfd69dec212d1e7",
+  "prompts": {},
+  "sessions": {
+    "s_2efc6799ae9a2e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25a27-2e1f-7cf3-929c-28b4888c8b54",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_77fbd70a9ac22e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2549e-f545-7da0-8353-cc7ed505d5bd",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
