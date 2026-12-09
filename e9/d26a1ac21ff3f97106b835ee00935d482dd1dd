@@ -1,0 +1,33 @@
+.oxfmtrc.json
+  s_e0bd0fb827d6c3::t_e5e51c47484921 9,12-19
+apps/docs/src/catalog-counts.d.ts
+  s_e0bd0fb827d6c3::t_6677098794084a 8-10
+apps/docs/src/docs/search.tsx
+  s_e0bd0fb827d6c3::t_6389fbcb25f217 7,12-16
+apps/docs/src/docs/static-docs.ts
+  s_e0bd0fb827d6c3::t_1d3a3c8bd06208 1-60
+apps/docs/src/routeTree.gen.ts
+  s_e0bd0fb827d6c3::t_d7cc7af9d73f0b 14,34-38,83,96,110,125,138,151,165,192-198,261
+apps/docs/src/routes/docs.$.tsx
+  s_e0bd0fb827d6c3::t_ba5ee6529545e2 22,128-131
+apps/docs/src/routes/docs.index.tsx
+  s_e0bd0fb827d6c3::t_842e858db1069f 12,56-59
+apps/docs/wrangler.jsonc
+  s_e0bd0fb827d6c3::t_2853e82adbec25 1-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "e9d26a1ac21ff3f97106b835ee00935d482dd1dd",
+  "prompts": {},
+  "sessions": {
+    "s_e0bd0fb827d6c3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25482-70cc-73c2-8502-805c5543afc8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
