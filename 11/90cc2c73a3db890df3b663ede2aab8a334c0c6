@@ -1,0 +1,912 @@
+packages/ui/src/illustrations/connector-flow.css
+  s_d90f4cbf773bff::t_50212071d83d2b 30
+apps/docs/content/components/request-routing.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+packages/ui/src/illustrations/translucent-folder.css
+  s_d90f4cbf773bff::t_50212071d83d2b 26
+apps/docs/content/motion/staggered-text.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/content/screens/workspace-setup.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+packages/ui/src/blocks/execution-inspector.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 4
+apps/docs/content/illustrations/document-pocket.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/content/illustrations/meta.json
+  s_d90f4cbf773bff::t_ec4a15f9732be5 6-16,18-26,28-38
+apps/docs/src/screens/folder-contents.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,16,27
+packages/ui/src/illustrations/partner-cluster.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+apps/docs/content/motion/apricot-surface.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/content/screens/evaluation-results.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/content/blocks/kpi-summary-board.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/content/blocks/live-session-panel.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/content/illustrations/translucent-folder.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/content/illustrations/team-invitation-scene.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/content/components/run-checkpoints.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/src/screens/account-profile.css
+  s_d90f4cbf773bff::t_50212071d83d2b 29
+apps/docs/src/screens/execution-timeline.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 16,62
+packages/ui/src/illustrations/agent-team-scene.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+apps/docs/src/examples/run-step-trail.tsx
+  s_d90f4cbf773bff::t_db0005a7007d4a 5
+  s_d90f4cbf773bff::t_50212071d83d2b 2-4,6
+apps/docs/src/screens/workspace-connections.css
+  s_d90f4cbf773bff::t_50212071d83d2b 63
+packages/ui/src/illustrations/agent-card-anatomy.css
+  s_d90f4cbf773bff::t_50212071d83d2b 89
+tests/ui/docs.mjs
+  s_d90f4cbf773bff::t_829a8eb796e9ce 332-333
+  s_d90f4cbf773bff::t_50212071d83d2b 388-389
+  s_d90f4cbf773bff::t_6f04de4e4d6d6e 79-81,283-284,300,317-318,327,343,351-352,360-361,366,374,394,397-398,400,404,411
+apps/docs/content/blocks/meta.json
+  s_d90f4cbf773bff::t_b55dfde8a62daf 6-13,15-17,23,25,32-33,36
+apps/docs/src/screens/assistant-setup-review.css
+  s_d90f4cbf773bff::t_50212071d83d2b 27
+apps/docs/src/examples/run-review-queue.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 2
+apps/docs/screen-source-catalog.ts
+  s_d90f4cbf773bff::t_a92f2334b7d192 15-16,55,57,64,117-118
+apps/docs/src/shadow-styles.d.ts
+  s_d90f4cbf773bff::t_9b09697841c3d7 3
+packages/ui/src/illustrations/composer-agent-mode.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 4
+apps/docs/src/screens/run-review.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,24,35
+apps/docs/content/blocks/invoice-credit-editor.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/content/illustrations/outreach-paths.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/content/screens/revenue-investigation.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/content/illustrations/model-menu-scene.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/src/screens/search-prompt-research.css
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/content/blocks/agent-usage-summary.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+tests/ui/onboarding.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 4-7
+apps/docs/shadcn-registry.ts
+  s_d90f4cbf773bff::t_e71d608024b4d7 272,280,292,295-298,300,334,341,353,356-359,361
+packages/ui/src/illustrations/team-invitation-scene.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+packages/ui/src/illustrations/lead-source-paths.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+apps/docs/src/examples/rising-color-wash.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/content/screens/new-conversation.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+scripts/generate-mdx.mjs
+  s_d90f4cbf773bff::t_6eb5a708b3fd03 435
+apps/docs/src/screens/assistant-activity-home.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,15-16
+apps/docs/src/examples/pointer-tilt.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/src/screens/automation-schedules.css
+  s_d90f4cbf773bff::t_50212071d83d2b 146
+apps/docs/content/screens/conversation-to-workflow.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7-9,16
+packages/ui/src/illustrations/illuminated-cloud.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+apps/docs/content/illustrations/model-ecosystem.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/src/examples/agent-usage-summary.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 2
+apps/docs/content/screens/workspace-tasks.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+packages/ui/src/illustrations/data-enrichment-orbit.css
+  s_d90f4cbf773bff::t_50212071d83d2b 15
+apps/docs/src/screens/evaluation-results.css
+  s_d90f4cbf773bff::t_50212071d83d2b 58
+packages/ui/src/illustrations/illuminated-cloud.css
+  s_d90f4cbf773bff::t_50212071d83d2b 18
+apps/docs/src/examples/customer-quotes.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/src/examples/step-evidence.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/src/screens/regional-search-visibility.css
+  s_d90f4cbf773bff::t_50212071d83d2b 98
+packages/ui/src/illustrations/layered-browser-tabs.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+packages/ui/src/illustrations/project-breakdown-scene.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+apps/docs/src/screens/model-usage-analytics.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,48
+apps/docs/content/screens/model-usage-analytics.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7-9,16
+apps/docs/src/examples/task-board-block.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 15
+packages/ui/src/illustrations/model-menu-scene.css
+  s_d90f4cbf773bff::t_50212071d83d2b 62
+apps/docs/src/screens/assistant-setup-review.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+packages/ui/src/blocks/live-session-panel.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 9
+apps/docs/content/illustrations/connector-paths.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/src/screens/model-usage-analytics.css
+  s_d90f4cbf773bff::t_50212071d83d2b 73
+scripts/check-doc-examples.mjs
+  s_d90f4cbf773bff::t_a644cbcba46efc 1,4-12,25-27,37-42,44-46,48-50,56,65-84,86,101-105
+apps/docs/content/screens/skill-library.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/src/examples/execution-timing-chart.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 7
+apps/docs/content/illustrations/composer-agent-mode.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/content/illustrations/frosted-cloud.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+packages/ui/README.md
+  s_d90f4cbf773bff::t_50212071d83d2b 30,77
+apps/docs/content/illustrations/task-progress-scene.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/content/screens/tool-call-explorer.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/src/screens/assistant-setup-behavior.css
+  s_d90f4cbf773bff::t_50212071d83d2b 31
+apps/docs/src/screens/personal-preferences.css
+  s_d90f4cbf773bff::t_50212071d83d2b 46
+apps/docs/src/screens/file-library.css
+  s_d90f4cbf773bff::t_50212071d83d2b 18
+apps/docs/src/screens/skill-library.css
+  s_d90f4cbf773bff::t_50212071d83d2b 197
+apps/docs/src/screens/conversation-to-workflow.css
+  s_d90f4cbf773bff::t_50212071d83d2b 235
+packages/ui/src/styles/patterns.css
+  s_d90f4cbf773bff::t_50212071d83d2b 2-30,32-33
+apps/docs/src/screens/commerce-analytics.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,27
+packages/ui/src/illustrations/dictation-scene.css
+  s_d90f4cbf773bff::t_50212071d83d2b 47
+apps/docs/content/motion/soft-content-swap.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/content/motion/rising-color-wash.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/src/screens/skill-library.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 5,56
+apps/docs/content/screens/personal-preferences.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7-9,16
+apps/docs/src/screens/tool-permissions.css
+  s_d90f4cbf773bff::t_50212071d83d2b 164
+packages/ui/src/blocks/run-activity-timeline.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 5-7
+apps/docs/src/screens/parallel-run-conversation.tsx
+  s_d90f4cbf773bff::t_390c14cf5463df 32
+  s_d90f4cbf773bff::t_50212071d83d2b 3,26-31,33
+apps/docs/src/screens/policy-monitor.css
+  s_d90f4cbf773bff::t_50212071d83d2b 150
+apps/docs/src/screens/company-pipeline.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,45
+apps/docs/src/screens/campaign-brief-review.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 4,43,51
+apps/docs/vite.config.ts
+  s_d90f4cbf773bff::t_2fe1d6647e1355 64,68
+packages/ui/src/illustrations/dach-region-map.css
+  s_d90f4cbf773bff::t_50212071d83d2b 40
+apps/docs/content/illustrations/calendar-empty-scene.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/content/screens/triage-board.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/content/components/execution-flame-graph.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/src/examples/execution-loop.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 7
+apps/docs/src/examples/live-session-panel.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 2
+apps/docs/content/screens/notification-preferences.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/content/screens/regional-search-visibility.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7-9,16
+apps/docs/src/examples/soft-content-swap.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 2
+apps/docs/src/screens/tool-permissions.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 4,58
+apps/docs/src/docs/entries.ts
+  s_d90f4cbf773bff::t_ffd553df0d3c7a 22,59,70-71,73
+apps/docs/content/blocks/customer-quotes.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/content/blocks/execution-inspector.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/src/screens/workspace-shell.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+packages/ui/src/illustrations/project-breakdown-scene.css
+  s_d90f4cbf773bff::t_50212071d83d2b 9
+apps/docs/content/components/execution-sequence.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/content/screens/agent-directory.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/src/examples/handoff-explorer.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/src/screens/tool-call-explorer.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 13,72
+apps/docs/content/screens/folder-contents.mdx
+  s_d90f4cbf773bff::t_829a8eb796e9ce 9
+  s_d90f4cbf773bff::t_29d05ab313d3da 49
+  s_d90f4cbf773bff::t_62a27168d10544 13-14
+  s_d90f4cbf773bff::t_50212071d83d2b 7
+apps/docs/shadow-styles.ts
+  s_d90f4cbf773bff::t_9b09697841c3d7 198,220,233,239,242-244,250-254
+apps/docs/content/illustrations/project-breakdown-scene.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/src/examples/run-branch-timeline.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/src/docs/screen-preview.tsx
+  s_d90f4cbf773bff::t_4fb00dd4acc03d 26-27,30,175
+apps/docs/content/screens/run-replay.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/content/screens/meta.json
+  s_d90f4cbf773bff::t_1c77f378b7f427 6-15,17-26,28-36,38-43,45-65
+apps/docs/content/screens/conversation-library.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/content/blocks/partner-logo-strip.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/src/screens/triage-board.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 4,41
+apps/docs/content/screens/step-evidence.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7-9,16
+tests/smoke/site.mjs
+  s_d90f4cbf773bff::t_3090de80b3c686 164
+  s_d90f4cbf773bff::t_50212071d83d2b 74,84,136,162
+apps/docs/content/components/run-branch-timeline.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/content/components/execution-state-machine.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/src/screens/commerce-analytics.css
+  s_d90f4cbf773bff::t_50212071d83d2b 22
+apps/docs/src/screens/workspace-conversation.css
+  s_d90f4cbf773bff::t_50212071d83d2b 398
+packages/ui/src/illustrations/conversation-layers.css
+  s_d90f4cbf773bff::t_50212071d83d2b 32
+apps/docs/content/motion/drifting-grid.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+packages/ui/src/illustrations/illuminated-keyboard.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+apps/docs/src/screens/workspace-settings.css
+  s_d90f4cbf773bff::t_50212071d83d2b 31
+apps/docs/src/examples/team-invitation-scene.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/src/screens/conversation-run-status.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,15-20,22
+  s_d90f4cbf773bff::t_c67bac7de5bd24 21
+packages/ui/src/illustrations/illuminated-keyboard.css
+  s_d90f4cbf773bff::t_50212071d83d2b 96
+apps/docs/content/components/execution-swimlanes.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+packages/ui/src/illustrations/continent-map.css
+  s_d90f4cbf773bff::t_50212071d83d2b 39
+apps/docs/src/screens/workspace-privacy.css
+  s_d90f4cbf773bff::t_50212071d83d2b 29
+apps/docs/content/components/case-plan.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/src/screens/internal/workspace-search.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 7
+apps/docs/src/examples/planned-actual-timeline.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 2
+apps/docs/content/screens/parallel-run-conversation.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/content/illustrations/layered-workspace.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/src/examples/drifting-grid.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/src/examples/handoff-sequence.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 5
+apps/docs/content/illustrations/agent-card-anatomy.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+scripts/catalog-groups.json
+  s_d90f4cbf773bff::t_50212071d83d2b 73,115-118,120-124,126-130,135,137,141,149,151-154,156-162,172,177,179,182,201-213,220,222,230-231,234,239-248,251-260,263-271,274-279,282-302,307-317,320-328,331-341,346,348-349,351,353,355-359
+packages/ui/src/illustrations/continent-map.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 4
+apps/docs/src/examples/partner-logo-strip.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/src/screens/memory-workspace.css
+  s_d90f4cbf773bff::t_50212071d83d2b 160
+apps/docs/src/screens/workspace-tasks.css
+  s_d90f4cbf773bff::t_50212071d83d2b 126
+apps/docs/src/examples/shimmer-loading.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/src/examples/case-plan.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 2
+apps/docs/content/motion/moving-text-fill.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/content/components/tool-call-network.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/content/screens/commerce-analytics.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/src/examples/staggered-text.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+packages/ui/src/illustrations/voice-assistant-scene.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+apps/docs/src/screens/notification-preferences.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,17
+apps/docs/src/examples/count-up.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+apps/docs/src/examples/request-routing.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 6
+packages/ui/src/illustrations/data-enrichment-orbit.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+apps/docs/src/examples/composer-agent-mode.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+apps/docs/src/screens/revenue-investigation.css
+  s_d90f4cbf773bff::t_50212071d83d2b 109
+apps/docs/src/screens/orchestration-canvas.css
+  s_d90f4cbf773bff::t_50212071d83d2b 313
+apps/docs/src/screens/file-library.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,8,24
+packages/ui/src/illustrations/layered-workspace.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+apps/docs/content/components/run-artifact-browser.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/src/screens/execution-timeline.css
+  s_d90f4cbf773bff::t_50212071d83d2b 101
+packages/ui/src/illustrations/model-selection-wheel.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+packages/ui/src/illustrations/agent-team-scene.css
+  s_d90f4cbf773bff::t_50212071d83d2b 114
+apps/docs/src/docs/component-install-bar.tsx
+  s_d90f4cbf773bff::t_b643d891d33633 9,28,30,49,79,86,175
+apps/docs/src/docs/catalog.tsx
+  s_d90f4cbf773bff::t_f3a9112583e799 70,114,149
+apps/docs/content/screens/model-settings.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/src/examples/live-run-summary.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 6
+apps/docs/content/screens/project-board.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+tests/pkg/package.mjs
+  s_d90f4cbf773bff::t_50212071d83d2b 18
+  s_d90f4cbf773bff::t_ea1a2019a1b6a4 89-90,104-108
+apps/docs/content/components/execution-tree.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+packages/ui/src/illustrations/dictation-scene.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/content/screens/release-rollout.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7-9,16
+packages/ui/src/illustrations/partner-cluster.css
+  s_d90f4cbf773bff::t_50212071d83d2b 29
+packages/ui/src/illustrations/frosted-cloud.css
+  s_d90f4cbf773bff::t_50212071d83d2b 24
+apps/docs/src/docs/component-preview.tsx
+  s_d90f4cbf773bff::t_d2047515b31bca 163,166-169,355,432,489
+apps/docs/src/examples/run-plan-editor.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 2
+apps/docs/src/screens/model-settings.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,33,45
+apps/docs/src/examples/execution-sequence.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 6
+apps/docs/content/blocks/task-board-block.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+packages/ui/src/illustrations/team-invitation-scene.css
+  s_d90f4cbf773bff::t_50212071d83d2b 47
+apps/docs/content/motion/shimmer-loading.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/src/screens/workspace-billing.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 4,39
+apps/docs/content/screens/workspace-billing.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/src/screens/agent-directory.css
+  s_d90f4cbf773bff::t_50212071d83d2b 172
+apps/docs/src/screens/folder-contents.css
+  s_d90f4cbf773bff::t_50212071d83d2b 12
+packages/ui/src/illustrations/agent-card-anatomy.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/content/illustrations/cover-carousel.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/content/illustrations/connector-flow.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/src/examples/cover-carousel.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/content/screens/workspace-privacy.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/src/screens/triage-board.css
+  s_d90f4cbf773bff::t_50212071d83d2b 155
+packages/ui/src/illustrations/connector-paths.css
+  s_d90f4cbf773bff::t_50212071d83d2b 101
+apps/docs/content/illustrations/illuminated-cloud.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/src/examples/agent-ownership-chart.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 6
+apps/docs/src/screens/action-history.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 5,38
+apps/docs/src/screens/project-board.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,59
+apps/docs/content/blocks/metric-dashboard-block.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/content/illustrations/illuminated-keyboard.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+packages/ui/src/illustrations/model-menu-scene.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/src/docs/shadow-preview.tsx
+  s_d90f4cbf773bff::t_9b09697841c3d7 5,71
+apps/docs/content/components/live-run-summary.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+packages/ui/src/illustrations/frosted-cloud.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+apps/docs/content/illustrations/connector-mosaic.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/src/examples/release-rollout.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/content/screens/workspace-shell.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7-9
+  s_d90f4cbf773bff::t_29d05ab313d3da 15
+  s_d90f4cbf773bff::t_d4d9c26063038d 20,29
+apps/docs/content/components/planned-actual-timeline.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/src/screens/workspace-setup.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,39
+apps/docs/content/components/parallel-findings.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/src/examples/execution-time-breakdown.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 2
+apps/docs/content/components/action-audit-log.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/content/screens/assistant-setup-review.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22,29
+apps/docs/src/examples/execution-swimlanes.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 2-4,6
+  s_d90f4cbf773bff::t_14988a4c55007c 5
+scripts/catalog-identity.ts
+  s_d90f4cbf773bff::t_e2cf5cbd9fff81 3-4,16,18-19,24-25,32
+apps/docs/src/screens/workspace-tasks.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,39
+apps/docs/content/components/run-recap.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/content/screens/assistant-setup-brand.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/content/illustrations/dach-region-map.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/content/components/execution-timing-chart.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+packages/ui/src/illustrations/composer-anatomy.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/src/screens/policy-monitor.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,56
+apps/docs/content/screens/assistant-activity-home.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+packages/ui/src/illustrations/lead-source-paths.css
+  s_d90f4cbf773bff::t_50212071d83d2b 2
+apps/docs/src/screens/internal/prompt-explorer-results.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 6
+apps/docs/src/examples/workspace-shell.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/src/examples/apricot-surface.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/content/motion/meta.json
+  s_d90f4cbf773bff::t_bdf89f75497b02 6,8-9,11,14-15,17-21
+apps/docs/content/screens/orchestration-canvas.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/content/screens/workspace-shell-flat.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7-9
+  s_d90f4cbf773bff::t_08331a14ced744 15,20
+apps/docs/src/docs/source.ts
+  s_d90f4cbf773bff::t_bffe4a54ebd163 5,13
+apps/docs/content/components/run-review-queue.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/src/examples/agent-directory-block.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/src/screens/request-inbox.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,54
+apps/docs/src/screens/account-profile.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,25
+apps/docs/src/examples/active-agent-overview.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 2-4,6
+  s_d90f4cbf773bff::t_d9f922de9f5092 5
+apps/docs/src/examples/execution-inspector.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/src/screens/assistant-activity-home.css
+  s_d90f4cbf773bff::t_50212071d83d2b 70
+apps/docs/content/components/run-intervention.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+packages/ui/src/illustrations/calendar-empty-scene.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+apps/docs/content/components/handoff-sequence.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+packages/ui/src/illustrations/connector-mosaic.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+apps/docs/src/examples/execution-tree.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 2-4,6
+  s_d90f4cbf773bff::t_490d9d0df4196e 5
+apps/docs/src/examples/run-route-map.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 6
+apps/docs/content/screens/run-review.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/src/screens/evaluation-results.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,33
+apps/docs/src/screens/workspace-settings.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,12
+scripts/preview-descriptions.json
+  s_d90f4cbf773bff::t_50212071d83d2b 3-5,7-11,13,15-22,24-33,36,47,72,89,95,121,172,185-186,188,191,196-205,208-209,212-267,270-300,303,305-308,310-313,315-316
+apps/docs/src/screens/assistant-setup-behavior.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+apps/docs/src/screens/spend-investigation.css
+  s_d90f4cbf773bff::t_50212071d83d2b 153
+apps/docs/content/blocks/revenue-conversation-panel.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/content/screens/action-history.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 9,11-12,37
+scripts/catalog-overrides.json
+  s_d90f4cbf773bff::t_50212071d83d2b 3-4,7-8,11-12,15-16,19-20,23-24,27-28,31-32,35-36,39-40,43-44,47-48,51-52,55-56,59-60,63-64,67-68,71-72,75-76,79-80,83-84,87-88,91-92,95-96,99-100,103-104,107-108,111-112,115-116,119-120,123-124,127-128,131-132,135-136,141-142,145-146,149-150,153-154,157-158,161-162,165-166,169-170,173-174,177-178,181-182,185-186,189-190,193-194,197-198,201-202,207-208,211-212,215-216,219-220,223-224,227-228,231-232,235-236,239-240,243-244,247-248,251-252,255-256,259-260,263-264,267-268,271-272,275-276,279-280,283-284,287-288,291-292,295-296,299-300,303-304,307-308,311-312,315-316,319-320,323-324,327-328,331-332,335-336,339-340,343-344,347-348,351-352,355-356,359-360,363-364,367-368,371-372,375-376,379-380,383-384,387-388,391-392,395-396,399-400,403-404,407-408,411-412,415-416,419-420,423-424,427-428,433-434,437-438,441-442,445-446,449-450,453-454,457-458,461-462,465-466,469-470,473-474,477-478,481-482,485-486,489-490,493-494,497-498,501-502,505-506,509-510,513-514,517-518,521-522,525-526,529-530,533-534,537-538,541-542,545-546,549-550,553-554,559-560,563-564,567-568,571-572,575-576,579-580,583-584,587-588,591-592,595-596,599-600
+apps/docs/src/examples/moving-text-fill.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/src/screens/workspace-shell.css
+  s_d90f4cbf773bff::t_50212071d83d2b 284
+apps/docs/content/blocks/plan-comparison.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/src/examples/agent-team-status.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 9
+apps/docs/content/screens/workspace-settings.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/src/screens/revenue-investigation.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,24
+apps/docs/content/illustrations/voice-assistant-scene.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/content/screens/handoff-explorer.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7-9,16
+apps/docs/content/illustrations/agent-team-scene.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+.changeset/silver-names-align.md
+  s_d90f4cbf773bff::t_72df62bcb05aad 1-5
+packages/ui/src/illustrations/document-pocket.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+apps/docs/content/motion/iris-surface.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+README.md
+  s_d90f4cbf773bff::t_50212071d83d2b 77
+apps/docs/src/examples/run-checkpoints.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+apps/docs/src/examples/approval-review-stack.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 6
+apps/docs/src/examples/notification-stack.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 10
+apps/docs/src/screens/workspace-billing.css
+  s_d90f4cbf773bff::t_50212071d83d2b 159
+apps/docs/content/illustrations/partner-cluster.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/content/screens/member-management.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/content/components/approval-review-stack.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+packages/ui/src/illustrations/outreach-paths.css
+  s_d90f4cbf773bff::t_50212071d83d2b 2
+apps/docs/src/examples/run-activity-timeline.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 5
+apps/docs/src/screens/conversation-library.tsx
+  s_d90f4cbf773bff::t_c306ce90faa022 20
+  s_d90f4cbf773bff::t_50212071d83d2b 17-19,21-22
+apps/docs/content/screens/memory-workspace.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/content/components/execution-time-breakdown.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/src/screens/workspace-usage-costs.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 4,46
+apps/docs/content/components/agent-dependency-graph.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+packages/ui/src/illustrations/outreach-paths.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+packages/ui/src/illustrations/connector-mosaic.css
+  s_d90f4cbf773bff::t_50212071d83d2b 27
+packages/ui/src/illustrations/dach-region-map.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 4
+packages/ui/src/illustrations/connector-flow.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+apps/docs/src/screens/project-board.css
+  s_d90f4cbf773bff::t_50212071d83d2b 247
+apps/docs/screen-source-files.ts
+  s_d90f4cbf773bff::t_7698a9a802c270 202,205-206
+  s_d90f4cbf773bff::t_50212071d83d2b 212-213,215
+apps/docs/src/examples/agent-team-scene.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/src/screens/search-prompt-research.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 4,22
+apps/docs/content/screens/request-inbox.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/src/screens/account-security.css
+  s_d90f4cbf773bff::t_50212071d83d2b 45
+apps/docs/src/screens/step-evidence.css
+  s_d90f4cbf773bff::t_50212071d83d2b 158
+apps/docs/content/screens/conversation-run-status.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+packages/ui/src/illustrations/connector-paths.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+apps/docs/src/examples/workspace-shell-flat.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+packages/ui/package.json
+  s_d90f4cbf773bff::t_50212071d83d2b 40-73,75-90,93-154,157-167
+apps/docs/content/components/agent-work-context.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/src/screens/member-management.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,39
+apps/docs/src/examples/auto-height.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 4
+apps/docs/src/examples/tool-call-network.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 5
+apps/docs/content/components/run-plan-editor.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/src/screens/account-security.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,29
+apps/docs/content/components/meta.json
+  s_d90f4cbf773bff::t_070d2b6c049cbe 71,111-114,116-120,122-126,131,133,137,144,146-149,151-157,167,171,173,176
+apps/docs/src/screens/action-history.css
+  s_d90f4cbf773bff::t_50212071d83d2b 120
+apps/docs/content/motion/pointer-tilt.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/src/screens/step-evidence.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,67
+apps/docs/src/screens/agent-directory.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 4,47
+packages/ui/src/illustrations/voice-assistant-scene.css
+  s_d90f4cbf773bff::t_50212071d83d2b 19
+apps/docs/src/examples/agent-dependency-graph.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 2-4,6
+  s_d90f4cbf773bff::t_c8433394744e18 5
+apps/docs/src/examples/iris-surface.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/src/screens/workflow-editor.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 4,88
+packages/ui/src/components/terminal-log.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 75
+apps/docs/content/screens/assistant-setup-domains.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/src/screens/workflow-editor.css
+  s_d90f4cbf773bff::t_50212071d83d2b 373
+apps/docs/content/components/active-agent-overview.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+packages/ui/src/illustrations/model-ecosystem.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+apps/docs/src/examples/policy-monitor.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/content/screens/spend-investigation.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/src/examples/agent-conflict-map.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 5
+apps/docs/src/examples/kpi-summary-board.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/src/examples/lagoon-surface.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/content/components/agent-conflict-map.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/src/examples/model-usage-analytics.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+tests/ui/theme.html
+  s_d90f4cbf773bff::t_08331a14ced744 19-25
+apps/docs/src/examples/agent-work-context.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 6
+apps/docs/content/blocks/client-context-panel.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/src/examples/personal-preferences.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 2
+apps/docs/src/screens/orchestration-canvas.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 13,78
+apps/docs/content/blocks/agent-directory-block.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/src/screens/workspace-usage-costs.css
+  s_d90f4cbf773bff::t_50212071d83d2b 143
+apps/docs/src/examples/conversation-to-workflow.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/content/screens/execution-timeline.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7-9,16
+apps/docs/src/examples/decision-queue.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+apps/docs/content/illustrations/lead-source-paths.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/src/screens/campaign-brief-review.css
+  s_d90f4cbf773bff::t_50212071d83d2b 110
+apps/docs/src/examples/run-artifact-browser.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/src/examples/execution-state-machine.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 6
+tests/ui/regressions.mjs
+  s_d90f4cbf773bff::t_50212071d83d2b 44,123
+  s_d90f4cbf773bff::t_cdf918360bf145 119
+apps/docs/content/screens/workspace-conversation.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/src/screens/run-replay.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,30
+apps/docs/src/examples/execution-timeline.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/content/screens/tool-permissions.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/content/screens/company-pipeline.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+packages/ui/src/illustrations/translucent-folder.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+packages/ui/src/illustrations/layered-workspace.css
+  s_d90f4cbf773bff::t_50212071d83d2b 84
+apps/docs/content/illustrations/layered-browser-tabs.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/src/screens/request-inbox.css
+  s_d90f4cbf773bff::t_50212071d83d2b 239
+apps/docs/src/examples/parallel-findings.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 6
+apps/docs/content/screens/search-prompt-research.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/src/screens/personal-preferences.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,35,48
+apps/docs/src/screens/model-settings.css
+  s_d90f4cbf773bff::t_50212071d83d2b 46
+apps/docs/content/components/agent-team-status.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/src/routes/preview/$section/$slug.tsx
+  s_d90f4cbf773bff::t_3358cf3eba0656 1,13
+packages/ui/src/illustrations/cover-carousel.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+apps/docs/content/components/run-step-trail.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/src/screens/automation-schedules.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 4,34
+apps/docs/content/components/decision-queue.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+packages/ui/src/illustrations/task-progress-scene.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/content/screens/policy-monitor.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7-9,16
+apps/docs/content/components/parallel-work-grid.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/src/examples/run-operations-panel.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 5
+apps/docs/content/illustrations/model-selection-wheel.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/src/screens/release-rollout.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,56
+apps/docs/src/screens/handoff-explorer.css
+  s_d90f4cbf773bff::t_50212071d83d2b 69
+apps/docs/content/components/run-route-map.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/content/motion/lagoon-surface.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/content/illustrations/data-enrichment-orbit.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/src/examples/action-audit-log.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 2
+apps/docs/content/motion/count-up.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/content/screens/assistant-setup-behavior.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+packages/ui/src/illustrations/model-selection-wheel.css
+  s_d90f4cbf773bff::t_50212071d83d2b 28
+apps/docs/src/screens/memory-workspace.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 5,46
+apps/docs/src/screens/new-conversation.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,28-29
+apps/docs/content/screens/account-security.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/src/screens/regional-search-visibility.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,55
+apps/docs/src/screens/release-rollout.css
+  s_d90f4cbf773bff::t_50212071d83d2b 126
+apps/docs/src/examples/regional-search-visibility.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 1
+apps/docs/src/screens/company-pipeline.css
+  s_d90f4cbf773bff::t_50212071d83d2b 82
+apps/docs/src/screens/spend-investigation.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,25
+apps/docs/content/screens/workspace-usage-costs.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/src/docs/screen-preview.css
+  s_d90f4cbf773bff::t_50212071d83d2b 8-17,19,22
+apps/docs/src/screens/workspace-conversation.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 5,63
+packages/ui/src/illustrations/calendar-empty-scene.css
+  s_d90f4cbf773bff::t_50212071d83d2b 17
+packages/ui/src/illustrations/composer-anatomy.css
+  s_d90f4cbf773bff::t_50212071d83d2b 83
+packages/ui/src/illustrations/conversation-layers.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3
+apps/docs/src/docs/screen-bulk-actions.tsx
+  s_d90f4cbf773bff::t_c823f4d5fe71b7 77,113
+apps/docs/src/screens/workspace-shell-flat.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 4
+apps/docs/content/illustrations/composer-anatomy.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/src/examples/execution-flame-graph.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 2
+apps/docs/src/screens/conversation-to-workflow.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 16,61
+apps/docs/content/blocks/run-operations-panel.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/src/screens/tool-call-explorer.css
+  s_d90f4cbf773bff::t_50212071d83d2b 251
+apps/docs/src/screens/internal/workflow-example.ts
+  s_d90f4cbf773bff::t_50212071d83d2b 2
+apps/docs/src/screens/notification-preferences.css
+  s_d90f4cbf773bff::t_50212071d83d2b 32
+apps/docs/src/screens/workspace-privacy.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,25-30,32
+  s_d90f4cbf773bff::t_6a4e8ce026368b 31
+apps/docs/src/screens/workspace-connections.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,21
+apps/docs/src/docs/workflows.ts
+  s_d90f4cbf773bff::t_099e634e4f9d61 6,13-14,20-21,27,34,43-44,50-53,59-67
+apps/docs/content/screens/file-library.mdx
+  s_d90f4cbf773bff::t_d6fdeb779fb3db 13-14
+  s_d90f4cbf773bff::t_29d05ab313d3da 44
+  s_d90f4cbf773bff::t_829a8eb796e9ce 9
+  s_d90f4cbf773bff::t_50212071d83d2b 7
+packages/ui/src/illustrations/document-pocket.css
+  s_d90f4cbf773bff::t_50212071d83d2b 17
+packages/ui/src/illustrations/task-progress-scene.css
+  s_d90f4cbf773bff::t_50212071d83d2b 54
+packages/ui/src/illustrations/layered-browser-tabs.css
+  s_d90f4cbf773bff::t_50212071d83d2b 9
+apps/docs/content/illustrations/conversation-layers.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+packages/ui/src/illustrations/cover-carousel.css
+  s_d90f4cbf773bff::t_50212071d83d2b 66
+apps/docs/src/screens/new-conversation.css
+  s_d90f4cbf773bff::t_50212071d83d2b 75,156,176
+apps/docs/src/docs/llms.ts
+  s_d90f4cbf773bff::t_b2aba1f4b167c6 72
+apps/docs/src/screens/internal/agent-run-chat-diagram.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 27
+apps/docs/content/screens/campaign-brief-review.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/content/screens/workspace-connections.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/content/illustrations/dictation-scene.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+packages/ui/src/blocks/run-operations-panel.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 5-7
+apps/docs/src/screens/internal/settings-shared.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 16
+apps/docs/content/components/execution-loop.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/content/screens/account-profile.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/src/screens/member-management.css
+  s_d90f4cbf773bff::t_50212071d83d2b 74
+apps/docs/src/screens/workspace-setup.css
+  s_d90f4cbf773bff::t_50212071d83d2b 221
+apps/docs/src/docs/search-ranking.ts
+  s_d90f4cbf773bff::t_09a5060cce2097 33-47
+apps/docs/src/screens/handoff-explorer.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 3,51
+apps/docs/content/components/agent-ownership-chart.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+apps/docs/content/screens/automation-schedules.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 7,9-10,22
+apps/docs/src/examples/run-intervention.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 7
+apps/docs/content/blocks/integration-directory.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/src/examples/run-recap.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 2
+apps/docs/src/examples/parallel-work-grid.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 2
+apps/docs/content/illustrations/continent-map.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6,8-9,21
+apps/docs/content/blocks/run-activity-timeline.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 6-8,15
+tests/ui/fixtures.tsx
+  s_d90f4cbf773bff::t_50212071d83d2b 25-26,28-29,34,40
+  s_d90f4cbf773bff::t_d6780d0630310d 27
+apps/docs/src/docs/home-page.tsx
+  s_d90f4cbf773bff::t_cdb17d4e05dd81 160,193
+apps/docs/content/screens/workflow-editor.mdx
+  s_d90f4cbf773bff::t_50212071d83d2b 9,11-12,30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "1190cc2c73a3db890df3b663ede2aab8a334c0c6",
+  "prompts": {},
+  "sessions": {
+    "s_d90f4cbf773bff": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25606-04a0-71d2-b9db-5f732bd16e09",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": null
+    }
+  }
+}
