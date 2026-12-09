@@ -1,0 +1,19 @@
+.github/workflows/deploy-cloudflare.yml
+  s_e0bd0fb827d6c3::t_0912fc44cb191a 58-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "27e5c482859f2782bc2dfb35234c2a5441d1f360",
+  "prompts": {},
+  "sessions": {
+    "s_e0bd0fb827d6c3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25482-70cc-73c2-8502-805c5543afc8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
