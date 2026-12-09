@@ -1,0 +1,18 @@
+apps/docs/content/native/components/button.mdx
+  h_f0766e80fd3864 28
+apps/docs/content/native/tokens.mdx
+  h_f0766e80fd3864 14
+apps/docs/src/app.css
+  h_f0766e80fd3864 100-104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "7fa6430c0926ced6dd596d2eec346342a246ebfa",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
