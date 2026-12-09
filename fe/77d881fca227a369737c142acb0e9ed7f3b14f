@@ -1,0 +1,18 @@
+bun.lock
+  h_f0766e80fd3864 87
+packages/ui-native/CHANGELOG.md
+  h_f0766e80fd3864 3-9
+packages/ui-native/package.json
+  h_f0766e80fd3864 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "fe77d881fca227a369737c142acb0e9ed7f3b14f",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
