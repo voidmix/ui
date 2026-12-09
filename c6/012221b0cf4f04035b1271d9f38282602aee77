@@ -1,0 +1,149 @@
+apps/docs/src/docs/component-category.tsx
+  s_65fac584f2048e::t_0a24840f1ff6e2 1-26,34-38,43-72,75-122,126-162,169-170,176-187
+  s_65fac584f2048e::t_367fab09a3ba7a 27-33,39-42,123-125,163-168,171-175
+  s_65fac584f2048e::t_ba186fcddd1853 73-74
+apps/docs/src/docs/component-preview.tsx
+  s_65fac584f2048e::t_9450983be4ec64 477
+  s_65fac584f2048e::t_0a24840f1ff6e2 81-84,93
+apps/docs/src/routes/docs.$.tsx
+  s_65fac584f2048e::t_4f3fa28b8d90c4 80-81
+  s_65fac584f2048e::t_ba186fcddd1853 102
+  s_65fac584f2048e::t_0c3e364b22a73e 25,29,100-101,103
+  s_65fac584f2048e::t_367fab09a3ba7a 26-28
+  s_65fac584f2048e::t_4437e3b73175ee 55,62,75,84,148-153,160
+  s_65fac584f2048e::t_2e74a2aaa4d317 1,36-38,45
+  s_65fac584f2048e::t_ab12348bc975cf 76-79,82-83
+  s_65fac584f2048e::t_d2a0cbe0b33ef0 104
+apps/docs/src/docs/llms.ts
+  s_65fac584f2048e::t_0c3e364b22a73e 6-7,86-92,115,118-122,126-128
+  s_65fac584f2048e::t_9450983be4ec64 97,101
+  s_65fac584f2048e::t_367fab09a3ba7a 1-5,116-117,123-125
+tests/ui/docs.mjs
+  s_65fac584f2048e::t_bddb7341955879 311
+  s_65fac584f2048e::t_72a179f76acb31 321-328
+  s_65fac584f2048e::t_3e5d9a0836af05 124-126,131-132,137-139,142,308-310,312-320
+  s_65fac584f2048e::t_4437e3b73175ee 119-120,127-130,140-141
+  s_65fac584f2048e::t_98e591d7a1c6d2 393-396
+  s_65fac584f2048e::t_367fab09a3ba7a 121-123,133-136
+apps/docs/src/docs/search-ranking.ts
+  s_65fac584f2048e::t_0cd868cf3321f9 33
+apps/docs/content/components/agent/meta.json
+  s_65fac584f2048e::t_0cf8e2a44c23d3 1-14
+apps/docs/content/components/chat/index.mdx
+  s_65fac584f2048e::t_34cc3ba6801d5e 1-6
+apps/docs/src/examples/agent-board.tsx
+  s_65fac584f2048e::t_21d01f54fc4da8 24-37,40-45,53-59,62-68,76-82,89-92,96-98,144-146
+  s_65fac584f2048e::t_7efee4964f9352 1-23,38-39,46-52,60-61,69-75,83-88,93-95,99-143,147-165
+scripts/catalog-identity.ts
+  s_65fac584f2048e::t_486d127993fa20 12-25,29-30,32
+  s_65fac584f2048e::t_367fab09a3ba7a 26-28
+  s_65fac584f2048e::t_cd8cb398971bd7 9
+  s_65fac584f2048e::t_9450983be4ec64 1,7-8,10-11,36-41
+  s_65fac584f2048e::t_2e74a2aaa4d317 31,33-35
+  s_65fac584f2048e::t_6678aa46c20792 42
+apps/docs/content/components/forms/meta.json
+  s_65fac584f2048e::t_34cc3ba6801d5e 1-4
+apps/docs/content/components/run-inspection/meta.json
+  s_65fac584f2048e::t_34cc3ba6801d5e 1-4
+apps/docs/src/docs/catalog.tsx
+  s_65fac584f2048e::t_9450983be4ec64 71,190
+  s_65fac584f2048e::t_2e74a2aaa4d317 115,150
+  s_65fac584f2048e::t_bddb7341955879 1,191,193-198,203-207,253
+  s_65fac584f2048e::t_367fab09a3ba7a 199-202,208-211,213-218,220-252
+.impeccable/config.json
+  s_65fac584f2048e::t_fd0ec245877e9a 12-17
+apps/docs/src/docs/entries.ts
+  s_65fac584f2048e::t_9450983be4ec64 2-6,23,55
+apps/docs/content/components/chat/meta.json
+  s_65fac584f2048e::t_34cc3ba6801d5e 1-4
+packages/ui/src/components/agent-board.tsx
+  s_65fac584f2048e::t_334d798af275ae 11,67,69-75,78-80,82-83,85-107,109-114,116-117,123-144,212-220,228-236
+  s_65fac584f2048e::t_c8073b1a4ea1cf 65,118,120-122,221-227,270-283,286-289,292-294,296-298,300,302-336,338-339,341-447,449-450,452-473,475-479,482,484-489
+  s_65fac584f2048e::t_bd4a84774498b3 66,284,295,340,451
+  s_65fac584f2048e::t_21d01f54fc4da8 162-163,165-167,183-188,190,193-199,242-245,248-250,260-263,480
+  s_65fac584f2048e::t_429e7409058a0a 1-9,12-64,68,145-161,164,168-182,189,191-192,200-211,237-241,246-247,251-259,264-269,290-291,299,301,337,448,474,481,483,490-494
+  s_65fac584f2048e::t_bd591f3299d1f3 10,76-77,81,84,108,115,119,285
+apps/docs/content/components/meta.json
+  s_65fac584f2048e::t_34cc3ba6801d5e 5-6,19,38,53,71,89,111,136,162
+apps/docs/content/components/overlays/index.mdx
+  s_65fac584f2048e::t_34cc3ba6801d5e 1-6
+scripts/generate-mdx.mjs
+  s_65fac584f2048e::t_486d127993fa20 6,401-402,407,421-423,428
+  s_65fac584f2048e::t_2e74a2aaa4d317 1-4,7,400,403-406,412-420,424-427,429,437
+  s_65fac584f2048e::t_367fab09a3ba7a 408-411
+  s_65fac584f2048e::t_7b5063cdfe551d 5
+apps/docs/content/components/data-display/index.mdx
+  s_65fac584f2048e::t_34cc3ba6801d5e 1-6
+scripts/catalog-groups.json
+  s_65fac584f2048e::t_0cf8e2a44c23d3 3,12
+  s_65fac584f2048e::t_7efee4964f9352 4
+  s_65fac584f2048e::t_916e38c8c3b76b 5-11,13
+apps/docs/src/docs/source.ts
+  s_65fac584f2048e::t_486d127993fa20 1,12-19
+  s_65fac584f2048e::t_4437e3b73175ee 7-11,21-29,33-35,38-40
+  s_65fac584f2048e::t_e2ff04f9f5516b 20,36-37
+apps/docs/content/components/models/index.mdx
+  s_65fac584f2048e::t_34cc3ba6801d5e 1-6
+.changeset/quiet-agents-work.md
+  s_65fac584f2048e::t_7efee4964f9352 1-5
+apps/docs/content/components/actions/meta.json
+  s_65fac584f2048e::t_34cc3ba6801d5e 1-4
+apps/docs/content/components/agent/index.mdx
+  s_65fac584f2048e::t_34cc3ba6801d5e 6
+  s_65fac584f2048e::t_0cf8e2a44c23d3 1-5
+apps/docs/content/components/overlays/meta.json
+  s_65fac584f2048e::t_34cc3ba6801d5e 1-4
+apps/docs/content/components/run-inspection/index.mdx
+  s_65fac584f2048e::t_34cc3ba6801d5e 1-6
+apps/docs/content/components/index.mdx
+  s_65fac584f2048e::t_367fab09a3ba7a 8
+  s_65fac584f2048e::t_34cc3ba6801d5e 10-11
+  s_65fac584f2048e::t_9416c9e37df918 9
+apps/docs/content/components/workflows/index.mdx
+  s_65fac584f2048e::t_34cc3ba6801d5e 1-6
+scripts/preview-descriptions.json
+  s_65fac584f2048e::t_bd4a84774498b3 5
+apps/docs/content/components/workflows/meta.json
+  s_65fac584f2048e::t_34cc3ba6801d5e 1-4
+apps/docs/content/components/models/meta.json
+  s_65fac584f2048e::t_34cc3ba6801d5e 1-4
+apps/docs/content/components/forms/index.mdx
+  s_65fac584f2048e::t_34cc3ba6801d5e 1-6
+scripts/check-doc-examples.mjs
+  s_65fac584f2048e::t_0cf8e2a44c23d3 1,29-35,44-46,54
+apps/docs/src/app.css
+  s_65fac584f2048e::t_3e5d9a0836af05 44
+apps/docs/src/docs/demo.tsx
+  s_65fac584f2048e::t_0a24840f1ff6e2 39-42,61
+apps/docs/src/docs/component-install-menu.tsx
+  s_65fac584f2048e::t_9450983be4ec64 38,40,90,97
+apps/docs/content/components/data-display/meta.json
+  s_65fac584f2048e::t_34cc3ba6801d5e 1-4
+apps/docs/content/components/actions/index.mdx
+  s_65fac584f2048e::t_34cc3ba6801d5e 1-6
+apps/docs/content/components/approvals/index.mdx
+  s_65fac584f2048e::t_34cc3ba6801d5e 1-6
+apps/docs/content/components/approvals/meta.json
+  s_65fac584f2048e::t_34cc3ba6801d5e 1-4
+apps/docs/vite.config.ts
+  s_65fac584f2048e::t_0cf8e2a44c23d3 55
+  s_65fac584f2048e::t_2e74a2aaa4d317 1,56
+apps/docs/content/components/agent/agent-board.mdx
+  s_65fac584f2048e::t_a8266bfd200544 1-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "c6012221b0cf4f04035b1271d9f38282602aee77",
+  "prompts": {},
+  "sessions": {
+    "s_65fac584f2048e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a258d5-f4df-73d3-81b3-5b6cc78c441a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
