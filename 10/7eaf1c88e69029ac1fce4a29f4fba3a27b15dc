@@ -1,0 +1,88 @@
+apps/docs/content/design-system/index.mdx
+  s_d90f4cbf773bff::t_8fc3b398ae07e4 1-17
+apps/docs/content/theming.mdx
+  s_d90f4cbf773bff::t_b9ac815e932e03 8-9
+apps/docs/src/docs/design-system.tsx
+  s_d90f4cbf773bff::t_eceb47ac664218 1-6,8-32,35-39,41-76,79-80,87-94,99-106,112-115,119-137,139-140
+  s_65fac584f2048e::t_f7b9e3ef49e403 77-78,81-86,95-98,107-111,116-118
+  s_d90f4cbf773bff::t_504cc5928ce601 7,33-34,40,138
+tests/ui/docs.mjs
+  s_d90f4cbf773bff::t_b9ac815e932e03 550-551,554-556,559-580,583,585-589,593,597-598,604-606,611,616
+  s_d90f4cbf773bff::t_73f0203b071a83 596,603
+  s_d90f4cbf773bff::t_7d7c47e2624ef5 552-553,557-558,581-582,584,590-592,594-595,619-625
+  s_d90f4cbf773bff::t_323bbee27a9f6a 617-618,626-628
+  s_65fac584f2048e::t_f7b9e3ef49e403 599-602,607-610,612-615
+apps/docs/src/docs/client-shadow-preview.tsx
+  s_d90f4cbf773bff::t_369e4675445fdb 1-18
+apps/docs/src/app.css
+  s_d90f4cbf773bff::t_d9bca46aa6e940 39
+apps/docs/content/design-system/meta.json
+  s_d90f4cbf773bff::t_8fc3b398ae07e4 1-4
+apps/docs/src/docs/design-system-responsive.tsx
+  s_d90f4cbf773bff::t_369e4675445fdb 6-7,91,99
+  s_d90f4cbf773bff::t_73f0203b071a83 60-62
+  s_65fac584f2048e::t_f7b9e3ef49e403 80-84
+  s_d90f4cbf773bff::t_d9bca46aa6e940 1-5,9-44,47-52,54-59,63-79,85-90,92-98,100-185
+  s_d90f4cbf773bff::t_8fc3b398ae07e4 8,45-46,53
+apps/docs/src/docs/shadow-preview.tsx
+  s_d90f4cbf773bff::t_37c5cb2f6b4ee1 7,69-70,128-129,133
+  s_d90f4cbf773bff::t_369e4675445fdb 57-64,71
+  s_65fac584f2048e::t_f7b9e3ef49e403 139-143
+apps/docs/content/design-system/narrow-layouts.mdx
+  s_d90f4cbf773bff::t_8fc3b398ae07e4 1-17
+apps/docs/src/docs/llms.ts
+  s_d90f4cbf773bff::t_8fc3b398ae07e4 17,23-31
+  s_d90f4cbf773bff::t_37c5cb2f6b4ee1 18-22
+apps/docs/src/docs/design-system-theme.tsx
+  s_d90f4cbf773bff::t_504cc5928ce601 1-2,4-9,16,53,55-61,64-69,71-99,101-102
+  s_d90f4cbf773bff::t_021b563ec4e556 3,10-11,14-15,17-52,54,62-63,70,100
+  s_d90f4cbf773bff::t_eaf2fe1028cbac 12-13
+apps/docs/content/meta.json
+  s_d90f4cbf773bff::t_37c5cb2f6b4ee1 6
+apps/docs/content/design-system/tokens.mdx
+  s_d90f4cbf773bff::t_8fc3b398ae07e4 1-19
+apps/docs/src/docs/palette-provider.tsx
+  s_d90f4cbf773bff::t_37c5cb2f6b4ee1 5
+apps/docs/src/docs/component-preview.tsx
+  s_d90f4cbf773bff::t_81ea19a252df25 19,382-385
+  s_d90f4cbf773bff::t_369e4675445fdb 25,387
+  s_77fbd70a9ac22e::t_0470dff2b2f94a 504,506
+apps/docs/src/docs/design-system-tokens.tsx
+  s_d90f4cbf773bff::t_5def5d09369d59 1-5,7-13,18-73,76-88,91-93,95-106,109-147
+  s_d90f4cbf773bff::t_73f0203b071a83 94
+  s_65fac584f2048e::t_f7b9e3ef49e403 14-17
+  s_d90f4cbf773bff::t_eceb47ac664218 107-108
+  s_d90f4cbf773bff::t_8fc3b398ae07e4 6,74-75,89-90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "107eaf1c88e69029ac1fce4a29f4fba3a27b15dc",
+  "prompts": {},
+  "sessions": {
+    "s_65fac584f2048e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a258d5-f4df-73d3-81b3-5b6cc78c441a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_77fbd70a9ac22e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2549e-f545-7da0-8353-cc7ed505d5bd",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_d90f4cbf773bff": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25606-04a0-71d2-b9db-5f732bd16e09",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
