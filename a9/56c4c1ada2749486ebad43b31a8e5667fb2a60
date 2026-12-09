@@ -1,0 +1,61 @@
+scripts/preview-descriptions.json
+  s_d90f4cbf773bff::t_338535cfff1735 182-184
+apps/docs/src/examples/integration-showcase.tsx
+  s_d90f4cbf773bff::t_338535cfff1735 1-74
+packages/ui/src/blocks/connection-monitor.tsx
+  s_d90f4cbf773bff::t_338535cfff1735 48-51,55-62,66-71,75-77,92-95,100-102,113-115
+  s_d90f4cbf773bff::t_036356f3226a91 1-47,52-54,63,72-74,78-88,90-91,96-99,103-107,109-111,116-121,123-128,130-139
+  s_d90f4cbf773bff::t_fd087a9ad1e8bd 64-65,89,108,112,122,129
+tests/ui/docs.mjs
+  s_d90f4cbf773bff::t_b42dae6f7cdb4c 79-84
+  s_d90f4cbf773bff::t_ed9024e761ba89 64-78,85-95
+apps/docs/src/examples/integration-recipes.tsx
+  s_d90f4cbf773bff::t_b42dae6f7cdb4c 2,97-103,111
+  s_d90f4cbf773bff::t_338535cfff1735 1,3-96,104-110,112-123
+.changeset/quiet-integrations-work.md
+  s_d90f4cbf773bff::t_53a7993ab38ee3 5
+  s_d90f4cbf773bff::t_338535cfff1735 1-4
+packages/ui/src/blocks/integration-showcase.tsx
+  s_d90f4cbf773bff::t_036356f3226a91 1-44,49-52,57-58,64-67,72-82,90-93,98-100,107-113,122,129-144
+  s_d90f4cbf773bff::t_338535cfff1735 45-48,53-56,59-63,68,70-71,83-89,94-97,101-106,114-117,119-121,123-128
+  s_d90f4cbf773bff::t_e0b0a57efc23f4 69,118
+apps/docs/content/blocks/connection-monitor.mdx
+  s_d90f4cbf773bff::t_338535cfff1735 1-28
+apps/docs/content/blocks/meta.json
+  s_d90f4cbf773bff::t_338535cfff1735 19-21
+apps/docs/src/examples/connection-monitor.tsx
+  s_d90f4cbf773bff::t_338535cfff1735 1-86
+packages/ui/src/blocks/integration-recipes.tsx
+  s_d90f4cbf773bff::t_b42dae6f7cdb4c 85-103,105-119,121,124,126,128-165
+  s_d90f4cbf773bff::t_036356f3226a91 1-33,40-47,52-53,65-66,68-75,80-84,127,166-167,171-174
+  s_d90f4cbf773bff::t_338535cfff1735 34-39,48-51,54-64,67,76,78-79,104,120,122-123,125,168-170
+  s_d90f4cbf773bff::t_05a439ed47847b 77
+apps/docs/content/blocks/integration-recipes.mdx
+  s_d90f4cbf773bff::t_338535cfff1735 1-27
+apps/docs/content/blocks/integration-showcase.mdx
+  s_d90f4cbf773bff::t_338535cfff1735 1-28
+scripts/catalog-groups.json
+  s_d90f4cbf773bff::t_338535cfff1735 212-214
+README.md
+  s_d90f4cbf773bff::t_fb0cfd392a0e71 49
+apps/docs/content/blocks/app-directory.mdx
+  s_d90f4cbf773bff::t_038515074370f3 34-39
+tests/pkg/package.mjs
+  s_d90f4cbf773bff::t_f29ab8fc6588a6 85-87,119-121
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "a956c4c1ada2749486ebad43b31a8e5667fb2a60",
+  "prompts": {},
+  "sessions": {
+    "s_d90f4cbf773bff": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25606-04a0-71d2-b9db-5f732bd16e09",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
