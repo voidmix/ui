@@ -1,0 +1,37 @@
+.github/workflows/release-native.yml
+  s_bae8b817d9a245::t_deb54ae335a1b2 1-64
+packages/ui-native/CHANGELOG.md
+  s_bae8b817d9a245::t_a8cf9d9d12fe72 1-11
+packages/ui-native/package.json
+  s_bae8b817d9a245::t_d948d68b97bf93 29-30
+scripts/pack-ui-native.mjs
+  s_bae8b817d9a245::t_aa30bb323a8771 1-28
+scripts/release-ui-native.mjs
+  s_77fbd70a9ac22e::t_75fceb66d9cca9 1-65
+tests/pkg/package-native.mjs
+  s_bae8b817d9a245::t_ba49ce208d3485 1-87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "6b2b8657507dff6f705849a5d71f26b5b84fb88b",
+  "prompts": {},
+  "sessions": {
+    "s_77fbd70a9ac22e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2549e-f545-7da0-8353-cc7ed505d5bd",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_bae8b817d9a245": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2551b-7114-70b0-aa01-a47d89ef6ad3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
