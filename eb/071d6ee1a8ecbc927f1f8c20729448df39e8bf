@@ -1,0 +1,59 @@
+apps/docs/content/native/components/avatar.mdx
+  s_e0bd0fb827d6c3::t_8b3c419190b31b 1-43
+apps/docs/content/native/components/bottom-sheet.mdx
+  s_e0bd0fb827d6c3::t_7399d711e91c64 1-50
+apps/docs/content/native/components/change-summary.mdx
+  s_e0bd0fb827d6c3::t_07bc5440efd347 1-34
+apps/docs/content/native/components/chat-composer.mdx
+  s_e0bd0fb827d6c3::t_8ff6d7f1b3ab90 1-42
+apps/docs/content/native/components/empty-state.mdx
+  s_e0bd0fb827d6c3::t_17d022223b6026 1-36
+apps/docs/content/native/components/progress-tracker.mdx
+  s_e0bd0fb827d6c3::t_03d0c47724f7cf 1-35
+apps/docs/content/native/components/segmented-control.mdx
+  s_e0bd0fb827d6c3::t_5a9a19084fe07e 1-42
+apps/docs/content/native/components/skeleton.mdx
+  s_e0bd0fb827d6c3::t_8fefd1bdebe8ac 1-32
+apps/docs/content/native/components/thinking-loader.mdx
+  s_e0bd0fb827d6c3::t_f54a3b640c3c74 1-34
+apps/docs/content/native/components/toast.mdx
+  s_e0bd0fb827d6c3::t_830e81f3329feb 1-34
+apps/docs/src/docs/native-preview-stage.tsx
+  s_77fbd70a9ac22e::t_5660ec0449ba01 32
+apps/docs/src/native-examples/index.tsx
+  s_e0bd0fb827d6c3::t_155d1b374c446b 6-7,9,15-16,18,21-22,24,29-30,454-751,755,757,760-761,763,765-766,768,773-774
+packages/ui-native/src/components/bottom-sheet.tsx
+  s_e0bd0fb827d6c3::t_93eb7eda930435 1-124
+packages/ui-native/src/components/change-summary.tsx
+  s_e0bd0fb827d6c3::t_453eca8ad093d9 1-94
+packages/ui-native/src/components/segmented-control.tsx
+  s_e0bd0fb827d6c3::t_f93c5756493279 1-159
+packages/ui-native/src/components/thinking-loader.tsx
+  s_e0bd0fb827d6c3::t_8fb38bdd212bb5 1-144
+packages/ui-native/src/index.ts
+  s_77fbd70a9ac22e::t_c663808dce7fd0 2,4,7-8,10,12-13,15,20-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "eb071d6ee1a8ecbc927f1f8c20729448df39e8bf",
+  "prompts": {},
+  "sessions": {
+    "s_77fbd70a9ac22e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2549e-f545-7da0-8353-cc7ed505d5bd",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_e0bd0fb827d6c3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25482-70cc-73c2-8502-805c5543afc8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
