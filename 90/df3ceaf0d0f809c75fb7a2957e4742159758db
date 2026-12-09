@@ -1,0 +1,14 @@
+Dockerfile
+  h_f0766e80fd3864 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "90df3ceaf0d0f809c75fb7a2957e4742159758db",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
