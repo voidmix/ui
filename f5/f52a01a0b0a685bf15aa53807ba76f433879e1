@@ -1,0 +1,21 @@
+packages/ui/src/illustrations/voice-assistant-scene.css
+  s_d90f4cbf773bff::t_1aba27bbe57e1f 25
+.changeset/quiet-voices-inherit.md
+  s_d90f4cbf773bff::t_1aba27bbe57e1f 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "f5f52a01a0b0a685bf15aa53807ba76f433879e1",
+  "prompts": {},
+  "sessions": {
+    "s_d90f4cbf773bff": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25606-04a0-71d2-b9db-5f732bd16e09",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
