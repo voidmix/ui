@@ -1,0 +1,19 @@
+tests/ui/docs.mjs
+  s_d90f4cbf773bff::t_9c0ddf6996b834 107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "8f4a5c6be2b12166e4a5c5a8965d5f38a83d7292",
+  "prompts": {},
+  "sessions": {
+    "s_d90f4cbf773bff": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25606-04a0-71d2-b9db-5f732bd16e09",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
