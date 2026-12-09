@@ -1,0 +1,25 @@
+apps/docs/content/native/components/button.mdx
+  s_77fbd70a9ac22e::t_ceaf6047e1ae25 28
+apps/docs/content/native/components/switch.mdx
+  s_77fbd70a9ac22e::t_40d242315aaf01 31-39
+apps/docs/content/native/index.mdx
+  s_77fbd70a9ac22e::t_4cb764ae239be0 21-28
+apps/docs/content/native/tokens.mdx
+  s_77fbd70a9ac22e::t_41682cbc7408fb 19-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "feca2c3756c4562b7f7c51fa304fa4e475329492",
+  "prompts": {},
+  "sessions": {
+    "s_77fbd70a9ac22e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2549e-f545-7da0-8353-cc7ed505d5bd",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
