@@ -1,0 +1,1879 @@
+.changeset/config.json
+  s_2b799d08deda7c::t_697acfbf42d2a4 1-11
+.github/assets/logo-dark.svg
+  s_e0bd0fb827d6c3::t_1e9ed1f3f7704d 1-32
+.github/assets/logo-light.svg
+  s_e0bd0fb827d6c3::t_070c03fc62c3b3 1-32
+.impeccable/config.json
+  s_65fac584f2048e::t_0e614d0f041128 1-21
+.oxfmtrc.json
+  s_e0bd0fb827d6c3::t_f850e85c0120be 1-21
+apps/docs/content/blocks/agent-directory-block.mdx
+  s_d90f4cbf773bff::t_698641b73c395d 1-26
+apps/docs/content/blocks/agent-usage-summary.mdx
+  s_d90f4cbf773bff::t_f8ca6c8d22c8d7 1-16
+apps/docs/content/blocks/api-key-manager.mdx
+  s_d90f4cbf773bff::t_0cb8d6ba5c65e0 1-34
+apps/docs/content/blocks/auth-card.mdx
+  s_d90f4cbf773bff::t_d196ab65c0bd4b 1-37
+apps/docs/content/blocks/changelog-feed.mdx
+  s_d90f4cbf773bff::t_d5147243bfeeec 1-32
+apps/docs/content/blocks/client-context-panel.mdx
+  s_d90f4cbf773bff::t_d1eb673370f0f8 1-32
+apps/docs/content/blocks/connection-monitor.mdx
+  s_d90f4cbf773bff::t_c1ca2f056fe8b0 1-28
+apps/docs/content/blocks/cta-banner.mdx
+  s_d90f4cbf773bff::t_f6b9c6742cd67f 1-38
+apps/docs/content/blocks/customer-quotes.mdx
+  s_d90f4cbf773bff::t_424cdac4e5d4e1 1-27
+apps/docs/content/blocks/execution-inspector.mdx
+  s_d90f4cbf773bff::t_d836cf516f8a33 1-31
+apps/docs/content/blocks/faq-section.mdx
+  s_d90f4cbf773bff::t_4bee641aa1318a 1-36
+apps/docs/content/blocks/feature-bento.mdx
+  s_d90f4cbf773bff::t_3a919d581ec5b5 1-32
+apps/docs/content/blocks/hero-section.mdx
+  s_d90f4cbf773bff::t_9308d202f6499d 1-36
+apps/docs/content/blocks/integration-directory.mdx
+  s_d90f4cbf773bff::t_790bb5235fc935 1-39
+apps/docs/content/blocks/integration-recipes.mdx
+  s_d90f4cbf773bff::t_178f640bfc5c95 1-27
+apps/docs/content/blocks/integration-showcase.mdx
+  s_d90f4cbf773bff::t_08f306028fe310 1-28
+apps/docs/content/blocks/invoice-credit-editor.mdx
+  s_d90f4cbf773bff::t_31770fda923528 1-38
+apps/docs/content/blocks/kpi-summary-board.mdx
+  s_d90f4cbf773bff::t_40e31239a7b3a0 1-39
+apps/docs/content/blocks/live-session-panel.mdx
+  s_d90f4cbf773bff::t_e5f2d771432b6e 1-37
+apps/docs/content/blocks/metric-dashboard-block.mdx
+  s_d90f4cbf773bff::t_988befd052a8e3 1-37
+apps/docs/content/blocks/partner-logo-strip.mdx
+  s_d90f4cbf773bff::t_3d0d9823ed5896 1-31
+apps/docs/content/blocks/plan-comparison.mdx
+  s_d90f4cbf773bff::t_f4efafa0bcbed2 1-33
+apps/docs/content/blocks/revenue-conversation-panel.mdx
+  s_d90f4cbf773bff::t_2fdff1a7d82b68 1-32
+apps/docs/content/blocks/run-activity-timeline.mdx
+  s_d90f4cbf773bff::t_421a5d146c2f8e 1-35
+apps/docs/content/blocks/run-operations-panel.mdx
+  s_d90f4cbf773bff::t_eba22bd5e7ead5 1-34
+apps/docs/content/blocks/site-footer.mdx
+  s_d90f4cbf773bff::t_68eda1d2b5b1b8 1-34
+apps/docs/content/blocks/site-header.mdx
+  s_d90f4cbf773bff::t_c201a5eb732b9a 1-34
+apps/docs/content/blocks/task-board-block.mdx
+  s_d90f4cbf773bff::t_abb3562d4af7c6 1-28
+apps/docs/content/components/action-audit-log.mdx
+  s_d90f4cbf773bff::t_e30bee0f5a095f 1-31
+apps/docs/content/components/actions/index.mdx
+  s_65fac584f2048e::t_ab2c2788755fca 1-6
+apps/docs/content/components/agent-cursors.mdx
+  s_d90f4cbf773bff::t_761fe30dc91a8a 1-40
+apps/docs/content/components/agent-issue-stack.mdx
+  s_d90f4cbf773bff::t_c515fa5fd57702 1-28
+apps/docs/content/components/agent/active-agent-overview.mdx
+  s_65fac584f2048e::t_86d42a1c2b4198 1-32
+apps/docs/content/components/agent/agent-conflict-map.mdx
+  s_65fac584f2048e::t_15890f93c14a26 1-33
+apps/docs/content/components/agent/agent-dependency-graph.mdx
+  s_65fac584f2048e::t_dfb0753e38bf4f 1-31
+apps/docs/content/components/agent/agent-handoff.mdx
+  s_65fac584f2048e::t_b67356e8645bda 1-27
+apps/docs/content/components/agent/agent-ownership-chart.mdx
+  s_65fac584f2048e::t_f2b5c83a764ecf 1-27
+apps/docs/content/components/agent/agent-queue.mdx
+  s_65fac584f2048e::t_31670fcaec8d6c 1-41
+apps/docs/content/components/agent/agent-team-status.mdx
+  s_65fac584f2048e::t_73def06427c152 1-31
+apps/docs/content/components/agent/agent-work-context.mdx
+  s_65fac584f2048e::t_f5725f53fa22e2 1-30
+apps/docs/content/components/agent/index.mdx
+  s_65fac584f2048e::t_34c035afa76b48 1-6
+apps/docs/content/components/ai-answer.mdx
+  s_d90f4cbf773bff::t_2480c5aae0ed08 1-35
+apps/docs/content/components/approval-card.mdx
+  s_d90f4cbf773bff::t_823d957681979d 1-44
+apps/docs/content/components/approval-review-stack.mdx
+  s_d90f4cbf773bff::t_ba93616089e78b 1-27
+apps/docs/content/components/approvals/index.mdx
+  s_65fac584f2048e::t_b2d0759b9f8a78 1-6
+apps/docs/content/components/autonomy-dial.mdx
+  s_d90f4cbf773bff::t_d86cc2f794308a 1-31
+apps/docs/content/components/avatar.mdx
+  s_d90f4cbf773bff::t_d94f97019bed3c 1-30
+apps/docs/content/components/away-summary.mdx
+  s_d90f4cbf773bff::t_a1e51015c72f13 1-34
+apps/docs/content/components/badge.mdx
+  s_d90f4cbf773bff::t_868c407db7a0ee 1-28
+apps/docs/content/components/billing-schedule.mdx
+  s_d90f4cbf773bff::t_9ce052e7a3fb94 1-29
+apps/docs/content/components/breadcrumb.mdx
+  s_d90f4cbf773bff::t_00c9aa3f71f85f 1-24
+apps/docs/content/components/button.mdx
+  s_d90f4cbf773bff::t_3a7ce65d597800 1-36
+apps/docs/content/components/card.mdx
+  s_d90f4cbf773bff::t_0a54b11f6cd0b8 1-24
+apps/docs/content/components/case-plan.mdx
+  s_d90f4cbf773bff::t_9b43e32cc71ddc 1-36
+apps/docs/content/components/change-summary.mdx
+  s_d90f4cbf773bff::t_659ab9d13bf41d 1-26
+apps/docs/content/components/chat-composer.mdx
+  s_d90f4cbf773bff::t_43f20b9e4ae89c 1-36
+apps/docs/content/components/chat/index.mdx
+  s_65fac584f2048e::t_8712f440c7af3b 1-6
+apps/docs/content/components/checkbox.mdx
+  s_d90f4cbf773bff::t_d2b0b099f14c5e 1-26
+apps/docs/content/components/cited-answer.mdx
+  s_d90f4cbf773bff::t_ddfe16cbc0db74 1-29
+apps/docs/content/components/code-block.mdx
+  s_d90f4cbf773bff::t_e34c67780dbac6 1-32
+apps/docs/content/components/collaboration-stream.mdx
+  s_d90f4cbf773bff::t_de279086db6dae 1-35
+apps/docs/content/components/color-picker.mdx
+  s_d90f4cbf773bff::t_bb03734dc88bb2 1-30
+apps/docs/content/components/combobox.mdx
+  s_d90f4cbf773bff::t_ce95f15b47c118 1-16
+apps/docs/content/components/command-menu.mdx
+  s_d90f4cbf773bff::t_3df62c31d41da1 1-103
+apps/docs/content/components/comment-thread.mdx
+  s_d90f4cbf773bff::t_e75cc81742eb64 1-28
+apps/docs/content/components/comments-panel.mdx
+  s_d90f4cbf773bff::t_7d53cdd42b242f 1-28
+apps/docs/content/components/commit-trail.mdx
+  s_d90f4cbf773bff::t_e36b81c4f5c138 1-39
+apps/docs/content/components/compact-breakdown.mdx
+  s_d90f4cbf773bff::t_512f0f53185246 1-32
+apps/docs/content/components/conflict-radar.mdx
+  s_d90f4cbf773bff::t_feb37559d21873 1-28
+apps/docs/content/components/context-compaction.mdx
+  s_d90f4cbf773bff::t_c4b307953887cb 1-30
+apps/docs/content/components/context-map.mdx
+  s_d90f4cbf773bff::t_ed66a6957e7837 1-35
+apps/docs/content/components/context-menu.mdx
+  s_d90f4cbf773bff::t_b60d8bf8d1c7d4 1-16
+apps/docs/content/components/context-window.mdx
+  s_d90f4cbf773bff::t_c50d32d2557723 1-33
+apps/docs/content/components/cost-waterfall.mdx
+  s_d90f4cbf773bff::t_428cee53024995 1-37
+apps/docs/content/components/critical-path.mdx
+  s_d90f4cbf773bff::t_1a7771e0ba5fdf 1-29
+apps/docs/content/components/data-display/index.mdx
+  s_65fac584f2048e::t_16687043161aa5 1-6
+apps/docs/content/components/date-picker.mdx
+  s_d90f4cbf773bff::t_ce08fea1e3211a 1-44
+apps/docs/content/components/date-range-picker.mdx
+  s_d90f4cbf773bff::t_f5455fe90cbc3b 1-33
+apps/docs/content/components/decision-card.mdx
+  s_d90f4cbf773bff::t_f3536325dbed3a 1-28
+apps/docs/content/components/decision-loop.mdx
+  s_d90f4cbf773bff::t_e1cf0ae1bf3f69 1-32
+apps/docs/content/components/decision-pipeline.mdx
+  s_d90f4cbf773bff::t_76415dc68230e3 1-25
+apps/docs/content/components/decision-queue.mdx
+  s_d90f4cbf773bff::t_efaca6c8384c34 1-24
+apps/docs/content/components/decision-tree.mdx
+  s_d90f4cbf773bff::t_c0b0aec2214eac 1-27
+apps/docs/content/components/deep-research-progress.mdx
+  s_d90f4cbf773bff::t_727f1d9e8b1de6 1-32
+apps/docs/content/components/delegate-board.mdx
+  s_d90f4cbf773bff::t_a6230fbc08ea5c 1-32
+apps/docs/content/components/dialog.mdx
+  s_d90f4cbf773bff::t_43dc8ac4f553eb 1-88
+apps/docs/content/components/diff-timeline.mdx
+  s_d90f4cbf773bff::t_9dbab2d145cf76 1-29
+apps/docs/content/components/drawer.mdx
+  s_d90f4cbf773bff::t_3f24726e9323fb 1-57
+apps/docs/content/components/dropdown-menu.mdx
+  s_d90f4cbf773bff::t_d5f7b635587a7f 1-35
+apps/docs/content/components/dropzone.mdx
+  s_d90f4cbf773bff::t_9de65fd830ac9d 1-28
+apps/docs/content/components/email-draft.mdx
+  s_d90f4cbf773bff::t_16038cc50c60f4 1-33
+apps/docs/content/components/empty-state.mdx
+  s_d90f4cbf773bff::t_6a08e51ec154de 1-27
+apps/docs/content/components/execution-flame-graph.mdx
+  s_d90f4cbf773bff::t_a6d2f66a72add2 1-38
+apps/docs/content/components/execution-loop.mdx
+  s_d90f4cbf773bff::t_8a760c2776e9f9 1-32
+apps/docs/content/components/execution-sequence.mdx
+  s_d90f4cbf773bff::t_45f5ea9a29c252 1-29
+apps/docs/content/components/execution-state-machine.mdx
+  s_d90f4cbf773bff::t_7fe9d76441f44a 1-16
+apps/docs/content/components/execution-swimlanes.mdx
+  s_d90f4cbf773bff::t_7ff8fad7ac9e54 1-31
+apps/docs/content/components/execution-time-breakdown.mdx
+  s_d90f4cbf773bff::t_13115581d80ba5 1-16
+apps/docs/content/components/execution-timing-chart.mdx
+  s_d90f4cbf773bff::t_40641575ccf46b 1-28
+apps/docs/content/components/execution-tree.mdx
+  s_d90f4cbf773bff::t_bdc7bcc15e4c15 1-34
+apps/docs/content/components/experiment-card.mdx
+  s_d90f4cbf773bff::t_8ec3acee543e1b 1-39
+apps/docs/content/components/extraction-review.mdx
+  s_d90f4cbf773bff::t_71e26206d380b9 1-29
+apps/docs/content/components/fallback-chain.mdx
+  s_d90f4cbf773bff::t_ded1eaa9ea3e2b 1-29
+apps/docs/content/components/filter-menu.mdx
+  s_d90f4cbf773bff::t_737b7ccefa0355 1-29
+apps/docs/content/components/floating-action-bar.mdx
+  s_d90f4cbf773bff::t_b1784bd771795e 1-32
+apps/docs/content/components/flow-builder.mdx
+  s_d90f4cbf773bff::t_ac67b67a700e49 1-35
+apps/docs/content/components/form-field.mdx
+  s_d90f4cbf773bff::t_894b062e379a99 1-31
+apps/docs/content/components/forms/index.mdx
+  s_65fac584f2048e::t_bfad0e92b91b5a 1-6
+apps/docs/content/components/guardrail-funnel.mdx
+  s_d90f4cbf773bff::t_c9e05a4931b753 1-32
+apps/docs/content/components/handoff-sequence.mdx
+  s_d90f4cbf773bff::t_06afd258de6911 1-32
+apps/docs/content/components/handoff-swimlanes.mdx
+  s_d90f4cbf773bff::t_02f7e648307af0 1-30
+apps/docs/content/components/hover-card.mdx
+  s_d90f4cbf773bff::t_ce15638a53b39b 1-33
+apps/docs/content/components/icon-button.mdx
+  s_d90f4cbf773bff::t_cb150a2a9028b9 1-26
+apps/docs/content/components/inline-diff.mdx
+  s_d90f4cbf773bff::t_0a30d5742df5e6 1-29
+apps/docs/content/components/integration-picker.mdx
+  s_d90f4cbf773bff::t_6c15df576e94ce 1-32
+apps/docs/content/components/integration-settings.mdx
+  s_d90f4cbf773bff::t_b6cbd51fd0a701 1-32
+apps/docs/content/components/judge-bracket.mdx
+  s_d90f4cbf773bff::t_8cbce15e2f49d8 1-29
+apps/docs/content/components/kbd.mdx
+  s_d90f4cbf773bff::t_25be1dedde5e52 1-24
+apps/docs/content/components/kpi-chart.mdx
+  s_d90f4cbf773bff::t_b4bd81ba47438d 1-32
+apps/docs/content/components/latency-range.mdx
+  s_d90f4cbf773bff::t_213c4327ffa5ac 1-16
+apps/docs/content/components/live-run-summary.mdx
+  s_d90f4cbf773bff::t_7d59f6012d01b6 1-41
+apps/docs/content/components/memory-graph.mdx
+  s_d90f4cbf773bff::t_25ecd64de324c2 1-36
+apps/docs/content/components/memory-panel.mdx
+  s_d90f4cbf773bff::t_b23ebcdb8e5018 1-38
+apps/docs/content/components/mention-composer.mdx
+  s_d90f4cbf773bff::t_62abee4aeb6575 1-31
+apps/docs/content/components/message-actions.mdx
+  s_d90f4cbf773bff::t_20ba6ca6843ce9 1-38
+apps/docs/content/components/metering-chart.mdx
+  s_d90f4cbf773bff::t_a0c012b2277c12 1-36
+apps/docs/content/components/model-picker.mdx
+  s_d90f4cbf773bff::t_ba7aab60742ec8 1-40
+apps/docs/content/components/model-router.mdx
+  s_d90f4cbf773bff::t_7d2d06d1fd298e 1-30
+apps/docs/content/components/models/index.mdx
+  s_65fac584f2048e::t_5a01f2fd8c3e64 1-6
+apps/docs/content/components/notification-stack.mdx
+  s_d90f4cbf773bff::t_1871f3b3eb08db 1-24
+apps/docs/content/components/number-input.mdx
+  s_d90f4cbf773bff::t_08a5d0c179c0cb 1-38
+apps/docs/content/components/otp-input.mdx
+  s_d90f4cbf773bff::t_d91e7406473d3a 1-39
+apps/docs/content/components/overlays/index.mdx
+  s_65fac584f2048e::t_7bdc8a02acd897 1-6
+apps/docs/content/components/pagination.mdx
+  s_d90f4cbf773bff::t_1c57cf69b60d6a 1-31
+apps/docs/content/components/parallel-attempts.mdx
+  s_d90f4cbf773bff::t_a862ae70b69732 1-28
+apps/docs/content/components/parallel-findings.mdx
+  s_d90f4cbf773bff::t_d4ea20ee19e232 1-28
+apps/docs/content/components/parallel-work-grid.mdx
+  s_d90f4cbf773bff::t_3d64f8166e6814 1-31
+apps/docs/content/components/permission-request.mdx
+  s_d90f4cbf773bff::t_e5151e668d6e57 1-40
+apps/docs/content/components/petri-net.mdx
+  s_d90f4cbf773bff::t_411c77736f984d 1-29
+apps/docs/content/components/planned-actual-timeline.mdx
+  s_d90f4cbf773bff::t_1adbbc16e7002b 1-28
+apps/docs/content/components/popover.mdx
+  s_d90f4cbf773bff::t_bee8eab0dc4751 1-34
+apps/docs/content/components/profile-menu.mdx
+  s_d90f4cbf773bff::t_8404b10ecd57b0 1-27
+apps/docs/content/components/progress-tracker.mdx
+  s_d90f4cbf773bff::t_6a629a8208a9fa 1-27
+apps/docs/content/components/project-card.mdx
+  s_d90f4cbf773bff::t_0db0f6c4a552c9 1-36
+apps/docs/content/components/prompt-history.mdx
+  s_d90f4cbf773bff::t_78b6d7b7eb08d1 1-32
+apps/docs/content/components/prompt-library.mdx
+  s_d90f4cbf773bff::t_8b75b089915021 1-30
+apps/docs/content/components/rate-limit-planner.mdx
+  s_d90f4cbf773bff::t_77667b72ad7ccd 1-35
+apps/docs/content/components/rating.mdx
+  s_d90f4cbf773bff::t_7033dbb066f266 1-27
+apps/docs/content/components/reaction-bar.mdx
+  s_d90f4cbf773bff::t_ada41dbd2e7bb3 1-25
+apps/docs/content/components/reasoning-summary.mdx
+  s_d90f4cbf773bff::t_66b3f129dc5f26 1-31
+apps/docs/content/components/repo-map.mdx
+  s_d90f4cbf773bff::t_6eacd2e084c7a6 1-27
+apps/docs/content/components/request-routing.mdx
+  s_d90f4cbf773bff::t_ceedd48dbe3e4c 1-30
+apps/docs/content/components/rerank-list.mdx
+  s_d90f4cbf773bff::t_9aaad46f4467b6 1-26
+apps/docs/content/components/resizable.mdx
+  s_d90f4cbf773bff::t_45daae0c8a4e1e 1-24
+apps/docs/content/components/response-stream.mdx
+  s_d90f4cbf773bff::t_2f30c405c0a9b4 1-37
+apps/docs/content/components/review-center.mdx
+  s_d90f4cbf773bff::t_2c19cd496c72d5 1-38
+apps/docs/content/components/rewind-branches.mdx
+  s_d90f4cbf773bff::t_42a656c92c7037 1-28
+apps/docs/content/components/root-cause-tree.mdx
+  s_d90f4cbf773bff::t_9cb55ef5748800 1-26
+apps/docs/content/components/run-artifact-browser.mdx
+  s_d90f4cbf773bff::t_c1cadb83c68e2e 1-31
+apps/docs/content/components/run-checkpoints.mdx
+  s_d90f4cbf773bff::t_3b31ddc39ae4bf 1-29
+apps/docs/content/components/run-controls.mdx
+  s_d90f4cbf773bff::t_b9309d0e8e2ac5 1-45
+apps/docs/content/components/run-inspection/index.mdx
+  s_65fac584f2048e::t_03aa9936948d99 1-6
+apps/docs/content/components/run-intervention.mdx
+  s_d90f4cbf773bff::t_d115147043d91b 1-38
+apps/docs/content/components/run-plan-editor.mdx
+  s_d90f4cbf773bff::t_e8d4aa2a877e6b 1-31
+apps/docs/content/components/run-recap.mdx
+  s_d90f4cbf773bff::t_250d5b8e1cb6b6 1-34
+apps/docs/content/components/run-review-queue.mdx
+  s_d90f4cbf773bff::t_2f9be1c291bddc 1-33
+apps/docs/content/components/run-route-map.mdx
+  s_d90f4cbf773bff::t_1cdd35197083c3 1-28
+apps/docs/content/components/run-step-trail.mdx
+  s_d90f4cbf773bff::t_d08b99bcde8b53 1-30
+apps/docs/content/components/run-transit.mdx
+  s_d90f4cbf773bff::t_399a1d8cbf3296 1-16
+apps/docs/content/components/run-window.mdx
+  s_d90f4cbf773bff::t_7e82cf940aa553 1-16
+apps/docs/content/components/running-now.mdx
+  s_d90f4cbf773bff::t_dbb159200c634a 1-32
+apps/docs/content/components/scheduled-runs.mdx
+  s_d90f4cbf773bff::t_d50d0ec24f5583 1-37
+apps/docs/content/components/scroll-area.mdx
+  s_d90f4cbf773bff::t_1843f4fbef4d83 1-27
+apps/docs/content/components/segmented-control.mdx
+  s_d90f4cbf773bff::t_5fd80a76ecf644 1-33
+apps/docs/content/components/select.mdx
+  s_d90f4cbf773bff::t_3a159d320e31e5 1-39
+apps/docs/content/components/separator.mdx
+  s_d90f4cbf773bff::t_b913300e910e01 1-24
+apps/docs/content/components/setup-guide.mdx
+  s_d90f4cbf773bff::t_b7102f87811317 1-27
+apps/docs/content/components/skeleton.mdx
+  s_d90f4cbf773bff::t_ee622ad6437bbe 1-25
+apps/docs/content/components/smart-recommendation.mdx
+  s_d90f4cbf773bff::t_3bdbe7ea5ede44 1-27
+apps/docs/content/components/source-map.mdx
+  s_d90f4cbf773bff::t_09632495050036 1-28
+apps/docs/content/components/spinner.mdx
+  s_d90f4cbf773bff::t_20763eeff6320f 1-23
+apps/docs/content/components/stat-card.mdx
+  s_d90f4cbf773bff::t_01d22e684a1f5f 1-40
+apps/docs/content/components/stepper-form.mdx
+  s_d90f4cbf773bff::t_a5650046d8953e 1-31
+apps/docs/content/components/switch.mdx
+  s_d90f4cbf773bff::t_d9fb23c243cc1c 1-25
+apps/docs/content/components/tag-input.mdx
+  s_d90f4cbf773bff::t_25445a0888f372 1-40
+apps/docs/content/components/terminal-log.mdx
+  s_d90f4cbf773bff::t_771e5118d9e849 1-33
+apps/docs/content/components/text-area.mdx
+  s_d90f4cbf773bff::t_4499ecc142f403 1-34
+apps/docs/content/components/text-field.mdx
+  s_d90f4cbf773bff::t_1d83fbce7880a0 1-33
+apps/docs/content/components/thinking-loader.mdx
+  s_d90f4cbf773bff::t_c06c168ea2484e 1-30
+apps/docs/content/components/thinking-state.mdx
+  s_d90f4cbf773bff::t_dcecffabb49fe7 1-27
+apps/docs/content/components/threat-model.mdx
+  s_d90f4cbf773bff::t_92863a5ce32017 1-29
+apps/docs/content/components/time-picker.mdx
+  s_d90f4cbf773bff::t_37d1f926c79473 1-42
+apps/docs/content/components/tips-panel.mdx
+  s_d90f4cbf773bff::t_c432a5b669c763 1-26
+apps/docs/content/components/toaster.mdx
+  s_d90f4cbf773bff::t_43ffa815dccfe2 1-34
+apps/docs/content/components/toggle-group.mdx
+  s_d90f4cbf773bff::t_31b23513a3bf52 1-16
+apps/docs/content/components/token-budget.mdx
+  s_d90f4cbf773bff::t_a02888b4ae8f58 1-16
+apps/docs/content/components/token-flow.mdx
+  s_d90f4cbf773bff::t_cd67e7f97a9424 1-33
+apps/docs/content/components/tool-access-map.mdx
+  s_d90f4cbf773bff::t_e9153e1f2cbcbf 1-30
+apps/docs/content/components/tool-activity.mdx
+  s_d90f4cbf773bff::t_dfbbac116edadb 1-16
+apps/docs/content/components/tool-call-card.mdx
+  s_d90f4cbf773bff::t_00e3fe84f05738 1-37
+apps/docs/content/components/tool-call-network.mdx
+  s_d90f4cbf773bff::t_4e1ab3ceb34332 1-32
+apps/docs/content/components/tooltip.mdx
+  s_d90f4cbf773bff::t_9253e306a4d642 1-32
+apps/docs/content/components/trace-waterfall.mdx
+  s_d90f4cbf773bff::t_076e38a097b12c 1-35
+apps/docs/content/components/tree-view.mdx
+  s_d90f4cbf773bff::t_5bcd7146c32cb5 1-64
+apps/docs/content/components/usage-meter.mdx
+  s_d90f4cbf773bff::t_64515e3dde39d7 1-38
+apps/docs/content/components/voice-session.mdx
+  s_d90f4cbf773bff::t_a4c290a1c1a9c5 1-38
+apps/docs/content/components/workflows/index.mdx
+  s_65fac584f2048e::t_90242926184ea9 1-6
+apps/docs/content/components/writing-assistant.mdx
+  s_d90f4cbf773bff::t_994a7fda3975df 1-30
+apps/docs/content/design-system/index.mdx
+  s_77fbd70a9ac22e::t_26950cc3bcc1a9 1-17
+apps/docs/content/design-system/meta.json
+  s_77fbd70a9ac22e::t_309bc4e1b09c4b 1-4
+apps/docs/content/design-system/narrow-layouts.mdx
+  s_77fbd70a9ac22e::t_f9c51fa3f123f1 1-17
+apps/docs/content/design-system/tokens.mdx
+  s_77fbd70a9ac22e::t_45784badb85a77 1-19
+apps/docs/content/icons.mdx
+  s_b9bc6a05c58bf6::t_76f1e9d89e34af 1-78
+apps/docs/content/illustrations/agent-card-anatomy.mdx
+  s_d90f4cbf773bff::t_1e108ee020eb81 1-35
+apps/docs/content/illustrations/agent-team-scene.mdx
+  s_d90f4cbf773bff::t_14ecf2bc22b632 1-25
+apps/docs/content/illustrations/calendar-empty-scene.mdx
+  s_d90f4cbf773bff::t_f111a5e140be4e 1-29
+apps/docs/content/illustrations/composer-agent-mode.mdx
+  s_d90f4cbf773bff::t_208fe6c55e1915 1-27
+apps/docs/content/illustrations/composer-anatomy.mdx
+  s_d90f4cbf773bff::t_5c1909ac36f6eb 1-36
+apps/docs/content/illustrations/connector-flow.mdx
+  s_d90f4cbf773bff::t_b899d72ae82d08 1-30
+apps/docs/content/illustrations/connector-mosaic.mdx
+  s_d90f4cbf773bff::t_fa9a724e326c7d 1-32
+apps/docs/content/illustrations/connector-paths.mdx
+  s_d90f4cbf773bff::t_fa959f791024ab 1-32
+apps/docs/content/illustrations/continent-map.mdx
+  s_d90f4cbf773bff::t_ccc1ed5d2575e5 1-33
+apps/docs/content/illustrations/conversation-layers.mdx
+  s_d90f4cbf773bff::t_66d8d157189c45 1-29
+apps/docs/content/illustrations/cover-carousel.mdx
+  s_d90f4cbf773bff::t_c20489539d78c6 1-37
+apps/docs/content/illustrations/dach-region-map.mdx
+  s_d90f4cbf773bff::t_b31270e182da62 1-33
+apps/docs/content/illustrations/data-enrichment-orbit.mdx
+  s_d90f4cbf773bff::t_6283354682d432 1-29
+apps/docs/content/illustrations/dictation-scene.mdx
+  s_d90f4cbf773bff::t_0766de1d770732 1-30
+apps/docs/content/illustrations/document-pocket.mdx
+  s_d90f4cbf773bff::t_16a04aa1d5983e 1-29
+apps/docs/content/illustrations/frosted-cloud.mdx
+  s_d90f4cbf773bff::t_4383a9abfac22b 1-32
+apps/docs/content/illustrations/illuminated-cloud.mdx
+  s_d90f4cbf773bff::t_705bbdd1b29ae0 1-32
+apps/docs/content/illustrations/illuminated-keyboard.mdx
+  s_d90f4cbf773bff::t_4f21df6d00ed6f 1-32
+apps/docs/content/illustrations/layered-browser-tabs.mdx
+  s_d90f4cbf773bff::t_23d5eaa3262498 1-29
+apps/docs/content/illustrations/layered-workspace.mdx
+  s_d90f4cbf773bff::t_4e2a45c13e834e 1-32
+apps/docs/content/illustrations/lead-source-paths.mdx
+  s_d90f4cbf773bff::t_e28cf8abe8a82f 1-29
+apps/docs/content/illustrations/model-ecosystem.mdx
+  s_d90f4cbf773bff::t_4d2128f1c6da14 1-32
+apps/docs/content/illustrations/model-menu-scene.mdx
+  s_d90f4cbf773bff::t_426468031ea7d4 1-34
+apps/docs/content/illustrations/model-selection-wheel.mdx
+  s_d90f4cbf773bff::t_85095d084e0dbe 1-31
+apps/docs/content/illustrations/outreach-paths.mdx
+  s_d90f4cbf773bff::t_196513441c1780 1-29
+apps/docs/content/illustrations/partner-cluster.mdx
+  s_d90f4cbf773bff::t_f047b4bb8e294e 1-29
+apps/docs/content/illustrations/project-breakdown-scene.mdx
+  s_d90f4cbf773bff::t_ee28cb4d84326f 1-30
+apps/docs/content/illustrations/task-progress-scene.mdx
+  s_d90f4cbf773bff::t_9fbe934c8d21ea 1-35
+apps/docs/content/illustrations/team-invitation-scene.mdx
+  s_d90f4cbf773bff::t_bb87994fa2f091 1-24
+apps/docs/content/illustrations/translucent-folder.mdx
+  s_d90f4cbf773bff::t_beec0ada053d91 1-29
+apps/docs/content/illustrations/voice-assistant-scene.mdx
+  s_d90f4cbf773bff::t_dd5f7e6977fc5a 1-37
+apps/docs/content/index.mdx
+  s_d90f4cbf773bff::t_4807caf7a6eda8 1-20
+apps/docs/content/motion/apricot-surface.mdx
+  s_d90f4cbf773bff::t_a8907cfeeab16d 1-16
+apps/docs/content/motion/auto-height.mdx
+  s_d90f4cbf773bff::t_293babf48409ea 1-25
+apps/docs/content/motion/count-up.mdx
+  s_d90f4cbf773bff::t_acc435c7183f01 1-27
+apps/docs/content/motion/drifting-grid.mdx
+  s_d90f4cbf773bff::t_381547783a2e49 1-29
+apps/docs/content/motion/highlight.mdx
+  s_d90f4cbf773bff::t_82620456bc9f08 1-16
+apps/docs/content/motion/iris-surface.mdx
+  s_d90f4cbf773bff::t_5013c135cb848f 1-16
+apps/docs/content/motion/lagoon-surface.mdx
+  s_d90f4cbf773bff::t_6de97d51e6718b 1-16
+apps/docs/content/motion/moving-text-fill.mdx
+  s_d90f4cbf773bff::t_1af60142d17dc3 1-27
+apps/docs/content/motion/pointer-tilt.mdx
+  s_d90f4cbf773bff::t_c820141cf1a3ac 1-27
+apps/docs/content/motion/rising-color-wash.mdx
+  s_d90f4cbf773bff::t_27e079f5337d54 1-25
+apps/docs/content/motion/shimmer-loading.mdx
+  s_d90f4cbf773bff::t_4af49291beffce 1-24
+apps/docs/content/motion/sliding-number.mdx
+  s_d90f4cbf773bff::t_ef6ddda81cb212 1-30
+apps/docs/content/motion/soft-content-swap.mdx
+  s_d90f4cbf773bff::t_b775a44c24fafe 1-29
+apps/docs/content/motion/staggered-text.mdx
+  s_d90f4cbf773bff::t_e260c65e616d81 1-29
+apps/docs/content/native/components/checkbox.mdx
+  s_e0bd0fb827d6c3::t_b16c0c42b573c4 1-41
+apps/docs/content/native/components/empty-state.mdx
+  s_e0bd0fb827d6c3::t_ab4c1a849be19b 1-36
+apps/docs/content/native/components/skeleton.mdx
+  s_e0bd0fb827d6c3::t_742da288b925db 1-32
+apps/docs/content/native/components/switch.mdx
+  s_e0bd0fb827d6c3::t_918f34341f5c86 1-40
+apps/docs/content/native/index.mdx
+  s_77fbd70a9ac22e::t_06e5b2838e3e0c 1-28
+apps/docs/content/native/installation.mdx
+  s_77fbd70a9ac22e::t_23501febd7be03 1-79
+apps/docs/content/screens/account-profile.mdx
+  s_d90f4cbf773bff::t_aa24216562f1b2 1-31
+apps/docs/content/screens/account-security.mdx
+  s_d90f4cbf773bff::t_ef17e1a31fe63c 1-34
+apps/docs/content/screens/action-history.mdx
+  s_d90f4cbf773bff::t_b98ff818cd0f22 1-94
+apps/docs/content/screens/agent-directory.mdx
+  s_d90f4cbf773bff::t_ae8a475e22ebff 1-37
+apps/docs/content/screens/assistant-activity-home.mdx
+  s_d90f4cbf773bff::t_658aa6c86e9d91 1-30
+apps/docs/content/screens/assistant-setup-behavior.mdx
+  s_d90f4cbf773bff::t_5b8fa3829d135b 1-47
+apps/docs/content/screens/assistant-setup-brand.mdx
+  s_d90f4cbf773bff::t_658ea4133e22e0 1-42
+apps/docs/content/screens/assistant-setup-domains.mdx
+  s_d90f4cbf773bff::t_f507ac0ba972d9 1-41
+apps/docs/content/screens/assistant-setup-review.mdx
+  s_d90f4cbf773bff::t_401cb3bf69cc9e 1-62
+apps/docs/content/screens/automation-schedules.mdx
+  s_d90f4cbf773bff::t_31628e1fcc0e59 1-38
+apps/docs/content/screens/campaign-brief-review.mdx
+  s_d90f4cbf773bff::t_b2864e2c3a86d6 1-23
+apps/docs/content/screens/commerce-analytics.mdx
+  s_d90f4cbf773bff::t_0c5365362dd601 1-32
+apps/docs/content/screens/company-pipeline.mdx
+  s_d90f4cbf773bff::t_dccc0f4ccc3eec 1-30
+apps/docs/content/screens/conversation-library.mdx
+  s_d90f4cbf773bff::t_28f02d2274a526 1-29
+apps/docs/content/screens/conversation-run-status.mdx
+  s_d90f4cbf773bff::t_458d4284102a56 1-30
+apps/docs/content/screens/conversation-to-workflow.mdx
+  s_d90f4cbf773bff::t_bd79047e029312 1-31
+apps/docs/content/screens/evaluation-results.mdx
+  s_d90f4cbf773bff::t_9e37e8e1734eb5 1-33
+apps/docs/content/screens/execution-timeline.mdx
+  s_d90f4cbf773bff::t_ef8e3476f95f8f 1-34
+apps/docs/content/screens/file-library.mdx
+  s_d90f4cbf773bff::t_585cf40863cea7 1-56
+apps/docs/content/screens/folder-contents.mdx
+  s_d90f4cbf773bff::t_465b1210e6fbe9 1-61
+apps/docs/content/screens/handoff-explorer.mdx
+  s_d90f4cbf773bff::t_e8ba5f0c12bd9c 1-34
+apps/docs/content/screens/member-management.mdx
+  s_d90f4cbf773bff::t_2791be8bce36d4 1-34
+apps/docs/content/screens/memory-workspace.mdx
+  s_d90f4cbf773bff::t_f17c184da29500 1-44
+apps/docs/content/screens/model-settings.mdx
+  s_d90f4cbf773bff::t_93f4900ffe8990 1-35
+apps/docs/content/screens/model-usage-analytics.mdx
+  s_d90f4cbf773bff::t_54660c33ce2706 1-32
+apps/docs/content/screens/new-conversation.mdx
+  s_d90f4cbf773bff::t_7b2c76ddb9ffc2 1-30
+apps/docs/content/screens/notification-preferences.mdx
+  s_d90f4cbf773bff::t_dff64a8f4fd308 1-31
+apps/docs/content/screens/orchestration-canvas.mdx
+  s_d90f4cbf773bff::t_0cf07a85d90f03 1-44
+apps/docs/content/screens/parallel-run-conversation.mdx
+  s_d90f4cbf773bff::t_07db3b9ef5d294 1-35
+apps/docs/content/screens/personal-preferences.mdx
+  s_d90f4cbf773bff::t_a3bbb6b398ff37 1-30
+apps/docs/content/screens/policy-monitor.mdx
+  s_d90f4cbf773bff::t_cbf015a3053742 1-37
+apps/docs/content/screens/project-board.mdx
+  s_d90f4cbf773bff::t_11992f787ebcbc 1-32
+apps/docs/content/screens/regional-search-visibility.mdx
+  s_d90f4cbf773bff::t_12543d042cd79f 1-33
+apps/docs/content/screens/release-rollout.mdx
+  s_d90f4cbf773bff::t_4ebea8bbf77b15 1-38
+apps/docs/content/screens/request-inbox.mdx
+  s_d90f4cbf773bff::t_91f65beba3a3a3 1-46
+apps/docs/content/screens/revenue-investigation.mdx
+  s_d90f4cbf773bff::t_fc6578ad807cf3 1-33
+apps/docs/content/screens/run-replay.mdx
+  s_d90f4cbf773bff::t_74897203f82e77 1-36
+apps/docs/content/screens/run-review.mdx
+  s_d90f4cbf773bff::t_979e5cb73ba5fe 1-38
+apps/docs/content/screens/search-prompt-research.mdx
+  s_d90f4cbf773bff::t_1ca884ca4493bf 1-37
+apps/docs/content/screens/skill-library.mdx
+  s_d90f4cbf773bff::t_7a9452982a15d8 1-37
+apps/docs/content/screens/spend-investigation.mdx
+  s_d90f4cbf773bff::t_38b7bd60fb25d2 1-33
+apps/docs/content/screens/step-evidence.mdx
+  s_d90f4cbf773bff::t_69635bb82edcc5 1-28
+apps/docs/content/screens/tool-call-explorer.mdx
+  s_d90f4cbf773bff::t_6316b227ce8772 1-46
+apps/docs/content/screens/tool-permissions.mdx
+  s_d90f4cbf773bff::t_9ed90728f1d31a 1-39
+apps/docs/content/screens/triage-board.mdx
+  s_d90f4cbf773bff::t_d3aeee07ca9d69 1-40
+apps/docs/content/screens/workflow-editor.mdx
+  s_d90f4cbf773bff::t_3f6163422f57ea 1-86
+apps/docs/content/screens/workspace-billing.mdx
+  s_d90f4cbf773bff::t_e012dbe913cee3 1-30
+apps/docs/content/screens/workspace-connections.mdx
+  s_d90f4cbf773bff::t_1f9e0fbe117d13 1-29
+apps/docs/content/screens/workspace-conversation.mdx
+  s_d90f4cbf773bff::t_e47dc7ac328d61 1-56
+apps/docs/content/screens/workspace-privacy.mdx
+  s_d90f4cbf773bff::t_2f4123715c6968 1-34
+apps/docs/content/screens/workspace-settings.mdx
+  s_d90f4cbf773bff::t_ac597cc7c10013 1-32
+apps/docs/content/screens/workspace-setup.mdx
+  s_d90f4cbf773bff::t_2a2d164aae2d5b 1-31
+apps/docs/content/screens/workspace-shell-flat.mdx
+  s_d90f4cbf773bff::t_d58fed059da774 1-21
+apps/docs/content/screens/workspace-shell.mdx
+  s_d90f4cbf773bff::t_23c6a5c595e4b3 1-79
+apps/docs/content/screens/workspace-tasks.mdx
+  s_d90f4cbf773bff::t_bda9f57660fd64 1-43
+apps/docs/content/screens/workspace-usage-costs.mdx
+  s_d90f4cbf773bff::t_bdfeaba0276722 1-45
+apps/docs/preview-styles.ts
+  s_d90f4cbf773bff::t_6a337d4531e821 1-71
+apps/docs/public/logo-mark.svg
+  s_e0bd0fb827d6c3::t_6dbeffd1be0a99 1-31
+apps/docs/public/logo.svg
+  s_e0bd0fb827d6c3::t_0221c7fe8bff19 1-40
+apps/docs/shadow-styles.ts
+  s_d90f4cbf773bff::t_0059e086b73834 1-294
+apps/docs/source-imports.ts
+  s_22c25f4771bfe5::t_f0439ba754af52 1-30
+apps/docs/src/docs/catalog.tsx
+  s_65fac584f2048e::t_eef40d3cb3934a 1-255
+apps/docs/src/docs/chart-preview-stage.tsx
+  s_3dfa092b2c0010::t_ab96ad77ea4029 1-26
+apps/docs/src/docs/client-shadow-preview.tsx
+  s_65fac584f2048e::t_94d82d39bfc167 1-18
+apps/docs/src/docs/component-category.tsx
+  s_65fac584f2048e::t_17f2be44cad1eb 1-187
+apps/docs/src/docs/component-preview.tsx
+  s_77fbd70a9ac22e::t_1c3358c3a0d7d8 1-520
+apps/docs/src/docs/demo.tsx
+  s_77fbd70a9ac22e::t_a3aa6cd7e753ed 1-77
+apps/docs/src/docs/design-system-responsive.tsx
+  s_77fbd70a9ac22e::t_1b64f84ac0a47c 1-185
+apps/docs/src/docs/design-system-theme.tsx
+  s_d90f4cbf773bff::t_538b3f63138f62 1-102
+apps/docs/src/docs/design-system-tokens.tsx
+  s_77fbd70a9ac22e::t_5174301e0ed555 1-147
+apps/docs/src/docs/design-system.tsx
+  s_d90f4cbf773bff::t_27321c9593e038 1-140
+apps/docs/src/docs/entries.ts
+  s_65fac584f2048e::t_121bf4ddaedeb0 1-74
+apps/docs/src/docs/llms.ts
+  s_77fbd70a9ac22e::t_473afe2c79cc8c 1-152
+apps/docs/src/docs/native-preview-stage.tsx
+  s_77fbd70a9ac22e::t_139a87f05cd94c 1-45
+apps/docs/src/docs/not-found.tsx
+  s_b9bc6a05c58bf6::t_58029e43bfcae2 1-46
+apps/docs/src/docs/registry-source-tabs.tsx
+  s_be0cafefd5c0be::t_f6ef1273b2639e 1-87
+apps/docs/src/docs/screen-bulk-actions.tsx
+  s_d90f4cbf773bff::t_48dd51fd8cdd04 1-121
+apps/docs/src/docs/screen-preview.css
+  s_d90f4cbf773bff::t_89ac9334dfd7fd 1-51
+apps/docs/src/docs/screen-preview.tsx
+  s_d90f4cbf773bff::t_c5bf960a284b15 1-185
+apps/docs/src/docs/screen-source-tabs.tsx
+  s_be0cafefd5c0be::t_a16bf22924751a 1-28
+apps/docs/src/docs/shadow-preview.tsx
+  s_65fac584f2048e::t_623f4841416a31 1-152
+apps/docs/src/docs/source.ts
+  s_c392d680f919fd::t_98c2355db0d6e6 1-153
+apps/docs/src/docs/standalone-demo.tsx
+  s_03836ad2431aa4::t_d75d8f7cc0efd4 1-44
+apps/docs/src/docs/static-docs.ts
+  s_e0bd0fb827d6c3::t_67a9e1dacf5cf6 1-60
+apps/docs/src/docs/theme-builder.tsx
+  s_e0bd0fb827d6c3::t_def5ef6b0d422f 1-487
+apps/docs/src/docs/workflows.ts
+  s_d90f4cbf773bff::t_03e1165dae8c8b 1-70
+apps/docs/src/examples/active-agent-overview.tsx
+  s_d90f4cbf773bff::t_244a722e07e219 1-375
+apps/docs/src/examples/agent-board.tsx
+  s_77fbd70a9ac22e::t_af4c356c871374 1-209
+apps/docs/src/examples/agent-conflict-map.tsx
+  s_d90f4cbf773bff::t_2f515ff5dd6f88 1-120
+apps/docs/src/examples/agent-dependency-graph.tsx
+  s_d90f4cbf773bff::t_94e12276d7d256 1-248
+apps/docs/src/examples/agent-directory-block.tsx
+  s_d90f4cbf773bff::t_68fc17bef896f1 1-58
+apps/docs/src/examples/agent-handoff.tsx
+  s_d90f4cbf773bff::t_ab10b2c47943d2 1-194
+apps/docs/src/examples/agent-ownership-chart.tsx
+  s_d90f4cbf773bff::t_74ba7dbd98cbb2 1-152
+apps/docs/src/examples/agent-queue.tsx
+  s_d90f4cbf773bff::t_6ab5d4236b8f2f 1-294
+apps/docs/src/examples/agent-team-scene.tsx
+  s_d90f4cbf773bff::t_8a36b3c0ef2300 1-30
+apps/docs/src/examples/agent-team-status.tsx
+  s_d90f4cbf773bff::t_02202d090c7c58 1-276
+apps/docs/src/examples/agent-usage-summary.tsx
+  s_d90f4cbf773bff::t_536182a64334e4 1-93
+apps/docs/src/examples/agent-work-context.tsx
+  s_d90f4cbf773bff::t_27b6e2558e0aaf 1-97
+apps/docs/src/examples/apricot-surface.tsx
+  s_d90f4cbf773bff::t_57a45d1f838b69 1-10
+apps/docs/src/examples/auto-height.tsx
+  s_d90f4cbf773bff::t_930334020fb83a 1-44
+apps/docs/src/examples/case-plan.tsx
+  s_d90f4cbf773bff::t_c77080749bf74f 1-283
+apps/docs/src/examples/composer-agent-mode.tsx
+  s_d90f4cbf773bff::t_fd6a4a05ef134d 1-20
+apps/docs/src/examples/connection-monitor.tsx
+  s_d90f4cbf773bff::t_e7a0e40661834e 1-86
+apps/docs/src/examples/conversation-to-workflow.tsx
+  s_d90f4cbf773bff::t_f95618892fa792 1-11
+apps/docs/src/examples/count-up.tsx
+  s_d90f4cbf773bff::t_b062237f5a1dba 1-36
+apps/docs/src/examples/cover-carousel.tsx
+  s_d90f4cbf773bff::t_8139d37db80cb4 1-84
+apps/docs/src/examples/customer-quotes.tsx
+  s_d90f4cbf773bff::t_04cdc44c9f5950 1-88
+apps/docs/src/examples/drifting-grid.tsx
+  s_d90f4cbf773bff::t_bc9faca81ab677 1-5
+apps/docs/src/examples/execution-flame-graph.tsx
+  s_d90f4cbf773bff::t_94d3056f592f7a 1-725
+apps/docs/src/examples/execution-inspector.tsx
+  s_d90f4cbf773bff::t_e87302bb5279a5 1-135
+apps/docs/src/examples/execution-loop.tsx
+  s_d90f4cbf773bff::t_1676c6a33bf6a8 1-436
+apps/docs/src/examples/execution-sequence.tsx
+  s_d90f4cbf773bff::t_73117f253f8316 1-200
+apps/docs/src/examples/execution-state-machine.tsx
+  s_d90f4cbf773bff::t_45234fa984d560 1-137
+apps/docs/src/examples/execution-swimlanes.tsx
+  s_d90f4cbf773bff::t_6bdf877c8ea463 1-128
+apps/docs/src/examples/execution-time-breakdown.tsx
+  s_d90f4cbf773bff::t_54c6f1fc4d5309 1-34
+apps/docs/src/examples/execution-timeline.tsx
+  s_d90f4cbf773bff::t_0e3b5e2afeb261 1-4
+apps/docs/src/examples/execution-timing-chart.tsx
+  s_d90f4cbf773bff::t_f868a9737755e8 1-105
+apps/docs/src/examples/execution-tree.tsx
+  s_d90f4cbf773bff::t_b480d096b0dcbe 1-482
+apps/docs/src/examples/handoff-explorer.tsx
+  s_d90f4cbf773bff::t_1caae5a3cf825e 1-4
+apps/docs/src/examples/handoff-sequence.tsx
+  s_d90f4cbf773bff::t_7078aa2cbbf974 1-91
+apps/docs/src/examples/integration-recipes.tsx
+  s_d90f4cbf773bff::t_b5a3430477e24a 1-123
+apps/docs/src/examples/integration-showcase.tsx
+  s_d90f4cbf773bff::t_88a0d63f542cf4 1-74
+apps/docs/src/examples/iris-surface.tsx
+  s_d90f4cbf773bff::t_21219dee222659 1-10
+apps/docs/src/examples/kpi-summary-board.tsx
+  s_d90f4cbf773bff::t_7b4d8fd9488ffb 1-140
+apps/docs/src/examples/lagoon-surface.tsx
+  s_d90f4cbf773bff::t_ba4e160f64cff2 1-10
+apps/docs/src/examples/live-session-panel.tsx
+  s_d90f4cbf773bff::t_0cff4b54384f31 1-125
+apps/docs/src/examples/model-usage-analytics.tsx
+  s_d90f4cbf773bff::t_e20dbf365ff25b 1-9
+apps/docs/src/examples/moving-text-fill.tsx
+  s_d90f4cbf773bff::t_ab1cd4814c6252 1-5
+apps/docs/src/examples/notification-stack.tsx
+  s_d90f4cbf773bff::t_781c2635be43d5 1-38
+apps/docs/src/examples/parallel-findings.tsx
+  s_d90f4cbf773bff::t_7055cdec23fe4a 1-180
+apps/docs/src/examples/parallel-work-grid.tsx
+  s_d90f4cbf773bff::t_4bcc2b27e0493e 1-136
+apps/docs/src/examples/partner-logo-strip.tsx
+  s_d90f4cbf773bff::t_e709ba918cb781 1-25
+apps/docs/src/examples/personal-preferences.tsx
+  s_d90f4cbf773bff::t_6b75787dae3b55 1-16
+apps/docs/src/examples/planned-actual-timeline.tsx
+  s_d90f4cbf773bff::t_8ad2ab02d1fc91 1-111
+apps/docs/src/examples/pointer-tilt.tsx
+  s_d90f4cbf773bff::t_7de3cfb459b8b0 1-42
+apps/docs/src/examples/policy-monitor.tsx
+  s_d90f4cbf773bff::t_9aad0993198173 1-4
+apps/docs/src/examples/regional-search-visibility.tsx
+  s_d90f4cbf773bff::t_b53bc97c94e086 1-4
+apps/docs/src/examples/release-rollout.tsx
+  s_d90f4cbf773bff::t_f42d67f948f98f 1-4
+apps/docs/src/examples/request-routing.tsx
+  s_d90f4cbf773bff::t_17eedc1fbed510 1-348
+apps/docs/src/examples/resizable.tsx
+  s_d90f4cbf773bff::t_ffee335dd21f5e 1-47
+apps/docs/src/examples/rising-color-wash.tsx
+  s_d90f4cbf773bff::t_ede522ce62a11a 1-5
+apps/docs/src/examples/run-activity-timeline.tsx
+  s_d90f4cbf773bff::t_24a7eb4f586b2d 1-185
+apps/docs/src/examples/run-artifact-browser.tsx
+  s_d90f4cbf773bff::t_3067f186c46da8 1-370
+apps/docs/src/examples/run-intervention.tsx
+  s_d90f4cbf773bff::t_ab995b89625b13 1-117
+apps/docs/src/examples/run-operations-panel.tsx
+  s_d90f4cbf773bff::t_039cafba088353 1-164
+apps/docs/src/examples/run-route-map.tsx
+  s_d90f4cbf773bff::t_95db43554c589a 1-129
+apps/docs/src/examples/run-step-trail.tsx
+  s_d90f4cbf773bff::t_788d36dff5d792 1-99
+apps/docs/src/examples/running-now.tsx
+  s_d90f4cbf773bff::t_9f1adc2f115f09 1-62
+apps/docs/src/examples/shimmer-loading.tsx
+  s_d90f4cbf773bff::t_4bec845311011c 1-5
+apps/docs/src/examples/soft-content-swap.tsx
+  s_d90f4cbf773bff::t_ca8a9c45efc423 1-54
+apps/docs/src/examples/staggered-text.tsx
+  s_d90f4cbf773bff::t_351ed30bed7c8d 1-19
+apps/docs/src/examples/step-evidence.tsx
+  s_d90f4cbf773bff::t_1106e19097d5bc 1-4
+apps/docs/src/examples/task-board-block.tsx
+  s_d90f4cbf773bff::t_c018ce81de2b18 1-188
+apps/docs/src/examples/team-invitation-scene.tsx
+  s_d90f4cbf773bff::t_928bdc4bb4d2a8 1-17
+apps/docs/src/examples/tool-call-network.tsx
+  s_d90f4cbf773bff::t_ce9e125ba2f3cf 1-150
+apps/docs/src/examples/workspace-shell-flat.tsx
+  s_d90f4cbf773bff::t_16c232d2472472 1-18
+apps/docs/src/examples/workspace-shell.tsx
+  s_d90f4cbf773bff::t_f33b185436fd46 1-18
+apps/docs/src/native-examples/index.tsx
+  s_e0bd0fb827d6c3::t_c9aaee8e3fe3e9 1-777
+apps/docs/src/preview-styles.d.ts
+  s_b9bc6a05c58bf6::t_0a44282e6b2f58 1-4
+apps/docs/src/routes/$.tsx
+  s_11de7c4f641bdd::t_363ef6005761ea 1-7
+apps/docs/src/routes/__root.tsx
+  s_be0cafefd5c0be::t_c1f549e96bfc45 1-41
+apps/docs/src/routes/api/search.ts
+  s_3800ea5f296df3::t_377a47b0808d39 1-6
+apps/docs/src/routes/index.tsx
+  s_d90f4cbf773bff::t_1632481d60ea46 1-16
+apps/docs/src/routes/preview/$section/$slug.tsx
+  s_d90f4cbf773bff::t_231be03f45cb14 1-56
+apps/docs/src/screens/account-profile.css
+  s_d90f4cbf773bff::t_a8d074ab4e9d8c 1-130
+apps/docs/src/screens/account-profile.tsx
+  s_d90f4cbf773bff::t_84d9eefaa6d6d1 1-522
+apps/docs/src/screens/account-security.css
+  s_d90f4cbf773bff::t_74e6c2ab28d7dc 1-153
+apps/docs/src/screens/account-security.tsx
+  s_d90f4cbf773bff::t_e723f018b3fd9a 1-881
+apps/docs/src/screens/action-history.css
+  s_d90f4cbf773bff::t_519d86f9a1f243 1-506
+apps/docs/src/screens/action-history.tsx
+  s_d90f4cbf773bff::t_178f2da047a8da 1-1153
+apps/docs/src/screens/agent-directory.css
+  s_d90f4cbf773bff::t_fbe642577240f7 1-934
+apps/docs/src/screens/agent-directory.tsx
+  s_d90f4cbf773bff::t_7e05ae8e545b6f 1-1506
+apps/docs/src/screens/assistant-activity-home.css
+  s_d90f4cbf773bff::t_35253f56c280ec 1-270
+apps/docs/src/screens/assistant-activity-home.tsx
+  s_d90f4cbf773bff::t_3cb8ec3499aad6 1-552
+apps/docs/src/screens/assistant-setup-behavior.css
+  s_d90f4cbf773bff::t_58cad50d6ce3c8 1-109
+apps/docs/src/screens/assistant-setup-behavior.tsx
+  s_d90f4cbf773bff::t_155d7765aa0858 1-242
+apps/docs/src/screens/assistant-setup-brand.tsx
+  s_d90f4cbf773bff::t_91158dcc8e8054 1-167
+apps/docs/src/screens/assistant-setup-domains.tsx
+  s_d90f4cbf773bff::t_2080b2062ed1c8 1-189
+apps/docs/src/screens/assistant-setup-review.css
+  s_d90f4cbf773bff::t_a4f1c5a18c8e2b 1-74
+apps/docs/src/screens/assistant-setup-review.tsx
+  s_d90f4cbf773bff::t_84a69ba27d97e3 1-159
+apps/docs/src/screens/automation-schedules.css
+  s_d90f4cbf773bff::t_852aa0741a00c7 1-477
+apps/docs/src/screens/automation-schedules.tsx
+  s_d90f4cbf773bff::t_b6416eb61fb832 1-1459
+apps/docs/src/screens/campaign-brief-review.css
+  s_d90f4cbf773bff::t_19409d07b789c2 1-575
+apps/docs/src/screens/campaign-brief-review.tsx
+  s_d90f4cbf773bff::t_e59f56222f8b56 1-834
+apps/docs/src/screens/commerce-analytics.css
+  s_d90f4cbf773bff::t_69be36f6a52625 1-242
+apps/docs/src/screens/commerce-analytics.tsx
+  s_d90f4cbf773bff::t_5470896659d547 1-402
+apps/docs/src/screens/company-pipeline.css
+  s_d90f4cbf773bff::t_a49ba37af341c8 1-308
+apps/docs/src/screens/company-pipeline.tsx
+  s_d90f4cbf773bff::t_811285cbefac6b 1-671
+apps/docs/src/screens/conversation-library.tsx
+  s_d90f4cbf773bff::t_a3a71c62db0a11 1-251
+apps/docs/src/screens/conversation-run-status.css
+  s_d90f4cbf773bff::t_8fd31f175b17e7 1-207
+apps/docs/src/screens/conversation-run-status.tsx
+  s_d90f4cbf773bff::t_b6ce5faf3cf1db 1-293
+apps/docs/src/screens/conversation-to-workflow.css
+  s_d90f4cbf773bff::t_a730f2cdeae18a 1-1386
+apps/docs/src/screens/conversation-to-workflow.tsx
+  s_d90f4cbf773bff::t_169f42ac2b7ee2 1-2177
+apps/docs/src/screens/evaluation-results.css
+  s_d90f4cbf773bff::t_b931f14c212ab2 1-451
+apps/docs/src/screens/evaluation-results.tsx
+  s_d90f4cbf773bff::t_a92122a8135025 1-689
+apps/docs/src/screens/execution-timeline.css
+  s_d90f4cbf773bff::t_87a2b9eb8418b8 1-587
+apps/docs/src/screens/execution-timeline.tsx
+  s_d90f4cbf773bff::t_32fbce2f9db4ff 1-1620
+apps/docs/src/screens/file-library.css
+  s_d90f4cbf773bff::t_a12286cb598316 1-78
+apps/docs/src/screens/file-library.tsx
+  s_d90f4cbf773bff::t_099378b2c4f5b1 1-322
+apps/docs/src/screens/folder-contents.css
+  s_d90f4cbf773bff::t_a3eebbf11fb4b5 1-113
+apps/docs/src/screens/folder-contents.tsx
+  s_d90f4cbf773bff::t_34b08e63dfdb76 1-251
+apps/docs/src/screens/handoff-explorer.css
+  s_d90f4cbf773bff::t_3b859bffe400cc 1-585
+apps/docs/src/screens/handoff-explorer.tsx
+  s_d90f4cbf773bff::t_132e2b46d0ed6e 1-1076
+apps/docs/src/screens/internal/accessibility.ts
+  s_03836ad2431aa4::t_fb242edde463fb 1-20
+apps/docs/src/screens/internal/agent-run-chat-diagram.tsx
+  s_d90f4cbf773bff::t_785d522cd88419 1-555
+apps/docs/src/screens/internal/agent-run-chat-fixture.ts
+  s_d90f4cbf773bff::t_d6be9cfd2c6d8a 1-249
+apps/docs/src/screens/internal/agent-run-chat-viewport.ts
+  s_03836ad2431aa4::t_a8571edb60ca8f 1-274
+apps/docs/src/screens/internal/app-shell-support.tsx
+  s_b9bc6a05c58bf6::t_c3f16df3d54385 1-548
+apps/docs/src/screens/internal/format.ts
+  s_03836ad2431aa4::t_aa875022c3d4c5 1-48
+apps/docs/src/screens/internal/is-typing.ts
+  s_03836ad2431aa4::t_47e9ff635781f8 1-5
+apps/docs/src/screens/internal/onboarding-frame.css
+  s_03836ad2431aa4::t_eb0207f41d35b4 1-997
+apps/docs/src/screens/internal/onboarding-preview.tsx
+  s_03836ad2431aa4::t_0f03b3a390a143 1-502
+apps/docs/src/screens/internal/onboarding.tsx
+  s_03836ad2431aa4::t_67aeae31f57b4b 1-225
+apps/docs/src/screens/internal/prompt-explorer-data.ts
+  s_d90f4cbf773bff::t_6d132faa6345ff 1-103
+apps/docs/src/screens/internal/prompt-explorer-results.tsx
+  s_d90f4cbf773bff::t_73558205c161a0 1-326
+apps/docs/src/screens/internal/refund-review.ts
+  s_d90f4cbf773bff::t_ce316c4fcc9876 1-147
+apps/docs/src/screens/internal/repair-studio.ts
+  s_d90f4cbf773bff::t_8bb17a37a78ab7 1-19
+apps/docs/src/screens/internal/settings-shared.tsx
+  s_d90f4cbf773bff::t_272fa27e6e6cfd 1-283
+apps/docs/src/screens/internal/workflow-example.ts
+  s_d90f4cbf773bff::t_0d531ccd56bc3d 1-228
+apps/docs/src/screens/internal/workspace-search.tsx
+  s_d90f4cbf773bff::t_5e42c1204d14c5 1-62
+apps/docs/src/screens/member-management.css
+  s_d90f4cbf773bff::t_9b070b463947de 1-358
+apps/docs/src/screens/member-management.tsx
+  s_d90f4cbf773bff::t_80d604fd0ef6ae 1-986
+apps/docs/src/screens/memory-workspace.css
+  s_d90f4cbf773bff::t_559b7108f94f52 1-757
+apps/docs/src/screens/memory-workspace.tsx
+  s_d90f4cbf773bff::t_212bc85485c41b 1-1837
+apps/docs/src/screens/model-settings.css
+  s_d90f4cbf773bff::t_b4b28128c21d42 1-245
+apps/docs/src/screens/model-settings.tsx
+  s_d90f4cbf773bff::t_57cb805130da3a 1-1039
+apps/docs/src/screens/model-usage-analytics.css
+  s_d90f4cbf773bff::t_b2d776733ac499 1-408
+apps/docs/src/screens/model-usage-analytics.tsx
+  s_d90f4cbf773bff::t_a5caacca864820 1-900
+apps/docs/src/screens/new-conversation.css
+  s_d90f4cbf773bff::t_6002d2dcdee624 1-364
+apps/docs/src/screens/new-conversation.tsx
+  s_d90f4cbf773bff::t_d7ff0b27ac1c57 1-613
+apps/docs/src/screens/notification-preferences.css
+  s_d90f4cbf773bff::t_873e1793c2811a 1-77
+apps/docs/src/screens/notification-preferences.tsx
+  s_d90f4cbf773bff::t_56d6f7b23afa6f 1-433
+apps/docs/src/screens/orchestration-canvas.css
+  s_d90f4cbf773bff::t_10dbd211fb72b9 1-1378
+apps/docs/src/screens/orchestration-canvas.tsx
+  s_d90f4cbf773bff::t_29b24d79ff84fb 1-3720
+apps/docs/src/screens/parallel-run-conversation.css
+  s_d90f4cbf773bff::t_c24531cbe1128a 1-686
+apps/docs/src/screens/parallel-run-conversation.tsx
+  s_d90f4cbf773bff::t_eaec6ccdef5ce9 1-480
+apps/docs/src/screens/personal-preferences.css
+  s_d90f4cbf773bff::t_18b60d7647d7e3 1-137
+apps/docs/src/screens/personal-preferences.tsx
+  s_d90f4cbf773bff::t_989ee82b4ee99d 1-841
+apps/docs/src/screens/policy-monitor.css
+  s_d90f4cbf773bff::t_4aee5c4921f854 1-763
+apps/docs/src/screens/policy-monitor.tsx
+  s_d90f4cbf773bff::t_f4b97e7d68849e 1-1404
+apps/docs/src/screens/project-board.css
+  s_d90f4cbf773bff::t_948580578508ca 1-833
+apps/docs/src/screens/project-board.tsx
+  s_d90f4cbf773bff::t_4559d49cb986c7 1-1924
+apps/docs/src/screens/regional-search-visibility.css
+  s_d90f4cbf773bff::t_5c90ad005cc9c8 1-418
+apps/docs/src/screens/regional-search-visibility.tsx
+  s_d90f4cbf773bff::t_c8b6800db8a98d 1-1987
+apps/docs/src/screens/release-rollout.css
+  s_d90f4cbf773bff::t_fd038c7bb69fe1 1-611
+apps/docs/src/screens/release-rollout.tsx
+  s_d90f4cbf773bff::t_fe88710bfccf1d 1-1291
+apps/docs/src/screens/request-inbox.css
+  s_d90f4cbf773bff::t_46aef312f733fa 1-795
+apps/docs/src/screens/request-inbox.tsx
+  s_d90f4cbf773bff::t_434d56a9b22649 1-2120
+apps/docs/src/screens/revenue-investigation.css
+  s_d90f4cbf773bff::t_6faee04c7ba287 1-435
+apps/docs/src/screens/revenue-investigation.tsx
+  s_d90f4cbf773bff::t_4129256a6fce87 1-830
+apps/docs/src/screens/run-replay.css
+  s_d90f4cbf773bff::t_8b69fa09fa70ec 1-38
+apps/docs/src/screens/run-replay.tsx
+  s_d90f4cbf773bff::t_bdee487bd36cb5 1-591
+apps/docs/src/screens/run-review.css
+  s_d90f4cbf773bff::t_0de0c30006c6b3 1-7
+apps/docs/src/screens/run-review.tsx
+  s_d90f4cbf773bff::t_f6ed5d8b5968d5 1-626
+apps/docs/src/screens/search-prompt-research.css
+  s_d90f4cbf773bff::t_d48423de1b2812 1-5
+apps/docs/src/screens/search-prompt-research.tsx
+  s_d90f4cbf773bff::t_a2f4e3ba381350 1-368
+apps/docs/src/screens/skill-library.css
+  s_d90f4cbf773bff::t_aa05fbeef1d2ea 1-825
+apps/docs/src/screens/skill-library.tsx
+  s_d90f4cbf773bff::t_c82b2b4952980e 1-2000
+apps/docs/src/screens/spend-investigation.css
+  s_d90f4cbf773bff::t_2cf4ba6fc74b7b 1-561
+apps/docs/src/screens/spend-investigation.tsx
+  s_d90f4cbf773bff::t_7606d879a8079c 1-1315
+apps/docs/src/screens/step-evidence.css
+  s_d90f4cbf773bff::t_720b489a30b2e3 1-841
+apps/docs/src/screens/step-evidence.tsx
+  s_d90f4cbf773bff::t_1e2b421638b827 1-1446
+apps/docs/src/screens/tool-call-explorer.css
+  s_d90f4cbf773bff::t_97a5346511e0f5 1-1713
+apps/docs/src/screens/tool-call-explorer.tsx
+  s_d90f4cbf773bff::t_81360fe00528b1 1-4314
+apps/docs/src/screens/tool-permissions.css
+  s_d90f4cbf773bff::t_cdfd33b62bfbb1 1-459
+apps/docs/src/screens/tool-permissions.tsx
+  s_d90f4cbf773bff::t_d39c917447d5d7 1-1622
+apps/docs/src/screens/triage-board.css
+  s_d90f4cbf773bff::t_018cced9059921 1-786
+apps/docs/src/screens/triage-board.tsx
+  s_d90f4cbf773bff::t_c250faf55f84af 1-1308
+apps/docs/src/screens/workflow-editor.css
+  s_d90f4cbf773bff::t_d7d99b9274bb3a 1-1660
+apps/docs/src/screens/workflow-editor.tsx
+  s_d90f4cbf773bff::t_6ac0e10bebc4f4 1-4527
+apps/docs/src/screens/workspace-billing.css
+  s_d90f4cbf773bff::t_0219c060971d83 1-614
+apps/docs/src/screens/workspace-billing.tsx
+  s_d90f4cbf773bff::t_fd18a57fa01b98 1-1046
+apps/docs/src/screens/workspace-connections.css
+  s_d90f4cbf773bff::t_9d2c0d5c40e96f 1-219
+apps/docs/src/screens/workspace-connections.tsx
+  s_d90f4cbf773bff::t_20029e52d4b366 1-616
+apps/docs/src/screens/workspace-conversation.css
+  s_d90f4cbf773bff::t_cd34b07eb6917c 1-1201
+apps/docs/src/screens/workspace-conversation.tsx
+  s_d90f4cbf773bff::t_7a215afdc257d0 1-3989
+apps/docs/src/screens/workspace-privacy.css
+  s_d90f4cbf773bff::t_27315740e377b8 1-107
+apps/docs/src/screens/workspace-privacy.tsx
+  s_d90f4cbf773bff::t_1f3ae0ebd0fb2b 1-810
+apps/docs/src/screens/workspace-settings.css
+  s_d90f4cbf773bff::t_e5dfb0b795fc1a 1-173
+apps/docs/src/screens/workspace-settings.tsx
+  s_d90f4cbf773bff::t_0ccda2bbd827c5 1-411
+apps/docs/src/screens/workspace-setup.css
+  s_d90f4cbf773bff::t_4d40a3d9b7fd6f 1-688
+apps/docs/src/screens/workspace-setup.tsx
+  s_d90f4cbf773bff::t_ee2657797d78ae 1-1005
+apps/docs/src/screens/workspace-shell-flat.tsx
+  s_d90f4cbf773bff::t_705cdd242aa734 1-41
+apps/docs/src/screens/workspace-shell.css
+  s_d90f4cbf773bff::t_61d08a7e226e9e 1-1595
+apps/docs/src/screens/workspace-shell.tsx
+  s_d90f4cbf773bff::t_21a7b97fce2fae 1-1693
+apps/docs/src/screens/workspace-tasks.css
+  s_d90f4cbf773bff::t_f378e328f7d0a4 1-594
+apps/docs/src/screens/workspace-tasks.tsx
+  s_d90f4cbf773bff::t_ddc6b5a7f2aa6f 1-1516
+apps/docs/src/screens/workspace-usage-costs.css
+  s_d90f4cbf773bff::t_7fa170c5a38422 1-543
+apps/docs/src/screens/workspace-usage-costs.tsx
+  s_d90f4cbf773bff::t_e422e0fdb5b9ca 1-1563
+apps/docs/src/shadow-styles.d.ts
+  s_d90f4cbf773bff::t_8d25894050aee4 1-4
+examples/vite-starter/index.html
+  s_2b799d08deda7c::t_c4a7b48094d6db 1-12
+packages/charts/src/chart.tsx
+  s_3dfa092b2c0010::t_022f74dbd24a6c 1-348
+packages/charts/src/components/area-chart.tsx
+  s_3dfa092b2c0010::t_27879a97554fc9 1-111
+packages/charts/src/components/bar-chart.tsx
+  s_3dfa092b2c0010::t_371a2a545d756d 1-122
+packages/charts/src/components/line-chart.tsx
+  s_3dfa092b2c0010::t_c77e0844b66b8d 1-98
+packages/charts/src/components/pie-chart.tsx
+  s_3dfa092b2c0010::t_ae9c9e8c53c3ea 1-129
+packages/charts/src/components/radar-chart.tsx
+  s_3dfa092b2c0010::t_3c95cf3e73529a 1-75
+packages/charts/src/components/radial-chart.tsx
+  s_3dfa092b2c0010::t_c8100e891f7c8c 1-143
+packages/charts/src/lib/utils.ts
+  s_3dfa092b2c0010::t_f112c8443aaf86 1-20
+packages/charts/src/recharts.ts
+  s_3dfa092b2c0010::t_e54c556e411990 1
+packages/ui-native/LICENSE
+  s_77fbd70a9ac22e::t_ce42b9a1464706 1-199
+packages/ui-native/src/components/approval-card.tsx
+  s_77fbd70a9ac22e::t_e6c03da183a00b 1-312
+packages/ui-native/src/components/badge.tsx
+  s_77fbd70a9ac22e::t_0f8b8c422523be 1-178
+packages/ui-native/src/components/bottom-sheet.tsx
+  s_e0bd0fb827d6c3::t_246d186d6e9fb4 1-124
+packages/ui-native/src/components/card.tsx
+  s_77fbd70a9ac22e::t_c0b2ea722e38b9 1-155
+packages/ui-native/src/components/change-summary.tsx
+  s_e0bd0fb827d6c3::t_94753e2ff56058 1-94
+packages/ui-native/src/components/list-row.tsx
+  s_2efc6799ae9a2e::t_86b8c4fea36e18 1-178
+packages/ui-native/src/components/segmented-control.tsx
+  s_e0bd0fb827d6c3::t_0c93b93aac21fd 1-159
+packages/ui-native/src/components/separator.tsx
+  s_2efc6799ae9a2e::t_b5404fc8e63ff7 1-59
+packages/ui-native/src/components/spinner.tsx
+  s_2efc6799ae9a2e::t_10d5b403a727f4 1-46
+packages/ui-native/src/components/text.tsx
+  s_77fbd70a9ac22e::t_df9df08d846c14 1-74
+packages/ui-native/src/components/thinking-loader.tsx
+  s_e0bd0fb827d6c3::t_e37110ca61295f 1-144
+packages/ui-native/src/hooks/index.ts
+  s_77fbd70a9ac22e::t_efe8fe8cdfece6 1
+packages/ui-native/src/hooks/use-controllable-state.ts
+  s_2efc6799ae9a2e::t_e3a6a0fb68dcff 1-44
+packages/ui-native/src/index.ts
+  s_77fbd70a9ac22e::t_68cf01cd2e36fa 1-25
+packages/ui-native/src/styles/index.css
+  s_77fbd70a9ac22e::t_721373b8add206 1-3
+packages/ui-native/src/styles/palettes.css
+  s_77fbd70a9ac22e::t_81ea059893dc06 1-209
+packages/ui-native/src/theme/provider.tsx
+  s_2efc6799ae9a2e::t_4597050db0afd5 1-166
+packages/ui-native/src/tokens/colors.ts
+  s_77fbd70a9ac22e::t_6bbb355dec03c4 1-370
+packages/ui/LICENSE
+  s_11de7c4f641bdd::t_484d671519c2c1 1-199
+packages/ui/components.json
+  s_789c6865b73381::t_cf5813f94404db 1-21
+packages/ui/skills/voidmix-ui/SKILL.md
+  s_03836ad2431aa4::t_19fbbb26bcac24 1-46
+packages/ui/src/blocks/agent-directory-block.tsx
+  s_d90f4cbf773bff::t_c8c3f39214658f 1-640
+packages/ui/src/blocks/agent-usage-summary.tsx
+  s_d90f4cbf773bff::t_48582c1bfa8564 1-9
+packages/ui/src/blocks/api-key-manager.tsx
+  s_b7dbdf999dfbe4::t_6305b19f272c3d 1-304
+packages/ui/src/blocks/changelog-feed.tsx
+  s_d90f4cbf773bff::t_e5d299012f4b08 1-197
+packages/ui/src/blocks/client-context-panel.tsx
+  s_d90f4cbf773bff::t_763d1f11da0844 1-1832
+packages/ui/src/blocks/connection-monitor.tsx
+  s_d90f4cbf773bff::t_975a559d3fde01 1-139
+packages/ui/src/blocks/cta-banner.tsx
+  s_b9bc6a05c58bf6::t_2089dabba7b216 1-217
+packages/ui/src/blocks/customer-quotes.tsx
+  s_d90f4cbf773bff::t_e5cc813946f437 1-522
+packages/ui/src/blocks/execution-inspector.tsx
+  s_d90f4cbf773bff::t_9b0a5d551199de 1-383
+packages/ui/src/blocks/hero-section.tsx
+  s_b7dbdf999dfbe4::t_5af575e1663693 1-214
+packages/ui/src/blocks/integration-directory.tsx
+  s_d90f4cbf773bff::t_fe0ef9d17ca4d6 1-938
+packages/ui/src/blocks/integration-recipes.tsx
+  s_d90f4cbf773bff::t_7a0c8f2bef1aa1 1-174
+packages/ui/src/blocks/integration-showcase.tsx
+  s_d90f4cbf773bff::t_6085dc2c68f02c 1-144
+packages/ui/src/blocks/invoice-credit-editor.tsx
+  s_d90f4cbf773bff::t_2a85d29cc97a21 1-761
+packages/ui/src/blocks/kpi-summary-board.tsx
+  s_d90f4cbf773bff::t_1643db742d4043 1-715
+packages/ui/src/blocks/live-session-panel.tsx
+  s_d90f4cbf773bff::t_fdfda9ed495561 1-151
+packages/ui/src/blocks/metric-dashboard-block.tsx
+  s_d90f4cbf773bff::t_6662d0739ef43a 1-667
+packages/ui/src/blocks/partner-logo-strip.tsx
+  s_d90f4cbf773bff::t_65ae237bcd5563 1-455
+packages/ui/src/blocks/plan-comparison.tsx
+  s_d90f4cbf773bff::t_d9e7099139e5fb 1-670
+packages/ui/src/blocks/revenue-conversation-panel.tsx
+  s_d90f4cbf773bff::t_108964b125323c 1-866
+packages/ui/src/blocks/run-activity-timeline.tsx
+  s_d90f4cbf773bff::t_2f14bcbe9068dc 1-367
+packages/ui/src/blocks/run-operations-panel.tsx
+  s_d90f4cbf773bff::t_398bb0e8edfe05 1-334
+packages/ui/src/blocks/site-footer.tsx
+  s_77fbd70a9ac22e::t_6ac86e7305fa7f 1-164
+packages/ui/src/blocks/site-header.tsx
+  s_77fbd70a9ac22e::t_6a3e0629616006 1-242
+packages/ui/src/blocks/task-board-block.tsx
+  s_d90f4cbf773bff::t_0be1534fa72182 1-1196
+packages/ui/src/components/active-agent-overview.tsx
+  s_d90f4cbf773bff::t_2b425344beca8e 1-1205
+packages/ui/src/components/agent-board.tsx
+  s_77fbd70a9ac22e::t_238b05cf4f74f9 1-772
+packages/ui/src/components/agent-conflict-map.tsx
+  s_d90f4cbf773bff::t_8307c4484a2e5c 1-842
+packages/ui/src/components/agent-dependency-graph.tsx
+  s_d90f4cbf773bff::t_d4574ec21b9dc4 1-1793
+packages/ui/src/components/agent-issue-stack.tsx
+  s_03836ad2431aa4::t_7a939b0fe18589 1-824
+packages/ui/src/components/agent-ownership-chart.tsx
+  s_d90f4cbf773bff::t_855852da1ef666 1-1544
+packages/ui/src/components/agent-queue.tsx
+  s_03836ad2431aa4::t_e2a154ad6b19c2 1-1880
+packages/ui/src/components/agent-team-status.tsx
+  s_d90f4cbf773bff::t_282b292f3ab267 1-1553
+packages/ui/src/components/ai-answer.tsx
+  s_03836ad2431aa4::t_f6aebf67b67802 1-813
+packages/ui/src/components/approval-review-stack.tsx
+  s_d90f4cbf773bff::t_383c98cb06ea77 1-1147
+packages/ui/src/components/autonomy-dial.tsx
+  s_03836ad2431aa4::t_8bb11b861684c7 1-539
+packages/ui/src/components/avatar.tsx
+  s_03836ad2431aa4::t_4bbfe9660033ec 1-373
+packages/ui/src/components/away-summary.tsx
+  s_03836ad2431aa4::t_aff08f54cda3b7 1-641
+packages/ui/src/components/badge.tsx
+  s_03836ad2431aa4::t_fac3c98e4fbd15 1-133
+packages/ui/src/components/billing-schedule.tsx
+  s_03836ad2431aa4::t_edc72bfabd308d 1-714
+packages/ui/src/components/breadcrumb.tsx
+  s_03836ad2431aa4::t_61ad03a79175f4 1-366
+packages/ui/src/components/breakdown-chart.tsx
+  s_03836ad2431aa4::t_ebd8a0129e846c 1-714
+packages/ui/src/components/case-plan.tsx
+  s_d90f4cbf773bff::t_496ca45e0c6267 1-1742
+packages/ui/src/components/chat-composer.tsx
+  s_03836ad2431aa4::t_d2b6cfc6f4cb7e 1-1013
+packages/ui/src/components/cited-answer.tsx
+  s_789c6865b73381::t_7c92d1be0190c7 1-852
+packages/ui/src/components/code-block.tsx
+  s_03836ad2431aa4::t_112bd593b94087 1-365
+packages/ui/src/components/collaboration-stream.tsx
+  s_03836ad2431aa4::t_872d9b8de09301 1-1369
+packages/ui/src/components/comment-thread.tsx
+  s_03836ad2431aa4::t_2bbae2ca9b7337 1-449
+packages/ui/src/components/context-compaction.tsx
+  s_03836ad2431aa4::t_3b9df205bc4546 1-1032
+packages/ui/src/components/context-window.tsx
+  s_03836ad2431aa4::t_c002b298b6eab8 1-711
+packages/ui/src/components/critical-path.tsx
+  s_03836ad2431aa4::t_7bb87f6bf039d0 1-1690
+packages/ui/src/components/decision-card.tsx
+  s_11de7c4f641bdd::t_001fd521ac89b7 1-696
+packages/ui/src/components/decision-tree.tsx
+  s_03836ad2431aa4::t_cb1f8d624b4a96 1-1329
+packages/ui/src/components/deep-research-progress.tsx
+  s_03836ad2431aa4::t_4348b2064e87a0 1-1155
+packages/ui/src/components/delegate-board.tsx
+  s_03836ad2431aa4::t_8b1376708780e5 1-835
+packages/ui/src/components/drawer.tsx
+  s_789c6865b73381::t_aea4fa43257f84 1-161
+packages/ui/src/components/dropdown-menu.tsx
+  s_03836ad2431aa4::t_c1e9eee7d3f471 1-347
+packages/ui/src/components/dropzone.tsx
+  s_03836ad2431aa4::t_bdbccad86c1b43 1-812
+packages/ui/src/components/email-draft.tsx
+  s_03836ad2431aa4::t_94fa2fd80fcc6b 1-602
+packages/ui/src/components/empty-state.tsx
+  s_03836ad2431aa4::t_f236019c527a51 1-95
+packages/ui/src/components/execution-flame-graph.tsx
+  s_d90f4cbf773bff::t_ad6eac8d00ef40 1-1518
+packages/ui/src/components/execution-sequence.tsx
+  s_d90f4cbf773bff::t_c7452543545017 1-1294
+packages/ui/src/components/execution-state-machine.tsx
+  s_d90f4cbf773bff::t_31d01fb19e2f7a 1-764
+packages/ui/src/components/execution-swimlanes.tsx
+  s_d90f4cbf773bff::t_8f272523731239 1-625
+packages/ui/src/components/execution-time-breakdown.tsx
+  s_d90f4cbf773bff::t_005fe4fa4b3efb 1-9
+packages/ui/src/components/execution-timing-chart.tsx
+  s_d90f4cbf773bff::t_81f435b0ef0a9b 1-1037
+packages/ui/src/components/extraction-review.tsx
+  s_03836ad2431aa4::t_7c168faa217f18 1-1058
+packages/ui/src/components/filter-menu.tsx
+  s_03836ad2431aa4::t_bc20c3df83eab6 1-432
+packages/ui/src/components/floating-action-bar.tsx
+  s_b7dbdf999dfbe4::t_f46edc07d5eb4b 1-228
+packages/ui/src/components/flow-builder.tsx
+  s_03836ad2431aa4::t_5890a9a0e60549 1-1411
+packages/ui/src/components/form-field.tsx
+  s_789c6865b73381::t_2bca639429e141 1-172
+packages/ui/src/components/guardrail-funnel.tsx
+  s_03836ad2431aa4::t_ae67960b305e7d 1-1005
+packages/ui/src/components/handoff-sequence.tsx
+  s_d90f4cbf773bff::t_8e1866a3736a0e 1-1309
+packages/ui/src/components/handoff-swimlanes.tsx
+  s_03836ad2431aa4::t_cd792f50d08d44 1-1421
+packages/ui/src/components/hover-card.tsx
+  s_789c6865b73381::t_a44d86f6aa78e7 1-65
+packages/ui/src/components/icon-button.tsx
+  s_03836ad2431aa4::t_8c0073c141bed3 1-78
+packages/ui/src/components/inline-diff.tsx
+  s_11de7c4f641bdd::t_3b9d9adcb09151 1-848
+packages/ui/src/components/integration-settings.tsx
+  s_11de7c4f641bdd::t_cd4c4746f2dcd3 1-584
+packages/ui/src/components/judge-bracket.tsx
+  s_789c6865b73381::t_bfa04de8b05e93 1-721
+packages/ui/src/components/memory-graph.tsx
+  s_03836ad2431aa4::t_919602a557f8fe 1-2400
+packages/ui/src/components/memory-panel.tsx
+  s_03836ad2431aa4::t_a41fa127e349e3 1-1124
+packages/ui/src/components/mention-composer.tsx
+  s_b7dbdf999dfbe4::t_bd9fb2ba87aff1 1-305
+packages/ui/src/components/message-actions.tsx
+  s_03836ad2431aa4::t_d3b9a9535ed9e5 1-758
+packages/ui/src/components/metering-chart.tsx
+  s_03836ad2431aa4::t_2918dbb7348438 1-571
+packages/ui/src/components/model-picker.tsx
+  s_03836ad2431aa4::t_d72b5289c205d2 1-852
+packages/ui/src/components/model-router.tsx
+  s_03836ad2431aa4::t_0f07b3fbce9366 1-1028
+packages/ui/src/components/number-input.tsx
+  s_789c6865b73381::t_ffcce84e4d3617 1-489
+packages/ui/src/components/pagination.tsx
+  s_11de7c4f641bdd::t_4d7e3016f35bb2 1-284
+packages/ui/src/components/parallel-attempts.tsx
+  s_789c6865b73381::t_e7e18685690134 1-355
+packages/ui/src/components/parallel-work-grid.tsx
+  s_d90f4cbf773bff::t_b187d34cb582db 1-532
+packages/ui/src/components/permission-request.tsx
+  s_03836ad2431aa4::t_53e42d09d9660d 1-685
+packages/ui/src/components/planned-actual-timeline.tsx
+  s_d90f4cbf773bff::t_64f7f3bd598bd1 1-823
+packages/ui/src/components/popover.tsx
+  s_789c6865b73381::t_1c020f890ce76f 1-106
+packages/ui/src/components/profile-menu.tsx
+  s_11de7c4f641bdd::t_e7e9f5cbfdf0ad 1-322
+packages/ui/src/components/project-card.tsx
+  s_11de7c4f641bdd::t_5130038620ba41 1-786
+packages/ui/src/components/prompt-library.tsx
+  s_03836ad2431aa4::t_ba972037a009fc 1-879
+packages/ui/src/components/rate-limit-planner.tsx
+  s_03836ad2431aa4::t_70a3276e3e96f7 1-1468
+packages/ui/src/components/reasoning-summary.tsx
+  s_03836ad2431aa4::t_0d7e533318b358 1-789
+packages/ui/src/components/request-routing.tsx
+  s_d90f4cbf773bff::t_0373f364ae5d02 1-1897
+packages/ui/src/components/resizable.tsx
+  s_d90f4cbf773bff::t_f7756494d2a212 1-542
+packages/ui/src/components/response-stream.tsx
+  s_03836ad2431aa4::t_30cb3c0084d9ee 1-674
+packages/ui/src/components/run-branch-timeline.tsx
+  s_d90f4cbf773bff::t_f738740fa37a2f 1-1013
+packages/ui/src/components/run-controls.tsx
+  s_03836ad2431aa4::t_fb134e78db60cc 1-840
+packages/ui/src/components/run-intervention.tsx
+  s_d90f4cbf773bff::t_fc885bf8ca2abc 1-734
+packages/ui/src/components/run-plan-editor.tsx
+  s_d90f4cbf773bff::t_8eee2a062a1f22 1-998
+packages/ui/src/components/run-route-map.tsx
+  s_d90f4cbf773bff::t_8a45ae258bf9be 1-1390
+packages/ui/src/components/run-step-trail.tsx
+  s_d90f4cbf773bff::t_1868a97fb8e21d 1-1018
+packages/ui/src/components/running-now.tsx
+  s_11de7c4f641bdd::t_b77474ecc14620 1-709
+packages/ui/src/components/scheduled-runs.tsx
+  s_11de7c4f641bdd::t_30903302937fbf 1-1346
+packages/ui/src/components/segmented-control.tsx
+  s_789c6865b73381::t_cfb57171c5f174 1-288
+packages/ui/src/components/smart-recommendation.tsx
+  s_11de7c4f641bdd::t_4af966e6d925e8 1-348
+packages/ui/src/components/source-map.tsx
+  s_03836ad2431aa4::t_184e7a58eccc62 1-967
+packages/ui/src/components/stat-card.tsx
+  s_03836ad2431aa4::t_b850e393c36101 1-290
+packages/ui/src/components/switch.tsx
+  s_789c6865b73381::t_0cbc03190f57e8 1-113
+packages/ui/src/components/tag-input.tsx
+  s_03836ad2431aa4::t_8c105009cc0f6d 1-379
+packages/ui/src/components/terminal-log.tsx
+  s_d90f4cbf773bff::t_bf4877f3b03752 1-305
+packages/ui/src/components/text-area.tsx
+  s_789c6865b73381::t_78beb75e866f7a 1-323
+packages/ui/src/components/text-field.tsx
+  s_789c6865b73381::t_a098c80339ced3 1-444
+packages/ui/src/components/thinking-state.tsx
+  s_789c6865b73381::t_fa7047bcb52b6f 1-414
+packages/ui/src/components/toaster.tsx
+  s_11de7c4f641bdd::t_1ee5024e021ee3 1-850
+packages/ui/src/components/toggle-group.tsx
+  s_11de7c4f641bdd::t_d62c384485a385 1-142
+packages/ui/src/components/token-flow.tsx
+  s_03836ad2431aa4::t_2e8bfd29b166f2 1-1869
+packages/ui/src/components/tool-call-card.tsx
+  s_03836ad2431aa4::t_ce8234c592d8e7 1-612
+packages/ui/src/components/tool-call-network.tsx
+  s_d90f4cbf773bff::t_cd8eb0a81a0146 1-2381
+packages/ui/src/components/tooltip.tsx
+  s_789c6865b73381::t_129e6b2db09781 1-86
+packages/ui/src/components/trend-chart.tsx
+  s_03836ad2431aa4::t_d6433a8ec5009a 1-642
+packages/ui/src/components/voice-session.tsx
+  s_03836ad2431aa4::t_8e377d9d2577c4 1-1351
+packages/ui/src/components/writing-assistant.tsx
+  s_11de7c4f641bdd::t_0c14ff9fa4338a 1-526
+packages/ui/src/hooks/use-controllable-state.ts
+  s_789c6865b73381::t_141d7cc49978e8 1-43
+packages/ui/src/icons/check.tsx
+  s_789c6865b73381::t_396fd39cb73b65 1-57
+packages/ui/src/icons/copy-01.tsx
+  s_789c6865b73381::t_c92b02e89f6824 1-71
+packages/ui/src/icons/delete-02.tsx
+  s_789c6865b73381::t_60eb61840dfb1b 1-84
+packages/ui/src/icons/moon-02.tsx
+  s_789c6865b73381::t_035cc914d89a4b 1-57
+packages/ui/src/icons/notification-01.tsx
+  s_789c6865b73381::t_1455208b6c51d7 1-77
+packages/ui/src/icons/panel-left-close.tsx
+  s_789c6865b73381::t_9fd48d28267b25 1-71
+packages/ui/src/icons/panel-left-open.tsx
+  s_789c6865b73381::t_a1850cbfcecc15 1-71
+packages/ui/src/icons/refresh.tsx
+  s_789c6865b73381::t_edc6509620cc7b 1-64
+packages/ui/src/icons/search-01.tsx
+  s_789c6865b73381::t_36403566cccc87 1-67
+packages/ui/src/icons/settings-02.tsx
+  s_789c6865b73381::t_b28e0c213a5236 1-71
+packages/ui/src/icons/sparkles.tsx
+  s_789c6865b73381::t_0011edbaae0f2b 1-73
+packages/ui/src/icons/sun-03.tsx
+  s_789c6865b73381::t_70e31d67f51131 1-71
+packages/ui/src/illustrations/agent-card-anatomy.css
+  s_d90f4cbf773bff::t_d879c7b654b0a9 1-455
+packages/ui/src/illustrations/agent-card-anatomy.tsx
+  s_d90f4cbf773bff::t_4428b1707f2e1b 1-296
+packages/ui/src/illustrations/agent-team-scene.css
+  s_d90f4cbf773bff::t_dacf59e37490e1 1-283
+packages/ui/src/illustrations/agent-team-scene.tsx
+  s_d90f4cbf773bff::t_f669fc270acb83 1-275
+packages/ui/src/illustrations/calendar-empty-scene.css
+  s_d90f4cbf773bff::t_868f6aa968c4a5 1-119
+packages/ui/src/illustrations/calendar-empty-scene.tsx
+  s_d90f4cbf773bff::t_1d63c08bf33611 1-171
+packages/ui/src/illustrations/composer-agent-mode.css
+  s_d90f4cbf773bff::t_4f615466e053c4 1-46
+packages/ui/src/illustrations/composer-agent-mode.tsx
+  s_d90f4cbf773bff::t_405da77b459301 1-238
+packages/ui/src/illustrations/composer-anatomy.css
+  s_d90f4cbf773bff::t_b9d77f9e2192d1 1-443
+packages/ui/src/illustrations/composer-anatomy.tsx
+  s_d90f4cbf773bff::t_e8fc89ac81f807 1-278
+packages/ui/src/illustrations/connector-flow.css
+  s_d90f4cbf773bff::t_9062e5d99db0f5 1-853
+packages/ui/src/illustrations/connector-flow.tsx
+  s_d90f4cbf773bff::t_33148a9e2b648c 1-486
+packages/ui/src/illustrations/connector-mosaic.css
+  s_d90f4cbf773bff::t_10e497888404e0 1-105
+packages/ui/src/illustrations/connector-mosaic.tsx
+  s_d90f4cbf773bff::t_88440442a8b0a1 1-240
+packages/ui/src/illustrations/connector-paths.css
+  s_d90f4cbf773bff::t_8027dea7805050 1-361
+packages/ui/src/illustrations/connector-paths.tsx
+  s_d90f4cbf773bff::t_f84fdc64464282 1-685
+packages/ui/src/illustrations/continent-map.css
+  s_d90f4cbf773bff::t_860b33b8d7a901 1-216
+packages/ui/src/illustrations/continent-map.tsx
+  s_d90f4cbf773bff::t_6c88abea3074b5 1-444
+packages/ui/src/illustrations/conversation-layers.css
+  s_d90f4cbf773bff::t_22e6b3e2cf0761 1-206
+packages/ui/src/illustrations/conversation-layers.tsx
+  s_d90f4cbf773bff::t_0ff00a410735a7 1-107
+packages/ui/src/illustrations/cover-carousel.css
+  s_d90f4cbf773bff::t_f350269f10a5d8 1-272
+packages/ui/src/illustrations/cover-carousel.tsx
+  s_d90f4cbf773bff::t_757ea68590fea6 1-503
+packages/ui/src/illustrations/dach-region-map.css
+  s_d90f4cbf773bff::t_ff61b722b7f630 1-217
+packages/ui/src/illustrations/dach-region-map.tsx
+  s_d90f4cbf773bff::t_2e76a26c219e3e 1-530
+packages/ui/src/illustrations/data-enrichment-orbit.css
+  s_d90f4cbf773bff::t_b077131848e145 1-58
+packages/ui/src/illustrations/data-enrichment-orbit.tsx
+  s_d90f4cbf773bff::t_9452b8e600f356 1-181
+packages/ui/src/illustrations/dictation-scene.css
+  s_d90f4cbf773bff::t_af32508c7657ec 1-156
+packages/ui/src/illustrations/dictation-scene.tsx
+  s_d90f4cbf773bff::t_e493eaf28d1e26 1-152
+packages/ui/src/illustrations/document-pocket.css
+  s_d90f4cbf773bff::t_ddd393e1e51046 1-85
+packages/ui/src/illustrations/document-pocket.tsx
+  s_d90f4cbf773bff::t_906b3e95e98d29 1-130
+packages/ui/src/illustrations/frosted-cloud.css
+  s_d90f4cbf773bff::t_052de6fdff979b 1-101
+packages/ui/src/illustrations/frosted-cloud.tsx
+  s_d90f4cbf773bff::t_74b892585005b2 1-180
+packages/ui/src/illustrations/illuminated-cloud.css
+  s_d90f4cbf773bff::t_cfa2bd3318c80f 1-95
+packages/ui/src/illustrations/illuminated-cloud.tsx
+  s_d90f4cbf773bff::t_3b4cdca1fe66ed 1-175
+packages/ui/src/illustrations/illuminated-keyboard.css
+  s_d90f4cbf773bff::t_58fca1831df77a 1-429
+packages/ui/src/illustrations/illuminated-keyboard.tsx
+  s_d90f4cbf773bff::t_ec5ef61946b4c0 1-631
+packages/ui/src/illustrations/layered-browser-tabs.css
+  s_d90f4cbf773bff::t_97b5bd2b6ecf50 1-105
+packages/ui/src/illustrations/layered-browser-tabs.tsx
+  s_d90f4cbf773bff::t_b074fec635cd46 1-193
+packages/ui/src/illustrations/layered-workspace.css
+  s_d90f4cbf773bff::t_decb32a6f69eab 1-177
+packages/ui/src/illustrations/layered-workspace.tsx
+  s_d90f4cbf773bff::t_0917d3c55c5f27 1-194
+packages/ui/src/illustrations/lead-source-paths.css
+  s_d90f4cbf773bff::t_7b5ce5c9a217e9 1-21
+packages/ui/src/illustrations/lead-source-paths.tsx
+  s_d90f4cbf773bff::t_cbe047efbcd115 1-300
+packages/ui/src/illustrations/model-ecosystem.css
+  s_d90f4cbf773bff::t_b8947a16768e5c 1-72
+packages/ui/src/illustrations/model-ecosystem.tsx
+  s_d90f4cbf773bff::t_aa51df3048eede 1-472
+packages/ui/src/illustrations/model-menu-scene.css
+  s_d90f4cbf773bff::t_f51437c4642c3e 1-141
+packages/ui/src/illustrations/model-menu-scene.tsx
+  s_d90f4cbf773bff::t_61639cc4422c8e 1-153
+packages/ui/src/illustrations/model-selection-wheel.css
+  s_d90f4cbf773bff::t_b4edfae717bd0b 1-63
+packages/ui/src/illustrations/model-selection-wheel.tsx
+  s_d90f4cbf773bff::t_3387fd8b82c6c2 1-279
+packages/ui/src/illustrations/outreach-paths.css
+  s_d90f4cbf773bff::t_45a895d917ff5f 1-94
+packages/ui/src/illustrations/outreach-paths.tsx
+  s_d90f4cbf773bff::t_0efbe18e5b1a95 1-283
+packages/ui/src/illustrations/partner-cluster.css
+  s_d90f4cbf773bff::t_31d71a20743804 1-156
+packages/ui/src/illustrations/partner-cluster.tsx
+  s_d90f4cbf773bff::t_9a152b57431f49 1-214
+packages/ui/src/illustrations/project-breakdown-scene.css
+  s_d90f4cbf773bff::t_ed335ac55fe748 1-1010
+packages/ui/src/illustrations/project-breakdown-scene.tsx
+  s_d90f4cbf773bff::t_f8058aabad158c 1-633
+packages/ui/src/illustrations/task-progress-scene.css
+  s_d90f4cbf773bff::t_f661348d9d00c2 1-234
+packages/ui/src/illustrations/task-progress-scene.tsx
+  s_d90f4cbf773bff::t_f67fe297e17ff2 1-150
+packages/ui/src/illustrations/team-invitation-scene.css
+  s_d90f4cbf773bff::t_1f495625c968ec 1-324
+packages/ui/src/illustrations/team-invitation-scene.tsx
+  s_d90f4cbf773bff::t_d2a62b90e63810 1-121
+packages/ui/src/illustrations/translucent-folder.css
+  s_d90f4cbf773bff::t_e327e017d75b12 1-114
+packages/ui/src/illustrations/translucent-folder.tsx
+  s_d90f4cbf773bff::t_ded92779aee6bb 1-118
+packages/ui/src/illustrations/voice-assistant-scene.tsx
+  s_d90f4cbf773bff::t_ccf2b979b07607 1-355
+packages/ui/src/internal/chat-logos.tsx
+  s_03836ad2431aa4::t_e23ce2463a47ad 1-162
+packages/ui/src/internal/copy-text.ts
+  s_03836ad2431aa4::t_32b7cb8a4fea3e 1-21
+packages/ui/src/internal/glyph.tsx
+  s_03836ad2431aa4::t_fa77afb2e16c5d 1-29
+packages/ui/src/internal/gradient-path.ts
+  s_03836ad2431aa4::t_10729a7501dd22 1-58
+packages/ui/src/internal/integration-logos.tsx
+  s_03836ad2431aa4::t_98bf9926d8db71 1-141
+packages/ui/src/internal/model-logos.tsx
+  s_03836ad2431aa4::t_792db4a6d2cea3 1-47
+packages/ui/src/internal/pixel-pattern.ts
+  s_03836ad2431aa4::t_3f2e6dfb4b19f1 1-20
+packages/ui/src/internal/reduced-motion.ts
+  s_03836ad2431aa4::t_132c75868071dd 1-10
+packages/ui/src/internal/revenue-chart.ts
+  s_03836ad2431aa4::t_216958b991df3c 1-287
+packages/ui/src/internal/use-cloud-motion.ts
+  s_03836ad2431aa4::t_b9625d2eaefa55 1-187
+packages/ui/src/internal/use-inspect-selection.ts
+  s_03836ad2431aa4::t_80e6a36560281f 1-119
+packages/ui/src/internal/use-now.ts
+  s_03836ad2431aa4::t_07fd7ee8837e5f 1-25
+packages/ui/src/internal/use-rolling.ts
+  s_03836ad2431aa4::t_970b1dcd94551b 1-33
+packages/ui/src/internal/use-smooth-height.ts
+  s_03836ad2431aa4::t_111b5ccf66bdd5 1-23
+packages/ui/src/internal/values.ts
+  s_03836ad2431aa4::t_cd3b46ef1f735c 1-30
+packages/ui/src/lib/agent-state-machine-model.ts
+  s_d90f4cbf773bff::t_be170ac3cb8b8d 1-67
+packages/ui/src/lib/scroll-overflow.ts
+  s_4586324a9ba05e::t_49a3cc03175911 1-20
+packages/ui/src/lib/utils.ts
+  s_4586324a9ba05e::t_c90202d68c1446 1-6
+packages/ui/src/motion/apricot-surface.tsx
+  s_d90f4cbf773bff::t_413d750a1c0e89 1-11
+packages/ui/src/motion/auto-height.tsx
+  s_789c6865b73381::t_ac16d548e22991 1-25
+packages/ui/src/motion/count-up.tsx
+  s_d90f4cbf773bff::t_24033f0819e2d3 1-143
+packages/ui/src/motion/drifting-grid.tsx
+  s_d90f4cbf773bff::t_1b26c98ac9c2e8 1-76
+packages/ui/src/motion/highlight.tsx
+  s_789c6865b73381::t_8e58974685b8da 1-22
+packages/ui/src/motion/iris-surface.tsx
+  s_d90f4cbf773bff::t_d94da96a15ca70 1-11
+packages/ui/src/motion/lagoon-surface.tsx
+  s_d90f4cbf773bff::t_6d7d7e1f48360b 1-11
+packages/ui/src/motion/moving-text-fill.tsx
+  s_d90f4cbf773bff::t_977ee653deb048 1-82
+packages/ui/src/motion/pointer-tilt.tsx
+  s_d90f4cbf773bff::t_ba905260c9e5b2 1-84
+packages/ui/src/motion/rising-color-wash.tsx
+  s_d90f4cbf773bff::t_fb498a9cd50daf 1-124
+packages/ui/src/motion/shimmer-loading.tsx
+  s_d90f4cbf773bff::t_91f27dd4de91ce 1-71
+packages/ui/src/motion/sliding-number.tsx
+  s_789c6865b73381::t_a73f47c4ea5ea8 1-34
+packages/ui/src/motion/soft-content-swap.tsx
+  s_d90f4cbf773bff::t_3d58dbb597914f 1-69
+packages/ui/src/motion/staggered-text.tsx
+  s_d90f4cbf773bff::t_70b358d5b5b98d 1-71
+packages/ui/src/styles/foundation.css
+  s_4586324a9ba05e::t_a6e170f2e8ded2 1-10
+packages/ui/src/styles/index.css
+  s_789c6865b73381::t_1c34ea34cc060a 1-3
+packages/ui/src/styles/palettes.css
+  s_03836ad2431aa4::t_d622a65e367360 1-48
+packages/ui/src/styles/patterns-motion.css
+  s_789c6865b73381::t_d6438afecfb29d 1-125
+packages/ui/src/styles/patterns.css
+  s_d90f4cbf773bff::t_901d95afa8078d 1-33
+packages/ui/src/styles/prompt-glow.css
+  s_789c6865b73381::t_83bc19113276e5 1-84
+packages/ui/src/ui/agent-chart-tooltip.tsx
+  s_789c6865b73381::t_c07303fa507749 1-72
+packages/ui/src/ui/agent-overview.tsx
+  s_d90f4cbf773bff::t_fee56694460f16 1-69
+packages/ui/src/ui/agent-pixel-mark.tsx
+  s_03836ad2431aa4::t_b092bdfc323b6f 1-27
+packages/ui/src/ui/agent-state-machine-details.tsx
+  s_d90f4cbf773bff::t_fbde8a2fdd707b 1-251
+packages/ui/src/ui/agent-time-split.tsx
+  s_d90f4cbf773bff::t_832cec6efd84a4 1-284
+packages/ui/src/ui/command-menu-data.tsx
+  s_03836ad2431aa4::t_1f4ab4753598cc 1-160
+packages/ui/src/ui/context-menu.tsx
+  s_03836ad2431aa4::t_52b9ac68aabc03 1-485
+packages/ui/src/ui/motion-root.tsx
+  s_789c6865b73381::t_a2ff031a25cfeb 1-31
+packages/ui/src/ui/onboarding-provider.tsx
+  s_789c6865b73381::t_49a1dcbc9aaf09 1-38
+packages/ui/src/ui/positioned-surface.ts
+  s_789c6865b73381::t_512133723cb208 1-15
+packages/ui/src/ui/run-window.tsx
+  s_789c6865b73381::t_8820c992ffa25c 1-468
+packages/ui/src/ui/streaming-caret.tsx
+  s_4586324a9ba05e::t_ea6c7a9cce18ad 1-18
+packages/ui/src/ui/tooltip-provider.ts
+  s_789c6865b73381::t_d5b320991cb098 1-3
+packages/ui/src/ui/warped-gradient.tsx
+  s_789c6865b73381::t_01c4374d455588 1-412
+packages/ui/src/ui/workspace-commands.tsx
+  s_d90f4cbf773bff::t_c7540acf019c15 1-12
+packages/ui/tsconfig.json
+  s_789c6865b73381::t_1e671b1382f537 1-9
+scripts/audit.mjs
+  s_03836ad2431aa4::t_76f004e3366889 1-244
+scripts/catalog-identity.ts
+  s_65fac584f2048e::t_7a84384fc7ae45 1-62
+scripts/catalog-metadata.ts
+  s_d90f4cbf773bff::t_54a925ff00e98a 1-15
+scripts/catalog-overrides.json
+  s_d90f4cbf773bff::t_a096753e92db52 1-456
+scripts/check-native-tokens.mjs
+  s_77fbd70a9ac22e::t_6b956c071eba78 1-164
+scripts/pack-starter.mjs
+  s_2b799d08deda7c::t_31b3f9cfac66cf 1-41
+tests/smoke/site.mjs
+  s_d90f4cbf773bff::t_d04c99cfe17290 1-178
+tests/ui/accessibility.mjs
+  s_11de7c4f641bdd::t_5317fb472aa1c5 1-107
+tests/ui/drawer.mjs
+  s_789c6865b73381::t_45089bd6a13f3c 1-134
+tests/ui/first-paint.mjs
+  s_d90f4cbf773bff::t_c2af6e87647ab9 1-79
+tests/ui/fixtures.tsx
+  s_d90f4cbf773bff::t_1f46de14a44147 1-446
+tests/ui/interaction-hardening.mjs
+  s_11de7c4f641bdd::t_6f6190ba80a03c 1-209
+tests/ui/onboarding.tsx
+  s_d90f4cbf773bff::t_3a31dd8ea849b9 1-34
+tests/ui/preview-design.mjs
+  s_d90f4cbf773bff::t_48ef0398466d1f 1-206
+tests/ui/preview.mjs
+  s_d90f4cbf773bff::t_601689bdce2220 1-187
+tests/ui/regressions.mjs
+  s_d90f4cbf773bff::t_b272a4defee09c 1-409
+tests/ui/theme.css
+  s_03836ad2431aa4::t_f792befe8b3b44 1-3
+tests/ui/theme.html
+  s_d90f4cbf773bff::t_e88aa2401666e2 1-92
+tests/ui/theme.mjs
+  s_789c6865b73381::t_7f37084a2f4f7f 1-226
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "81d45c1cd3e7a0b7ef6e621c216ec31d613a4bea",
+  "prompts": {},
+  "sessions": {
+    "s_03836ad2431aa4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2508f-d712-7b52-bc1b-3368a5da43fc",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_11de7c4f641bdd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24bc0-c7c4-7022-a439-c16ffa13d653",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_22c25f4771bfe5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24f72-0550-7f92-b10a-8d548707f51d",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_2b799d08deda7c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24f78-89c3-70a3-9dd4-7feafc7a1a22",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_2efc6799ae9a2e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25a27-2e1f-7cf3-929c-28b4888c8b54",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_3800ea5f296df3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22b9c-94fe-7281-882e-77b9b45b4574",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_3dfa092b2c0010": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25a8a-2676-7db2-a0b2-76fab3ccf13d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_4586324a9ba05e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a241dc-c6be-7052-9576-5b8e963d7ecc",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_65fac584f2048e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a258d5-f4df-73d3-81b3-5b6cc78c441a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_77fbd70a9ac22e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2549e-f545-7da0-8353-cc7ed505d5bd",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_789c6865b73381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2472a-af00-7422-829a-3e82e89b3de3",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_b7dbdf999dfbe4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a254ab-2463-71e2-83f1-9fbed1607257",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_b9bc6a05c58bf6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c26-ed2f-7c92-8b37-6a2861b0a096",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_be0cafefd5c0be": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a176ee-3d90-7a50-b1c2-93b35b041162",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_c392d680f919fd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25070-dd4b-76f3-85db-df6f9d45353f",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_d90f4cbf773bff": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25606-04a0-71d2-b9db-5f732bd16e09",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_e0bd0fb827d6c3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25482-70cc-73c2-8502-805c5543afc8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
