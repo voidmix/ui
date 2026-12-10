@@ -1,0 +1,28 @@
+.github/workflows/release-charts.yml
+  h_f0766e80fd3864 1-64
+package.json
+  h_f0766e80fd3864 32,34,36,42-44
+packages/charts/CHANGELOG.md
+  h_f0766e80fd3864 1-7
+packages/charts/LICENSE
+  h_f0766e80fd3864 1-199
+packages/charts/package.json
+  h_f0766e80fd3864 26-28
+scripts/pack-charts.mjs
+  h_f0766e80fd3864 1-149
+scripts/release-charts.mjs
+  h_f0766e80fd3864 1-65
+tests/pkg/package-charts.mjs
+  h_f0766e80fd3864 1-144
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "c10657b71453f6adcde7221c0c4f54fc81620719",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
