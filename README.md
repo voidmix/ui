@@ -169,14 +169,20 @@ Add `@voidmix` to your project's `components.json`:
 }
 ```
 
-Follow the [MCP guide](https://ui.voidmix.com/docs/mcp) to connect Claude Code, Cursor, VS Code, or Codex and verify that your agent can find `@voidmix/approval-card`.
+Follow the [MCP guide](https://ui.voidmix.com/docs/mcp) to connect Claude Code, Cursor, VS Code, or Codex, or install items directly with the shadcn CLI:
 
-### Agent Skill & `llms.txt`
+```bash
+bunx shadcn@latest add @voidmix/theme
+bunx shadcn@latest add @voidmix/approval-card
+```
+
+### Hosted MCP, Agent Skill & `llms.txt`
 
 ```bash
 npx skills add voidmix/ui
 ```
 
+- `https://ui.voidmix.com/mcp` — Hosted Remote MCP server (6 tools: component search, source lookup, theme publishing)
 - `/r/registry.json` — Standard shadcn registry index (also aliased at `/r/index.json`)
 - `/r/theme/<id>.json` — Published custom theme registry items from [Theme Studio](https://ui.voidmix.com/create)
 - `/llms.txt` — Compact catalog index
@@ -227,16 +233,16 @@ See [`examples/vite-starter/README.md`](./examples/vite-starter/README.md).
 
 ## Verification & Releases
 
-| Command                    | What it runs                                                                                                                                              |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `bun run check`            | MDX compile, `oxfmt`, `oxlint`, `tsc` (all workspaces + doc examples), unit tests, Nitro build, audits, 15 size budgets, and all 3 isolated tarball tests |
-| `bun run test:ui`          | Playwright Chromium regression, drawer, theme scope, and docs tests (run `bunx playwright install chromium` once)                                         |
-| `bun run test:e2e`         | Cold-cache production E2E against `wrangler dev` (first-paint CSS, search, previews, layouts)                                                             |
-| `bun run preview`          | Serve the production Cloudflare Workers bundle locally at `http://127.0.0.1:4173`                                                                         |
-| `bun run changeset`        | Record a Changeset entry for `@voidmix/ui`, `@voidmix/ui-native`, and/or `@voidmix/charts`                                                                |
-| `bun run version-packages` | Apply pending changesets, bump versions, update `CHANGELOG.md` and `bun.lock` (also automated via the `Version Packages` PR workflow on `canary`)         |
-| `bun run release:tag`      | Run `changeset git-tag` to create `@voidmix/<pkg>@<version>` tags; pushing tags triggers npm OIDC Trusted Publishing (`release*.yml`)                     |
-| `bun run release:dry-run`  | Dry-run precompiled publish for `@voidmix/ui` (also `release:native:dry-run` and `release:charts:dry-run`)                                                |
+| Command                    | What it runs                                                                                                                                                                                                                                          |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bun run check`            | MDX compile, `oxfmt`, `oxlint`, `tsc` (all workspaces + doc examples), unit tests, Nitro build, audits, 15 size budgets, and all 3 isolated tarball tests                                                                                             |
+| `bun run test:ui`          | Playwright Chromium regression, drawer, theme scope, and docs tests (run `bunx playwright install chromium` once)                                                                                                                                     |
+| `bun run test:e2e`         | Cold-cache production E2E against `wrangler dev` (first-paint CSS, search, previews, layouts)                                                                                                                                                         |
+| `bun run preview`          | Serve the production Cloudflare Workers bundle locally at `http://127.0.0.1:4173`                                                                                                                                                                     |
+| `bun run changeset`        | Record a Changeset entry for `@voidmix/ui`, `@voidmix/ui-native`, and/or `@voidmix/charts`                                                                                                                                                            |
+| `bun run version-packages` | Apply pending changesets, bump versions, update `CHANGELOG.md` and `bun.lock` (automated via `Version Packages` PR on `canary`; merging the PR automatically publishes to npm via OIDC and creates `@voidmix/<pkg>@<version>` tags & GitHub Releases) |
+| `bun run release:tag`      | Run `changeset git-tag` locally if manually tagging releases outside the automated PR merge flow                                                                                                                                                      |
+| `bun run release:dry-run`  | Dry-run precompiled publish for `@voidmix/ui` (also `release:native:dry-run` and `release:charts:dry-run`)                                                                                                                                            |
 
 Cloudflare Workers deploys `https://ui.voidmix.com` via [`apps/docs/wrangler.jsonc`](./apps/docs/wrangler.jsonc) and [`.github/workflows/deploy-cloudflare.yml`](./.github/workflows/deploy-cloudflare.yml) (prerendered static assets + Worker for `/healthz`, `/mcp`, and KV-backed `/r/theme/<id>.json`).
 
@@ -252,4 +258,4 @@ Cloudflare Workers deploys `https://ui.voidmix.com` via [`apps/docs/wrangler.jso
 
 ## License
 
-Adapted code and themes are covered by the [Apache License 2.0](./packages/ui/LICENSE).
+Adapted code and themes are covered by the [Apache License 2.0](./LICENSE).

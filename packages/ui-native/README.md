@@ -2,6 +2,8 @@
 
 React Native UI components and AI agent workflows built with **Uniwind** and **Tailwind CSS v4**, sharing the Voidmix design language and token system with `@voidmix/ui`.
 
+Browse live interactive docs and previews at [ui.voidmix.com/docs/native](https://ui.voidmix.com/docs/native).
+
 ## Install
 
 ```bash
@@ -83,7 +85,16 @@ export function App() {
 
 ## Included Exports
 
-- **Components (21)**: `ApprovalCard`, `Avatar` (`AvatarGroup`), `Badge`, `BottomSheet`, `Button`, `Card` (`CardHeader`, `CardContent`, `CardFooter`), `ChangeSummary`, `ChatComposer`, `Checkbox`, `EmptyState`, `ListGroup`, `ListRow`, `ProgressTracker`, `SegmentedControl`, `Separator`, `Skeleton`, `Spinner`, `Switch`, `Text`, `TextField`, `ThinkingLoader`, `Toast`
+- **Components (21)**: `ApprovalCard`, `Avatar` (`AvatarGroup`), `Badge`, `BottomSheet`, `Button`, `Card` (`CardHeader`, `CardContent`, `CardFooter`), `ChangeSummary`, `ChatComposer`, `Checkbox`, `EmptyState`, `ListRow` (`ListGroup`), `ProgressTracker`, `SegmentedControl`, `Separator`, `Skeleton`, `Spinner`, `Switch`, `Text`, `TextField`, `ThinkingLoader`, `Toast`
 - **Theme**: `VoidmixNativeProvider`, `useVoidmixTheme`, `useVoidmixThemeControls`, `useHaptics`
 - **Tokens**: `resolveUiTheme`, `resolveColors`, `resolveTones`, `resolveSurfaces`, `resolveElevation`, `VOIDMIX_LIGHT_COLORS`, `VOIDMIX_DARK_COLORS`, `VOIDMIX_RADIUS`, `VOIDMIX_DENSITY`, `VOIDMIX_TYPOGRAPHY`, `VOIDMIX_INTERACTION`, `VOIDMIX_MOTION`, `AGENT_RISK_TOKENS`, `AGENT_RUN_STATUS_TOKENS`
 - **Styles**: `@voidmix/ui-native/styles.css`, `@voidmix/ui-native/theme.css`, `@voidmix/ui-native/palettes.css`
+
+## Related Packages
+
+- [`@voidmix/ui`](https://www.npmjs.com/package/@voidmix/ui) — React 19 Web UI components on Base UI & Tailwind CSS v4
+- [`@voidmix/charts`](https://www.npmjs.com/package/@voidmix/charts) — Composable Recharts v3 charts styled with Voidmix semantic tokens
+
+## License
+
+[Apache-2.0](./LICENSE)
