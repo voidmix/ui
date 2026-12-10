@@ -1,0 +1,34 @@
+apps/docs/cloudflare-worker.ts
+  h_f0766e80fd3864 2-3,9,18-40
+apps/docs/content/mcp.mdx
+  h_f0766e80fd3864 8,10-87,101,154,224,227
+apps/docs/content/theming.mdx
+  h_f0766e80fd3864 6,17-22
+apps/docs/src/cf/mcp.ts
+  h_f0766e80fd3864 1-819
+apps/docs/src/cf/themes.ts
+  h_f0766e80fd3864 1-222
+apps/docs/src/cf/types.ts
+  h_f0766e80fd3864 1-13
+apps/docs/src/cf/worker.ts
+  h_f0766e80fd3864 1-46
+apps/docs/src/docs/custom-theme.ts
+  h_f0766e80fd3864 1-511
+apps/docs/src/docs/theme-builder.tsx
+  h_f0766e80fd3864 1-481
+apps/docs/vite.config.ts
+  h_f0766e80fd3864 149
+apps/docs/wrangler.jsonc
+  h_f0766e80fd3864 8-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "faf9ead0c699c5eb3fcab2217766523e5b1af35a",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
