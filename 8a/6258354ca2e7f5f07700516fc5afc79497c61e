@@ -1,0 +1,23 @@
+apps/docs/src/docs/create-studio-canvas.tsx
+  s_e0bd0fb827d6c3::t_3435891adcfc25 1-563
+apps/docs/src/docs/create-studio.tsx
+  s_e0bd0fb827d6c3::t_35a1e8c4b0806d 1-748
+apps/docs/src/docs/custom-theme.ts
+  s_e0bd0fb827d6c3::t_882587fe11f664 4-5,16-17,47-83,98-99,115-116,132-133,149-150,166-167,183-184,193-194,240-249,261-262,299,420-422,424-425,431-433,444-445,454,468,474-476,513-514,554,560-562,578-622,624,633-636
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "8a6258354ca2e7f5f07700516fc5afc79497c61e",
+  "prompts": {},
+  "sessions": {
+    "s_e0bd0fb827d6c3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25482-70cc-73c2-8502-805c5543afc8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
