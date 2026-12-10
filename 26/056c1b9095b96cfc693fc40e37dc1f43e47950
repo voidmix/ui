@@ -1,0 +1,50 @@
+.changeset/vite-plugin-and-tsdown.md
+  h_f0766e80fd3864 1-5
+apps/docs/content/installation.mdx
+  h_f0766e80fd3864 33,45
+apps/docs/source.config.ts
+  h_f0766e80fd3864 30
+apps/docs/vite.config.ts
+  h_f0766e80fd3864 10,89,97-102
+bun.lock
+  h_f0766e80fd3864 24,102,104-106,396,482-483,506,508,510,512,514,516,518,520,522,524,526,528,530,532,534,536,766-773,776-779,924-925,948-949,958-959,1078-1079,1112-1113,1130-1131,1410-1411,1458-1459,1526-1530,1612-1613,1622-1623,1636-1637,1676-1677,1728-1729,1840-1841,1848-1849,1968-2001
+examples/vite-starter/README.md
+  h_f0766e80fd3864 21-22
+examples/vite-starter/vite.config.ts
+  h_f0766e80fd3864 3,7
+package.json
+  h_f0766e80fd3864 23-25,65
+packages/charts/package.json
+  h_f0766e80fd3864 33-47,49-58
+packages/ui-native/package.json
+  h_f0766e80fd3864 37-76
+packages/ui/README.md
+  h_f0766e80fd3864 69,79-91
+packages/ui/package.json
+  h_f0766e80fd3864 38-57,59-103,111-135,156-162
+packages/ui/src/vite.ts
+  h_f0766e80fd3864 1-701
+scripts/pack-charts.mjs
+  h_f0766e80fd3864 15-16,45-64,85-87,90,107
+scripts/pack-ui-native.mjs
+  h_f0766e80fd3864 15-16,45-64,85-87,90,107
+scripts/pack-ui.mjs
+  h_f0766e80fd3864 17,54-73,112-114,117,135
+tests/charts/charts.test.ts
+  h_f0766e80fd3864 137,140-141,144-146
+tests/pkg/package.mjs
+  h_f0766e80fd3864 40-41,144-145,152,158,161-170
+tsconfig.json
+  h_f0766e80fd3864 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "26056c1b9095b96cfc693fc40e37dc1f43e47950",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
