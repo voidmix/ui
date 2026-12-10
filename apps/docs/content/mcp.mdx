@@ -11,7 +11,7 @@ Use the hosted **Voidmix UI Remote MCP server** at `https://ui.voidmix.com/mcp` 
 
 Point any MCP client supporting Streamable HTTP (`2025-03-26`) to `https://ui.voidmix.com/mcp`. No local `npx` process or `components.json` setup is required to search components, read documentation, generate install commands, or publish custom theme registries.
 
-<Tabs items={["Claude Code", "Cursor", "VS Code", "Codex"]}>
+<Tabs items={["Claude Code", "Cursor", "VS Code", "Codex", "Antigravity"]}>
   <Tab value="Claude Code">
 
 ```bash
@@ -67,6 +67,21 @@ url = "https://ui.voidmix.com/mcp"
 ```
 
   </Tab>
+  <Tab value="Antigravity">
+
+```json title="~/.gemini/config/mcp_config.json"
+{
+  "mcpServers": {
+    "voidmix-ui": {
+      "url": "https://ui.voidmix.com/mcp"
+    }
+  }
+}
+```
+
+Add to `~/.gemini/config/mcp_config.json` (global) or `.agents/mcp_config.json` (workspace), or open **More Actions (...) > MCP Servers** in Antigravity.
+
+  </Tab>
 </Tabs>
 
 ### Remote MCP tools
@@ -102,7 +117,7 @@ Merge the `@voidmix` entry into `registries` in `components.json`. Keep any regi
 
 Select your client and run its setup command from the app directory. If you already have a working shadcn MCP server for this app, skip to [Verify the connection](#3-verify-the-connection).
 
-<Tabs items={["Claude Code", "Cursor", "VS Code", "Codex"]}>
+<Tabs items={["Claude Code", "Cursor", "VS Code", "Codex", "Antigravity"]}>
   <Tab value="Claude Code">
 
 ```bash
@@ -145,6 +160,22 @@ args = ["-y", "shadcn@latest", "mcp"]
 ```
 
 Start a new Codex session in the app directory. In the Codex terminal UI, run `/mcp` to see the active server.
+
+  </Tab>
+  <Tab value="Antigravity">
+
+```json title="~/.gemini/config/mcp_config.json"
+{
+  "mcpServers": {
+    "shadcn": {
+      "command": "npx",
+      "args": ["-y", "shadcn@latest", "mcp"]
+    }
+  }
+}
+```
+
+Add to `~/.gemini/config/mcp_config.json` (global) or `.agents/mcp_config.json` (workspace), then inspect the connected tools under **More Actions (...) > MCP Servers**.
 
   </Tab>
 </Tabs>

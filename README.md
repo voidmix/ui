@@ -169,7 +169,7 @@ Add `@voidmix` to your project's `components.json`:
 }
 ```
 
-Follow the [MCP guide](https://ui.voidmix.com/docs/mcp) to connect Claude Code, Cursor, VS Code, or Codex, or install items directly with the shadcn CLI:
+Follow the [MCP guide](https://ui.voidmix.com/docs/mcp) to connect Claude Code, Cursor, VS Code, Codex, or Antigravity, or install items directly with the shadcn CLI:
 
 ```bash
 bunx shadcn@latest add @voidmix/theme
