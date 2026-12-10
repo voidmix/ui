@@ -1,5 +1,11 @@
 # @voidmix/ui
 
+## 0.1.2
+
+### Patch Changes
+
+- bf8ba8e: Automatically attach per-import Tailwind CSS v4 scanning when `@voidmix/ui/theme.css` is imported under the `@voidmix/ui/vite` plugin, eliminating the need for a separate `@import "@voidmix/ui/source.css"` line in Vite apps.
+
 ## 0.1.1
 
 ### Patch Changes
