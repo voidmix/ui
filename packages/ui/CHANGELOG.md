@@ -1,5 +1,11 @@
 # @voidmix/ui
 
+## 0.1.1
+
+### Patch Changes
+
+- 26056c1: Add the `@voidmix/ui/vite` plugin for automatic per-import Tailwind CSS v4 scanning (`@voidmix/ui/source.css` and `@voidmix/charts/source.css`), switch workspace package exports to the `"source"` export condition, and build published packages with `tsdown`.
+
 ## 0.1.0
 
 ### Minor Changes
