@@ -18,7 +18,7 @@ Run `npm run build` to type-check and build the app for production. Run `npm run
 ## Adapt the example
 
 - `src/main.tsx` mounts `@voidmix/themes` (`ThemeProvider` + `useTheme`) and renders the starter settings page with `OverlayContainer`.
-- `src/styles.css` includes `@voidmix/ui/theme.css` and `@voidmix/ui/source.css`.
-- `vite.config.ts` registers `voidmix()` from `@voidmix/ui/vite` alongside the React and Tailwind CSS plugins so Tailwind automatically scans only the Voidmix UI components you import.
+- `src/styles.css` imports Tailwind CSS v4 and `@voidmix/ui/theme.css`.
+- `vite.config.ts` registers `voidmix()` from `@voidmix/ui/vite` alongside the React and Tailwind CSS plugins so `@voidmix/ui/theme.css` automatically scans only the Voidmix UI components you import.
 
 From a checkout of the Voidmix UI repository, run `bun run pack:starter` at the repository root to generate the archive in `dist/`.

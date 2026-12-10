@@ -162,12 +162,17 @@ assert.match(html, /<svg[^>]*data-static-icon/);
        const plugin = voidmix();
        const cfg = plugin.config({ root: process.cwd() }, { command: "build", mode: "production" });
        const uiAlias = cfg.resolve.alias.find((entry) => entry.find.test("@voidmix/ui/source.css"));
+       const themeAlias = cfg.resolve.alias.find((entry) => entry.find.test("@voidmix/ui/theme.css"));
        assert.ok(uiAlias?.replacement, "voidmix() aliases @voidmix/ui/source.css");
+       assert.ok(themeAlias?.replacement, "voidmix() aliases @voidmix/ui/theme.css");
        plugin.configResolved({ root: process.cwd(), cacheDir: "node_modules/.vite" });
        const generated = readFileSync(uiAlias.replacement, "utf8");
        assert.match(generated, /@source "\\.\\/scan\\.js";/, "points @source to isolated scan.js");
        assert.match(generated, /components\\/button\\.js/, "emits source comment for imported Button");
-       assert.doesNotMatch(generated, /components\\/petri-net\\.js/, "excludes unimported components");`,
+       assert.doesNotMatch(generated, /components\\/petri-net\\.js/, "excludes unimported components");
+       const themeGenerated = readFileSync(themeAlias.replacement, "utf8");
+       assert.match(themeGenerated, /styles\\/theme\\.css/, "imports real theme.css");
+       assert.match(themeGenerated, /@import "\\.\\/index\\.css";/, "auto-attaches generated source scan");`,
     ],
     { cwd: temp, stdio: "inherit" },
   );

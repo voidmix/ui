@@ -30,7 +30,7 @@ To pack a local archive from a repository checkout instead, run `bun run pack:ui
 
 ### Configure Vite
 
-If your React Vite app uses Tailwind CSS v4, add the `voidmix()` plugin from `@voidmix/ui/vite` alongside `@tailwindcss/vite` and React. The plugin automatically rewrites `@voidmix/ui/source.css` (and `@voidmix/charts/source.css`) to scan only the components and internal helpers your app actually imports—keeping your CSS bundle minimal without any manual `node_modules` `@source` paths. Because `@voidmix/ui` ships precompiled ESM, no custom `optimizeDeps` configuration is required.
+If your React Vite app uses Tailwind CSS v4, add the `voidmix()` plugin from `@voidmix/ui/vite` alongside `@tailwindcss/vite` and React. The plugin automatically hooks `@voidmix/ui/theme.css` (and `@voidmix/ui/source.css` / `@voidmix/charts/source.css`) to scan only the components and internal helpers your app actually imports—keeping your CSS bundle minimal without any manual `node_modules` `@source` paths. Because `@voidmix/ui` ships precompiled ESM, no custom `optimizeDeps` configuration is required.
 
 ```bash
 npm install -D tailwindcss@4 @tailwindcss/vite@4
@@ -42,13 +42,13 @@ npm install -D tailwindcss@4 @tailwindcss/vite@4
 
 ### Choose a stylesheet
 
-Put this stylesheet in `src/styles.css` and import it once from your app entry. With `voidmix()` enabled in Vite, `@voidmix/ui/source.css` scans only the components you import (with instant HMR when you add a new import). Without the Vite plugin (for example in Next.js or standalone PostCSS), `@voidmix/ui/source.css` automatically falls back to scanning the full package.
+Put this stylesheet in `src/styles.css` and import it once from your app entry. With `voidmix()` enabled in Vite, `@voidmix/ui/theme.css` automatically scans only the `@voidmix/ui` and `@voidmix/charts` components you import (with instant HMR when you add a new import).
 
 <include cwd lang="css" meta='title="src/styles.css"'>
   ../../examples/vite-starter/src/styles.css
 </include>
 
-Or, if you want a single one-line entry that loads Tailwind, Voidmix UI's theme, base styles, and source scan together, import `@voidmix/ui/styles.css`.
+If you are not using Vite (for example in Next.js or standalone PostCSS), add `@import "@voidmix/ui/source.css";` after `@voidmix/ui/theme.css` (or import `@voidmix/ui/styles.css` as a single one-line entry).
 
 ## Importing components
 

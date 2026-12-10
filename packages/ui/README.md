@@ -68,15 +68,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
 ### Custom Tailwind Entry & Vite Plugin
 
-If your app already imports Tailwind CSS v4, pair `@voidmix/ui/theme.css` with `@voidmix/ui/source.css` so Tailwind scans the installed package automatically without any `node_modules` relative paths:
-
-```css
-@import "tailwindcss";
-@import "@voidmix/ui/theme.css";
-@import "@voidmix/ui/source.css";
-```
-
-In Vite apps (including monorepos), add `voidmix()` from `@voidmix/ui/vite` to `vite.config.ts` so `@voidmix/ui/source.css` (and `@voidmix/charts/source.css`) scans **only** the components your app actually imports instead of the entire package:
+In Vite apps (including monorepos), add `voidmix()` from `@voidmix/ui/vite` to `vite.config.ts`, then import only `@voidmix/ui/theme.css` in your Tailwind stylesheet — the plugin automatically scans **only** the `@voidmix/ui` and `@voidmix/charts` components your app actually imports:
 
 ```ts
 import tailwindcss from "@tailwindcss/vite";
@@ -88,6 +80,13 @@ export default defineConfig({
   plugins: [voidmix(), react(), tailwindcss()],
 });
 ```
+
+```css
+@import "tailwindcss";
+@import "@voidmix/ui/theme.css";
+```
+
+Without Vite (for example in Next.js or standalone PostCSS), also add `@import "@voidmix/ui/source.css";` after `@voidmix/ui/theme.css`.
 
 Full-page examples live in [apps/docs/src/screens](https://github.com/voidmix/ui/tree/canary/apps/docs/src/screens). To adapt one, copy its source, scoped styles, and local dependencies into your app. The examples use `@/` for the docs app’s `src/` directory.
 
