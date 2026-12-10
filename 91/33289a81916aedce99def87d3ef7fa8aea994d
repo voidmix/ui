@@ -1,0 +1,16 @@
+apps/docs/vite.config.ts
+  h_f0766e80fd3864 165-168
+tests/smoke/site.mjs
+  h_f0766e80fd3864 67-71,82-86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "9133289a81916aedce99def87d3ef7fa8aea994d",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
