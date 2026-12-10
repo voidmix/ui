@@ -1,0 +1,16 @@
+README.md
+  h_f0766e80fd3864 5,18-19,24-30,35-36,41-43,46,51,53-56,68-77,80,84-93,96-97,107,120-152,160,174,181,196,198,201,203-204,216-224,230-241
+packages/ui/README.md
+  h_f0766e80fd3864 89-90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "16162ffeba0c7e4d0033805ecd545e104b87b5db",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
