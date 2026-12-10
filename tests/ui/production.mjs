@@ -9,7 +9,7 @@ async function getFreePort() {
     srv.listen(0, "127.0.0.1", resolve);
   });
   const addr = srv.address();
-  const port = typeof addr === "object" && addr ? addr.port : 4173;
+  const port = typeof addr === "object" && addr ? addr.port : 3000;
   await new Promise((resolve) => srv.close(resolve));
   return port;
 }

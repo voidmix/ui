@@ -7,7 +7,7 @@
     "compile": "fumadocs-mdx",
     "dev": "vite --host 127.0.0.1",
     "build": "NODE_ENV=production vite build",
-    "preview": "wrangler dev --ip 127.0.0.1 --port 4173",
+    "preview": "wrangler dev --ip 127.0.0.1 --port 3000",
     "deploy": "wrangler deploy",
     "typecheck": "tsc --noEmit"
   },
