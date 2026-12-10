@@ -10,7 +10,7 @@ React 19 UI components, AI agent workflow blocks, motion primitives, and animate
 
 - React `>= 19.0.0` and `react-dom >= 19.0.0`
 - Tailwind CSS `>= 4.0.0`
-- A bundler that handles TypeScript/JSX source files (such as Vite, Next.js, or TanStack Start)
+- Modern ESM runtime or bundler (Vite, Next.js, TanStack Start, Node.js — ships precompiled `.js` and `.d.ts`)
 
 ## Installation
 
