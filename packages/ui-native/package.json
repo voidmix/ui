@@ -1,6 +1,6 @@
 {
   "name": "@voidmix/ui-native",
-  "version": "0.0.3",
+  "version": "0.1.0",
   "description": "React Native UI components and AI agent workflows built with Uniwind and Tailwind CSS v4.",
   "keywords": [
     "agents",

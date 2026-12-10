@@ -65,7 +65,7 @@
     },
     "packages/charts": {
       "name": "@voidmix/charts",
-      "version": "0.0.2",
+      "version": "0.1.0",
       "dependencies": {
         "clsx": "2.1.1",
         "react-is": "19.3.1",
@@ -80,7 +80,7 @@
     },
     "packages/ui": {
       "name": "@voidmix/ui",
-      "version": "0.0.3",
+      "version": "0.1.0",
       "dependencies": {
         "@animate-ui/react": "2.4.6",
         "@base-ui/react": "1.9.0",
@@ -102,7 +102,7 @@
     },
     "packages/ui-native": {
       "name": "@voidmix/ui-native",
-      "version": "0.0.3",
+      "version": "0.1.0",
       "dependencies": {
         "class-variance-authority": "0.7.1",
         "clsx": "2.1.1",

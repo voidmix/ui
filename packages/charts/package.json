@@ -1,6 +1,6 @@
 {
   "name": "@voidmix/charts",
-  "version": "0.0.2",
+  "version": "0.1.0",
   "description": "Composable Recharts v3 data visualization components styled with Voidmix UI semantic tokens.",
   "keywords": [
     "charts",
