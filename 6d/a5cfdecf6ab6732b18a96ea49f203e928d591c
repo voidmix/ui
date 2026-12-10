@@ -1,0 +1,16 @@
+README.md
+  h_f0766e80fd3864 202
+apps/docs/vite.config.ts
+  h_f0766e80fd3864 186
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "6da5cfdecf6ab6732b18a96ea49f203e928d591c",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
