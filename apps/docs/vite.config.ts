@@ -162,7 +162,10 @@ export default defineConfig(({ command }) => ({
             },
           },
           "/llms.txt": {
-            headers: { "cache-control": "public, max-age=300, stale-while-revalidate=86400" },
+            headers: {
+              "content-type": "text/plain; charset=utf-8",
+              "cache-control": "public, max-age=300, stale-while-revalidate=86400",
+            },
           },
           "/search.json": {
             headers: { "cache-control": "public, max-age=300, stale-while-revalidate=86400" },

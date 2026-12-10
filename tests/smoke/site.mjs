@@ -64,7 +64,11 @@ await Promise.all(
 );
 const llms = await get("/llms.txt");
 assert.equal(llms.status, 200, "/llms.txt");
-assert.match(llms.headers.get("content-type") ?? "", /^text\/plain\b/, "/llms.txt");
+assert.match(
+  llms.headers.get("content-type") ?? "",
+  /^text\/plain;\s*charset=utf-8\b/i,
+  "/llms.txt",
+);
 const llmsText = await llms.text();
 assert.ok(llmsText.includes("# Voidmix UI"), "/llms.txt header");
 assert.ok(llmsText.includes("/llms/components/button.md"), "/llms.txt component index");
@@ -75,6 +79,11 @@ assert.ok(!llmsText.includes("@voidmix/ui/screens/"), "/llms.txt lists a removed
 
 const screenMd = await get("/llms/screens/action-history.md");
 assert.equal(screenMd.status, 200, "/llms/screens/action-history.md");
+assert.match(
+  screenMd.headers.get("content-type") ?? "",
+  /^text\/markdown;\s*charset=utf-8\b/i,
+  "/llms/screens/action-history.md",
+);
 const screenText = await screenMd.text();
 assert.ok(screenText.includes("@/screens/action-history"), "Screen example uses the docs alias");
 assert.ok(
