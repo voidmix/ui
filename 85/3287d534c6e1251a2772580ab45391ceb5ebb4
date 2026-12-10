@@ -1,0 +1,40 @@
+.github/workflows/deploy-cloudflare.yml
+  h_f0766e80fd3864 46,52
+.github/workflows/production-e2e.yml
+  h_f0766e80fd3864 29-31,35
+README.md
+  h_f0766e80fd3864 180
+apps/docs/package.json
+  h_f0766e80fd3864 10-11
+apps/docs/screen-sources.ts
+  h_f0766e80fd3864 14-16,20,61,110
+apps/docs/shadcn-registry.ts
+  h_f0766e80fd3864 386,389,391
+apps/docs/src/docs/search.tsx
+  h_f0766e80fd3864 12
+apps/docs/src/routes/docs.$.tsx
+  h_f0766e80fd3864 129
+apps/docs/src/routes/docs.index.tsx
+  h_f0766e80fd3864 57
+apps/docs/vite.config.ts
+  h_f0766e80fd3864 69,75,77,79,115,120-122,131-140,158-162
+package.json
+  h_f0766e80fd3864 16
+scripts/size.mjs
+  h_f0766e80fd3864 68-69,104-105,111
+size-budget.json
+  h_f0766e80fd3864 7
+tests/ui/production.mjs
+  h_f0766e80fd3864 3,5-26,28,31,33-34,37-40,42,44-53,57,59,69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "853287d534c6e1251a2772580ab45391ceb5ebb4",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
