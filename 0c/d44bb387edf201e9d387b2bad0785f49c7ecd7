@@ -1,0 +1,32 @@
+apps/docs/content/charts/area-chart.mdx
+  h_f0766e80fd3864 10
+apps/docs/content/charts/bar-chart.mdx
+  h_f0766e80fd3864 10
+apps/docs/content/charts/funnel-chart.mdx
+  h_f0766e80fd3864 10
+apps/docs/content/charts/index.mdx
+  h_f0766e80fd3864 18
+apps/docs/content/charts/line-chart.mdx
+  h_f0766e80fd3864 10
+apps/docs/content/charts/pie-chart.mdx
+  h_f0766e80fd3864 10
+apps/docs/content/charts/radar-chart.mdx
+  h_f0766e80fd3864 10
+apps/docs/content/charts/radial-chart.mdx
+  h_f0766e80fd3864 10
+apps/docs/content/charts/sparkline.mdx
+  h_f0766e80fd3864 10
+apps/docs/content/installation.mdx
+  h_f0766e80fd3864 57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "0cd44bb387edf201e9d387b2bad0785f49c7ecd7",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
