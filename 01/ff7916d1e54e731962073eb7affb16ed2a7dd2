@@ -1,0 +1,59 @@
+apps/docs/content/charts/area-chart.mdx
+  s_3dfa092b2c0010::t_5bc09ecbfc1dcb 1-49
+apps/docs/content/charts/bar-chart.mdx
+  s_3dfa092b2c0010::t_ea1ac57c48f7a5 1-41
+apps/docs/content/charts/line-chart.mdx
+  s_3dfa092b2c0010::t_12944d227a542d 1-42
+apps/docs/content/charts/pie-chart.mdx
+  s_3dfa092b2c0010::t_f726d0473f8dbe 1-52
+apps/docs/content/charts/primitives.mdx
+  s_3dfa092b2c0010::t_5a1fabd0a858ad 1-52
+apps/docs/content/charts/radar-chart.mdx
+  s_3dfa092b2c0010::t_c21272198d0eec 1-39
+apps/docs/content/charts/radial-chart.mdx
+  s_3dfa092b2c0010::t_ffb2016251ddc3 1-50
+apps/docs/src/chart-examples/index.tsx
+  s_3dfa092b2c0010::t_6524188c858aa5 1-432
+apps/docs/src/docs/chart-preview-stage.tsx
+  s_3dfa092b2c0010::t_e263c716272b14 1-26
+package.json
+  s_3dfa092b2c0010::t_cf50cb1cfce4ed 20,22,24,29
+packages/charts/package.json
+  s_3dfa092b2c0010::t_db2de94e855e70 1-51
+packages/charts/src/chart.tsx
+  s_3dfa092b2c0010::t_1e092b3d697bc9 1-348
+packages/charts/src/components/area-chart.tsx
+  s_3dfa092b2c0010::t_7f3489a95ca274 1-111
+packages/charts/src/components/bar-chart.tsx
+  s_3dfa092b2c0010::t_73fb6fc90c260b 1-122
+packages/charts/src/components/line-chart.tsx
+  s_3dfa092b2c0010::t_ad390018211644 1-98
+packages/charts/src/components/pie-chart.tsx
+  s_3dfa092b2c0010::t_332819d66ef5d8 1-129
+packages/charts/src/components/radar-chart.tsx
+  s_3dfa092b2c0010::t_4dba5e34c51d68 1-75
+packages/charts/src/components/radial-chart.tsx
+  s_3dfa092b2c0010::t_1af33e6b93600c 1-143
+packages/charts/src/lib/utils.ts
+  s_3dfa092b2c0010::t_fb8c048a05dd03 1-20
+packages/charts/src/recharts.ts
+  s_3dfa092b2c0010::t_332bb698c31045 1
+tests/charts/charts.test.ts
+  s_3dfa092b2c0010::t_6a2fa07c5c5b8f 1-131
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "01ff7916d1e54e731962073eb7affb16ed2a7dd2",
+  "prompts": {},
+  "sessions": {
+    "s_3dfa092b2c0010": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25a8a-2676-7db2-a0b2-76fab3ccf13d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
