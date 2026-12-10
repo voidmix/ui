@@ -35,19 +35,72 @@
     "**/*.css"
   ],
   "exports": {
-    ".": "./src/index.ts",
-    "./components/*": "./src/components/*.tsx",
-    "./blocks/*": "./src/blocks/*.tsx",
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./vite": {
+      "source": "./src/vite.ts",
+      "types": "./dist/vite.d.ts",
+      "default": "./dist/vite.js"
+    },
+    "./components/*": {
+      "source": "./src/components/*.tsx",
+      "types": "./dist/components/*.d.ts",
+      "default": "./dist/components/*.js"
+    },
+    "./blocks/*": {
+      "source": "./src/blocks/*.tsx",
+      "types": "./dist/blocks/*.d.ts",
+      "default": "./dist/blocks/*.js"
+    },
     "./illustrations/*.css": "./src/illustrations/*.css",
-    "./illustrations/*": "./src/illustrations/*.tsx",
-    "./motion/utils": "./src/ui/motion-utils.ts",
-    "./motion/*": "./src/motion/*.tsx",
-    "./icons": "./src/icons/index.ts",
-    "./icons/*": "./src/icons/*.tsx",
-    "./ui/*": "./src/ui/*.tsx",
-    "./hooks": "./src/hooks/index.ts",
-    "./hooks/*": "./src/hooks/*.ts",
-    "./lib/*": "./src/lib/*.ts",
+    "./illustrations/*": {
+      "source": "./src/illustrations/*.tsx",
+      "types": "./dist/illustrations/*.d.ts",
+      "default": "./dist/illustrations/*.js"
+    },
+    "./motion/utils": {
+      "source": "./src/ui/motion-utils.ts",
+      "types": "./dist/ui/motion-utils.d.ts",
+      "default": "./dist/ui/motion-utils.js"
+    },
+    "./motion/*": {
+      "source": "./src/motion/*.tsx",
+      "types": "./dist/motion/*.d.ts",
+      "default": "./dist/motion/*.js"
+    },
+    "./icons": {
+      "source": "./src/icons/index.ts",
+      "types": "./dist/icons/index.d.ts",
+      "default": "./dist/icons/index.js"
+    },
+    "./icons/*": {
+      "source": "./src/icons/*.tsx",
+      "types": "./dist/icons/*.d.ts",
+      "default": "./dist/icons/*.js"
+    },
+    "./ui/*": {
+      "source": "./src/ui/*.tsx",
+      "types": "./dist/ui/*.d.ts",
+      "default": "./dist/ui/*.js"
+    },
+    "./hooks": {
+      "source": "./src/hooks/index.ts",
+      "types": "./dist/hooks/index.d.ts",
+      "default": "./dist/hooks/index.js"
+    },
+    "./hooks/*": {
+      "source": "./src/hooks/*.ts",
+      "types": "./dist/hooks/*.d.ts",
+      "default": "./dist/hooks/*.js"
+    },
+    "./lib/*": {
+      "source": "./src/lib/*.ts",
+      "types": "./dist/lib/*.d.ts",
+      "default": "./dist/lib/*.js"
+    },
     "./styles.css": "./src/styles/index.css",
     "./source.css": "./src/styles/source.css",
     "./theme.css": "./src/styles/theme.css",
@@ -55,11 +108,31 @@
     "./prompt-glow.css": "./src/styles/prompt-glow.css",
     "./patterns.css": "./src/styles/patterns.css",
     "./patterns-motion.css": "./src/styles/patterns-motion.css",
-    "./ui/control-styles": "./src/ui/control-styles.ts",
-    "./ui/input-change": "./src/ui/input-change.ts",
-    "./ui/positioned-surface": "./src/ui/positioned-surface.ts",
-    "./ui/tooltip-provider": "./src/ui/tooltip-provider.ts",
-    "./ui/unique-by-value": "./src/ui/unique-by-value.ts"
+    "./ui/control-styles": {
+      "source": "./src/ui/control-styles.ts",
+      "types": "./dist/ui/control-styles.d.ts",
+      "default": "./dist/ui/control-styles.js"
+    },
+    "./ui/input-change": {
+      "source": "./src/ui/input-change.ts",
+      "types": "./dist/ui/input-change.d.ts",
+      "default": "./dist/ui/input-change.js"
+    },
+    "./ui/positioned-surface": {
+      "source": "./src/ui/positioned-surface.ts",
+      "types": "./dist/ui/positioned-surface.d.ts",
+      "default": "./dist/ui/positioned-surface.js"
+    },
+    "./ui/tooltip-provider": {
+      "source": "./src/ui/tooltip-provider.ts",
+      "types": "./dist/ui/tooltip-provider.d.ts",
+      "default": "./dist/ui/tooltip-provider.js"
+    },
+    "./ui/unique-by-value": {
+      "source": "./src/ui/unique-by-value.ts",
+      "types": "./dist/ui/unique-by-value.d.ts",
+      "default": "./dist/ui/unique-by-value.js"
+    }
   },
   "publishConfig": {
     "access": "public"
@@ -80,6 +153,12 @@
   "peerDependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "tailwindcss": "^4.0.0"
+    "tailwindcss": "^4.0.0",
+    "vite": ">=6.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
   }
 }

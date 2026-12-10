@@ -7,7 +7,7 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
 import mdx from "fumadocs-mdx/vite";
 import { nitro } from "nitro/vite";
-import { defineConfig } from "vite";
+import { defaultClientConditions, defaultServerConditions, defineConfig } from "vite";
 import { writeCloudflareWorkerOutput } from "./cloudflare-worker.ts";
 import { previewStylesPlugin } from "./preview-styles.ts";
 import { screenSourcesPlugin } from "./screen-sources.ts";
@@ -86,12 +86,19 @@ export default defineConfig(({ command }) => ({
     global: "globalThis",
   },
   resolve: {
+    conditions: ["source", ...defaultClientConditions],
     alias: [
       { find: "@", replacement: resolve(appDir, "src") },
       { find: "collections", replacement: resolve(appDir, ".source") },
       { find: /^react-native$/, replacement: resolve(appDir, "src/docs/rnw-bridge.tsx") },
       { find: /^uniwind$/, replacement: resolve(appDir, "src/docs/uniwind-shim.ts") },
     ],
+  },
+  ssr: {
+    resolve: {
+      conditions: ["source", ...defaultServerConditions],
+      externalConditions: ["source", "node"],
+    },
   },
   plugins: [
     {

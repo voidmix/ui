@@ -37,6 +37,8 @@ try {
     "LICENSE",
     "dist/index.js",
     "dist/index.d.ts",
+    "dist/vite.js",
+    "dist/vite.d.ts",
     "dist/styles/source.css",
     "dist/styles/theme.css",
     "dist/styles/palettes.css",
@@ -139,21 +141,33 @@ assert.match(html, /<svg[^>]*data-static-icon/);
 `,
   );
   execFileSync("bun", ["consumer.tsx"], { cwd: temp, stdio: "inherit" });
-  // Also verify compiled ESM works directly in Node.js without any TS transpiler.
+  // Also verify compiled ESM works directly in Node.js without any TS transpiler,
+  // including the @voidmix/ui/vite plugin.
   execFileSync(
     "node",
     [
       "--input-type=module",
       "-e",
       `import assert from "node:assert/strict";
+       import { readFileSync } from "node:fs";
        import { createElement } from "react";
        import { renderToString } from "react-dom/server";
        import { MotionRoot, OverlayContainer } from "@voidmix/ui";
        import { Button } from "@voidmix/ui/components/button";
        import { useControllableState } from "@voidmix/ui/hooks";
+       import { voidmix } from "@voidmix/ui/vite";
        assert.ok(OverlayContainer && typeof MotionRoot === "function");
        assert.equal(typeof useControllableState, "function");
-       assert.match(renderToString(createElement(Button, null, "Ship")), /Ship/);`,
+       assert.match(renderToString(createElement(Button, null, "Ship")), /Ship/);
+       const plugin = voidmix();
+       const cfg = plugin.config({ root: process.cwd() }, { command: "build", mode: "production" });
+       const uiAlias = cfg.resolve.alias.find((entry) => entry.find.test("@voidmix/ui/source.css"));
+       assert.ok(uiAlias?.replacement, "voidmix() aliases @voidmix/ui/source.css");
+       plugin.configResolved({ root: process.cwd(), cacheDir: "node_modules/.vite" });
+       const generated = readFileSync(uiAlias.replacement, "utf8");
+       assert.match(generated, /@source "\\.\\/scan\\.js";/, "points @source to isolated scan.js");
+       assert.match(generated, /components\\/button\\.js/, "emits source comment for imported Button");
+       assert.doesNotMatch(generated, /components\\/petri-net\\.js/, "excludes unimported components");`,
     ],
     { cwd: temp, stdio: "inherit" },
   );

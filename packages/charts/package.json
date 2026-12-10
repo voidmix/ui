@@ -30,12 +30,32 @@
   "type": "module",
   "sideEffects": false,
   "exports": {
-    ".": "./src/index.ts",
-    "./chart": "./src/chart.tsx",
-    "./recharts": "./src/recharts.ts",
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./chart": {
+      "source": "./src/chart.tsx",
+      "types": "./dist/chart.d.ts",
+      "default": "./dist/chart.js"
+    },
+    "./recharts": {
+      "source": "./src/recharts.ts",
+      "types": "./dist/recharts.d.ts",
+      "default": "./dist/recharts.js"
+    },
     "./source.css": "./src/source.css",
-    "./components/*": "./src/components/*.tsx",
-    "./lib/*": "./src/lib/*.ts"
+    "./components/*": {
+      "source": "./src/components/*.tsx",
+      "types": "./dist/components/*.d.ts",
+      "default": "./dist/components/*.js"
+    },
+    "./lib/*": {
+      "source": "./src/lib/*.ts",
+      "types": "./dist/lib/*.d.ts",
+      "default": "./dist/lib/*.js"
+    }
   },
   "publishConfig": {
     "access": "public"

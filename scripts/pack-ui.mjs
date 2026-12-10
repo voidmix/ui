@@ -1,7 +1,6 @@
 import { execFileSync } from "node:child_process";
 import {
   cpSync,
-  existsSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
@@ -15,6 +14,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { compile } from "tailwindcss";
+import { build as tsdownBuild } from "tsdown";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const require = createRequire(import.meta.url);
@@ -51,26 +51,26 @@ function resolveStylesheet(id, base) {
   return require.resolve(id, { paths: [base, join(root, "packages/ui"), root] });
 }
 
-function compileTypeScript(distDir) {
-  const tscBin = join(root, "node_modules/typescript/bin/tsc");
-  execFileSync(
-    process.execPath,
-    [
-      tscBin,
-      "-p",
-      join(root, "packages/ui/tsconfig.json"),
-      "--noEmit",
-      "false",
-      "--declaration",
-      "--outDir",
-      distDir,
-      "--rootDir",
-      join(root, "packages/ui/src"),
-      "--allowImportingTsExtensions",
-      "false",
-    ],
-    { cwd: root, stdio: "inherit" },
-  );
+async function compilePackage(distDir) {
+  await tsdownBuild({
+    cwd: join(root, "packages/ui"),
+    entry: ["src/**/*.{ts,tsx}", "!src/**/*.d.ts"],
+    unbundle: true,
+    format: "esm",
+    platform: "neutral",
+    dts: true,
+    clean: false,
+    outDir: distDir,
+    tsconfig: "tsconfig.json",
+    deps: { neverBundle: [/\.css$/, /^node:/] },
+    inputOptions: {
+      onwarn(warning, defaultHandler) {
+        if (warning.code === "MODULE_LEVEL_DIRECTIVE") return;
+        defaultHandler(warning);
+      },
+    },
+    logLevel: "warn",
+  });
 }
 
 function copyStylesheets(srcDir, distDir) {
@@ -80,33 +80,6 @@ function copyStylesheets(srcDir, distDir) {
     const to = join(distDir, name);
     mkdirSync(dirname(to), { recursive: true });
     cpSync(from, to);
-  }
-}
-
-function rewriteRelativeSpecifiers(distDir) {
-  const specifierRe = /(from\s+["']|import\s+["']|import\s*\(\s*["'])(\.\.?\/[^"']+)(["'])/g;
-
-  for (const name of readdirSync(distDir, { recursive: true })) {
-    if (!name.endsWith(".js") && !name.endsWith(".d.ts")) continue;
-    const file = join(distDir, name);
-    const dir = dirname(file);
-    const original = readFileSync(file, "utf8");
-    const rewritten = original.replace(specifierRe, (full, prefix, spec, suffix) => {
-      if (/\.(?:[cm]?js|css|json|d\.ts)$/.test(spec)) {
-        return full;
-      }
-      const target = resolve(dir, spec);
-      if (existsSync(`${target}.js`) || existsSync(`${target}.d.ts`)) {
-        return `${prefix}${spec}.js${suffix}`;
-      }
-      if (existsSync(join(target, "index.js")) || existsSync(join(target, "index.d.ts"))) {
-        return `${prefix}${spec}/index.js${suffix}`;
-      }
-      return full;
-    });
-    if (rewritten !== original) {
-      writeFileSync(file, rewritten);
-    }
   }
 }
 
@@ -136,20 +109,13 @@ function rewriteManifestForDist(stage) {
 
   const nextExports = {};
   for (const [subpath, target] of Object.entries(pkg.exports ?? {})) {
-    if (typeof target !== "string" || !target.startsWith("./src/")) {
-      nextExports[subpath] = target;
+    if (target && typeof target === "object" && !Array.isArray(target)) {
+      const { source: _source, ...rest } = target;
+      nextExports[subpath] = rest;
       continue;
     }
-    if (target.endsWith(".css")) {
+    if (typeof target === "string" && target.startsWith("./src/") && target.endsWith(".css")) {
       nextExports[subpath] = target.replace(/^\.\/src\//, "./dist/");
-      continue;
-    }
-    if (/\.tsx?$/.test(target)) {
-      const base = target.replace(/^\.\/src\//, "./dist/").replace(/\.tsx?$/, "");
-      nextExports[subpath] = {
-        types: `${base}.d.ts`,
-        default: `${base}.js`,
-      };
       continue;
     }
     nextExports[subpath] = target;
@@ -166,9 +132,8 @@ try {
   const srcDir = join(stage, "src");
   const distDir = join(stage, "dist");
   mkdirSync(distDir, { recursive: true });
-  compileTypeScript(distDir);
+  await compilePackage(distDir);
   copyStylesheets(srcDir, distDir);
-  rewriteRelativeSpecifiers(distDir);
   await compileComponentStyles(distDir);
   rewriteManifestForDist(stage);
   rmSync(srcDir, { recursive: true, force: true });

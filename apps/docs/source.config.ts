@@ -27,6 +27,7 @@ export default defineConfig({
               jsx: "react-jsx",
               module: "esnext",
               moduleResolution: "bundler",
+              customConditions: ["source"],
               target: "es2022",
               strict: true,
               skipLibCheck: true,

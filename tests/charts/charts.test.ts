@@ -134,13 +134,15 @@ describe("@voidmix/charts", () => {
   it("declares valid package exports and Recharts v3 dependency", () => {
     const pkg = JSON.parse(readFileSync(join(chartsPkgDir, "package.json"), "utf8")) as {
       name: string;
-      exports: Record<string, string>;
+      exports: Record<string, string | { source: string; types: string; default: string }>;
       dependencies: Record<string, string>;
     };
+    const sourceOf = (entry: string | { source: string; types: string; default: string }) =>
+      typeof entry === "string" ? entry : entry.source;
     expect(pkg.name).toBe("@voidmix/charts");
     expect(pkg.dependencies.recharts).toMatch(/^3\./);
-    expect(existsSync(join(chartsPkgDir, pkg.exports["."]))).toBe(true);
-    expect(existsSync(join(chartsPkgDir, pkg.exports["./chart"]))).toBe(true);
-    expect(existsSync(join(chartsPkgDir, pkg.exports["./source.css"]))).toBe(true);
+    expect(existsSync(join(chartsPkgDir, sourceOf(pkg.exports["."]!)))).toBe(true);
+    expect(existsSync(join(chartsPkgDir, sourceOf(pkg.exports["./chart"]!)))).toBe(true);
+    expect(existsSync(join(chartsPkgDir, sourceOf(pkg.exports["./source.css"]!)))).toBe(true);
   });
 });
