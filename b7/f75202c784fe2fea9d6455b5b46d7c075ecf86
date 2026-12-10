@@ -1,0 +1,36 @@
+apps/docs/content/charts/index.mdx
+  h_f0766e80fd3864 37
+apps/docs/content/charts/installation.mdx
+  h_f0766e80fd3864 20-21
+bun.lock
+  h_f0766e80fd3864 68,83,105
+packages/charts/CHANGELOG.md
+  h_f0766e80fd3864 3,5-7
+packages/charts/README.md
+  h_f0766e80fd3864 19-27
+packages/charts/package.json
+  h_f0766e80fd3864 3
+packages/ui-native/CHANGELOG.md
+  h_f0766e80fd3864 3-8
+packages/ui-native/package.json
+  h_f0766e80fd3864 3
+packages/ui/CHANGELOG.md
+  h_f0766e80fd3864 3-10
+packages/ui/package.json
+  h_f0766e80fd3864 3
+scripts/pack-ui-native.mjs
+  h_f0766e80fd3864 2-13,18,21-36,39-149
+tests/pkg/package-native.mjs
+  h_f0766e80fd3864 26-37,43-49,94-108
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "b7f75202c784fe2fea9d6455b5b46d7c075ecf86",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
