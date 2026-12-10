@@ -1,0 +1,110 @@
+apps/docs/content/charts/funnel-chart.mdx
+  h_f0766e80fd3864 1-45
+apps/docs/content/charts/meta.json
+  h_f0766e80fd3864 10-12
+apps/docs/content/charts/sparkline.mdx
+  h_f0766e80fd3864 1-32
+apps/docs/content/components/agent-starter.mdx
+  h_f0766e80fd3864 1-32
+apps/docs/content/components/choice-cards.mdx
+  h_f0766e80fd3864 1-28
+apps/docs/content/components/condition-builder.mdx
+  h_f0766e80fd3864 1-28
+apps/docs/content/components/custom-fields.mdx
+  h_f0766e80fd3864 1-27
+apps/docs/content/components/meta.json
+  h_f0766e80fd3864 19-20,40-42,58,77-79,98-99,147
+apps/docs/content/components/plan-cards.mdx
+  h_f0766e80fd3864 1-28
+apps/docs/content/components/quick-chat.mdx
+  h_f0766e80fd3864 1-31
+apps/docs/content/components/selection-bar.mdx
+  h_f0766e80fd3864 1-27
+apps/docs/content/components/share-popover.mdx
+  h_f0766e80fd3864 1-30
+apps/docs/content/components/signature-pad.mdx
+  h_f0766e80fd3864 1-26
+apps/docs/content/components/stage-bar.mdx
+  h_f0766e80fd3864 1-26
+apps/docs/content/components/target-countdown.mdx
+  h_f0766e80fd3864 1-27
+apps/docs/content/components/workspace-switcher.mdx
+  h_f0766e80fd3864 1-27
+apps/docs/src/chart-examples/index.tsx
+  h_f0766e80fd3864 12,17,423-483,492-493
+apps/docs/src/docs/home-bento.tsx
+  h_f0766e80fd3864 105
+apps/docs/src/examples/agent-starter.tsx
+  h_f0766e80fd3864 1-66
+apps/docs/src/examples/choice-cards.tsx
+  h_f0766e80fd3864 1-40
+apps/docs/src/examples/condition-builder.tsx
+  h_f0766e80fd3864 1-45
+apps/docs/src/examples/custom-fields.tsx
+  h_f0766e80fd3864 1-26
+apps/docs/src/examples/plan-cards.tsx
+  h_f0766e80fd3864 1-59
+apps/docs/src/examples/quick-chat.tsx
+  h_f0766e80fd3864 1-42
+apps/docs/src/examples/selection-bar.tsx
+  h_f0766e80fd3864 1-80
+apps/docs/src/examples/share-popover.tsx
+  h_f0766e80fd3864 1-34
+apps/docs/src/examples/signature-pad.tsx
+  h_f0766e80fd3864 1-19
+apps/docs/src/examples/stage-bar.tsx
+  h_f0766e80fd3864 1-23
+apps/docs/src/examples/target-countdown.tsx
+  h_f0766e80fd3864 1-37
+apps/docs/src/examples/workspace-switcher.tsx
+  h_f0766e80fd3864 1-39
+packages/charts/src/components/funnel-chart.tsx
+  h_f0766e80fd3864 1-78
+packages/charts/src/components/sparkline.tsx
+  h_f0766e80fd3864 1-115
+packages/charts/src/index.ts
+  h_f0766e80fd3864 20,25
+packages/ui/src/components/agent-starter.tsx
+  h_f0766e80fd3864 1-236
+packages/ui/src/components/choice-cards.tsx
+  h_f0766e80fd3864 1-132
+packages/ui/src/components/condition-builder.tsx
+  h_f0766e80fd3864 1-270
+packages/ui/src/components/custom-fields.tsx
+  h_f0766e80fd3864 1-236
+packages/ui/src/components/plan-cards.tsx
+  h_f0766e80fd3864 1-151
+packages/ui/src/components/quick-chat.tsx
+  h_f0766e80fd3864 1-265
+packages/ui/src/components/selection-bar.tsx
+  h_f0766e80fd3864 1-104
+packages/ui/src/components/share-popover.tsx
+  h_f0766e80fd3864 1-234
+packages/ui/src/components/signature-pad.tsx
+  h_f0766e80fd3864 1-307
+packages/ui/src/components/stage-bar.tsx
+  h_f0766e80fd3864 1-120
+packages/ui/src/components/target-countdown.tsx
+  h_f0766e80fd3864 1-122
+packages/ui/src/components/workspace-switcher.tsx
+  h_f0766e80fd3864 1-224
+scripts/catalog-groups.json
+  h_f0766e80fd3864 26-28,48-51,67-68,87-90,109-111,160-161
+scripts/generate-mdx.mjs
+  h_f0766e80fd3864 357,367-368
+scripts/preview-descriptions.json
+  h_f0766e80fd3864 180-192
+tests/charts/charts.test.ts
+  h_f0766e80fd3864 12,17,114-125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "c1ec822549f2167b56547f28d700d2a523d9fdd8",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
