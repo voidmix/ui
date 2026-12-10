@@ -119,7 +119,6 @@ npx skills add voidmix/ui
 - [`@voidmix/ui-native`](https://www.npmjs.com/package/@voidmix/ui-native) — React Native components and agent workflows on Uniwind & Tailwind CSS v4
 - [`@voidmix/charts`](https://www.npmjs.com/package/@voidmix/charts) — Composable Recharts v3 charts styled with Voidmix semantic tokens
 - [`@voidmix/themes`](https://github.com/voidmix/themes) — Zero-FOUC theming and `@scope` dark variants for React
-- [`@voidmix/intl`](https://github.com/voidmix/intl) — Zero-compile, ICU MessageFormat powered i18n
 - [`base-cmdk`](https://www.npmjs.com/package/base-cmdk) — Unstyled React 19 command menu primitives built on Base UI
 
 ## License
