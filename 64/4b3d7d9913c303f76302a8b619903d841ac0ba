@@ -1,0 +1,24 @@
+.github/workflows/release-charts.yml
+  h_f0766e80fd3864 6,52,61,63
+.github/workflows/release-native.yml
+  h_f0766e80fd3864 6,52,61,63
+.github/workflows/release.yml
+  h_f0766e80fd3864 6,52,61,63
+scripts/release-charts.mjs
+  h_f0766e80fd3864 13
+scripts/release-ui-native.mjs
+  h_f0766e80fd3864 13
+scripts/release-ui.mjs
+  h_f0766e80fd3864 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "644b3d7d9913c303f76302a8b619903d841ac0ba",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
