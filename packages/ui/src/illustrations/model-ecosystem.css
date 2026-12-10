@@ -1,0 +1,72 @@
+/* Model Orbit */
+.ui-mor {
+  --ui-mor-agent: var(--info);
+  --ui-mor-ring: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+
+.ui-mor-ink {
+  fill: var(--foreground);
+}
+.ui-mor-pixel {
+  fill: var(--ui-mor-agent);
+}
+.ui-mor-band-far {
+  stop-color: var(--ui-mor-ring);
+  stop-opacity: 0.35;
+}
+.ui-mor-band-near {
+  stop-color: var(--ui-mor-ring);
+}
+.ui-mor-glow-in {
+  stop-color: var(--ui-mor-agent);
+  stop-opacity: 0.16;
+}
+.ui-mor-glow-out {
+  stop-color: var(--ui-mor-agent);
+  stop-opacity: 0;
+}
+.ui-mor-ripple {
+  fill: none;
+  stroke: var(--ui-mor-agent);
+  stroke-opacity: 0.18;
+}
+.ui-mor-beam-from {
+  stop-color: var(--ui-mor-agent);
+  stop-opacity: 0.08;
+}
+.ui-mor-beam-to {
+  stop-color: var(--ui-mor-agent);
+  stop-opacity: 0.7;
+}
+.ui-mor-beam {
+  fill: none;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.ui-mor-beam-glow {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+  opacity: 0.12;
+}
+.ui-mor-tile {
+  stroke: var(--border);
+}
+.ui-mor-spark {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.ui-mor-spark-color {
+  stop-color: var(--ui-mor-agent);
+}
+.ui-mor-chip {
+  fill: var(--card);
+}
+.ui-mor-halo {
+  fill: none;
+  stroke: var(--border);
+}
+.ui-mor-shadow {
+  flood-color: var(--foreground);
+}

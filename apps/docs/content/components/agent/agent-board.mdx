@@ -1,0 +1,53 @@
+---
+title: "Agent Board"
+description: "Trace agents to their projects and outputs, then review pending decisions on the same board."
+---
+
+<ComponentPreview id="components/agent-board">
+  <include cwd lang="tsx" meta='title="examples/agent-board.tsx"'>
+    src/examples/agent-board.tsx
+  </include>
+</ComponentPreview>
+
+Follow the board from agents at the top to their projects and outputs below. Select an agent to trace their work, or choose **Needs review** to see the projects and outputs tied to pending approvals. Approving or requesting changes updates the sample board. On a narrow screen, scroll sideways to see more cards.
+
+## Usage
+
+```tsx title="usage/agent-board.tsx"
+import { AgentBoard } from "@voidmix/ui/components/agent-board";
+
+export function WorkspaceBoard() {
+  return (
+    <AgentBoard
+      agents={[{ id: "atlas", name: "Atlas", status: "working" }]}
+      projects={[
+        {
+          id: "billing",
+          name: "Billing migration",
+          outputs: [
+            { id: "retry", title: "Retry invoice deliveries", agentId: "atlas", reference: "#184" },
+          ],
+          approvals: [{ id: "merge", title: "Merge invoice retry changes", outputId: "retry" }],
+        },
+      ]}
+      onReview={(approval, project) => console.log(project.id, approval.id)}
+    />
+  );
+}
+```
+
+Pass agent IDs in `agentIds` to show project assignments before any output or request is created. The board also recognizes contributors from the `agentId` on outputs and approval requests. When a request has an `outputId` and no `agentId`, it appears under the author of the linked output.
+
+Provide an `href` on an output to make its title a link. Handle **Review** in `onReview` and update the project's `approvals` when the decision is recorded.
+
+## Props
+
+| Prop        | Type                                                                 | Default         | Description                                                                            |
+| ----------- | -------------------------------------------------------------------- | --------------- | -------------------------------------------------------------------------------------- |
+| `agents`    | `readonly AgentBoardAgent[]`                                         | —               | IDs and names for the agent filter. Optional `status` and `color` describe each agent. |
+| `projects`  | `readonly AgentBoardProject[]`                                       | —               | Projects with optional `agentIds`, `outputs`, and pending `approvals`.                 |
+| `onReview`  | `(approval: AgentBoardApproval, project: AgentBoardProject) => void` | —               | Opens a pending request in the host app.                                               |
+| `title`     | `string`                                                             | `"Agent Board"` | The visible board heading.                                                             |
+| `className` | `string`                                                             | —               | Classes for the board container.                                                       |
+
+Use unique agent and project IDs across the board. Output and approval IDs need to be unique within their project. An approval's `outputId` points to an output in that same project.

@@ -1,0 +1,34 @@
+---
+title: "Text Area"
+description: "Write a longer brief or submit a reviewer note with a keyboard shortcut."
+---
+
+<ComponentPreview id="components/text-area">
+  <include cwd lang="tsx" meta='title="examples/text-area.tsx"'>
+    src/examples/text-area.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { TextArea } from "@voidmix/ui/components/text-area";
+```
+
+## Props
+
+| Prop               | Type                          | Default | Description |
+| ------------------ | ----------------------------- | ------- | ----------- |
+| `label`            | `ReactNode`                   | —       | —           |
+| `hint`             | `ReactNode`                   | —       | —           |
+| `error`            | `ReactNode`                   | —       | —           |
+| `optional`         | `boolean`                     | `false` | —           |
+| `counter`          | `boolean`                     | `false` | —           |
+| `minRows`          | `number`                      | `3`     | —           |
+| `maxRows`          | `number`                      | `10`    | —           |
+| `expandable`       | `boolean`                     | `false` | —           |
+| `expandedRows`     | `number`                      | `16`    | —           |
+| `expanded`         | `boolean`                     | —       | —           |
+| `onExpandedChange` | `(expanded: boolean) => void` | —       | —           |
+| `onSubmitShortcut` | `(value: string) => void`     | —       | —           |
+| `inputClassName`   | `string`                      | —       | —           |

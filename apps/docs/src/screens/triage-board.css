@@ -1,0 +1,786 @@
+@reference "@voidmix/ui/theme.css";
+
+@layer base {
+  .ui-aib ul,
+  .ui-aib ol {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@layer components {
+  .ui-aib-agent {
+    grid-template-columns: repeat(3, 3px);
+    grid-auto-rows: 3px;
+    place-content: center;
+  }
+  .ui-aib-state {
+    color: var(--aib-blue);
+  }
+  .ui-aib-foot {
+    margin: 2px 0 0 24px;
+    color: var(--ui-shell-text);
+  }
+  .ui-aib-counts {
+    color: var(--ui-shell-faint);
+  }
+  .ui-aib-card__main {
+    container: aib-card / inline-size;
+    padding: 12px 14px 10px;
+    border-radius: var(--ui-radius-lg, 10px);
+  }
+  .ui-aib-card__title {
+    color: var(--ui-shell-ink);
+  }
+  .ui-aib-card__text {
+    display: -webkit-box;
+    color: var(--ui-shell-muted);
+  }
+  .ui-aib-row__main {
+    padding: 0 12px;
+    border-radius: inherit;
+  }
+  .ui-aib-row__title {
+    color: var(--ui-shell-ink);
+  }
+  .ui-aib-row__text {
+    color: var(--ui-shell-muted);
+  }
+  .ui-aib {
+    container: ui-aib / inline-size;
+  }
+  .ui-aib__toolbar {
+    min-height: var(--as-head-h, 48px);
+    padding: 10px 12px 10px 14px;
+  }
+  .ui-aib__scopes {
+    scrollbar-width: none;
+  }
+  .ui-aib__tool {
+    padding: 0 10px;
+    border-radius: calc(var(--ui-radius-sm, 5px) + 3px);
+    color: var(--ui-shell-muted);
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+  .ui-aib__badge {
+    padding: 0 4px;
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-ink);
+  }
+  .ui-aib__new {
+    padding: 0 12px 0 10px;
+    border-radius: calc(var(--ui-radius, 7px) + 1px);
+    background: var(--ui-primary, var(--ui-shell-ink));
+    color: var(--ui-on-primary, var(--ui-shell-card));
+    transition: opacity 140ms ease;
+  }
+  .ui-aib__none {
+    padding: 0 12px 12px;
+  }
+  .ui-aib__board {
+    padding: 2px 12px 16px;
+    overscroll-behavior-x: contain;
+  }
+  .ui-aib-col__head {
+    grid-template-columns: minmax(24px, auto) minmax(0, 1fr) minmax(24px, auto);
+    padding: 0 6px;
+  }
+  .ui-aib-col__label {
+    letter-spacing: 0.08em;
+    color: var(--ui-shell-muted);
+  }
+  .ui-aib-col__empty {
+    margin: 6px 8px 8px;
+    color: var(--ui-shell-faint);
+  }
+  .ui-aib__list {
+    padding: 0 12px 16px;
+  }
+  .ui-aib-group__head {
+    padding: 0 8px 0 12px;
+    border-radius: calc(var(--ui-radius-sm, 5px) + 5px);
+    background: linear-gradient(var(--frame), var(--frame)), var(--ui-shell-card);
+    color: var(--ui-shell-ink);
+  }
+  .ui-aib-sr {
+    clip-path: inset(50%);
+  }
+  .ui-aib-panel__title {
+    color: var(--ui-shell-ink);
+  }
+  .ui-aib-panel__desc {
+    color: var(--ui-shell-text);
+  }
+  .ui-aib-props {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+  .ui-aib-panel__label {
+    color: var(--ui-shell-muted);
+  }
+  .ui-aib-modal__box {
+    border-radius: calc(var(--ui-radius-lg, 10px) + 6px);
+    background: var(--ui-overlay, var(--ui-shell-card));
+    box-shadow: var(
+      --ui-shadow-popover,
+      0 0 0 0.5px var(--ui-shell-line-strong),
+      0 24px 48px -12px rgba(0, 0, 0, 0.25)
+    );
+    animation: ui-aib-in 240ms var(--ui-shell-ease, cubic-bezier(0.32, 0.72, 0.24, 1)) both;
+  }
+  .ui-aib-modal__head {
+    padding: 16px 12px 4px 20px;
+  }
+  .ui-as-icon-btn {
+    color: var(--ui-shell-muted);
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+  .ui-aib-modal__body {
+    padding: 16px 20px 20px;
+  }
+  .ui-aib-modal__foot {
+    padding: 12px 16px;
+    box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+  }
+  .ui-aib-modal__cancel {
+    padding: 0 12px;
+    color: var(--ui-shell-text);
+    transition: background-color 140ms ease;
+  }
+}
+
+/* screens/triage-board */
+.ui-aib,
+.ui-aib-modal {
+  --ui-aib-focus: var(--ui-focus, rgba(0, 96, 226, 0.7));
+  --aib-blue: var(--ui-blue, #0190fe);
+  --aib-amber: var(--ui-amber, #e8b000);
+  --aib-green: var(--ui-success, #1e8a4f);
+  --aib-red: var(--ui-red, #f04438);
+}
+@variant dark {
+  :is(.ui-aib, .ui-aib-modal) {
+    --ui-aib-focus: var(--ui-focus, rgba(77, 141, 255, 0.8));
+    --aib-blue: #4fb0fe;
+    --aib-amber: #e6c24d;
+    --aib-green: #5fc88a;
+    --aib-red: #ff6b5f;
+  }
+}
+.ui-aib :focus-visible,
+.ui-aib-modal :focus-visible {
+  outline: 2px solid var(--ui-aib-focus);
+  outline-offset: 2px;
+}
+.ui-aib-modal textarea:focus-visible {
+  outline: none;
+}
+.ui-aib ul,
+.ui-aib ol {
+  list-style: none;
+}
+/* Board / List: two icons – the chosen one on a square gray fill, its name in a tip */
+.ui-aib__views button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: calc(var(--ui-radius-sm, 5px) + 2px);
+  color: var(--ui-shell-muted);
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+.ui-aib__views button:hover {
+  color: var(--ui-shell-ink);
+}
+.ui-aib__views button[aria-checked="true"] {
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-ink);
+}
+.ui-aib__views button::after {
+  content: attr(data-tip);
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 6px);
+  left: 50%;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--ui-shell-ink);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ui-shell-card);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -2px);
+  transition:
+    opacity 120ms ease,
+    transform 120ms ease;
+}
+.ui-aib__views button:hover::after,
+.ui-aib__views button:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition-delay: 400ms;
+}
+.ui-aib__views button:focus-visible::after {
+  transition-delay: 0ms;
+}
+.ui-aib__tool:hover,
+.ui-aib__tool[aria-expanded="true"] {
+  background: var(--ui-shell-hover);
+  color: var(--ui-shell-ink);
+}
+.ui-aib__tool[data-active] {
+  color: var(--ui-shell-ink);
+}
+.ui-aib__menu .ui-as-menu {
+  min-width: 200px;
+}
+
+/* ---------- Toolbar: which tasks, and a new one ---------- */
+.ui-aib__scopes::-webkit-scrollbar {
+  display: none;
+}
+.ui-aib__scopes button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: calc(var(--ui-radius-sm, 5px) + 3px);
+  font-size: 13px;
+  color: var(--ui-shell-muted);
+  white-space: nowrap;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+.ui-aib__scopes button:hover {
+  color: var(--ui-shell-ink);
+}
+.ui-aib__scopes button[aria-selected="true"] {
+  background: var(--ui-shell-chip);
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+}
+.ui-aib__scopes button span {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ui-shell-faint);
+}
+.ui-aib__new:hover:not(:disabled) {
+  opacity: 0.88;
+}
+.ui-aib__new:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.ui-aib-modal__foot .ui-aib__new {
+  height: 32px;
+  padding: 0 14px;
+}
+
+/* ---------- Board: three gray columns, white cards ---------- */
+/* The whole board scrolls, not each column – so no column ever clips a card's edge or its shadow on hover */
+.ui-aib-col {
+  flex: 1 1 0;
+  flex-direction: column;
+}
+.ui-aib-col__head > svg {
+  margin-left: 2px;
+}
+
+/* Card */
+.ui-aib-card:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+/* Drawn on the card's edge, so the scrolling column doesn't cut it off */
+.ui-aib-card__main:focus-visible {
+  outline-offset: -2px;
+}
+.ui-aib-card__title > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* Every card the same height: two lines of detail, longer text ends in "…" – open, it shows all of it */
+.ui-aib-card__text {
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+.ui-aib-card__text[data-empty] {
+  color: var(--ui-shell-faint);
+}
+.ui-aib-card--skel .ui-aib-card__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+.ui-aib-foot__state > .ui-aib-num {
+  flex: none;
+  margin-left: -3px;
+}
+.ui-aib-counts > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+}
+.ui-aib-counts > span:last-child {
+  padding-right: 0;
+}
+.ui-aib-counts > span + span {
+  box-shadow: -0.5px 0 0 var(--ui-shell-line-strong);
+}
+
+@container aib-card (max-width: 300px) {
+  .ui-aib-card:is([data-status="running"], [data-status="waiting"])
+    :is(.ui-aib-foot__word, .ui-aib-foot__dot),
+  .ui-aib-card[data-status="done"] .ui-aib-foot__word {
+    display: none;
+  }
+  .ui-aib-card .ui-aib-foot__time {
+    margin-left: 0;
+  }
+}
+
+/* State marks */
+.ui-aib-state[data-status="running"] {
+  animation: spin 900ms linear infinite;
+}
+.ui-aib-col__head .ui-aib-state[data-status="running"],
+.ui-aib-group__head .ui-aib-state[data-status="running"] {
+  animation: none;
+}
+.ui-aib-state[data-status="waiting"] {
+  color: var(--aib-amber);
+}
+.ui-aib-state[data-status="done"] {
+  color: var(--aib-green);
+}
+.ui-aib-state[data-status="failed"] {
+  color: var(--aib-red);
+}
+.ui-aib-state[data-status="stopped"] {
+  color: var(--ui-shell-faint);
+}
+
+/* The agent's pixel mark: 3×3 squares in its color; they twinkle in a diagonal wave while it works */
+.ui-aib-agent {
+  --aib-mark: rgba(0, 96, 226, 0.78);
+}
+@variant dark {
+  .ui-aib-agent:not([style]) {
+    --aib-mark: rgba(77, 141, 255, 0.85);
+  }
+}
+.ui-aib-agent i {
+  border-radius: 0.75px;
+  background: var(--aib-mark);
+  opacity: 0;
+}
+.ui-aib-agent i[data-on] {
+  opacity: 1;
+}
+.ui-aib-agent[data-busy] i {
+  animation: blink 1.2s ease-in-out infinite both;
+}
+.ui-aib-agent[data-busy] i:not([data-on]) {
+  opacity: 0.16;
+}
+
+.ui-aib-steps {
+  padding-left: 14px !important;
+}
+.ui-aib-steps li {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--ui-shell-text);
+}
+.ui-aib-steps li::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: -14px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ui-shell-line-strong);
+}
+.ui-aib-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  bottom: -9px;
+  left: -12px;
+  width: 1px;
+  background: var(--ui-shell-line);
+}
+.ui-aib-steps li[data-last]::before {
+  background: var(--ui-shell-ink);
+}
+.ui-aib-steps li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ui-aib-steps time {
+  flex: none;
+  max-width: 45%;
+  color: var(--ui-shell-faint);
+  text-align: end;
+}
+.ui-aib-btn:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+.ui-aib-btn--primary {
+  background: var(--ui-primary, var(--ui-shell-ink));
+  box-shadow: none;
+  color: var(--ui-on-primary, var(--ui-shell-card));
+}
+.ui-aib-btn--primary:hover {
+  box-shadow: none;
+  opacity: 0.88;
+}
+
+/* ---------- Panel ---------- */
+.ui-aib-panel {
+  --ui-aib-focus: var(--ui-focus, rgba(0, 96, 226, 0.7));
+  --aib-blue: var(--ui-blue, #0190fe);
+  --aib-amber: var(--ui-amber, #e8b000);
+  --aib-green: var(--ui-success, #1e8a4f);
+  --aib-red: var(--ui-red, #f04438);
+}
+@variant dark {
+  .ui-aib-panel {
+    --ui-aib-focus: var(--ui-focus, rgba(77, 141, 255, 0.8));
+    --aib-blue: #4fb0fe;
+    --aib-amber: #e6c24d;
+    --aib-green: #5fc88a;
+    --aib-red: #ff6b5f;
+  }
+}
+.ui-aib-panel :focus-visible {
+  outline: 2px solid var(--ui-aib-focus);
+  outline-offset: 2px;
+}
+.ui-aib-panel--empty {
+  display: grid;
+  min-height: 240px;
+  place-items: center;
+}
+.ui-aib-props dt {
+  color: var(--ui-shell-muted);
+}
+.ui-aib-props dd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  color: var(--ui-shell-ink);
+}
+.ui-aib-props dd > svg {
+  flex: none;
+  color: var(--ui-shell-muted);
+}
+.ui-aib-props dd > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ui-aib-panel__label span {
+  font-weight: 400;
+  color: var(--ui-shell-faint);
+}
+.ui-aib-panel .ui-aib-steps {
+  margin: 0;
+  list-style: none;
+  gap: 10px;
+  padding: 12px 14px 12px 28px !important;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ui-shell-ink) 3.5%, var(--ui-shell-card));
+}
+.ui-aib-panel .ui-aib-steps li {
+  font-size: 13px;
+  line-height: 20px;
+}
+.ui-aib-panel .ui-aib-steps li::before {
+  top: 8px;
+}
+.ui-aib-panel .ui-aib-steps li:not(:last-child)::after {
+  top: 16px;
+  bottom: -11px;
+}
+.ui-aib-panel .ui-aib-steps li::before {
+  background: color-mix(in srgb, var(--ui-shell-ink) 22%, var(--ui-shell-card));
+}
+.ui-aib-panel .ui-aib-steps li[data-last]::before {
+  background: var(--ui-shell-ink);
+}
+.ui-aib-panel .ui-aib-steps li:not(:last-child)::after {
+  background: color-mix(in srgb, var(--ui-shell-ink) 12%, var(--ui-shell-card));
+}
+.ui-aib-panel p {
+  margin: 0;
+  font-size: 13px;
+}
+/* Loading: each gray bar centered in the line it stands in for */
+.ui-aib-panel--skel {
+  pointer-events: none;
+}
+.ui-aib-props__skel > * {
+  align-self: center;
+}
+.ui-aib-props:has(.ui-aib-props__skel) {
+  grid-auto-rows: 20px;
+}
+.ui-aib-steps--skel {
+  display: grid;
+  gap: 10px;
+}
+
+/* ---------- List: the same tasks under gray heads, one row each ---------- */
+.ui-aib-group + .ui-aib-group {
+  margin-top: 14px;
+}
+.ui-aib-group__head .ui-aib-col__count {
+  margin-left: 2px;
+}
+.ui-aib-group .ui-aib-col__empty {
+  margin: 4px 12px;
+}
+.ui-aib-row:hover {
+  background: var(--ui-shell-hover);
+}
+.ui-aib-row__main:focus-visible {
+  outline-offset: -2px;
+}
+.ui-aib-row__end .ui-aib-foot {
+  margin: 0;
+  gap: 16px;
+}
+
+/* No tasks at all */
+.ui-aib__none {
+  flex: 1;
+  flex-direction: column;
+}
+.ui-aib__none > .ui-as-empty {
+  flex: 1;
+  justify-content: center;
+  margin-top: 0;
+}
+.ui-aib [data-skel] {
+  pointer-events: none;
+}
+
+/* ---------- New task ---------- */
+@variant dark {
+  .ui-aib-modal {
+    background: rgba(0, 0, 0, 0.4);
+  }
+}
+.ui-aib-modal__heading b {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--ui-shell-ink);
+}
+.ui-aib-modal__heading small {
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--ui-shell-muted);
+}
+.ui-aib-modal__cancel:hover {
+  background: var(--ui-shell-hover);
+  color: var(--ui-shell-ink);
+}
+.ui-aib-field > span {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--ui-shell-muted);
+}
+.ui-aib-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--frame);
+  box-shadow: inset 0 0 0 0.5px var(--ui-shell-line);
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ui-shell-ink);
+  resize: vertical;
+  outline: none;
+  transition:
+    box-shadow 140ms ease,
+    background-color 140ms ease;
+}
+.ui-aib-field textarea::placeholder {
+  color: var(--ui-shell-placeholder, var(--ui-shell-faint));
+}
+.ui-aib-field textarea:focus {
+  background: var(--ui-shell-card);
+  box-shadow:
+    inset 0 0 0 1px var(--ui-shell-line-strong),
+    0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.ui-aib-pick button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px 0 8px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 0.5px var(--ui-shell-line-strong);
+  font-size: 13px;
+  color: var(--ui-shell-muted);
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+.ui-aib-pick button:hover {
+  color: var(--ui-shell-ink);
+}
+.ui-aib-pick button[aria-checked="true"] {
+  background: var(--ui-shell-chip);
+  box-shadow: none;
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+}
+
+@keyframes ui-aib-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+/* Narrow: the columns stack like the list, the row's end moves under the title */
+@container ui-aib (max-width: 760px) {
+  .ui-aib__board {
+    flex-direction: column;
+    align-items: stretch;
+    overflow-x: hidden;
+  }
+  .ui-aib-col {
+    flex: none;
+    max-width: none;
+  }
+  .ui-aib-col__head {
+    grid-template-columns: minmax(24px, auto) auto minmax(0, 1fr);
+    gap: 2px;
+  }
+  .ui-aib-col__label {
+    text-align: left;
+  }
+  .ui-aib-row__text {
+    display: none;
+  }
+  .ui-aib-row__title {
+    flex: 1;
+    max-width: none;
+  }
+}
+@container ui-aib (max-width: 560px) {
+  .ui-aib__tool-label {
+    display: none;
+  }
+  /* The tools go on a line of their own above the tabs, so the tabs keep their room */
+  .ui-aib__toolbar {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .ui-aib__tools {
+    order: 1;
+    margin-left: auto;
+  }
+  /* The tabs line starts at the board's edge, not after the sidebar button the line above makes room for */
+  .ui-aib__scopes {
+    order: 2;
+    flex: 1 1 100%;
+    margin-left: -32px;
+    margin-right: -40px;
+  }
+  .ui-aib__scopes {
+    mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
+    padding-right: 20px;
+  }
+  .ui-aib__new > span {
+    display: none;
+  }
+  .ui-aib__new {
+    width: 28px;
+    padding: 0;
+    justify-content: center;
+  }
+  .ui-aib-row__main {
+    height: auto;
+    min-height: 42px;
+    flex-wrap: wrap;
+    row-gap: 2px;
+    padding: 10px 12px;
+  }
+  .ui-aib-row__title {
+    flex: 1 1 0;
+  }
+  .ui-aib-row__end {
+    width: 100%;
+    padding-left: 28px;
+  }
+  .ui-aib-card__text,
+  .ui-aib-foot {
+    margin-left: 0;
+  }
+}
+.ui-as-app[data-panel="closed"] .ui-aib__toolbar {
+  padding-right: 52px;
+}
+@container ui-as (max-width: 900px) {
+  .ui-aib__toolbar {
+    padding-left: 46px;
+    padding-right: 52px;
+  }
+}
+@media (pointer: coarse) {
+  .ui-aib__views button,
+  .ui-aib__tool,
+  .ui-aib__scopes button,
+  .ui-aib__new,
+  .ui-aib-btn,
+  .ui-aib-pick button {
+    min-height: 36px;
+  }
+  .ui-aib__new,
+  .ui-aib__views button {
+    min-width: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-aib *,
+  .ui-aib *::before,
+  .ui-aib-modal,
+  .ui-aib-modal__box {
+    animation: none !important;
+    transition: none !important;
+  }
+}

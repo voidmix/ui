@@ -1,0 +1,39 @@
+---
+title: "Radar Chart"
+description: "Polar multi-axis comparisons with polygon or circular grids for benchmark evaluations."
+---
+
+<ChartPreview id="radar-chart" />
+
+## Usage
+
+```tsx twoslash
+import { ChartCard, RadarChart } from "@voidmix/charts";
+
+export function BenchmarkRadar({ data }: { data: Array<Record<string, unknown>> }) {
+  return (
+    <ChartCard title="Evaluation benchmark" description="Release v2 vs baseline v1">
+      <RadarChart
+        data={data}
+        index="metric"
+        series={["v2", "v1"]}
+        config={{
+          v2: { label: "Release v2" },
+          v1: { label: "Baseline v1" },
+        }}
+      />
+    </ChartCard>
+  );
+}
+```
+
+## Props
+
+| Prop          | Type                        | Default     | Description                                |
+| ------------- | --------------------------- | ----------- | ------------------------------------------ |
+| `data`        | `Record<string, unknown>[]` | —           | Axis items with series scores.             |
+| `index`       | `string`                    | —           | Key used for polar angle axis labels.      |
+| `series`      | `string[]`                  | —           | Series keys to overlay.                    |
+| `gridType`    | `"polygon" \| "circle"`     | `"polygon"` | Polar grid shape.                          |
+| `fillOpacity` | `number`                    | `0.24`      | Area fill opacity for each series polygon. |
+| `height`      | `number`                    | `280`       | Container height in pixels.                |

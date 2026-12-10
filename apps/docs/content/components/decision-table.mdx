@@ -1,0 +1,35 @@
+---
+title: "Decision Table"
+description: "Select a film reel and see how rights, captions, and playback checks affect clearance."
+---
+
+<ComponentPreview id="components/decision-table">
+  <include cwd lang="tsx" meta='title="examples/decision-table.tsx"'>
+    src/examples/decision-table.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { DecisionTable } from "@voidmix/ui/components/decision-table";
+```
+
+## Props
+
+| Prop        | Type                            | Default | Description                                                                           |
+| ----------- | ------------------------------- | ------- | ------------------------------------------------------------------------------------- |
+| `name`\*    | `string`                        | —       | The decision's name, such as "Reel clearance"                                         |
+| `inputs`\*  | `DecisionInput[]`               | —       | —                                                                                     |
+| `outputs`\* | `DecisionOutput[]`              | —       | —                                                                                     |
+| `rules`\*   | `DecisionRule[]`                | —       | —                                                                                     |
+| `hitPolicy` | `HitPolicy`                     | `"F"`   | Default F                                                                             |
+| `request`   | `DecisionRequest`               | —       | The request being decided – a new one starts the check                                |
+| `agent`     | `{ id: string; name: string; }` | —       | The agent that decides – its pixel mark twinkles while it checks                      |
+| `version`   | `string`                        | —       | Small text beside the name – "v3"                                                     |
+| `history`   | `DecisionRequest[]`             | —       | Earlier requests – shown as faces below; a click calls onPick                         |
+| `onPick`    | `(requestId: string) => void`   | —       | —                                                                                     |
+| `onDecide`  | `(ruleIds: string[]) => void`   | —       | Called once a check is finished, with the ids of the rules that matched               |
+| `pace`      | `number`                        | `420`   | Milliseconds per rule while checking – default 420                                    |
+| `rows`      | `number`                        | `8`     | Rules shown before the table scrolls – the one being checked stays in view. Default 8 |
+| `className` | `string`                        | —       | —                                                                                     |

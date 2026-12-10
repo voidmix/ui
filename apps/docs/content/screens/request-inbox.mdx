@@ -1,0 +1,46 @@
+---
+title: "Request Inbox"
+description: "Scan incoming agent requests and read the task context before responding."
+full: true
+---
+
+<ComponentPreview id="screens/request-inbox">
+
+```tsx title="examples/request-inbox.tsx"
+import { RequestInboxScreen } from "@/screens/request-inbox";
+
+export default function Example() {
+  return <RequestInboxScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { RequestInboxScreen } from "@/screens/request-inbox";
+```
+
+## Props
+
+| Prop                   | Type                                              | Default           | Description |
+| ---------------------- | ------------------------------------------------- | ----------------- | ----------- |
+| `workspace`            | `string`                                          | `"Harborline"`    | —           |
+| `items`                | `InboxItem[]`                                     | `sampleItems`     | —           |
+| `running`              | `number`                                          | `3`               | —           |
+| `defaultTab`           | `InboxTab`                                        | `"open"`          | —           |
+| `defaultSelected`      | `string`                                          | —                 | —           |
+| `onDecide`             | `(id: string, answer: InboxAnswer) => void`       | —                 | —           |
+| `onLater`              | `(id: string) => void`                            | —                 | —           |
+| `onReopen`             | `(id: string) => void`                            | —                 | —           |
+| `onSelect`             | `(id: string \| null) => void`                    | —                 | —           |
+| `tasks`                | `Record<string, InboxTaskInfo>`                   | `sampleTasks`     | —           |
+| `artifacts`            | `Record<string, InboxArtifact>`                   | `sampleArtifacts` | —           |
+| `defaultOpenArtifacts` | `{ task: string; name: string }[]`                | `sampleOpen`      | —           |
+| `onOpenArtifact`       | `(task: string, name: string) => void`            | —                 | —           |
+| `onArtifactChange`     | `(name: string, artifact: InboxArtifact) => void` | —                 | —           |
+| `suggested`            | `WorkspaceSource[]`                               | —                 | —           |
+| `labels`               | `InboxLabels`                                     | —                 | —           |
+| `loading`              | `boolean`                                         | —                 | —           |
+| `empty`                | `boolean`                                         | —                 | —           |

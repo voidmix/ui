@@ -1,0 +1,33 @@
+---
+title: "Hover Card"
+description: "Hover over a name or focus it to see a collaborator’s role and recent activity."
+---
+
+<ComponentPreview id="components/hover-card">
+  <include cwd lang="tsx" meta='title="examples/hover-card.tsx"'>
+    src/examples/hover-card.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { HoverCard } from "@voidmix/ui/components/hover-card";
+```
+
+## Props
+
+| Prop           | Type                                     | Default    | Description |
+| -------------- | ---------------------------------------- | ---------- | ----------- |
+| `content`\*    | `ReactNode`                              | —          | —           |
+| `children`\*   | `ReactElement`                           | —          | —           |
+| `side`         | `"bottom" \| "top" \| "right" \| "left"` | `"bottom"` | —           |
+| `align`        | `"start" \| "center" \| "end"`           | `"start"`  | —           |
+| `offset`       | `number`                                 | `8`        | —           |
+| `openDelay`    | `number`                                 | `600`      | —           |
+| `closeDelay`   | `number`                                 | `300`      | —           |
+| `width`        | `number \| string`                       | —          | —           |
+| `disabled`     | `boolean`                                | —          | —           |
+| `open`         | `boolean`                                | —          | —           |
+| `onOpenChange` | `(open: boolean) => void`                | —          | —           |
+| `className`    | `string`                                 | —          | —           |

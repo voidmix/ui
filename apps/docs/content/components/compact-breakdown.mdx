@@ -1,0 +1,32 @@
+---
+title: "Compact Breakdown"
+description: "Compare category totals over different time ranges in a compact chart."
+---
+
+<ComponentPreview id="components/compact-breakdown">
+  <include cwd lang="tsx" meta='title="examples/compact-breakdown.tsx"'>
+    src/examples/compact-breakdown.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { CompactBreakdown } from "@voidmix/ui/components/compact-breakdown";
+```
+
+## Props
+
+| Prop             | Type                        | Default         | Description |
+| ---------------- | --------------------------- | --------------- | ----------- |
+| `title`          | `string`                    | `"Breakdown"`   | —           |
+| `items`\*        | `BreakdownItem[]`           | —               | —           |
+| `periods`        | `BreakdownPeriod[]`         | —               | —           |
+| `period`         | `string`                    | —               | —           |
+| `defaultPeriod`  | `string`                    | —               | —           |
+| `onPeriodChange` | `(id: string) => void`      | —               | —           |
+| `delta`          | `number`                    | —               | —           |
+| `format`         | `(value: number) => string` | `defaultFormat` | —           |
+| `totalLabel`     | `string`                    | `"Total"`       | —           |
+| `footer`         | `ReactNode`                 | —               | —           |
+| `className`      | `string`                    | —               | —           |

@@ -1,0 +1,45 @@
+---
+title: "Chat Composer"
+description: "Mobile-first AI agent prompt input with attachment chips, model switcher, voice hook, and send/stop states."
+---
+
+<NativePreview id="chat-composer" />
+
+## Usage
+
+```tsx title="native/chat-composer.tsx"
+import { ChatComposer } from "@voidmix/ui-native/components/chat-composer";
+
+export function AgentPromptBar({
+  onDispatch,
+}: {
+  onDispatch: (text: string, model: string) => void;
+}) {
+  return (
+    <ChatComposer
+      placeholder="Ask an agent to review changes…"
+      onSend={(message, { model }) => onDispatch(message, model)}
+      onAttach={() => {}}
+      onVoice={() => {}}
+    />
+  );
+}
+```
+
+## Props
+
+| Prop             | Type                                                       | Default | Description                                                      |
+| ---------------- | ---------------------------------------------------------- | ------- | ---------------------------------------------------------------- |
+| `value`          | `string`                                                   | —       | Controlled prompt text.                                          |
+| `defaultValue`   | `string`                                                   | `""`    | Initial uncontrolled prompt text.                                |
+| `onValueChange`  | `(value: string) => void`                                  | —       | Called when draft text changes.                                  |
+| `models`         | `ChatModel[]`                                              | —       | Defaults to `Auto`, `Fast`, and `Deep` model presets.            |
+| `modelId`        | `string`                                                   | —       | Controlled active model id.                                      |
+| `defaultModelId` | `string`                                                   | —       | Defaults to the first model id in `models`.                      |
+| `onModelChange`  | `(model: ChatModel) => void`                               | —       | Called when the selected model changes.                          |
+| `attachments`    | `ChatAttachment[]`                                         | —       | Removable attachment pills rendered above the input.             |
+| `sending`        | `boolean`                                                  | `false` | Switches the primary Send button into a destructive Stop button. |
+| `onSend`         | `(message: string, details: { model: string }) => unknown` | —       | Dispatches the prompt; return `false` to preserve the draft.     |
+| `onStop`         | `() => void`                                               | —       | Called when tapping Stop while `sending` is true.                |
+| `onAttach`       | `() => void`                                               | —       | Renders the `+` attachment button when provided.                 |
+| `onVoice`        | `() => void`                                               | —       | Renders the `Voice` action button when provided.                 |

@@ -1,0 +1,25 @@
+---
+title: "Artifact Preview"
+description: "Inspect a screening manifest across Preview, Code, and Diff views with version history."
+---
+
+<ComponentPreview id="components/artifact-preview">
+  <include cwd lang="tsx" meta='title="examples/artifact-preview.tsx"'>
+    src/examples/artifact-preview.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ArtifactPreview } from "@voidmix/ui/components/artifact-preview";
+```
+
+## Props
+
+| Prop        | Type                | Default                     | Description |
+| ----------- | ------------------- | --------------------------- | ----------- |
+| `title`     | `string`            | `"Tool Dispatcher Utility"` | —           |
+| `filename`  | `string`            | `"lib/dispatch-tool.ts"`    | —           |
+| `versions`  | `ArtifactVersion[]` | `defaultVersions`           | —           |
+| `className` | `string`            | —                           | —           |

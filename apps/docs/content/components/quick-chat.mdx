@@ -1,0 +1,31 @@
+---
+title: "Quick Chat"
+description: "Switch a persistent workspace assistant seamlessly between pill, floating popover, and side drawer modes."
+---
+
+<ComponentPreview id="components/quick-chat">
+  <include cwd lang="tsx" meta='title="examples/quick-chat.tsx"'>
+    src/examples/quick-chat.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { QuickChat } from "@voidmix/ui/components/quick-chat";
+```
+
+## Props
+
+| Prop              | Type                            | Default                           | Description |
+| ----------------- | ------------------------------- | --------------------------------- | ----------- |
+| `assistantName`   | `string`                        | `"Rune"`                          | —           |
+| `contextLabel`    | `string`                        | `"Current workspace"`             | —           |
+| `mode`            | `QuickChatMode`                 | —                                 | —           |
+| `defaultMode`     | `QuickChatMode`                 | `"popover"`                       | —           |
+| `onModeChange`    | `(mode: QuickChatMode) => void` | —                                 | —           |
+| `messages`        | `QuickChatMessage[]`            | —                                 | —           |
+| `defaultMessages` | `QuickChatMessage[]`            | `[]`                              | —           |
+| `onSend`          | `(prompt: string) => void`      | —                                 | —           |
+| `suggestions`     | `string[]`                      | `[]`                              | —           |
+| `placeholder`     | `string`                        | `"Ask anything about this page…"` | —           |

@@ -1,0 +1,37 @@
+---
+title: "Auth Card"
+description: "Split or centered authentication block with OAuth providers, email/password validation, and passwordless magic link mode."
+---
+
+<ComponentPreview id="blocks/auth-card">
+
+```tsx title="examples/auth-card.tsx"
+import { AuthCard } from "@voidmix/ui/blocks/auth-card";
+
+export default function Example() {
+  return <AuthCard />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AuthCard } from "@voidmix/ui/blocks/auth-card";
+```
+
+## Props
+
+| Prop               | Type                                   | Default             | Description |
+| ------------------ | -------------------------------------- | ------------------- | ----------- |
+| `brand`            | `string`                               | `"Voidmix"`         | —           |
+| `logo`             | `ReactNode`                            | —                   | —           |
+| `variant`          | `"split" \| "card"`                    | `"split"`           | —           |
+| `defaultMode`      | `AuthMode`                             | `"signin"`          | —           |
+| `providers`        | `AuthProviderOption[]`                 | `defaultProviders`  | —           |
+| `headline`         | `string`                               | —                   | —           |
+| `highlights`       | `string[]`                             | `defaultHighlights` | —           |
+| `onProviderSelect` | `(provider: AuthProviderId) => void`   | —                   | —           |
+| `onSubmit`         | `(payload: AuthSubmitPayload) => void` | —                   | —           |
+| `className`        | `string`                               | —                   | —           |

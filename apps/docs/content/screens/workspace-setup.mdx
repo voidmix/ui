@@ -1,0 +1,31 @@
+---
+title: "Workspace Setup"
+description: "Create a workspace, connect its tools, invite the team, and choose an initial agent."
+full: true
+---
+
+<ComponentPreview id="screens/workspace-setup">
+
+```tsx title="examples/workspace-setup.tsx"
+import { WorkspaceSetupScreen } from "@/screens/workspace-setup";
+
+export default function Example() {
+  return <WorkspaceSetupScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { WorkspaceSetupScreen } from "@/screens/workspace-setup";
+```
+
+## Props
+
+| Prop             | Type                                 | Default              | Description |
+| ---------------- | ------------------------------------ | -------------------- | ----------- |
+| `defaultStep`    | `1 \| 2 \| 3 \| 4`                   | `2`                  | —           |
+| `defaultInvites` | `string[]`                           | `["jamie@acme.com"]` | —           |
+| `onComplete`     | `(values: OnboardingValues) => void` | —                    | —           |

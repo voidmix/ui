@@ -1,0 +1,32 @@
+---
+title: "KPI Chart"
+description: "Compare a key metric with its recent trend and the categories behind it."
+---
+
+<ComponentPreview id="components/kpi-chart">
+  <include cwd lang="tsx" meta='title="examples/kpi-chart.tsx"'>
+    src/examples/kpi-chart.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { KpiChart } from "@voidmix/ui/components/kpi-chart";
+```
+
+## Props
+
+| Prop            | Type                    | Default         | Description |
+| --------------- | ----------------------- | --------------- | ----------- |
+| `title`\*       | `string`                | —               | —           |
+| `value`\*       | `string`                | —               | —           |
+| `delta`         | `number`                | —               | —           |
+| `labels`\*      | `string[]`              | `[]`            | —           |
+| `tooltipLabels` | `string[]`              | —               | —           |
+| `series`\*      | `KpiSeries[]`           | `[]`            | —           |
+| `format`        | `(n: number) => string` | `compact`       | —           |
+| `footer`        | `string`                | —               | —           |
+| `defaultIndex`  | `number`                | —               | —           |
+| `emptyText`     | `string`                | `"No data yet"` | —           |
+| `className`     | `string`                | —               | —           |

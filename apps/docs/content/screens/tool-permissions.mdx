@@ -1,0 +1,39 @@
+---
+title: "Tool Permissions"
+description: "Review which tools agents can access and when they must ask for permission."
+full: true
+---
+
+<ComponentPreview id="screens/tool-permissions">
+
+```tsx title="examples/tool-permissions.tsx"
+import { ToolPermissionsScreen } from "@/screens/tool-permissions";
+
+export default function Example() {
+  return <ToolPermissionsScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ToolPermissionsScreen } from "@/screens/tool-permissions";
+```
+
+## Props
+
+| Prop         | Type                                 | Default       | Description |
+| ------------ | ------------------------------------ | ------------- | ----------- |
+| `workspace`  | `string`                             | `"Fieldwork"` | —           |
+| `apps`       | `PermissionApp[]`                    | `sampleApps`  | —           |
+| `rules`      | `PermissionRule[]`                   | `sampleRules` | —           |
+| `defaultApp` | `string \| null`                     | `"stripe"`    | —           |
+| `onChange`   | `(rule: PermissionRule) => void`     | —             | —           |
+| `onPreset`   | `(preset: PermissionPreset) => void` | —             | —           |
+| `onSelect`   | `(appId: string) => void`            | —             | —           |
+| `labels`     | `PermissionLabels`                   | `NO_LABELS`   | —           |
+| `loading`    | `boolean`                            | —             | —           |
+| `empty`      | `boolean`                            | `false`       | —           |
+| `onConnect`  | `() => void`                         | —             | —           |

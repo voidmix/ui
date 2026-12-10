@@ -1,0 +1,30 @@
+---
+title: "Share Popover"
+description: "Invite collaborators, adjust role permissions, configure link scope, and copy shareable URLs."
+---
+
+<ComponentPreview id="components/share-popover">
+  <include cwd lang="tsx" meta='title="examples/share-popover.tsx"'>
+    src/examples/share-popover.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { SharePopover } from "@voidmix/ui/components/share-popover";
+```
+
+## Props
+
+| Prop             | Type                                                                | Default            | Description |
+| ---------------- | ------------------------------------------------------------------- | ------------------ | ----------- |
+| `shareUrl`\*     | `string`                                                            | —                  | —           |
+| `title`          | `string`                                                            | `"Share document"` | —           |
+| `access`         | `ShareAccessLevel`                                                  | —                  | —           |
+| `defaultAccess`  | `ShareAccessLevel`                                                  | `"workspace"`      | —           |
+| `onAccessChange` | `(level: ShareAccessLevel) => void`                                 | —                  | —           |
+| `collaborators`  | `ShareCollaborator[]`                                               | `[]`               | —           |
+| `onInvite`       | `(email: string, role: Exclude<CollaboratorRole, "owner">) => void` | —                  | —           |
+| `onRoleChange`   | `(collaboratorId: string, role: CollaboratorRole) => void`          | —                  | —           |
+| `triggerLabel`   | `string`                                                            | `"Share"`          | —           |

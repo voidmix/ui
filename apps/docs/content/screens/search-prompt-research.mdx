@@ -1,0 +1,37 @@
+---
+title: "Search Prompt Research"
+description: "Explore suggested questions and review the prompt results they produce."
+full: true
+---
+
+<ComponentPreview id="screens/search-prompt-research">
+
+```tsx title="examples/search-prompt-research.tsx"
+import { SearchPromptResearchScreen } from "@/screens/search-prompt-research";
+
+export default function Example() {
+  return <SearchPromptResearchScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { SearchPromptResearchScreen } from "@/screens/search-prompt-research";
+```
+
+## Props
+
+| Prop        | Type                                                                        | Default         | Description                                                                           |
+| ----------- | --------------------------------------------------------------------------- | --------------- | ------------------------------------------------------------------------------------- |
+| `workspace` | `string`                                                                    | `"Northwind"`   | —                                                                                     |
+| `title`     | `ReactNode`                                                                 | —               | —                                                                                     |
+| `prompts`   | `PexKeyword[]`                                                              | `samplePrompts` | —                                                                                     |
+| `popular`   | `PexKeyword[]`                                                              | `samplePopular` | —                                                                                     |
+| `rising`    | `PexKeyword[]`                                                              | `sampleRising`  | —                                                                                     |
+| `falling`   | `PexKeyword[]`                                                              | `sampleFalling` | —                                                                                     |
+| `onAnalyse` | `(prompts: string[], mode: PexMode) => PexResult[] \| Promise<PexResult[]>` | —               | Supply results for a single prompt, a page address, or multiple prompts in bulk mode. |
+| `loading`   | `boolean`                                                                   | `false`         | —                                                                                     |
+| `empty`     | `boolean`                                                                   | `false`         | —                                                                                     |

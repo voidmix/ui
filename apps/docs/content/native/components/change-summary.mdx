@@ -1,0 +1,34 @@
+---
+title: "Change Summary"
+description: "Compact metric and diff delta card with directional tone indicators."
+---
+
+<NativePreview id="change-summary" />
+
+## Usage
+
+```tsx title="native/change-summary.tsx"
+import { ChangeSummary } from "@voidmix/ui-native/components/change-summary";
+
+export function ReleaseMetrics() {
+  return (
+    <ChangeSummary
+      title="Release impact"
+      period="vs main"
+      changes={[
+        { label: "Bundle size", change: "-1.4 kB", tone: "good", direction: "down" },
+        { label: "Unit tests", change: "+24", tone: "good", direction: "up" },
+      ]}
+    />
+  );
+}
+```
+
+## Props
+
+| Prop        | Type             | Default            | Description                                                   |
+| ----------- | ---------------- | ------------------ | ------------------------------------------------------------- |
+| `changes`\* | `MetricChange[]` | —                  | Rows rendered with hairline dividers and directional badges.  |
+| `title`     | `string`         | `"What's changed"` | Header title.                                                 |
+| `period`    | `string`         | —                  | Optional comparison timeframe or baseline label on the right. |
+| `icon`      | `ReactNode`      | —                  | Optional leading header icon.                                 |

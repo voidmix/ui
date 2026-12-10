@@ -1,0 +1,37 @@
+---
+title: "Charts"
+description: "Composable Recharts v3 data visualization components styled with Voidmix UI semantic tokens (--chart-1 through --chart-5)."
+---
+
+`@voidmix/charts` is a standalone workspace package built on **Recharts v3** and Voidmix UI semantic tokens. It provides both low-level shadcn-style primitives (`ChartContainer`, `ChartTooltipContent`, `ChartLegendContent`) and ready-to-use high-level chart components (`AreaChart`, `BarChart`, `LineChart`, `PieChart`, `RadarChart`, `RadialChart`, `FunnelChart`, `Sparkline`, `ChartCard`).
+
+<ChartPreview id="gallery" />
+
+## Architecture
+
+- **Zero bloat on `@voidmix/ui`**: Recharts lives exclusively inside `@voidmix/charts`, keeping `@voidmix/ui`'s core bundle dependency-free.
+- **Automatic token binding**: Every series automatically reads `--chart-1` through `--chart-5` (and re-themes instantly across Light/Dark, Default/Lagoon/Iris, and custom `/create` themes).
+- **Two abstraction levels**: Use pre-built components (`<AreaChart />`, `<BarChart />`, `<FunnelChart />`, `<Sparkline />`) for fast dashboards, or compose raw Recharts primitives directly inside `<ChartContainer />`.
+
+## Package Exports
+
+```ts twoslash
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  ChartLegend,
+  ChartLegendContent,
+  ChartCard,
+  AreaChart,
+  BarChart,
+  LineChart,
+  PieChart,
+  RadarChart,
+  RadialChart,
+  FunnelChart,
+  Sparkline,
+} from "@voidmix/charts";
+```
+
+See [Installation](/docs/charts/installation) to set up `@voidmix/charts`, `@voidmix/charts/source.css`, and semantic chart tokens in your app.

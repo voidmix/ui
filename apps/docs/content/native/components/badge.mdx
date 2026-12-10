@@ -1,0 +1,41 @@
+---
+title: "Badge"
+description: "Semantic status pills, pulsing live activity dots, and capped numeric counters."
+---
+
+<NativePreview id="badge" />
+
+## Usage
+
+```tsx title="native/badge.tsx"
+import { View } from "react-native";
+import { Badge } from "@voidmix/ui-native/components/badge";
+
+export function StatusBadges() {
+  return (
+    <View className="flex-row flex-wrap items-center gap-2">
+      <Badge tone="info" live>
+        Running
+      </Badge>
+      <Badge tone="success" dot>
+        Checks passed
+      </Badge>
+      <Badge tone="warning">Needs review</Badge>
+      <Badge tone="danger" count={128} max={99} />
+    </View>
+  );
+}
+```
+
+## Props
+
+| Prop            | Type           | Default     | Description                                                              |
+| --------------- | -------------- | ----------- | ------------------------------------------------------------------------ |
+| `tone`          | `BadgeTone`    | `"neutral"` | `"neutral" \| "info" \| "success" \| "warning" \| "danger" \| "purple"`. |
+| `size`          | `"sm" \| "md"` | `"sm"`      | Pill height (20 or 22 px) and font size.                                 |
+| `dot`           | `boolean`      | `false`     | Shows a static leading status dot.                                       |
+| `live`          | `boolean`      | `false`     | Shows an animated pulsing status dot.                                    |
+| `icon`          | `ReactNode`    | —           | Leading icon slot when `dot`, `live`, and `count` are unset.             |
+| `count`         | `number`       | —           | Renders a pill counter capped by `max`.                                  |
+| `max`           | `number`       | `99`        | Maximum displayed count before appending `+`.                            |
+| `textClassName` | `string`       | —           | Extra Uniwind classes for the label text.                                |

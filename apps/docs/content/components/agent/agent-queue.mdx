@@ -1,0 +1,41 @@
+---
+title: "Agent Queue"
+description: "Inspect waiting and running jobs, then pause the queue to hold new work."
+---
+
+<ComponentPreview id="components/agent-queue">
+  <include cwd lang="tsx" meta='title="examples/agent-queue.tsx"'>
+    src/examples/agent-queue.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AgentQueue } from "@voidmix/ui/components/agent-queue";
+```
+
+## Props
+
+| Prop                  | Type                                           | Default      | Description |
+| --------------------- | ---------------------------------------------- | ------------ | ----------- |
+| `jobs`\*              | `QueueJob[]`                                   | —            | —           |
+| `workers`\*           | `QueueWorker[]`                                | —            | —           |
+| `now`                 | `number`                                       | —            | —           |
+| `rateLimits`          | `QueueRateLimit[]`                             | `[]`         | —           |
+| `paused`              | `boolean`                                      | `false`      | —           |
+| `onPausedChange`      | `(paused: boolean) => void`                    | —            | —           |
+| `onConcurrencyChange` | `(workers: number) => void`                    | —            | —           |
+| `minConcurrency`      | `number`                                       | `1`          | —           |
+| `maxConcurrency`      | `number`                                       | `8`          | —           |
+| `backpressure`        | `number`                                       | —            | —           |
+| `window`              | `number`                                       | `2 * MINUTE` | —           |
+| `totals`              | `{ done?: number; failed?: number }`           | —            | —           |
+| `openId`              | `string \| null`                               | —            | —           |
+| `defaultOpenId`       | `string \| null`                               | `null`       | —           |
+| `onOpenChange`        | `(id: string \| null, job?: QueueJob) => void` | —            | —           |
+| `onPromote`           | `(job: QueueJob) => void`                      | —            | —           |
+| `onCancel`            | `(job: QueueJob) => void`                      | —            | —           |
+| `title`               | `string`                                       | `"Queue"`    | —           |
+| `name`                | `string`                                       | —            | —           |
+| `className`           | `string`                                       | —            | —           |

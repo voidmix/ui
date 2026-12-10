@@ -1,0 +1,32 @@
+---
+title: "Integration Settings"
+description: "Check an integration’s connection details and manage its settings."
+---
+
+<ComponentPreview id="components/integration-settings">
+  <include cwd lang="tsx" meta='title="examples/integration-settings.tsx"'>
+    src/examples/integration-settings.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { IntegrationSettings } from "@voidmix/ui/components/integration-settings";
+```
+
+## Props
+
+| Prop            | Type                                                   | Default        | Description |
+| --------------- | ------------------------------------------------------ | -------------- | ----------- |
+| `name`\*        | `string`                                               | —              | —           |
+| `logo`\*        | `ReactNode`                                            | —              | —           |
+| `count`         | `number`                                               | —              | —           |
+| `meta`          | `string`                                               | —              | —           |
+| `defaultValues` | `Partial<IntegrationValues>`                           | —              | —           |
+| `siteHint`      | `string`                                               | —              | —           |
+| `timeZones`     | `string[]`                                             | `defaultZones` | —           |
+| `onGenerateKey` | `() => string \| Promise<string>`                      | —              | —           |
+| `onSave`        | `(values: IntegrationValues) => void \| Promise<void>` | —              | —           |
+| `onToggle`      | `(enabled: boolean) => void`                           | —              | —           |
+| `className`     | `string`                                               | —              | —           |

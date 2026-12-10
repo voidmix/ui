@@ -1,0 +1,32 @@
+---
+title: "Changelog Feed"
+description: "Versioned timeline changelog block with New, Improved, and Fixed category filters."
+---
+
+<ComponentPreview id="blocks/changelog-feed">
+
+```tsx title="examples/changelog-feed.tsx"
+import { ChangelogFeed } from "@voidmix/ui/blocks/changelog-feed";
+
+export default function Example() {
+  return <ChangelogFeed />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ChangelogFeed } from "@voidmix/ui/blocks/changelog-feed";
+```
+
+## Props
+
+| Prop        | Type               | Default             | Description |
+| ----------- | ------------------ | ------------------- | ----------- |
+| `eyebrow`   | `string`           | `"Changelog"`       | —           |
+| `title`     | `string`           | `"Latest releases"` | —           |
+| `subtitle`  | `string`           | —                   | —           |
+| `entries`   | `ChangelogEntry[]` | `defaultEntries`    | —           |
+| `className` | `string`           | —                   | —           |

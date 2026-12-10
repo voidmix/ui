@@ -1,0 +1,24 @@
+---
+title: "Notification Stack"
+description: "Review recent alerts in a stack and dismiss the ones you have handled."
+---
+
+<ComponentPreview id="components/notification-stack">
+  <include cwd lang="tsx" meta='title="examples/notification-stack.tsx"'>
+    src/examples/notification-stack.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { NotificationStack } from "@voidmix/ui/components/notification-stack";
+```
+
+## Props
+
+| Prop        | Type                       | Default | Description |
+| ----------- | -------------------------- | ------- | ----------- |
+| `notices`\* | `Notice[]`                 | —       | —           |
+| `onDismiss` | `(notice: Notice) => void` | —       | —           |
+| `className` | `string`                   | —       | —           |

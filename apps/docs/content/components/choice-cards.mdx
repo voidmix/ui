@@ -1,0 +1,28 @@
+---
+title: "Choice Cards"
+description: "Selectable single or multi-choice visual cards with icons, badges, and clear descriptions."
+---
+
+<ComponentPreview id="components/choice-cards">
+  <include cwd lang="tsx" meta='title="examples/choice-cards.tsx"'>
+    src/examples/choice-cards.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ChoiceCards } from "@voidmix/ui/components/choice-cards";
+```
+
+## Props
+
+| Prop           | Type                         | Default | Description |
+| -------------- | ---------------------------- | ------- | ----------- |
+| `options`\*    | `ChoiceCardOption[]`         | —       | —           |
+| `multiple`     | `boolean`                    | `false` | —           |
+| `value`        | `string[]`                   | —       | —           |
+| `defaultValue` | `string[]`                   | `[]`    | —           |
+| `onChange`     | `(values: string[]) => void` | —       | —           |
+| `columns`      | `1 \| 2 \| 3`                | `2`     | —           |
+| `aria-label`   | `string`                     | —       | —           |

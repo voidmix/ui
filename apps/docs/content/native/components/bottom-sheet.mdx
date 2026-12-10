@@ -1,0 +1,50 @@
+---
+title: "Bottom Sheet"
+description: "Mobile-native slide-up sheet with drag handle, title/description header, footer actions, and backdrop dismissal."
+---
+
+<NativePreview id="bottom-sheet" />
+
+## Usage
+
+```tsx title="native/bottom-sheet.tsx"
+import { useState } from "react";
+import { BottomSheet, Button, Text } from "@voidmix/ui-native";
+
+export function StrategySheet() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <Button variant="secondary" onPress={() => setOpen(true)}>
+        Choose strategy
+      </Button>
+      <BottomSheet
+        open={open}
+        onOpenChange={setOpen}
+        title="Merge strategy"
+        description="Applied after checks pass."
+        footer={
+          <Button variant="primary" onPress={() => setOpen(false)}>
+            Done
+          </Button>
+        }
+      >
+        <Text variant="body">Squash all run commits into one commit on main.</Text>
+      </BottomSheet>
+    </>
+  );
+}
+```
+
+## Props
+
+| Prop                | Type                      | Default | Description                                                            |
+| ------------------- | ------------------------- | ------- | ---------------------------------------------------------------------- |
+| `open`\*            | `boolean`                 | —       | Controls sheet visibility.                                             |
+| `onOpenChange`      | `(open: boolean) => void` | —       | Called when dismissed via backdrop tap or hardware back button.        |
+| `title`             | `ReactNode`               | —       | Optional sheet heading.                                                |
+| `description`       | `ReactNode`               | —       | Optional supporting text below the title.                              |
+| `footer`            | `ReactNode`               | —       | Optional action bar separated by a hairline divider.                   |
+| `dismissOnBackdrop` | `boolean`                 | `true`  | Allows tapping the dimmed backdrop to close the sheet.                 |
+| `inline`            | `boolean`                 | `false` | Renders inside the current container instead of a full-screen `Modal`. |

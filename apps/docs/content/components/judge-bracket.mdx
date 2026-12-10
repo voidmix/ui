@@ -1,0 +1,29 @@
+---
+title: "Judge Bracket"
+description: "Follow candidates through each round and inspect the judge’s reasons for choosing a winner."
+---
+
+<ComponentPreview id="components/judge-bracket">
+  <include cwd lang="tsx" meta='title="examples/judge-bracket.tsx"'>
+    src/examples/judge-bracket.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { JudgeBracket } from "@voidmix/ui/components/judge-bracket";
+```
+
+## Props
+
+| Prop           | Type                          | Default   | Description |
+| -------------- | ----------------------------- | --------- | ----------- |
+| `contenders`\* | `Contender[]`                 | —         | —           |
+| `verdicts`     | `Record<string, Verdict>`     | —         | —           |
+| `judging`      | `string`                      | —         | —           |
+| `judge`        | `string`                      | —         | —           |
+| `task`         | `string`                      | —         | —           |
+| `onPick`       | `(winner: Contender) => void` | —         | —           |
+| `title`        | `string`                      | `"Judge"` | —           |
+| `className`    | `string`                      | —         | —           |

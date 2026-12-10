@@ -1,0 +1,25 @@
+---
+title: "Auto Height"
+description: "Smoothly animates container height whenever its children resize or swap."
+---
+
+<ComponentPreview id="motion/auto-height">
+  <include cwd lang="tsx" meta='title="examples/auto-height.tsx"'>
+    src/examples/auto-height.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AutoHeight } from "@voidmix/ui/motion/auto-height";
+```
+
+## Props
+
+| Prop         | Type             | Default | Description                                                                     |
+| ------------ | ---------------- | ------- | ------------------------------------------------------------------------------- |
+| `children`\* | `ReactNode`      | —       | Content whose height changes should animate smoothly.                           |
+| `deps`       | `DependencyList` | —       | Optional dependency list to re-measure when layout changes without child swaps. |
+| `transition` | `Transition`     | —       | Override the default spring height transition.                                  |
+| `className`  | `string`         | —       | Additional classes applied to the animated outer container.                     |

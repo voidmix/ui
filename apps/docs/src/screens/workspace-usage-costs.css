@@ -1,0 +1,543 @@
+@reference "@voidmix/ui/theme.css";
+
+@layer components {
+  .ui-agu {
+    container: ui-agu / inline-size;
+    background: var(--ui-shell-panel);
+  }
+  .ui-agu-head {
+    height: var(--as-head-h, 48px);
+    padding: 0 12px 0 20px;
+    box-shadow: inset 0 -0.5px 0 var(--ui-shell-line);
+  }
+  .ui-agu-title {
+    color: var(--ui-shell-ink);
+  }
+  .ui-agu-head__month {
+    color: var(--ui-shell-faint);
+  }
+  .ui-agu-page {
+    margin: 0 auto;
+    padding: 24px 24px 48px;
+  }
+  .ui-agu-roll__c {
+    vertical-align: bottom;
+    mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
+  }
+  .ui-agu-roll__sr {
+    clip-path: inset(50%);
+  }
+  .ui-agu-label {
+    color: var(--ui-shell-muted);
+  }
+  .ui-agu-spend__budget {
+    color: var(--ui-shell-muted);
+  }
+  .ui-agu-flash {
+    padding: 1px 8px;
+    border-radius: calc(var(--ui-radius-sm, 5px) + 1px);
+    background: color-mix(in srgb, var(--agu-line) 12%, var(--ui-shell-card));
+    color: color-mix(in srgb, var(--agu-line) 80%, var(--ui-shell-ink));
+    animation: ui-agu-flash 2600ms var(--agu-out) both;
+  }
+  .ui-agu-spend__line {
+    color: var(--ui-shell-muted);
+  }
+  .ui-agu-stats {
+    margin: 0 -16px;
+    box-shadow: inset 0 0.5px 0 var(--ui-border, var(--agu-line-soft));
+  }
+  .ui-agu-chart__base {
+    stroke: var(--agu-line-soft);
+    stroke-width: 1;
+  }
+  .ui-agu-chart__area {
+    animation: fade-in 900ms var(--agu-out) 300ms both;
+  }
+  .ui-agu-chart__forecast {
+    stroke: var(--agu-line);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 4;
+    opacity: 0.4;
+    animation: fade-in 600ms ease 900ms both;
+  }
+  .ui-agu-chart__line {
+    stroke: var(--agu-line);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    animation: stroke-draw 1100ms var(--agu-out) both;
+  }
+  .ui-agu-chart__pulse {
+    fill: var(--agu-line);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ui-agu-pulse 2200ms ease-out 1100ms infinite;
+    transition: cy 420ms var(--agu-out);
+  }
+  .ui-agu-chart__today {
+    fill: var(--agu-line);
+    stroke: var(--ui-shell-card);
+    stroke-width: 2;
+    transition: cy 420ms var(--agu-out);
+  }
+  .ui-agu-tip {
+    padding: 6px 9px;
+    background: var(--ui-shell-card);
+    box-shadow:
+      0 0 0 0.5px var(--agu-line-soft),
+      0 6px 16px -6px rgba(0, 0, 0, 0.18);
+    color: var(--ui-shell-ink);
+    transform: translateY(-50%);
+  }
+  .ui-agu-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ui-agu-seg {
+    border-radius: calc(var(--ui-radius, 7px) + 1px);
+    background: var(--ui-shell-chip);
+  }
+  .ui-agu-group {
+    padding: 0 10px;
+    border-radius: calc(var(--ui-radius-sm, 5px) + 2px);
+    transition: background-color 140ms ease;
+  }
+  .ui-agu-group__name {
+    flex: 0 0 150px;
+    color: var(--ui-shell-ink);
+  }
+  .ui-agu-group__bar {
+    background: var(--agu-line-soft);
+  }
+  .ui-agu-group__chev {
+    color: var(--ui-shell-faint);
+  }
+  .ui-agu-group__mark {
+    background: var(--agu-tone);
+  }
+  .ui-agu-note {
+    padding: 8px 0;
+  }
+  .ui-agu-note__icon {
+    background: color-mix(in srgb, var(--ui-shell-ink) 4%, var(--ui-shell-card));
+    color: var(--ui-shell-muted);
+  }
+  .ui-agu-note__line {
+    color: var(--ui-shell-ink);
+  }
+  .ui-agu-note__detail {
+    color: var(--ui-shell-muted);
+  }
+  .ui-agu-panel__title {
+    color: var(--ui-shell-ink);
+  }
+  .ui-agu-tasks__title {
+    color: var(--ui-shell-ink);
+  }
+  .ui-agu-tasks__runs {
+    color: var(--ui-shell-muted);
+  }
+}
+
+/* screens/workspace-usage-costs */
+.ui-agu,
+.ui-agu-panel {
+  --ui-agu-focus: var(--ui-focus, rgba(0, 96, 226, 0.7));
+  --agu-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --agu-card-shadow: var(
+    --ui-shadow-card,
+    0 0 0 0.5px var(--ui-border, rgba(0, 0, 0, 0.06)),
+    0 1px 1px -1px rgba(0, 0, 0, 0.1),
+    0 1px 2px 0 rgba(0, 0, 0, 0.05)
+  );
+  --agu-line-soft: rgba(0, 0, 0, 0.06);
+  --agu-line: var(--ui-blue, #0190fe);
+  --agu-warn: var(--ui-warning, #b25e00);
+  --agu-warn-bg: #ff9c0024;
+  --agu-c-purple: var(--ui-purple, #a651f0);
+  --agu-c-orange: var(--ui-orange, #f28a2e);
+  --agu-c-teal: var(--ui-teal, #13b3a0);
+  --agu-c-blue: var(--ui-blue, #0190fe);
+  --agu-c-amber: var(--ui-amber, #e8b000);
+  --agu-c-pink: var(--ui-pink, #ee3e9e);
+  --agu-c-green: var(--ui-green, #5fc88a);
+  --agu-c-gray: rgba(0, 0, 0, 0.28);
+}
+@variant dark {
+  :is(.ui-agu, .ui-agu-panel) {
+    --ui-agu-focus: var(--ui-focus, rgba(77, 141, 255, 0.8));
+    --agu-card-shadow: var(
+      --ui-shadow-card,
+      0 0 0 0.5px var(--ui-border, rgba(255, 255, 255, 0.08)),
+      0 1px 2px 0 rgba(0, 0, 0, 0.3)
+    );
+    --agu-line-soft: rgba(255, 255, 255, 0.07);
+    --agu-line: var(--ui-blue, #4fb0fe);
+    --agu-warn: var(--ui-warning, #ffb35c);
+    --agu-warn-bg: #fb6a0026;
+    --agu-c-purple: var(--ui-purple, #b98af0);
+    --agu-c-orange: var(--ui-orange, #f2a15c);
+    --agu-c-teal: var(--ui-teal, #4fc3b4);
+    --agu-c-blue: var(--ui-blue, #4fb0fe);
+    --agu-c-amber: var(--ui-amber, #e6c24d);
+    --agu-c-pink: var(--ui-pink, #f06db5);
+    --agu-c-green: var(--ui-green, #7dcf9f);
+    --agu-c-gray: rgba(255, 255, 255, 0.3);
+  }
+}
+:is(.ui-agu, .ui-agu-panel) :focus-visible {
+  outline: 2px solid var(--ui-agu-focus);
+  outline-offset: 2px;
+}
+.ui-agu-page > .ui-as-empty {
+  margin-top: 0;
+}
+
+/* ---------- Spend ---------- */
+/* Rolling numbers: each changing digit rolls like an odometer – up from below as the money grows – fading at the edges */
+.ui-agu-roll__n[data-in] {
+  animation: ui-agu-roll-in-up 600ms var(--agu-out) both;
+}
+.ui-agu-roll__n--out {
+  position: absolute;
+  inset: 0;
+  animation: ui-agu-roll-out-up 600ms var(--agu-out) both;
+}
+.ui-agu-roll__c[data-dir="down"] .ui-agu-roll__n[data-in] {
+  animation-name: ui-agu-roll-in-down;
+}
+.ui-agu-roll__c[data-dir="down"] .ui-agu-roll__n--out {
+  animation-name: ui-agu-roll-out-down;
+}
+@keyframes ui-agu-roll-in-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+@keyframes ui-agu-roll-out-up {
+  to {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+@keyframes ui-agu-roll-in-down {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+@keyframes ui-agu-roll-out-down {
+  to {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+.ui-agu-spend__line[data-warn] {
+  color: var(--agu-warn);
+}
+.ui-agu-spend__line > svg {
+  flex: none;
+}
+/* A run just finished: its cost and task, for a moment */
+.ui-agu-page > * {
+  min-width: 0;
+}
+.ui-agu-chart:focus-visible {
+  outline-offset: 2px;
+}
+.ui-agu-chart svg {
+  display: block;
+  overflow: visible;
+}
+.ui-agu-chart__budget line {
+  stroke: var(--ui-shell-faint);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  opacity: 0.7;
+}
+.ui-agu-chart__budget text,
+.ui-agu-chart__tick {
+  font: 400 11px var(--font-sans, inherit);
+  fill: var(--ui-shell-faint);
+}
+.ui-agu-chart__cursor line {
+  stroke: var(--ui-shell-faint);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+.ui-agu-chart__cursor circle {
+  fill: var(--ui-shell-card);
+  stroke: var(--agu-line);
+  stroke-width: 2;
+}
+.ui-agu-tip[data-flip] {
+  transform: translate(-100%, -50%);
+}
+.ui-agu-tip b {
+  font-weight: 500;
+}
+.ui-agu-stats > div {
+  display: grid;
+  gap: 2px;
+  padding: 12px 16px 14px;
+}
+.ui-agu-stats > div + div {
+  box-shadow: inset 0.5px 0 0 var(--ui-border, var(--agu-line-soft));
+}
+.ui-agu-stats dt {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ui-shell-muted);
+}
+.ui-agu-stats dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--ui-shell-ink);
+}
+
+/* ---------- Where it went ---------- */
+.ui-agu-seg button {
+  height: 24px;
+  padding: 0 10px;
+  border-radius: calc(var(--ui-radius, 7px) - 1px);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ui-shell-muted);
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+.ui-agu-seg button:hover {
+  color: var(--ui-shell-ink);
+}
+.ui-agu-seg button[aria-selected="true"] {
+  background: var(--ui-shell-card);
+  box-shadow: var(--agu-card-shadow);
+  color: var(--ui-shell-ink);
+}
+.ui-agu-seg button:focus-visible {
+  outline-offset: -2px;
+}
+.ui-agu-group:hover {
+  background: var(--ui-shell-hover);
+}
+.ui-agu-group[aria-current] {
+  background: color-mix(in srgb, var(--ui-shell-ink) 4%, var(--ui-shell-card));
+}
+.ui-agu-group:focus-visible {
+  outline-offset: -2px;
+}
+.ui-agu-groups li + li .ui-agu-group {
+  box-shadow: 0 -0.5px 0 var(--ui-border, var(--agu-line-soft));
+}
+.ui-agu-group__bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--agu-tone);
+  transition: width 640ms var(--agu-out);
+  animation: ui-agu-grow 700ms var(--agu-out) both;
+  transform-origin: left;
+}
+.ui-agu-group__change[data-up] {
+  color: var(--agu-warn);
+}
+
+/* ---------- Worth a look ---------- */
+.ui-agu-note + .ui-agu-note {
+  box-shadow: inset 0 0.5px 0 var(--ui-border, var(--agu-line-soft));
+}
+.ui-agu-note__icon[data-kind="spike"] {
+  background: var(--agu-warn-bg);
+  color: var(--agu-warn);
+}
+.ui-agu-badge[data-kind="spike"],
+.ui-agu-badge[data-kind="jump"] {
+  background: var(--agu-warn-bg);
+  color: var(--agu-warn);
+}
+.ui-agu-btn--icon {
+  gap: 6px;
+  padding-left: 8px;
+}
+.ui-agu-btn--icon > svg {
+  flex: none;
+  color: var(--ui-shell-muted);
+}
+.ui-agu-btn:hover {
+  box-shadow:
+    0 0 0 0.5px var(--ui-border-strong, rgba(0, 0, 0, 0.1)),
+    0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- Group panel ---------- */
+.ui-agu-panel--empty {
+  display: grid;
+  min-height: 240px;
+  place-items: center;
+}
+.ui-agu-change[data-up] {
+  color: var(--agu-warn);
+}
+.ui-agu-bars__day > span {
+  display: block;
+  width: 100%;
+  border-radius: 2px;
+  background: var(--agu-tone);
+  opacity: 0.75;
+  transition:
+    opacity 140ms ease,
+    height 420ms var(--agu-out);
+}
+.ui-agu-bars__day[data-future] > span {
+  background: var(--agu-line-soft);
+  opacity: 1;
+}
+.ui-agu-bars__day[data-at] > span,
+.ui-agu-bars__day:last-child:not([data-future]) > span {
+  opacity: 1;
+}
+.ui-agu-panel .ui-agu-card {
+  margin: 0 -8px;
+}
+.ui-agu-tasks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+}
+.ui-agu-tasks li + li {
+  box-shadow: inset 0 0.5px 0 var(--ui-border, var(--agu-line-soft));
+}
+
+/* ---------- Loading ---------- */
+/* The same cards, rows and boxes with gray shapes in place of the data – each bar centered in its line, nothing moves when it lands */
+:is(.ui-agu, .ui-agu-panel) [data-skel] {
+  pointer-events: none;
+}
+.ui-agu-spend__line[data-skel] {
+  height: 20px;
+}
+/* The curve's box: 18px above, the plot, 22px for the dates – 168px like the chart */
+.ui-agu-skel-chart > .ui-as-skel {
+  grid-row: 2;
+}
+/* The 12px read-out has the font's own line height, so the bar takes one line of it */
+/* The day bars take the skeleton's gray instead of the group's tone */
+.ui-agu-bars__day > .ui-as-skel {
+  background: var(--ui-shell-chip-hover);
+  opacity: 1;
+}
+
+.ui-as-app[data-panel="closed"] .ui-agu-head {
+  padding-right: 52px;
+}
+@container ui-as (max-width: 900px) {
+  .ui-agu-head {
+    padding-left: 46px;
+    padding-right: 52px;
+  }
+}
+@container ui-agu (max-width: 620px) {
+  .ui-agu-page {
+    padding: 16px 16px 40px;
+    gap: 24px;
+  }
+  .ui-agu-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ui-agu-stats > div:nth-child(3) {
+    box-shadow: inset 0 0.5px 0 var(--ui-border, var(--agu-line-soft));
+  }
+  .ui-agu-stats > div:nth-child(4) {
+    box-shadow:
+      inset 0.5px 0 0 var(--ui-border, var(--agu-line-soft)),
+      inset 0 0.5px 0 var(--ui-border, var(--agu-line-soft));
+  }
+  .ui-agu-group__name {
+    flex: 1 1 auto;
+  }
+  .ui-agu-group__bar,
+  .ui-agu-group__share {
+    display: none;
+  }
+  .ui-agu-note {
+    flex-wrap: wrap;
+  }
+  .ui-agu-note__text {
+    flex-basis: calc(100% - 40px);
+  }
+  .ui-agu-note .ui-agu-badge {
+    margin-left: 40px;
+  }
+  .ui-agu-note .ui-agu-btn {
+    margin-left: auto;
+  }
+  .ui-agu-note .ui-agu-skel-badge {
+    margin-left: 40px;
+  }
+  .ui-agu-note .ui-agu-skel-btn {
+    margin-left: auto;
+  }
+}
+
+@keyframes ui-agu-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  70%,
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+@keyframes ui-agu-flash {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  12%,
+  82% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ui-agu-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-agu-chart__line,
+  .ui-agu-chart__area,
+  .ui-agu-chart__forecast,
+  .ui-agu-group__bar > span,
+  .ui-agu-roll__n[data-in] {
+    animation: none;
+  }
+  .ui-agu-roll__n--out {
+    display: none;
+  }
+  .ui-agu-chart__pulse {
+    display: none;
+  }
+  .ui-agu-flash {
+    animation: none;
+  }
+}
+@media (pointer: coarse) {
+  .ui-agu-btn,
+  .ui-agu-seg button {
+    min-height: 36px;
+  }
+}

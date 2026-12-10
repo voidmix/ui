@@ -1,0 +1,30 @@
+---
+title: "Context Compaction"
+description: "Watch the context window fill up and see how summarizing earlier work frees space."
+---
+
+<ComponentPreview id="components/context-compaction">
+  <include cwd lang="tsx" meta='title="examples/context-compaction.tsx"'>
+    src/examples/context-compaction.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ContextCompaction } from "@voidmix/ui/components/context-compaction";
+```
+
+## Props
+
+| Prop         | Type             | Default     | Description                                                                               |
+| ------------ | ---------------- | ----------- | ----------------------------------------------------------------------------------------- |
+| `entries`\*  | `ContextEntry[]` | —           | —                                                                                         |
+| `limit`\*    | `number`         | —           | The window's size in tokens                                                               |
+| `threshold`  | `number`         | `0.8`       | Share of the limit at which it compacts on its own – the dashed mark (0–1, default 0.8)   |
+| `compacting` | `string[]`       | `[]`        | Ids of the entries being compacted right now – they shimmer until a summary replaces them |
+| `title`      | `string`         | `"Context"` | —                                                                                         |
+| `model`      | `string`         | —           | A small tag beside the title, e.g. the model                                              |
+| `onCompact`  | `() => void`     | —           | Shows a Compact now button in the last row                                                |
+| `rows`       | `number`         | `7`         | How many rows the list shows before it scrolls (default 7)                                |
+| `className`  | `string`         | —           | —                                                                                         |

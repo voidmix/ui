@@ -1,0 +1,15 @@
+{
+  "title": "Charts",
+  "pages": [
+    "installation",
+    "primitives",
+    "area-chart",
+    "bar-chart",
+    "line-chart",
+    "pie-chart",
+    "radar-chart",
+    "radial-chart",
+    "funnel-chart",
+    "sparkline"
+  ]
+}

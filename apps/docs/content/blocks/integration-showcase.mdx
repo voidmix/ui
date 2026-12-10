@@ -1,0 +1,28 @@
+---
+title: "Integration Showcase"
+description: "Present supported integrations by capability in a compact section that links to the full catalog."
+---
+
+<ComponentPreview id="blocks/integration-showcase">
+  <include cwd lang="tsx" meta='title="examples/integration-showcase.tsx"'>
+    src/examples/integration-showcase.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { IntegrationShowcase } from "@voidmix/ui/blocks/integration-showcase";
+```
+
+Use the showcase on a product or documentation page. Group tools by the work they support, and link to a full catalog with `browse`. Each tool can supply its own logo and destination.
+
+## Props
+
+| Prop          | Type                                  | Default | Description |
+| ------------- | ------------------------------------- | ------- | ----------- |
+| `title`\*     | `string`                              | —       | —           |
+| `description` | `string`                              | —       | —           |
+| `groups`\*    | `readonly ShowcaseIntegrationGroup[]` | —       | —           |
+| `browse`      | `{ label: string; href: string }`     | —       | —           |
+| `className`   | `string`                              | —       | —           |

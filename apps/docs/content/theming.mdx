@@ -1,0 +1,71 @@
+---
+title: Theming
+description: Semantic CSS variables, light and dark mode scopes, and overlay portals.
+---
+
+import { ThemeBuilder } from "@/docs/theme-builder";
+import { ThemePlayground } from "@/docs/theme-playground";
+
+See [Design System](/docs/design-system) for live token samples and narrow layout patterns.
+
+## Try a palette
+
+Choose Studio, Lagoon, or Iris to apply it across the site. Each palette works in light and dark mode. Your choices are saved in this browser.
+
+<ThemePlayground />
+
+## Custom theme builder & shadcn registry
+
+Customize light/dark primary and background colors, corner radius, and control density, then publish a shareable `shadcn@latest add` registry URL (`/r/theme/<id>.json`) hosted on Cloudflare Workers or copy the standalone CSS directly. For a full-screen multi-component canvas with font, shadow elevation, and Web + React Native live preview, open the [Theme Studio](/create).
+
+<ThemeBuilder />
+
+## Semantic tokens
+
+The shared palette lives in `packages/ui/src/styles/theme.css`. Components use semantic Tailwind v4 tokens such as `bg-card`, `text-foreground` and `border-border`. Screens and illustrations also define local colors within the same theme scopes.
+
+## Light and dark mode
+
+Voidmix UI uses [`@voidmix/themes`](https://github.com/voidmix/themes) for `@scope`-aware Tailwind CSS v4 dark variants and runtime theme synchronization (`ThemeProvider`, `ThemeScope`, `useTheme`, `observeTheme` are also re-exported from `@voidmix/ui`).
+
+Set `data-theme="light"` or `data-theme="dark"` on `<html>` (or mount `<ThemeProvider attribute="data-theme" defaultTheme="system">`) to theme the document. Wrap any subtree in `<ThemeScope theme="light">` or set `data-theme` / `.light` / `.dark` on a section to give it its own isolated palette.
+
+The nearest explicit scope controls the palette and Tailwind `dark:` utilities. To follow the device preference, remove the explicit theme from the root. Sections with their own theme continue to use the theme they specify.
+
+## Add a palette to your app
+
+Import the optional presets after the base theme.
+
+```css
+@import "@voidmix/ui/theme.css";
+@import "@voidmix/ui/palettes.css";
+```
+
+Set `data-palette="lagoon"` or `data-palette="iris"` on the document root or on a section with its own `data-theme="light"` or `data-theme="dark"`. Removing the palette from a scope restores its base theme. To define your own palette, override the semantic tokens in your stylesheet after `theme.css`.
+
+## Scoped overlay portals
+
+Portaled overlays attach to the document body by default. Give `OverlayContainer` the ref of the themed element so dialogs, menus, and pickers can mount inside the same theme. Keep that element mounted while its overlays are in use.
+
+```tsx title="usage/scoped-theme.tsx"
+import { useRef } from "react";
+import { OverlayContainer } from "@voidmix/ui";
+import { Button } from "@voidmix/ui/components/button";
+import { Dialog } from "@voidmix/ui/components/dialog";
+
+export function ThemedWorkspace({ theme }: { theme: "light" | "dark" }) {
+  const scope = useRef<HTMLElement>(null);
+
+  return (
+    <section ref={scope} data-theme={theme} className="bg-background p-4 text-foreground">
+      <OverlayContainer value={scope}>
+        <Dialog title="Workspace details" trigger={<Button>View workspace</Button>}>
+          <p>This dialog inherits the workspace palette.</p>
+        </Dialog>
+      </OverlayContainer>
+    </section>
+  );
+}
+```
+
+The [Vite starter](/docs/installation#run-the-vite-starter) includes a live light and dark switch using this pattern. If an overlay uses the document palette, inspect where its portal mounted and check that the container ref points to your themed element.

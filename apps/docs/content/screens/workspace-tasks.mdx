@@ -1,0 +1,43 @@
+---
+title: "Workspace Tasks"
+description: "Track assigned work, switch task filters, and inspect the details of an active item."
+full: true
+---
+
+<ComponentPreview id="screens/workspace-tasks">
+
+```tsx title="examples/workspace-tasks.tsx"
+import { WorkspaceTasksScreen } from "@/screens/workspace-tasks";
+
+export default function Example() {
+  return <WorkspaceTasksScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { WorkspaceTasksScreen } from "@/screens/workspace-tasks";
+```
+
+## Props
+
+| Prop               | Type                                             | Default           | Description |
+| ------------------ | ------------------------------------------------ | ----------------- | ----------- |
+| `workspace`        | `string`                                         | `"Harborline"`    | —           |
+| `tasks`            | `AgentTask[]`                                    | `sampleTasks`     | —           |
+| `projects`         | `string[]`                                       | —                 | —           |
+| `artifacts`        | `Record<string, TaskArtifact>`                   | `sampleArtifacts` | —           |
+| `defaultTab`       | `TasksTab`                                       | `"active"`        | —           |
+| `defaultSelected`  | `string \| null`                                 | `"RB-2417"`       | —           |
+| `onSelect`         | `(id: string) => void`                           | —                 | —           |
+| `onCreate`         | `(task: AgentTask) => void`                      | —                 | —           |
+| `onOpenInbox`      | `(taskId: string, itemId?: string) => void`      | —                 | —           |
+| `onOpenArtifact`   | `(task: string, name: string) => void`           | —                 | —           |
+| `onArtifactChange` | `(name: string, artifact: TaskArtifact) => void` | —                 | —           |
+| `suggested`        | `WorkspaceSource[]`                              | —                 | —           |
+| `labels`           | `TasksLabels`                                    | —                 | —           |
+| `loading`          | `boolean`                                        | —                 | —           |
+| `empty`            | `boolean`                                        | `false`           | —           |

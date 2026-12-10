@@ -1,0 +1,31 @@
+---
+title: "Reasoning Summary"
+description: "Explore time spent on each type of work, the models involved and the sources consulted."
+---
+
+<ComponentPreview id="components/reasoning-summary">
+  <include cwd lang="tsx" meta='title="examples/reasoning-summary.tsx"'>
+    src/examples/reasoning-summary.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ReasoningSummary } from "@voidmix/ui/components/reasoning-summary";
+```
+
+## Props
+
+| Prop          | Type                                                                 | Default | Description |
+| ------------- | -------------------------------------------------------------------- | ------- | ----------- |
+| `steps`\*     | `ReasonStep[]`                                                       | —       | —           |
+| `models`      | `ReasonModel[]`                                                      | `[]`    | —           |
+| `sources`     | `ReasonSource[]`                                                     | `[]`    | —           |
+| `sourceCount` | `number`                                                             | —       | —           |
+| `running`     | `boolean`                                                            | `false` | —           |
+| `estimate`    | `number`                                                             | —       | —           |
+| `kinds`       | `Record<string, { label: string; color: string; icon?: ReactNode }>` | —       | —           |
+| `defaultOpen` | `boolean`                                                            | `false` | —           |
+| `agent`       | `{ id: string; color?: string }`                                     | —       | —           |
+| `className`   | `string`                                                             | —       | —           |

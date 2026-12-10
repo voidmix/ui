@@ -1,0 +1,27 @@
+---
+title: "Decision Tree"
+description: "Follow the consequences of each choice before committing to a path."
+---
+
+<ComponentPreview id="components/decision-tree">
+  <include cwd lang="tsx" meta='title="examples/decision-tree.tsx"'>
+    src/examples/decision-tree.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { DecisionTree } from "@voidmix/ui/components/decision-tree";
+```
+
+## Props
+
+| Prop          | Type                                                                                        | Default       | Description |
+| ------------- | ------------------------------------------------------------------------------------------- | ------------- | ----------- |
+| `decisions`\* | `Decision[]`                                                                                | —             | —           |
+| `onChoose`    | `(decision: Decision, choice: DecisionChoice) => string \| void \| Promise<string \| void>` | —             | —           |
+| `allowOther`  | `boolean`                                                                                   | `true`        | —           |
+| `title`       | `string`                                                                                    | `"Decisions"` | —           |
+| `ref`         | `Ref<DecisionTreeHandle>`                                                                   | —             | —           |
+| `className`   | `string`                                                                                    | —             | —           |

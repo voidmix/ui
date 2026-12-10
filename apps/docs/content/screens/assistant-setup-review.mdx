@@ -1,0 +1,62 @@
+---
+title: "Assistant Setup · Review"
+description: "Review the assistant’s configuration and send a preview before finishing setup."
+full: true
+---
+
+<ComponentPreview id="screens/assistant-setup-review">
+
+```tsx title="examples/assistant-setup-review.tsx"
+import { AssistantSetupReviewScreen } from "@/screens/assistant-setup-review";
+
+export default function Example() {
+  return <AssistantSetupReviewScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AssistantSetupReviewScreen } from "@/screens/assistant-setup-review";
+```
+
+To share the product, logo, signed-in account, layout, and logout action across the Website, Brand, Tone, and Ready steps, wrap the flow in an optional `OnboardingProvider`. Each screen can override individual settings. Switch the theme on an ancestor of the flow using `.light`, `.dark`, or the `data-theme` attribute. All four steps inherit that palette.
+
+```tsx
+import { OnboardingProvider } from "@voidmix/ui";
+import { AssistantSetupReviewScreen } from "@/screens/assistant-setup-review";
+
+export function Ready() {
+  return (
+    <OnboardingProvider product="Voidmix" email="team@voidmix.dev" layout="flat">
+      <AssistantSetupReviewScreen />
+    </OnboardingProvider>
+  );
+}
+```
+
+## Props
+
+| Prop         | Type                          | Default                   | Description |
+| ------------ | ----------------------------- | ------------------------- | ----------- |
+| `domains`    | `string[]`                    | `["northwind.com"]`       | —           |
+| `brand`      | `string`                      | —                         | —           |
+| `aliases`    | `string[]`                    | `["Northwind Co."]`       | —           |
+| `name`       | `string`                      | —                         | —           |
+| `tone`       | `Tone`                        | `"neutral"`               | —           |
+| `length`     | `ReplyLength`                 | `"balanced"`              | —           |
+| `handoverTo` | `string`                      | `"support@northwind.com"` | —           |
+| `onFinish`   | `() => void`                  | —                         | —           |
+| `onEdit`     | `(step: 1 \| 2 \| 3) => void` | —                         | —           |
+| `onBack`     | `() => void`                  | —                         | —           |
+| `onLogout`   | `() => void`                  | —                         | —           |
+| `email`      | `string`                      | `"alex@northwind.com"`    | —           |
+| `product`    | `string`                      | `"Lumen"`                 | —           |
+| `logo`       | `ReactNode`                   | —                         | —           |
+| `autoFocus`  | `boolean`                     | —                         | —           |
+| `layout`     | `"inset" \| "flat"`           | —                         | —           |
+| `step`       | `number`                      | `4`                       | —           |
+| `steps`      | `number`                      | `4`                       | —           |
+| `className`  | `string`                      | —                         | —           |

@@ -1,0 +1,308 @@
+@layer components {
+  .ui-as-crm__logo {
+    background: #ffffff;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  }
+  .ui-as-crm {
+    padding: 0 0 12px;
+  }
+  .ui-as-crm__path {
+    color: var(--ui-shell-muted);
+  }
+  .ui-as-crm__view {
+    padding: 0 6px;
+    color: var(--ui-shell-ink);
+    transition: background-color 140ms ease;
+  }
+  .ui-as-crm__tabs {
+    padding: 0 14px 12px;
+  }
+  .ui-as-crm__sep {
+    margin: 0 6px;
+    background: var(--ui-shell-line);
+  }
+  .ui-as-crm__tab {
+    padding: 0 12px 0 10px;
+    color: var(--ui-shell-muted);
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+  .ui-as-crm__table {
+    margin: 0 12px;
+    background: var(--ui-shell-card);
+    box-shadow:
+      0 0 0 1px var(--ui-shell-line),
+      var(--ui-shell-shadow);
+  }
+  .ui-as-board {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .ui-as-board__dot {
+    background: #a3a3a3;
+  }
+  .ui-as-board__count {
+    color: var(--ui-shell-faint);
+  }
+  .ui-as-board__sum {
+    color: var(--ui-shell-muted);
+  }
+  .ui-as-board__empty {
+    padding: 2px 4px;
+    color: var(--ui-shell-faint);
+  }
+  .ui-as-board__card {
+    padding: 10px 12px;
+    background: var(--ui-shell-card);
+    box-shadow:
+      0 0 0 1px var(--ui-shell-line),
+      var(--ui-shell-shadow);
+    transition:
+      box-shadow 160ms ease,
+      transform 200ms var(--ui-shell-ease);
+  }
+  .ui-as-board__name {
+    color: var(--ui-shell-ink);
+  }
+  .ui-as-board__meta {
+    color: var(--ui-shell-muted);
+  }
+  .ui-as-pixel {
+    padding: 28px 28px 32px;
+  }
+  .ui-as-pixel__light {
+    background: #f59e0b;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.15);
+  }
+  .ui-as-crm-docs__empty {
+    color: var(--ui-shell-faint);
+  }
+}
+
+/* screens/company-pipeline */
+/* CRM: path and tabs on the panel, the table as its own white layer below */
+.ui-as-crm__top {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 52px;
+  padding: 0 16px 0 20px;
+}
+.ui-as-crm__path i {
+  font-style: normal;
+  color: var(--ui-shell-faint);
+}
+.ui-as-crm__view:hover {
+  background: var(--ui-shell-hover);
+}
+.ui-as-crm__star[aria-pressed="true"] {
+  color: #f59e0b;
+}
+.ui-as-crm__star[aria-pressed="true"] path {
+  fill: currentColor;
+}
+.ui-as-crm__tab:hover {
+  color: var(--ui-shell-ink);
+  background: var(--ui-shell-hover);
+}
+.ui-as-crm__tab[aria-current="page"] {
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-ink);
+  font-weight: 500;
+}
+
+.ui-as-crm__table > * {
+  animation: ui-as-rise 380ms var(--ui-shell-ease) both;
+}
+
+/* Team strategy: deals as a board by stage */
+.ui-as-board__col header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 4px 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+}
+.ui-as-board__dot[data-tone="blue"] {
+  background: #2f6bff;
+}
+.ui-as-board__dot[data-tone="violet"] {
+  background: #7c4dff;
+}
+.ui-as-board__dot[data-tone="amber"] {
+  background: #f59e0b;
+}
+.ui-as-board__dot[data-tone="green"] {
+  background: #16a34a;
+}
+.ui-as-board__card:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 1px var(--ui-shell-line-strong),
+    0 4px 12px rgba(0, 0, 0, 0.06);
+}
+/* Long names and details stay on one line – the full text on hover */
+.ui-as-board__name > span:last-child,
+.ui-as-board__meta {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-as-board__card b {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pixel integration: setup steps with a code snippet and a live status */
+/* Text keeps a readable line length; code block and status run the full width */
+.ui-as-pixel p {
+  max-width: 640px;
+}
+.ui-as-pixel h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+}
+.ui-as-pixel p {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 20px;
+  color: var(--ui-shell-muted);
+}
+.ui-as-pixel__code pre {
+  margin: 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12.5px;
+  line-height: 20px;
+  color: var(--ui-shell-ink);
+}
+.ui-as-pixel__code .ui-as-tool {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--ui-shell-card);
+}
+.ui-as-pixel__status > span:nth-child(2) {
+  display: grid;
+  flex: 1;
+  gap: 1px;
+}
+.ui-as-pixel__status b {
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+}
+.ui-as-pixel__status[data-state="busy"] .ui-as-pixel__light {
+  animation: ui-as-blink 700ms ease-in-out infinite alternate;
+}
+.ui-as-pixel__status[data-state="ok"] .ui-as-pixel__light {
+  background: #16a34a;
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.15);
+}
+@keyframes ui-as-blink {
+  to {
+    opacity: 0.3;
+  }
+}
+
+/* Sales docs */
+/* Long file names and details stay on one line, so cards keep their width – the full name on hover */
+.ui-as-crm-docs .ui-as-template {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ui-as-crm-docs .ui-as-template__name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-as-crm-docs .ui-as-meta {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Company mark on a small white tile */
+.ui-as-crm__logo svg {
+  width: 64%;
+  height: 64%;
+}
+/* No mark: the first letter on the same tile */
+.ui-as-crm__logo b {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  color: #525252;
+}
+.ui-as-crm__tab-logo svg {
+  width: 11px;
+  height: 11px;
+}
+
+.ui-as-crm__top {
+  transition: padding-left 420ms var(--ui-shell-ease);
+}
+
+/* Narrow: the views scroll sideways, the table and the board scroll inside their layer */
+@container ui-as (max-width: 900px) {
+  .ui-as-crm__top {
+    padding-left: 52px;
+  }
+  .ui-as-crm__tabs {
+    position: relative;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .ui-as-crm__tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .ui-as-crm__tabs > * {
+    flex: none;
+  }
+  .ui-as-board {
+    grid-template-columns: repeat(5, 232px);
+    width: max-content;
+  }
+}
+@container ui-as (max-width: 600px) {
+  .ui-as-crm {
+    padding-bottom: 6px;
+  }
+  .ui-as-crm__top {
+    padding-right: 8px;
+  }
+  .ui-as-crm__tabs {
+    padding: 0 8px 10px;
+  }
+  .ui-as-crm__table {
+    margin: 0 6px;
+    border-radius: 12px;
+  }
+  .ui-as-board {
+    grid-template-columns: repeat(5, 216px);
+    padding: 12px;
+  }
+  .ui-as-pixel {
+    padding: 20px 16px 24px;
+  }
+  .ui-as-pixel__code pre {
+    padding-top: 52px;
+  }
+  .ui-as-pixel__status {
+    flex-wrap: wrap;
+  }
+  .ui-as-pixel__status > span:nth-child(2) {
+    flex-basis: calc(100% - 30px);
+  }
+  .ui-as-crm-docs {
+    padding: 14px;
+  }
+}

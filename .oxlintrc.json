@@ -1,0 +1,82 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "ignorePatterns": [
+    "node_modules/",
+    "dist/",
+    "apps/docs/.output/",
+    "apps/docs/.source/",
+    "apps/docs/.tanstack/",
+    "apps/docs/.wrangler/",
+    "bun.lock",
+    "apps/docs/src/routeTree.gen.ts"
+  ],
+  "overrides": [
+    {
+      "files": [
+        "packages/ui/src/components/**/*.tsx",
+        "packages/ui/src/blocks/**/*.tsx",
+        "packages/ui/src/ui/**/*.tsx",
+        "apps/docs/src/docs/**/*.tsx",
+        "apps/docs/src/routes/**/*.tsx",
+        "apps/docs/src/examples/**/*.tsx"
+      ],
+      "plugins": ["react"],
+      "rules": {
+        "react/forbid-elements": [
+          "error",
+          {
+            "forbid": [
+              {
+                "element": "select",
+                "message": "Use Select or DropdownMenu from @voidmix/ui instead of raw HTML <select>."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "apps/docs/src/examples/decision-table.tsx",
+        "packages/ui/src/components/decision-table.tsx"
+      ],
+      "rules": {
+        "unicorn/no-thenable": "off"
+      }
+    },
+    {
+      "files": [
+        "packages/ui/src/components/**/*.ts",
+        "packages/ui/src/components/**/*.tsx",
+        "packages/ui/src/blocks/**/*.ts",
+        "packages/ui/src/blocks/**/*.tsx",
+        "apps/docs/src/screens/**/*.ts",
+        "apps/docs/src/screens/**/*.tsx",
+        "packages/ui/src/illustrations/**/*.ts",
+        "packages/ui/src/illustrations/**/*.tsx",
+        "packages/ui/src/motion/**/*.ts",
+        "packages/ui/src/motion/**/*.tsx",
+        "packages/ui/src/ui/**/*.ts",
+        "packages/ui/src/ui/**/*.tsx"
+      ],
+      "plugins": ["react"],
+      "rules": {
+        "eslint/no-unused-expressions": "off",
+        "eslint/no-unused-vars": "off",
+        "react/exhaustive-deps": "off",
+        "react/immutability": "off",
+        "react/preserve-manual-memoization": "off",
+        "react/purity": "off",
+        "react/refs": "off",
+        "react/set-state-in-effect": "off",
+        "react/static-components": "off",
+        "react/use-memo": "off",
+        "unicorn/no-new-array": "off",
+        "unicorn/no-thenable": "off",
+        "unicorn/no-useless-length-check": "off",
+        "unicorn/no-useless-spread": "off",
+        "unicorn/prefer-string-starts-ends-with": "off"
+      }
+    }
+  ]
+}

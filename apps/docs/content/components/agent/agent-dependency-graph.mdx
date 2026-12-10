@@ -1,0 +1,31 @@
+---
+title: "Agent Dependency Graph"
+description: "Follow connections between agents and inspect where a run is waiting for input."
+---
+
+<ComponentPreview id="components/agent-dependency-graph">
+  <include cwd lang="tsx" meta='title="examples/agent-dependency-graph.tsx"'>
+    src/examples/agent-dependency-graph.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AgentDependencyGraph } from "@voidmix/ui/components/agent-dependency-graph";
+```
+
+## Props
+
+| Prop         | Type                                | Default         | Description |
+| ------------ | ----------------------------------- | --------------- | ----------- |
+| `nodes`\*    | `GraphNode[]`                       | —               | —           |
+| `calls`      | `GraphCall[]`                       | `[]`            | —           |
+| `edges`      | `[string, string][]`                | `[]`            | —           |
+| `now`        | `number`                            | —               | —           |
+| `heatWindow` | `number`                            | `20000`         | —           |
+| `onSelect`   | `(node: GraphNode \| null) => void` | —               | —           |
+| `height`     | `number`                            | —               | —           |
+| `formatCost` | `(amount: number) => string`        | `dollars`       | —           |
+| `title`      | `string`                            | `"Agent graph"` | —           |
+| `className`  | `string`                            | —               | —           |

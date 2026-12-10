@@ -1,0 +1,114 @@
+---
+title: Installation
+description: Add @voidmix/ui to a React 19 and Tailwind CSS v4 project.
+---
+
+## Run the Vite starter
+
+The starter includes React 19, TypeScript, Tailwind CSS v4, `@voidmix/themes`, and a local `voidmix-ui.tgz`. Use Node.js 22.12 or later. Extract the starter archive and run these commands in the extracted directory.
+
+```bash
+npm install
+npm run dev
+```
+
+Open the address printed by Vite. Edit the workspace name and switch the appearance to try a controlled dialog and `@voidmix/themes`. Run `npm run build` to type-check and build the app.
+
+To generate the starter from a repository checkout, run `bun install --frozen-lockfile` and `bun run pack:starter` from the repository root. The command writes the versioned starter archive to `dist/`.
+
+## Add Voidmix UI to an existing app
+
+`@voidmix/ui` ships precompiled ESM JavaScript (`.js`), TypeScript declarations (`.d.ts`), and Tailwind CSS v4 stylesheets for React 19. Install it from npm:
+
+```bash
+bun add @voidmix/ui
+# or
+npm install @voidmix/ui
+```
+
+To pack a local archive from a repository checkout instead, run `bun run pack:ui` at the repository root and install the generated tarball from `dist/`.
+
+### Configure Vite
+
+If your React Vite app needs Tailwind, install its plugin and add it alongside the React plugin. Because `@voidmix/ui` ships precompiled ESM, no custom `optimizeDeps` configuration is required.
+
+```bash
+npm install -D tailwindcss@4 @tailwindcss/vite@4
+```
+
+<include cwd lang="ts" meta='title="vite.config.ts"'>
+  ../../examples/vite-starter/vite.config.ts
+</include>
+
+### Choose a stylesheet
+
+Put this stylesheet in `src/styles.css` and import it once from your app entry. `@voidmix/ui/source.css` registers Tailwind CSS v4's `@source` scan relative to the installed package, so you do not need any `../node_modules/...` paths or per-component source lists—even inside monorepos.
+
+<include cwd lang="css" meta='title="src/styles.css"'>
+  ../../examples/vite-starter/src/styles.css
+</include>
+
+Or, if you want a single one-line entry that loads Tailwind, Voidmix UI's theme, base styles, and source scan together, import `@voidmix/ui/styles.css`.
+
+> **Optional minimal CSS**: If you want Tailwind to scan only specific components instead of the full package, switch to `@import "tailwindcss" source(none);` and replace `@import "@voidmix/ui/source.css";` with explicit `@source` entries for the component files you import.
+
+## Importing components
+
+Use a component's subpath in application code.
+
+```tsx title="usage/first-button.tsx"
+import { Button } from "@voidmix/ui/components/button";
+
+export function Example() {
+  return <Button variant="primary">Approve run</Button>;
+}
+```
+
+See [Theming](/docs/theming) for switching palettes and scoping overlay portals.
+
+## Install with shadcn CLI
+
+Every component, block, illustration, motion primitive, and screen is also published as a [shadcn/ui](https://ui.shadcn.com) registry item. Files install under `components/voidmix/` (or `components/screens/` for full-page screens) so they never overwrite your existing `components/ui/` primitives or `lib/utils.ts`.
+
+### Add items directly by URL
+
+First add the theme extension item to register Voidmix's semantic status tokens (`--info`, `--success`, `--warning`, `--destructive-soft`), control sizing, shadows, and keyframes without replacing your base shadcn palette:
+
+```bash
+bunx shadcn@latest add https://ui.voidmix.com/r/theme.json
+bunx shadcn@latest add https://ui.voidmix.com/r/approval-card.json
+```
+
+### Use the @voidmix namespace
+
+Add the Voidmix registry to your project's `components.json` to install any item by short name:
+
+```json title="components.json"
+{
+  "registries": {
+    "@voidmix": "https://ui.voidmix.com/r/{name}.json"
+  }
+}
+```
+
+Then browse, search, or install items with the shadcn CLI:
+
+```bash
+bunx shadcn@latest search @voidmix -q approval
+bunx shadcn@latest add @voidmix/theme
+bunx shadcn@latest add @voidmix/approval-card
+bunx shadcn@latest add @voidmix/agent-activity
+```
+
+To connect Claude Code, Cursor, Codex, or VS Code through the official shadcn MCP server, see the [MCP guide](/docs/mcp). The full machine-readable catalog is available at `/r/registry.json` (aliased at `/r/index.json`).
+
+## Develop Voidmix UI
+
+From the repository root, install the workspace dependencies and start the documentation site.
+
+```bash
+bun install --frozen-lockfile
+bun run dev
+```
+
+Run `bun run check` to compile the docs, type-check examples, build the site, and run the package and structure checks.

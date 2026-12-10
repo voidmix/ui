@@ -1,0 +1,28 @@
+---
+title: "Badge"
+description: "Distinguish statuses, unread counts and categories in a list of runs."
+---
+
+<ComponentPreview id="components/badge">
+  <include cwd lang="tsx" meta='title="examples/badge.tsx"'>
+    src/examples/badge.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { Badge } from "@voidmix/ui/components/badge";
+```
+
+## Props
+
+| Prop    | Type                    | Default     | Description |
+| ------- | ----------------------- | ----------- | ----------- |
+| `tone`  | `BadgeTone`             | `"neutral"` | —           |
+| `size`  | `"sm" \| "md"`          | `"sm"`      | —           |
+| `dot`   | `boolean`               | —           | —           |
+| `live`  | `boolean`               | —           | —           |
+| `icon`  | `ReactNode \| HugeIcon` | —           | —           |
+| `count` | `number`                | —           | —           |
+| `max`   | `number`                | `99`        | —           |

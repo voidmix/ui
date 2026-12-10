@@ -1,0 +1,49 @@
+---
+title: "Text Field"
+description: "Labeled text input with focus border emphasis, validation errors, clear action, prefix/suffix slots, and character counter."
+---
+
+<NativePreview id="text-field" />
+
+## Usage
+
+```tsx title="native/text-field.tsx"
+import { useState } from "react";
+import { TextField } from "@voidmix/ui-native/components/text-field";
+
+export function WorkspaceNameInput() {
+  const [name, setName] = useState("kipivo-core");
+
+  return (
+    <TextField
+      label="Workspace name"
+      hint="Shown in notifications and runner bindings."
+      value={name}
+      onChangeText={setName}
+      clearable
+      counter
+      maxLength={40}
+      placeholder="Enter workspace name"
+    />
+  );
+}
+```
+
+## Props
+
+| Prop             | Type          | Default      | Description                                                  |
+| ---------------- | ------------- | ------------ | ------------------------------------------------------------ |
+| `label`          | `ReactNode`   | —            | Field label displayed above the input box.                   |
+| `hint`           | `ReactNode`   | —            | Helper text rendered below the input when there is no error. |
+| `error`          | `ReactNode`   | —            | Error copy; highlights the border with `border-destructive`. |
+| `prefix`         | `ReactNode`   | —            | Leading inline adornment.                                    |
+| `suffix`         | `ReactNode`   | —            | Trailing inline adornment.                                   |
+| `size`           | `ControlSize` | `"md"`       | Field height from the active density scale.                  |
+| `optional`       | `boolean`     | `false`      | Displays a muted optional indicator next to the label.       |
+| `optionalLabel`  | `string`      | `"Optional"` | —                                                            |
+| `clearable`      | `boolean`     | `false`      | Renders a clear button when text is non-empty and editable.  |
+| `onClear`        | `() => void`  | —            | Called after clearing the input.                             |
+| `counter`        | `boolean`     | `false`      | Displays `length/maxLength` when `maxLength` is set.         |
+| `disabled`       | `boolean`     | `false`      | Disables editing and dims the field.                         |
+| `fieldClassName` | `string`      | —            | Extra Uniwind classes for the bordered input box.            |
+| `inputClassName` | `string`      | —            | Extra Uniwind classes for the inner `TextInput`.             |

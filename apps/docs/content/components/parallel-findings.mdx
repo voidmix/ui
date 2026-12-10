@@ -1,0 +1,28 @@
+---
+title: "Parallel Findings"
+description: "Review verification results by severity and inspect the evidence behind a finding."
+---
+
+<ComponentPreview id="components/parallel-findings">
+  <include cwd lang="tsx" meta='title="examples/parallel-findings.tsx"'>
+    src/examples/parallel-findings.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ParallelFindings } from "@voidmix/ui/components/parallel-findings";
+```
+
+## Props
+
+| Prop         | Type                         | Default          | Description |
+| ------------ | ---------------------------- | ---------------- | ----------- |
+| `agents`\*   | `FindingAgent[]`             | —                | —           |
+| `findings`\* | `Finding[]`                  | —                | —           |
+| `title`      | `string`                     | `"Verification"` | —           |
+| `rows`       | `number`                     | `4`              | —           |
+| `now`        | `number`                     | —                | —           |
+| `onOpen`     | `(finding: Finding) => void` | —                | —           |
+| `className`  | `string`                     | —                | —           |

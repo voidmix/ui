@@ -1,0 +1,78 @@
+@layer components {
+  .ui-as-page {
+    padding: 46px 32px 56px;
+  }
+  .ui-as-page-title {
+    letter-spacing: -0.02em;
+    color: var(--ui-shell-ink);
+  }
+  .ui-as-page-sub {
+    margin: 6px 0 0;
+    color: var(--ui-shell-muted);
+  }
+  .ui-as-meta {
+    color: var(--ui-shell-muted);
+  }
+}
+
+/* screens/file-library */
+/* Files overview – folders and file templates */
+.ui-as-folder-card:hover {
+  box-shadow:
+    0 0 0 1px var(--ui-shell-line-strong),
+    0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.ui-as-folder-card__text b {
+  overflow: hidden;
+  font-size: 13.5px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* Long names and owner lines stay on one line with an ellipsis; the full name is in the tooltip */
+/* Clip with a little margin, so letters that reach past their box are not cut */
+.ui-as-templates .ui-as-template__name {
+  overflow: clip;
+  overflow-clip-margin: 2px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-as-templates .ui-as-template {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ui-as-templates .ui-as-meta {
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+/* List view: one folder per row */
+.ui-as-folders[data-view="list"] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.ui-as-folders[data-view="list"] .ui-as-folder-card {
+  height: 52px;
+}
+
+/* Narrow panels: folders 4 → 2 → 1 per row */
+@container ui-as-main (max-width: 760px) {
+  .ui-as-folders {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container ui-as-main (max-width: 760px) {
+  .ui-as-folder-card {
+    text-align: left;
+  }
+  .ui-as-folder-card__text {
+    flex: 1;
+  }
+}
+@container ui-as-main (max-width: 480px) {
+  .ui-as-folders {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}

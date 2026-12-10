@@ -1,0 +1,64 @@
+name: Release Charts
+
+on:
+  push:
+    tags:
+      - "@voidmix/charts@*"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    environment: npm
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Upgrade npm for OIDC trusted publishing
+        run: npm install -g npm@latest
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Verify package types, tests, and tarball
+        run: bun run typecheck:charts && bun run test:charts && bun run test:pkg:charts
+      - name: Publish @voidmix/charts to npm
+        run: bun run release:charts
+      - name: Create GitHub Release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "GitHub Release $TAG already exists; skipping."
+            exit 0
+          fi
+          NOTES=$(node -e '
+            const fs = require("node:fs");
+            const ver = process.env.TAG.replace(/^@voidmix\/charts@/, "");
+            const path = "packages/charts/CHANGELOG.md";
+            if (!fs.existsSync(path)) process.exit(0);
+            const md = fs.readFileSync(path, "utf8");
+            const escaped = ver.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const match = md.match(new RegExp(`^## ${escaped}\\r?\\n([\\s\\S]*?)(?=^## |$)`, "m"));
+            if (match) process.stdout.write(match[1].trim());
+          ')
+          if [ -n "$NOTES" ]; then
+            gh release create "$TAG" --title "$TAG" --notes "$NOTES"
+          else
+            gh release create "$TAG" --title "$TAG" --generate-notes
+          fi

@@ -1,0 +1,28 @@
+---
+title: "Task Board Block"
+description: "Organize tasks into columns and open an item to review its details."
+---
+
+<ComponentPreview id="blocks/task-board-block">
+  <include cwd lang="tsx" meta='title="examples/task-board-block.tsx"'>
+    src/examples/task-board-block.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { TaskBoardBlock } from "@voidmix/ui/blocks/task-board-block";
+```
+
+## Props
+
+| Prop         | Type                      | Default | Description |
+| ------------ | ------------------------- | ------- | ----------- |
+| `tasks`\*    | `Task[]`                  | —       | —           |
+| `statuses`\* | `TaskStatus[]`            | —       | —           |
+| `labels`\*   | `TaskLabel[]`             | —       | —           |
+| `people`\*   | `TaskPerson[]`            | —       | —           |
+| `path`       | `string[]`                | —       | —           |
+| `onChange`   | `(tasks: Task[]) => void` | —       | —           |
+| `className`  | `string`                  | —       | —           |

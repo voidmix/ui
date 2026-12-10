@@ -1,0 +1,39 @@
+---
+title: "Experiment Card"
+description: "Compare experiment variants and check how much confidence to place in the result."
+---
+
+<ComponentPreview id="components/experiment-card">
+  <include cwd lang="tsx" meta='title="examples/experiment-card.tsx"'>
+    src/examples/experiment-card.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ExperimentCard } from "@voidmix/ui/components/experiment-card";
+```
+
+## Props
+
+| Prop             | Type                                                                                          | Default   | Description |
+| ---------------- | --------------------------------------------------------------------------------------------- | --------- | ----------- |
+| `title`\*        | `string`                                                                                      | —         | —           |
+| `variants`\*     | `ExperimentVariant[]`                                                                         | —         | —           |
+| `metrics`\*      | `ExperimentMetric[]`                                                                          | —         | —           |
+| `metric`         | `string`                                                                                      | —         | —           |
+| `defaultMetric`  | `string`                                                                                      | —         | —           |
+| `onMetricChange` | `(id: string) => void`                                                                        | —         | —           |
+| `winner`         | `string \| null`                                                                              | —         | —           |
+| `defaultWinner`  | `string \| null`                                                                              | `null`    | —           |
+| `onWinnerChange` | `(id: string \| null) => void`                                                                | —         | —           |
+| `status`         | `{ label: string; tone?: ExperimentTone }`                                                    | —         | —           |
+| `note`           | `string`                                                                                      | —         | —           |
+| `action`         | `{ label: string \| ((variant: ExperimentVariant) => string); onClick: (variant: Experime...` | —         | —           |
+| `hint`           | `ReactNode`                                                                                   | —         | —           |
+| `trigger`        | `"hover" \| "click"`                                                                          | `"hover"` | —           |
+| `open`           | `boolean`                                                                                     | —         | —           |
+| `defaultOpen`    | `boolean`                                                                                     | `false`   | —           |
+| `onOpenChange`   | `(open: boolean) => void`                                                                     | —         | —           |
+| `className`      | `string`                                                                                      | —         | —           |

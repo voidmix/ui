@@ -1,0 +1,32 @@
+---
+title: "Tool Call Network"
+description: "Trace model and tool calls across a run to locate failures and retries."
+---
+
+<ComponentPreview id="components/tool-call-network">
+  <include cwd lang="tsx" meta='title="examples/tool-call-network.tsx"'>
+    src/examples/tool-call-network.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ToolCallNetwork } from "@voidmix/ui/components/tool-call-network";
+```
+
+## Props
+
+| Prop            | Type                                               | Default        | Description                                                                                                |
+| --------------- | -------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------- |
+| `calls`\*       | `NetworkCall[]`                                    | —              | —                                                                                                          |
+| `agents`        | `NetworkAgent[]`                                   | `[]`           | —                                                                                                          |
+| `now`           | `number`                                           | —              | The clock, in ms from the start of the run – e.g. a faster one for a demo                                  |
+| `startedAt`     | `number`                                           | —              | When the run started (epoch ms) – without `now`, the component keeps its own clock from here while it runs |
+| `live`          | `boolean`                                          | —              | Whether the run is still going – defaults to true while any call is queued or running                      |
+| `openId`        | `string \| null`                                   | —              | Controlled id of the call whose details are open                                                           |
+| `defaultOpenId` | `string \| null`                                   | `null`         | —                                                                                                          |
+| `onOpenChange`  | `(id: string \| null, call?: NetworkCall) => void` | —              | —                                                                                                          |
+| `rows`          | `number`                                           | `12`           | How many rows the list shows before it scrolls (default 12) – the height stays fixed                       |
+| `title`         | `string`                                           | `"Tool calls"` | Names the list for screen readers                                                                          |
+| `className`     | `string`                                           | —              | —                                                                                                          |

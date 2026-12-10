@@ -1,0 +1,34 @@
+---
+title: "Handoff Explorer"
+description: "Inspect what each participant passed to the next and where work is waiting for a decision."
+full: true
+---
+
+<ComponentPreview id="screens/handoff-explorer">
+  <include cwd lang="tsx" meta='title="examples/handoff-explorer.tsx"'>
+    src/examples/handoff-explorer.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { HandoffExplorerScreen } from "@/screens/handoff-explorer";
+```
+
+## Props
+
+| Prop        | Type                       | Default                              | Description                                       |
+| ----------- | -------------------------- | ------------------------------------ | ------------------------------------------------- |
+| `workspace` | `string`                   | `"Tideglass Observatory"`            | The workspace in the sidebar                      |
+| `title`     | `string`                   | `"Close the Pier 4 sampling window"` | The run's name and number                         |
+| `runId`     | `string`                   | `"1284"`                             | —                                                 |
+| `lanes`     | `SwimLane[]`               | `LANES`                              | —                                                 |
+| `tasks`     | `ArhTask[]`                | `TASKS`                              | —                                                 |
+| `steps`     | `ArhStep[]`                | `STEPS`                              | The run step by step – left out, the sample plays |
+| `step`      | `number`                   | —                                    | Pin the run to one step instead of playing it     |
+| `onApprove` | `(task: SwimTask) => void` | —                                    | —                                                 |
+| `onReject`  | `(task: SwimTask) => void` | —                                    | —                                                 |
+| `onStop`    | `() => void`               | —                                    | —                                                 |
+| `loading`   | `boolean`                  | `false`                              | Gray head, diagram and rows while the run loads   |
+| `empty`     | `boolean`                  | `false`                              | The run hasn't started yet                        |

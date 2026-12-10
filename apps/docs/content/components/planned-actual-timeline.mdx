@@ -1,0 +1,28 @@
+---
+title: "Planned vs. Actual Timeline"
+description: "Compare estimated and actual progress to spot where a run diverged from its plan."
+---
+
+<ComponentPreview id="components/planned-actual-timeline">
+  <include cwd lang="tsx" meta='title="examples/planned-actual-timeline.tsx"'>
+    src/examples/planned-actual-timeline.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { PlannedActualTimeline } from "@voidmix/ui/components/planned-actual-timeline";
+```
+
+## Props
+
+| Prop         | Type                         | Default            | Description |
+| ------------ | ---------------------------- | ------------------ | ----------- |
+| `steps`\*    | `PlanStep[]`                 | —                  | —           |
+| `now`\*      | `number`                     | —                  | —           |
+| `task`       | `string`                     | —                  | —           |
+| `formatTime` | `(ms: number) => string`     | `clock`            | —           |
+| `formatCost` | `(amount: number) => string` | `dollars`          | —           |
+| `title`      | `string`                     | `"Plan vs actual"` | —           |
+| `className`  | `string`                     | —                  | —           |

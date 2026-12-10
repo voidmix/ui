@@ -1,0 +1,28 @@
+---
+title: "Conflict Radar"
+description: "Spot conflicting edits from parallel tasks and review the files that need a decision."
+---
+
+<ComponentPreview id="components/conflict-radar">
+  <include cwd lang="tsx" meta='title="examples/conflict-radar.tsx"'>
+    src/examples/conflict-radar.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ConflictRadar } from "@voidmix/ui/components/conflict-radar";
+```
+
+## Props
+
+| Prop        | Type                                      | Default           | Description |
+| ----------- | ----------------------------------------- | ----------------- | ----------- |
+| `agents`\*  | `RadarAgent[]`                            | —                 | —           |
+| `files`\*   | `RadarFile[]`                             | —                 | —           |
+| `title`     | `string`                                  | `"Parallel work"` | —           |
+| `resolved`  | `Record<string, string>`                  | —                 | —           |
+| `onResolve` | `(path: string, agentId: string) => void` | —                 | —           |
+| `onMerge`   | `() => void`                              | —                 | —           |
+| `className` | `string`                                  | —                 | —           |

@@ -1,0 +1,26 @@
+---
+title: "Icon Button"
+description: "Search runs, save a favorite, copy a summary or undo an archive from a compact toolbar."
+---
+
+<ComponentPreview id="components/icon-button">
+  <include cwd lang="tsx" meta='title="examples/icon-button.tsx"'>
+    src/examples/icon-button.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { IconButton } from "@voidmix/ui/components/icon-button";
+```
+
+## Props
+
+| Prop      | Type                                  | Default   | Description |
+| --------- | ------------------------------------- | --------- | ----------- |
+| `icon`\*  | `ReactNode \| HugeIcon`               | —         | —           |
+| `label`\* | `string`                              | —         | —           |
+| `variant` | `"ghost" \| "secondary" \| "primary"` | `"ghost"` | —           |
+| `size`    | `"sm" \| "md"`                        | `"md"`    | —           |
+| `pressed` | `boolean`                             | —         | —           |

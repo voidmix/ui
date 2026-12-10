@@ -1,0 +1,64 @@
+---
+title: "Tree View"
+description: "Expand workspace folders and navigate a hierarchy of files."
+---
+
+<ComponentPreview id="components/tree-view">
+  <include cwd lang="tsx" meta='title="examples/tree-view.tsx"'>
+    src/examples/tree-view.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx title="usage/project-files.tsx"
+import { useState } from "react";
+import { TreeView, type TreeNode } from "@voidmix/ui/components/tree-view";
+
+const files: TreeNode[] = [
+  {
+    id: "src",
+    label: "src",
+    children: [
+      { id: "src/main.tsx", label: "main.tsx" },
+      { id: "src/styles.css", label: "styles.css" },
+    ],
+  },
+  { id: "README.md", label: "README.md" },
+];
+
+export function ProjectFiles() {
+  const [selected, setSelected] = useState<string | null>("src/main.tsx");
+  return (
+    <>
+      <TreeView
+        aria-label="Project files"
+        items={files}
+        defaultExpanded={["src"]}
+        selected={selected}
+        onSelect={setSelected}
+      />
+      <p>Selected file: {selected ?? "None"}</p>
+    </>
+  );
+}
+```
+
+Give each item a stable, unique ID. Use `selected` and `onSelect` to keep file selection in sync with the host app. Use `expanded` and `onExpandedChange` when the host also controls which folders are open. The tree has one Tab stop. Use the arrow keys to move between items and expand or collapse folders. Press Enter or Space to activate the focused item.
+
+## Props
+
+| Prop               | Type                                   | Default   | Description |
+| ------------------ | -------------------------------------- | --------- | ----------- |
+| `items`\*          | `TreeNode[]`                           | —         | —           |
+| `expanded`         | `string[]`                             | —         | —           |
+| `defaultExpanded`  | `string[]`                             | —         | —           |
+| `onExpandedChange` | `(expanded: string[]) => void`         | —         | —           |
+| `selected`         | `string \| null`                       | —         | —           |
+| `defaultSelected`  | `string \| null`                       | `null`    | —           |
+| `onSelect`         | `(id: string, node: TreeNode) => void` | —         | —           |
+| `guides`           | `boolean`                              | `true`    | —           |
+| `emptyText`        | `string`                               | `"Empty"` | —           |
+| `aria-label`       | `string`                               | —         | —           |
+| `aria-labelledby`  | `string`                               | —         | —           |
+| `className`        | `string`                               | —         | —           |

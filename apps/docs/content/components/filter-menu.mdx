@@ -1,0 +1,29 @@
+---
+title: "Filter Menu"
+description: "Narrow a list with multiple conditions and clear filters to restore the full set."
+---
+
+<ComponentPreview id="components/filter-menu">
+  <include cwd lang="tsx" meta='title="examples/filter-menu.tsx"'>
+    src/examples/filter-menu.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { FilterMenu } from "@voidmix/ui/components/filter-menu";
+```
+
+## Props
+
+| Prop           | Type                           | Default     | Description |
+| -------------- | ------------------------------ | ----------- | ----------- |
+| `groups`\*     | `FilterGroup[]`                | —           | —           |
+| `value`        | `FilterValue`                  | —           | —           |
+| `defaultValue` | `FilterValue`                  | —           | —           |
+| `onChange`     | `(value: FilterValue) => void` | —           | —           |
+| `defaultOpen`  | `string[]`                     | —           | —           |
+| `title`        | `string`                       | `"Filters"` | —           |
+| `hints`        | `boolean`                      | `true`      | —           |
+| `className`    | `string`                       | —           | —           |

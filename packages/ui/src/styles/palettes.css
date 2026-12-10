@@ -1,0 +1,48 @@
+/* Load after theme.css. Each palette uses the scope's existing color scheme. */
+[data-palette="lagoon"] {
+  --palette-background: light-dark(#edf7f5, #101f21);
+  --palette-surface: light-dark(#fbfefd, #182a2c);
+  --palette-text: light-dark(#173936, #e3f5f1);
+  --palette-action: light-dark(#09685f, #89ddcf);
+  --palette-on-action: light-dark(#ffffff, #102c27);
+}
+
+[data-palette="iris"] {
+  --palette-background: light-dark(#f4f0fa, #201828);
+  --palette-surface: light-dark(#fefcff, #2a2135);
+  --palette-text: light-dark(#392748, #f2e9fa);
+  --palette-action: light-dark(#6945a7, #d6b6fa);
+  --palette-on-action: light-dark(#ffffff, #321e47);
+}
+
+:is(:root, .light, .dark, [data-theme]):is(
+    [data-palette="lagoon"],
+    [data-palette="iris"]
+  )[data-palette] {
+  --background: var(--palette-background);
+  --foreground: var(--palette-text);
+  --card: var(--palette-surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--palette-surface);
+  --popover-foreground: var(--foreground);
+  --primary: var(--palette-action);
+  --primary-foreground: var(--palette-on-action);
+  --muted: color-mix(in oklab, var(--background) 93%, var(--foreground));
+  --muted-foreground: color-mix(in oklab, var(--foreground) 75%, var(--background));
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --accent: color-mix(in oklab, var(--background) 86%, var(--primary));
+  --accent-foreground: var(--primary);
+  --border: color-mix(in oklab, var(--background) 83%, var(--foreground));
+  --input: color-mix(in oklab, var(--background) 64%, var(--foreground));
+  --ring: var(--primary);
+  --sidebar: var(--muted);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --chart-1: var(--primary);
+}

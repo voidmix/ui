@@ -1,0 +1,34 @@
+---
+title: "Execution Timeline"
+description: "Compare concurrent runs and locate interruptions on a shared timeline."
+full: true
+---
+
+<ComponentPreview id="screens/execution-timeline">
+  <include cwd lang="tsx" meta='title="examples/execution-timeline.tsx"'>
+    src/examples/execution-timeline.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ExecutionTimelineScreen } from "@/screens/execution-timeline";
+```
+
+## Props
+
+| Prop          | Type                    | Default                      | Description                                                                                            |
+| ------------- | ----------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `workspace`   | `string`                | `"Tideglass Observatory"`    | The workspace in the sidebar                                                                           |
+| `title`       | `string`                | `"Coastal Field Operations"` | The team of agents in the head                                                                         |
+| `agents`      | `AexAgent[]`            | `AGENTS`                     | The agents that run                                                                                    |
+| `runs`        | `AexRun[]`              | —                            | The runs – left out, a sample of five agents handing work to each other that plays on while Live is on |
+| `now`         | `number`                | —                            | Where the now line stands, epoch ms – defaults to the clock                                            |
+| `defaultOpen` | `string \| null`        | `"b1"`                       | The run open on the right when the screen starts                                                       |
+| `onRetry`     | `(run: AexRun) => void` | —                            | —                                                                                                      |
+| `onApprove`   | `(run: AexRun) => void` | —                            | —                                                                                                      |
+| `onReject`    | `(run: AexRun) => void` | —                            | —                                                                                                      |
+| `onRunNow`    | `() => void`            | —                            | —                                                                                                      |
+| `loading`     | `boolean`               | `false`                      | Gray rows, bars and panel while the runs load                                                          |
+| `empty`       | `boolean`               | `false`                      | Nothing has run yet                                                                                    |

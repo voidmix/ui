@@ -1,0 +1,31 @@
+---
+title: "Parallel Work Grid"
+description: "Track hundreds of parallel tasks and locate the ones that need another attempt."
+---
+
+<ComponentPreview id="components/parallel-work-grid">
+  <include cwd lang="tsx" meta='title="examples/parallel-work-grid.tsx"'>
+    src/examples/parallel-work-grid.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ParallelWorkGrid } from "@voidmix/ui/components/parallel-work-grid";
+```
+
+## Props
+
+| Prop         | Type                                 | Default     | Description |
+| ------------ | ------------------------------------ | ----------- | ----------- |
+| `tasks`\*    | `FanoutTask[]`                       | —           | —           |
+| `job`        | `string`                             | —           | —           |
+| `workers`    | `number`                             | —           | —           |
+| `now`        | `number`                             | `0`         | —           |
+| `onRetry`    | `(ids: string[]) => void`            | —           | —           |
+| `onSelect`   | `(task: FanoutTask \| null) => void` | —           | —           |
+| `formatCost` | `(amount: number) => string`         | `dollars`   | —           |
+| `title`      | `string`                             | `"Fan-out"` | —           |
+| `icon`       | `ReactNode`                          | —           | —           |
+| `className`  | `string`                             | —           | —           |

@@ -1,0 +1,47 @@
+---
+title: "Assistant Setup · Behavior"
+description: "Set reply length, tone, and escalation preferences before the assistant goes live."
+full: true
+---
+
+<ComponentPreview id="screens/assistant-setup-behavior">
+
+```tsx title="examples/assistant-setup-behavior.tsx"
+import { AssistantSetupBehaviorScreen } from "@/screens/assistant-setup-behavior";
+
+export default function Example() {
+  return <AssistantSetupBehaviorScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AssistantSetupBehaviorScreen } from "@/screens/assistant-setup-behavior";
+```
+
+## Props
+
+| Prop              | Type                                     | Default                | Description |
+| ----------------- | ---------------------------------------- | ---------------------- | ----------- |
+| `domain`          | `string`                                 | `"northwind.com"`      | —           |
+| `brand`           | `string`                                 | —                      | —           |
+| `aliases`         | `string[]`                               | `["Northwind Co."]`    | —           |
+| `defaultName`     | `string`                                 | —                      | —           |
+| `defaultTone`     | `Tone`                                   | `"neutral"`            | —           |
+| `defaultLength`   | `ReplyLength`                            | `"balanced"`           | —           |
+| `defaultHandover` | `boolean`                                | `true`                 | —           |
+| `defaultEmail`    | `string`                                 | —                      | —           |
+| `onContinue`      | `(values: OnboardingToneValues) => void` | —                      | —           |
+| `onBack`          | `() => void`                             | —                      | —           |
+| `onLogout`        | `() => void`                             | —                      | —           |
+| `email`           | `string`                                 | `"alex@northwind.com"` | —           |
+| `product`         | `string`                                 | `"Lumen"`              | —           |
+| `logo`            | `ReactNode`                              | —                      | —           |
+| `autoFocus`       | `boolean`                                | —                      | —           |
+| `layout`          | `"inset" \| "flat"`                      | —                      | —           |
+| `step`            | `number`                                 | `3`                    | —           |
+| `steps`           | `number`                                 | `4`                    | —           |
+| `className`       | `string`                                 | —                      | —           |

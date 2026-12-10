@@ -1,0 +1,31 @@
+@layer rnw, theme, base, components, utilities;
+
+@reference "tailwindcss" source(none);
+@reference "@voidmix/ui/theme.css";
+
+@source "../../../../packages/ui-native/src/components";
+@source "../native-examples";
+
+@theme {
+  --radius-badge: 5px;
+  --radius-sheet: 20px;
+}
+
+@layer utilities {
+  .voidmix-native-stage {
+    @tailwind utilities;
+  }
+}
+
+.voidmix-native-stage {
+  --radius-badge: 5px;
+  --radius-sheet: 20px;
+  font-family: var(--font-sans);
+  color: var(--foreground);
+  background: var(--background);
+}
+
+.voidmix-native-stage input,
+.voidmix-native-stage textarea {
+  outline: none;
+}

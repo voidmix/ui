@@ -1,0 +1,86 @@
+---
+title: "Workflow Editor"
+description: "Connect workflow nodes, configure their inputs, and run the resulting automation."
+full: true
+---
+
+The preview opens a sample workflow. Run plays a simulated execution, and Publish displays a confirmation toast in the preview.
+
+<ComponentPreview id="screens/workflow-editor">
+
+```tsx title="examples/workflow-editor.tsx"
+import { WorkflowEditorScreen } from "@/screens/workflow-editor";
+
+export default function Example() {
+  return <WorkflowEditorScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Load a saved workflow
+
+Pass initial `nodes` and `edges` to seed the canvas. Each node has a stable ID, a type from the palette, and canvas coordinates. An edge references source and target node IDs and the source output port.
+
+Render the builder in a container with a defined height, such as a wrapper with `h-dvh`, so the canvas can measure and fit the available area.
+
+Fetch the graph before mounting the builder. The screen seeds its editable graph on mount and when switching into or out of `empty` mode. While the canvas is mounted, its local draft stays in place when `nodes`, `edges`, or `comments` receive new values. Use a React `key` when switching workflows or intentionally reloading a saved revision. Remounting starts a fresh draft and resets the canvas view, selection, and run history.
+
+```tsx title="usage/saved-workflow.tsx"
+import { WorkflowEditorScreen, type WfEdge, type WfNode } from "@/screens/workflow-editor";
+
+type Workflow = {
+  id: string;
+  revision: string;
+  name: string;
+  nodes: WfNode[];
+  edges: WfEdge[];
+};
+
+export function SavedWorkflow({
+  workflow,
+  loading,
+  navigate,
+}: {
+  workflow: Workflow | null;
+  loading: boolean;
+  navigate: (label: string) => void;
+}) {
+  if (loading) return <p role="status">Loading workflow…</p>;
+  if (!workflow) return <p>Select a workflow to open its canvas.</p>;
+
+  return (
+    <WorkflowEditorScreen
+      key={`${workflow.id}:${workflow.revision}`}
+      project={workflow.name}
+      nodes={workflow.nodes}
+      edges={workflow.edges}
+      empty={workflow.nodes.length === 0}
+      onNavigate={navigate}
+    />
+  );
+}
+```
+
+## Host callbacks and preview actions
+
+`onNavigate` is the screen's host callback. It receives sidebar destination labels. Node edits, connections, and comments stay in the local draft. Extend the screen API with graph-change, run, and publish callbacks before connecting these actions to a backend.
+
+Run starts from a configured active trigger and walks the graph in the browser. Pass `stepResults` keyed by node ID to supply sample duration, credits, or an error. The preview keeps up to five runs in memory. The Publish label can be customized with `labels.publish`. The button shows a local confirmation toast.
+
+## Props
+
+| Prop                | Type                                  | Default                 | Description                                        |
+| ------------------- | ------------------------------------- | ----------------------- | -------------------------------------------------- |
+| `workspace`         | `string`                              | `"Northwind"`           | Workspace name shown in the shell.                 |
+| `project`           | `string`                              | `"Customer onboarding"` | Workflow name shown in the toolbar.                |
+| `nodes`, `edges`    | `WfNode[]`, `WfEdge[]`                | Sample graph            | Initial canvas nodes and connections.              |
+| `palette`           | `WfPaletteGroup[]`                    | Sample palette          | Node types available in the palette.               |
+| `branch`            | `string`                              | `"Main"`                | Branch label shown in the toolbar.                 |
+| `comments`          | `WfComment[]`                         | `[]`                    | Initial canvas comments.                           |
+| `stepResults`       | `Record<string, WfStepResult>`        | `{}`                    | Overrides for simulated run results by node ID.    |
+| `labels.publish`    | `string`                              | `"Publish"`             | Text and accessible label for the publish button.  |
+| `loading`           | `boolean`                             | `false`                 | Displays the loading skeleton.                     |
+| `empty`             | `boolean`                             | `false`                 | Starts an empty canvas when loading has completed. |
+| `onNavigate`        | `(label: string) => void`             | —                       | Receives the sidebar destination label.            |
+| `user`, `className` | Inherited from `WorkspaceShellScreen` | —                       | Sidebar user and additional shell styling.         |

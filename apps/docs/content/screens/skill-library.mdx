@@ -1,0 +1,37 @@
+---
+title: "Skill Library"
+description: "Browse the skills agents can use and change which ones are available."
+full: true
+---
+
+<ComponentPreview id="screens/skill-library">
+
+```tsx title="examples/skill-library.tsx"
+import { SkillLibraryScreen } from "@/screens/skill-library";
+
+export default function Example() {
+  return <SkillLibraryScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { SkillLibraryScreen } from "@/screens/skill-library";
+```
+
+## Props
+
+| Prop              | Type                                       | Default        | Description |
+| ----------------- | ------------------------------------------ | -------------- | ----------- |
+| `workspace`       | `string`                                   | `"Fieldwork"`  | —           |
+| `skills`          | `Skill[]`                                  | `sampleSkills` | —           |
+| `defaultSelected` | `string \| null`                           | `"voice"`      | —           |
+| `onInstall`       | `(id: string) => void \| Promise<unknown>` | —              | —           |
+| `onRemove`        | `(id: string) => void`                     | —              | —           |
+| `onToggle`        | `(id: string, enabled: boolean) => void`   | —              | —           |
+| `onCreate`        | `(skill: Skill) => void`                   | —              | —           |
+| `onSelect`        | `(id: string) => void`                     | —              | —           |
+| `labels`          | `SkillLabels`                              | `NO_LABELS`    | —           |

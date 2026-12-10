@@ -1,0 +1,30 @@
+---
+title: "Request Routing"
+description: "Route an incoming request to an agent and compare the work across lanes or columns."
+---
+
+<ComponentPreview id="components/request-routing">
+  <include cwd lang="tsx" meta='title="examples/request-routing.tsx"'>
+    src/examples/request-routing.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { RequestRouting } from "@voidmix/ui/components/request-routing";
+```
+
+## Props
+
+| Prop         | Type                                                | Default    | Description |
+| ------------ | --------------------------------------------------- | ---------- | ----------- |
+| `router`\*   | `RouterAgent`                                       | —          | —           |
+| `agents`\*   | `RouterAgent[]`                                     | —          | —           |
+| `requests`\* | `RouterRequest[]`                                   | —          | —           |
+| `title`      | `string`                                            | `"Router"` | —           |
+| `max`        | `number`                                            | `4`        | —           |
+| `onReroute`  | `(request: RouterRequest, agentId: string) => void` | —          | —           |
+| `onSelect`   | `(request: RouterRequest) => void`                  | —          | —           |
+| `layout`     | `"lanes" \| "columns"`                              | `"lanes"`  | —           |
+| `className`  | `string`                                            | —          | —           |

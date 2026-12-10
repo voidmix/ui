@@ -1,0 +1,27 @@
+---
+title: "Agent Handoff"
+description: "Compare the sender and recipient of a task and see what context travels with it."
+---
+
+<ComponentPreview id="components/agent-handoff">
+  <include cwd lang="tsx" meta='title="examples/agent-handoff.tsx"'>
+    src/examples/agent-handoff.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AgentHandoff } from "@voidmix/ui/components/agent-handoff";
+```
+
+## Props
+
+| Prop         | Type                                               | Default | Description |
+| ------------ | -------------------------------------------------- | ------- | ----------- |
+| `agents`\*   | `HandoffAgent[]`                                   | —       | —           |
+| `handoffs`\* | `Handoff[]`                                        | —       | —           |
+| `tasks`      | `HandoffTask[]`                                    | —       | —           |
+| `onAssign`   | `(task: HandoffTask, agent: HandoffAgent) => void` | —       | —           |
+| `onRestore`  | `(handoff: Handoff, item: HandoffItem) => void`    | —       | —           |
+| `className`  | `string`                                           | —       | —           |

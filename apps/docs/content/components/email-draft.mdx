@@ -1,0 +1,33 @@
+---
+title: "Email Draft"
+description: "Review the recipients, subject and message of a draft before sending it."
+---
+
+<ComponentPreview id="components/email-draft">
+  <include cwd lang="tsx" meta='title="examples/email-draft.tsx"'>
+    src/examples/email-draft.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { EmailDraft } from "@voidmix/ui/components/email-draft";
+```
+
+## Props
+
+| Prop         | Type                                                                              | Default                 | Description |
+| ------------ | --------------------------------------------------------------------------------- | ----------------------- | ----------- |
+| `reference`  | `string`                                                                          | `"SUB-1182"`            | —           |
+| `account`    | `string`                                                                          | `"Northwind Logistics"` | —           |
+| `amount`     | `string`                                                                          | —                       | —           |
+| `status`     | `string`                                                                          | `"Renews in 5 days"`    | —           |
+| `agent`      | `string`                                                                          | `"Renewal agent"`       | —           |
+| `contacts`   | `DraftContact[]`                                                                  | `defaultContacts`       | —           |
+| `attachment` | `string \| null`                                                                  | `"Renewal-quote.pdf"`   | —           |
+| `tones`      | `DraftTone[]`                                                                     | `defaultTones`          | —           |
+| `link`       | `{ label: string; href: string }`                                                 | —                       | —           |
+| `onSend`     | `(email: { to: DraftContact; body: string; attachment: string \| null }) => void` | —                       | —           |
+| `onDiscard`  | `() => void`                                                                      | —                       | —           |
+| `className`  | `string`                                                                          | —                       | —           |

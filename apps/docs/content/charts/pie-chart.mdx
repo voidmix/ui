@@ -1,0 +1,52 @@
+---
+title: "Pie & Donut Chart"
+description: "Proportional pie and donut charts with an optional center KPI metric and semantic legend."
+---
+
+<ChartPreview id="pie-chart" />
+
+## Usage
+
+```tsx twoslash
+import { ChartCard, PieChart, type ChartConfig } from "@voidmix/charts";
+
+const data = [
+  { model: "claude", runs: 468 },
+  { model: "gpt", runs: 312 },
+  { model: "gemini", runs: 224 },
+];
+
+const config: ChartConfig = {
+  claude: { label: "Claude Sonnet", color: "var(--chart-1)" },
+  gpt: { label: "GPT-5", color: "var(--chart-2)" },
+  gemini: { label: "Gemini Pro", color: "var(--chart-3)" },
+};
+
+export function ModelShareDonut() {
+  return (
+    <ChartCard title="Model routing share" description="Production runs by family">
+      <PieChart
+        data={data}
+        nameKey="model"
+        dataKey="runs"
+        config={config}
+        variant="donut"
+        centerValue="1,004"
+        centerLabel="Total runs"
+      />
+    </ChartCard>
+  );
+}
+```
+
+## Props
+
+| Prop           | Type                        | Default   | Description                                       |
+| -------------- | --------------------------- | --------- | ------------------------------------------------- |
+| `data`         | `Record<string, unknown>[]` | —         | Slice items.                                      |
+| `nameKey`      | `string`                    | —         | Key identifying each slice name / config key.     |
+| `dataKey`      | `string`                    | —         | Numeric value key.                                |
+| `variant`      | `"donut" \| "pie"`          | `"donut"` | Renders hollow donut ring or filled pie.          |
+| `centerValue`  | `string`                    | —         | Primary tabular KPI rendered inside donut center. |
+| `centerLabel`  | `string`                    | —         | Subtitle rendered beneath `centerValue`.          |
+| `paddingAngle` | `number`                    | `2`       | Gap between donut slices in degrees.              |

@@ -1,0 +1,84 @@
+@reference "./dark-variant.css";
+/* Shared illustration background for Prompt Explorer and Agent Mode. */
+.ui-prompt-glow {
+  --ui-prompt-glow-image: url("data:image/jpeg;base64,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");
+  --ui-prompt-glow-base: #eef2ff;
+  --ui-prompt-glow-light:
+    radial-gradient(72% 90% at 12% 66%, rgb(92 157 238 / 70%), transparent 72%),
+    radial-gradient(62% 78% at 86% 62%, rgb(106 217 232 / 52%), transparent 74%),
+    linear-gradient(180deg, #fff 8%, #f8faf9);
+  --ui-prompt-glow-veil:
+    radial-gradient(120% 120% at 85% 85%, rgb(221 201 255 / 72%), transparent 65%),
+    radial-gradient(116% 116% at 12% 25%, rgb(210 231 255 / 55%), transparent 60%),
+    linear-gradient(180deg, rgb(255 255 255 / 30%), rgb(238 227 255 / 22%));
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--ui-prompt-glow-base);
+}
+.ui-prompt-glow::before,
+.ui-prompt-glow::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+}
+.ui-prompt-glow::before {
+  opacity: var(--ui-prompt-glow-light-opacity, 0.7);
+  background: var(--ui-prompt-glow-light);
+}
+.ui-prompt-glow > i {
+  position: absolute;
+  inset: var(--ui-prompt-glow-inset, -30% -40% -10%);
+  opacity: var(--ui-prompt-glow-image-opacity, 0.85);
+  background: var(--ui-prompt-glow-image) center bottom / cover no-repeat;
+  filter: var(--ui-prompt-glow-image-filter, none);
+  mix-blend-mode: var(--ui-prompt-glow-image-blend, normal);
+}
+.ui-prompt-glow::after {
+  background: var(--ui-prompt-glow-veil);
+}
+@variant dark {
+  .ui-prompt-glow {
+    --ui-prompt-glow-base: #131527;
+    --ui-prompt-glow-light:
+      radial-gradient(72% 90% at 12% 66%, rgb(70 120 230 / 55%), transparent 72%),
+      radial-gradient(62% 78% at 86% 62%, rgb(60 170 200 / 32%), transparent 74%),
+      linear-gradient(180deg, #14162a 8%, #181a2e);
+    --ui-prompt-glow-veil:
+      radial-gradient(120% 120% at 85% 85%, rgb(120 90 220 / 40%), transparent 65%),
+      radial-gradient(116% 116% at 12% 25%, rgb(60 90 190 / 30%), transparent 60%),
+      linear-gradient(180deg, rgb(12 14 34 / 20%), rgb(40 30 80 / 25%));
+    --ui-prompt-glow-light-opacity: 0.8;
+    --ui-prompt-glow-image-opacity: 0.5;
+    --ui-prompt-glow-image-filter: invert(1) hue-rotate(180deg);
+    --ui-prompt-glow-image-blend: screen;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-prompt-glow::before {
+    animation: ui-prompt-glow-light 9s ease-in-out infinite alternate;
+  }
+  .ui-prompt-glow > i {
+    animation: ui-prompt-glow-image 11s ease-in-out infinite alternate;
+  }
+  .ui-prompt-glow::after {
+    animation: ui-prompt-glow-veil 13s ease-in-out infinite alternate;
+  }
+}
+@keyframes ui-prompt-glow-light {
+  to {
+    transform: translate(4%, -3%) scale(1.05);
+  }
+}
+@keyframes ui-prompt-glow-image {
+  to {
+    transform: translate(-5%, 2%) scale(1.04);
+  }
+}
+@keyframes ui-prompt-glow-veil {
+  to {
+    transform: translate(-3%, 4%) scale(1.06);
+  }
+}

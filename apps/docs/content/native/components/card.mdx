@@ -1,0 +1,59 @@
+---
+title: "Card"
+description: "Panel container with Voidmix hairline elevation, pressable selection states, and structured header/content/footer slots."
+---
+
+<NativePreview id="card" />
+
+## Usage
+
+```tsx title="native/card.tsx"
+import { Badge, Button, Card, CardContent, CardFooter, CardHeader, Text } from "@voidmix/ui-native";
+
+export function RunnerCard({ onInspect }: { onInspect: () => void }) {
+  return (
+    <Card interactive onPress={onInspect}>
+      <CardHeader
+        title="macbook-pro-local"
+        description="Connected · 2 active worktrees"
+        action={
+          <Badge tone="success" live>
+            Online
+          </Badge>
+        }
+      />
+      <CardContent>
+        <Text variant="caption" tone="muted">
+          Last heartbeat 4 seconds ago.
+        </Text>
+      </CardContent>
+      <CardFooter>
+        <Button size="sm" variant="secondary" onPress={onInspect}>
+          Inspect
+        </Button>
+      </CardFooter>
+    </Card>
+  );
+}
+```
+
+## Props
+
+### `Card`
+
+| Prop          | Type                        | Default  | Description                                                   |
+| ------------- | --------------------------- | -------- | ------------------------------------------------------------- |
+| `interactive` | `boolean`                   | `false`  | Renders a pressable card with subtle `0.985` scale feedback.  |
+| `selected`    | `boolean`                   | `false`  | Applies muted surface tint and stronger border emphasis.      |
+| `elevation`   | `ElevationLevel`            | `"card"` | `"flat" \| "xs" \| "card" \| "float"` (`"xs"` when selected). |
+| `haptic`      | `HapticIntent \| false`     | `"tap"`  | Haptic intent fired on press when interactive.                |
+| `onPress`     | `PressableProps["onPress"]` | —        | Automatically makes the card interactive.                     |
+
+### `CardHeader`
+
+| Prop          | Type        | Default | Description                                             |
+| ------------- | ----------- | ------- | ------------------------------------------------------- |
+| `title`       | `ReactNode` | —       | Card title text or custom node.                         |
+| `description` | `ReactNode` | —       | Secondary muted description below the title.            |
+| `icon`        | `ReactNode` | —       | Optional leading icon slot.                             |
+| `action`      | `ReactNode` | —       | Trailing action or badge slot aligned to the top right. |

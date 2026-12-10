@@ -1,0 +1,59 @@
+---
+title: "List Group & Row"
+description: "Mobile-native grouped list container and interactive rows with hairline separators, badges, chevrons, and destructive styling."
+---
+
+<NativePreview id="list-row" />
+
+## Usage
+
+```tsx title="native/list-row.tsx"
+import { ListGroup, ListRow } from "@voidmix/ui-native/components/list-row";
+
+export function WorkspaceSettingsList({ onOpenRunners }: { onOpenRunners: () => void }) {
+  return (
+    <ListGroup title="Execution" footer="Changes sync across Web, Desktop, and Mobile.">
+      <ListRow
+        title="Connected runners"
+        description="macbook-pro-local · healthy"
+        badge="2 online"
+        badgeTone="success"
+        chevron
+        onPress={onOpenRunners}
+      />
+      <ListRow
+        title="Merge strategy"
+        description="Squash commits after checks pass"
+        chevron
+        onPress={() => {}}
+      />
+      <ListRow title="Disconnect device" destructive onPress={() => {}} />
+    </ListGroup>
+  );
+}
+```
+
+## Props
+
+### `ListGroup`
+
+| Prop       | Type        | Default | Description                                           |
+| ---------- | ----------- | ------- | ----------------------------------------------------- |
+| `title`    | `ReactNode` | —       | Optional uppercase section header above the card.     |
+| `footer`   | `ReactNode` | —       | Optional muted caption below the card.                |
+| `children` | `ReactNode` | —       | `ListRow` items divided by inset hairline separators. |
+
+### `ListRow`
+
+| Prop          | Type        | Default     | Description                                                    |
+| ------------- | ----------- | ----------- | -------------------------------------------------------------- |
+| `title`\*     | `ReactNode` | —           | Primary row label.                                             |
+| `description` | `ReactNode` | —           | Optional two-line muted subtitle.                              |
+| `leading`     | `ReactNode` | —           | Custom left slot.                                              |
+| `trailing`    | `ReactNode` | —           | Custom right slot (switches, metadata, actions).               |
+| `badge`       | `ReactNode` | —           | Compact status badge rendered before `trailing`.               |
+| `badgeTone`   | `BadgeTone` | `"neutral"` | Semantic tone for `badge`.                                     |
+| `chevron`     | `boolean`   | `false`     | Appends a disclosure chevron for navigation rows.              |
+| `selected`    | `boolean`   | `false`     | Highlights the row with a muted background.                    |
+| `destructive` | `boolean`   | `false`     | Colors the title destructive and triggers destructive haptics. |
+| `disabled`    | `boolean`   | `false`     | Disables press interaction and dims the row.                   |

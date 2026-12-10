@@ -1,0 +1,795 @@
+@reference "@voidmix/ui/theme.css";
+
+@layer components {
+  .ui-ib-center {
+    padding: 40px 24px 80px;
+  }
+  .ui-ib-list {
+    box-shadow: inset -0.5px 0 0 var(--ui-shell-line);
+  }
+  .ui-ib-list__head {
+    height: var(--as-head-h, 48px);
+    padding: 0 12px 0 20px;
+    box-shadow: inset 0 -0.5px 0 var(--ui-shell-line);
+  }
+  .ui-ib-list__title {
+    color: var(--ui-shell-ink);
+  }
+  .ui-ib-row {
+    grid-template-columns: 16px minmax(0, 1fr) 6px;
+    padding: 10px 12px;
+    border-radius: calc(var(--ui-radius-sm, 5px) + 3px);
+    transition:
+      background-color 140ms ease,
+      opacity 200ms ease;
+  }
+  .ui-ib-rows__empty {
+    padding: 10px 12px;
+    color: var(--ui-shell-muted);
+  }
+  .ui-ib-back {
+    height: var(--as-head-h, 48px);
+    padding: 0 12px;
+    background: var(--ui-shell-panel);
+  }
+  .ui-ib-col {
+    margin: 0 auto;
+    padding: clamp(40px, 11vh, 104px) 40px 64px;
+    animation: ui-ib-in 420ms var(--ib-out) both;
+  }
+  .ui-ib-meta {
+    color: var(--ui-shell-muted);
+  }
+  .ui-ib-badge {
+    padding: 0 6px;
+    border-radius: calc(var(--ui-radius-sm, 5px) - 1px);
+  }
+  .ui-ib-sr {
+    clip-path: inset(50%);
+  }
+  .ui-ib-options {
+    border-radius: var(--ui-radius-lg, 10px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+  }
+  .ui-ib-opt {
+    grid-template-columns: 20px minmax(0, 1fr);
+    padding: 10px 12px;
+    border-radius: calc(var(--ui-radius-sm, 5px) + 1px);
+    color: var(--ui-shell-ink);
+    transition: background-color 140ms ease;
+  }
+  .ui-ib-task {
+    padding: 2px 4px 16px;
+  }
+  .ui-ib-task__label {
+    color: var(--ui-shell-muted);
+  }
+  .ui-ib-steps {
+    margin: 0 -10px;
+    padding: 6px 10px;
+    border-radius: var(--ui-radius-lg, 10px);
+    background: var(--ib-tray);
+  }
+  .ui-ib-step {
+    color: var(--ui-shell-ink);
+  }
+  .ui-ib-row-wrap {
+    grid-template-rows: 1fr;
+    transition:
+      grid-template-rows 280ms var(--ib-out),
+      opacity 200ms ease;
+  }
+  .ui-ib-row__glyph {
+    color: var(--ui-shell-faint);
+  }
+  .ui-ib-row__q {
+    color: var(--ui-shell-ink);
+  }
+  .ui-ib-row__meta {
+    color: var(--ui-shell-muted);
+  }
+  .ui-ib-dot {
+    background: var(--ui-shell-accent);
+    transform: scale(0.4);
+    transition:
+      opacity 240ms ease,
+      transform 240ms var(--ib-out);
+  }
+  .ui-ib-opt__sum {
+    color: var(--ui-shell-muted);
+  }
+  .ui-ib-opt__more {
+    grid-template-rows: 0fr;
+    transition:
+      grid-template-rows 320ms var(--ib-out),
+      opacity 220ms ease;
+  }
+  .ui-ib-opt__line {
+    color: var(--ui-shell-muted);
+  }
+  .ui-ib-variants {
+    grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  }
+  .ui-ib-variant {
+    padding: 6px 6px 8px;
+    border-radius: var(--ui-radius-lg, 10px);
+    color: var(--ui-shell-ink);
+    transition: background-color 140ms ease;
+  }
+  .ui-ib-variant__thumb {
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+  }
+  .ui-ib-variant__label {
+    padding: 0 2px;
+  }
+  .ui-ib-facts {
+    padding: 4px 16px;
+    border-radius: var(--ui-radius-lg, 10px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+  }
+  .ui-ib-fact {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+  .ui-ib-chip {
+    padding: 0 10px;
+    border-radius: calc(var(--ui-radius-sm, 5px) + 1px);
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-text);
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+  .ui-ib-sent {
+    animation: fade-in 240ms ease both;
+  }
+  .ui-ib-sent__ring {
+    fill: var(--ui-shell-chip);
+    transform-origin: center;
+    --tw-enter-opacity: 0;
+    --tw-enter-scale: 0.6;
+    animation: enter 420ms var(--ib-out) both;
+  }
+  .ui-ib-sent__tick {
+    stroke: var(--ui-shell-ink);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: stroke-to-zero 420ms var(--ib-out) 160ms forwards;
+  }
+  .ui-ib-chosen {
+    border-radius: var(--ui-radius-lg, 10px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+  }
+  .ui-ib-chosen__row {
+    padding: 0 16px 0 14px;
+  }
+  .ui-ib-chosen__label {
+    color: var(--ui-shell-ink);
+  }
+  .ui-ib-chosen__when {
+    color: var(--ui-shell-muted);
+  }
+  .ui-ib-chosen__body {
+    padding: 0 16px 14px 40px;
+  }
+  .ui-ib-chosen__thumb {
+    box-shadow: var(--card-shadow);
+  }
+  .ui-ib-chosen__sum {
+    color: var(--ui-shell-text);
+  }
+  .ui-ib-chosen__fact {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+  .ui-ib-chosen__words {
+    color: var(--ui-shell-text);
+  }
+  .ui-ib-caught {
+    animation: ui-ib-in 480ms var(--ib-out) both;
+  }
+  .ui-ib-caught__title {
+    margin: 16px 0 0;
+    color: var(--ui-shell-ink);
+  }
+  .ui-ib-caught__text {
+    margin: 2px 0 20px;
+    color: var(--ui-shell-muted);
+  }
+  .ui-ib-ring {
+    color: var(--ui-shell-muted);
+  }
+  .ui-ib-task__goal {
+    color: var(--ui-shell-text);
+  }
+  .ui-ib-step__mark {
+    box-shadow: inset 0 0 0 1.2px var(--ui-shell-line-strong, rgba(0, 0, 0, 0.16));
+    background: var(--ui-shell-panel);
+    color: var(--ui-shell-panel);
+  }
+  .ui-ib-step__note {
+    padding: 0 6px;
+    border-radius: calc(var(--ui-radius-sm, 5px) - 1px);
+    background: var(--ib-wait-bg);
+    color: var(--ib-wait-fg);
+  }
+  .ui-ib-decided {
+    margin: 0 -10px;
+    border-radius: var(--ui-radius-lg, 10px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+  }
+  .ui-ib-decided__row {
+    border-radius: calc(var(--ui-radius-sm, 5px) + 3px);
+    transition: background-color 120ms ease;
+  }
+  .ui-ib-decided__q {
+    color: var(--ui-shell-ink);
+  }
+  .ui-ib-decided__a {
+    color: var(--ui-shell-muted);
+  }
+}
+
+/* screens/request-inbox */
+/* Inbox: a list on the left, the item in a centered reading column on the right */
+/* The Task panel sits in the shell's work area, outside .ui-ib – it shares the tints; the artifacts' viewers are the App Shell's */
+.ui-ib,
+.ui-ib-task {
+  --ui-ib-focus: var(--ui-focus, rgba(0, 96, 226, 0.7));
+  --ib-rec-bg: #008ff519;
+  --ib-rec-fg: #006dcbf2;
+  --ib-wait-bg: #ff9c0029;
+  --ib-wait-fg: var(--ui-warning, #b25e00);
+  --ib-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Accents – clear, soft, only ever small fills: glyphs and marks; text stays gray and black */
+  --ib-c-purple: var(--ui-purple, #a651f0);
+  --ib-c-green: var(--ui-green, #5fc88a);
+  --ib-c-orange: var(--ui-orange, #f28a2e);
+  --ib-c-blue: var(--ui-blue, #0190fe);
+}
+.ui-ib {
+  --ib-list-w: 320px;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--ib-list-w) minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--ui-shell-panel);
+}
+@variant dark {
+  :is(.ui-ib, .ui-ib-task) {
+    --ui-ib-focus: var(--ui-focus, rgba(77, 141, 255, 0.8));
+    --ib-rec-bg: #0077ff3a;
+    --ib-rec-fg: var(--ui-info, #4fb0fe);
+    --ib-wait-bg: #fb6a0025;
+    --ib-wait-fg: var(--ui-warning, #ffb35c);
+    /* A touch lighter and calmer on the dark panel */
+    --ib-c-purple: var(--ui-purple, #b98af0);
+    --ib-c-green: var(--ui-green, #7dcf9f);
+    --ib-c-orange: var(--ui-orange, #f2a15c);
+    --ib-c-blue: var(--ui-blue, #4fb0fe);
+  }
+}
+.ui-ib :focus-visible {
+  outline: 2px solid var(--ui-ib-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- List ---------- */
+/* Open / Done: two quiet tabs, the active one a gray fill */
+.ui-ib-seg button {
+  height: 28px;
+  padding: 0 8px;
+  border-radius: calc(var(--ui-radius, 7px) - 1px);
+  font-size: 13px;
+  color: var(--ui-shell-muted);
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+.ui-ib-seg button:hover {
+  color: var(--ui-shell-ink);
+}
+.ui-ib-seg button[aria-selected="true"] {
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-ink);
+}
+/* Rows fold away once answered */
+.ui-ib-row-wrap[data-gone] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+}
+.ui-ib-row-wrap > .ui-ib-row {
+  min-height: 0;
+}
+.ui-ib-row:hover {
+  background: var(--ui-shell-hover);
+}
+.ui-ib-row[aria-selected="true"] {
+  background: var(--ui-shell-chip);
+}
+.ui-ib .ui-ib-row:focus-visible {
+  outline-offset: -2px;
+}
+.ui-ib-row[data-sending] {
+  opacity: 0.55;
+}
+/* Each kind its color, the same in the list and over the question: decision purple, pick blue, approval green, question orange */
+:is(.ui-ib-row__glyph, .ui-ib-meta__glyph)[data-kind="decision"] {
+  color: var(--ib-c-purple);
+}
+:is(.ui-ib-row__glyph, .ui-ib-meta__glyph)[data-kind="pick"] {
+  color: var(--ib-c-blue);
+}
+:is(.ui-ib-row__glyph, .ui-ib-meta__glyph)[data-kind="approval"] {
+  color: var(--ib-c-green);
+}
+:is(.ui-ib-row__glyph, .ui-ib-meta__glyph)[data-kind="question"] {
+  color: var(--ib-c-orange);
+}
+:is(.ui-ib-row__glyph, .ui-ib-meta__glyph)[data-kind="done"] {
+  color: var(--ib-c-green);
+}
+.ui-ib-row__meta i {
+  font-style: normal;
+  color: var(--ui-shell-faint);
+}
+.ui-ib-row__meta .ui-ib-num {
+  flex: none;
+}
+.ui-ib-dot[data-on] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Detail ---------- */
+.ui-ib-meta__text i {
+  font-style: normal;
+  color: var(--ui-shell-faint);
+}
+.ui-ib-q:focus {
+  outline: none;
+}
+/* A focus target, not a control: the focus lands here after sending, without a ring */
+.ui-ib .ui-ib-q:focus-visible {
+  outline: none;
+}
+.ui-ib-context {
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+.ui-ib-answer:empty {
+  display: none;
+}
+
+/* Badges: the only color – Recommended and Approval */
+.ui-ib-badge[data-tone="rec"] {
+  background: var(--ib-rec-bg);
+  color: var(--ib-rec-fg);
+}
+.ui-ib-badge[data-tone="approval"] {
+  background: var(--ib-wait-bg);
+  color: var(--ib-wait-fg);
+}
+
+/* decision: numbered option rows in one card */
+.ui-ib-opt:hover {
+  background: var(--ui-shell-hover);
+}
+.ui-ib-opt[aria-checked="true"] {
+  background: var(--ui-shell-chip);
+}
+.ui-ib .ui-ib-opt:focus-visible {
+  outline-offset: -2px;
+}
+.ui-ib-opt[aria-checked="true"] .ui-ib-opt__num {
+  background: var(--ui-primary, var(--ui-shell-ink));
+  box-shadow: none;
+  color: var(--ui-on-primary, var(--ui-shell-card));
+}
+.ui-ib-opt__more[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.ui-ib-opt__line:first-child {
+  margin-top: 8px;
+}
+.ui-ib-opt__line > b {
+  flex: none;
+  width: 8px;
+  font-weight: 500;
+  color: var(--ui-shell-faint);
+  text-align: center;
+}
+
+/* pick: wireframes side by side */
+.ui-ib-variant:hover {
+  background: var(--ui-shell-hover);
+}
+.ui-ib-variant[aria-checked="true"] {
+  background: var(--ui-shell-chip);
+}
+.ui-ib-variant[aria-checked="true"] .ui-ib-variant__num {
+  background: var(--ui-primary, var(--ui-shell-ink));
+  box-shadow: none;
+  color: var(--ui-on-primary, var(--ui-shell-card));
+}
+
+/* approval: what happens, as plain lines */
+.ui-ib-fact + .ui-ib-fact {
+  box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+}
+.ui-ib-fact dt {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ui-shell-muted);
+}
+.ui-ib-fact dd {
+  display: -webkit-box;
+  margin: 0;
+  padding: 10px 0;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ui-shell-ink);
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* question: a free answer with suggestions */
+.ui-ib-chip:hover {
+  background: var(--ui-shell-chip-hover);
+  color: var(--ui-shell-ink);
+}
+.ui-ib-chip[aria-pressed="true"] {
+  color: var(--ui-shell-ink);
+  box-shadow: inset 0 0 0 0.5px var(--ui-shell-line-strong);
+}
+
+/* The reply field, Later and Send */
+.ui-ib-reply {
+  border: 0;
+  border-radius: calc(var(--ui-radius, 7px) + 1px);
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+}
+.ui-ib-reply::placeholder {
+  color: var(--ui-shell-placeholder);
+}
+.ui-ib-reply:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+/* Typing in a field: no ring – the caret shows where you are, the field only firms up its edge a little */
+.ui-ib .ui-ib-reply:focus-visible,
+.ui-ib .ui-ib-reply:focus {
+  outline: none;
+  box-shadow: var(--card-shadow-hover);
+}
+.ui-ib-reply--area {
+  flex: none;
+  height: 88px;
+  padding: 10px 12px;
+  resize: none;
+}
+.ui-ib-actions--start {
+  margin-left: 0;
+}
+.ui-ib-btn:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+.ui-ib-btn > svg {
+  flex: none;
+  color: var(--ui-shell-muted);
+}
+.ui-ib-btn:has(> svg:first-child) {
+  padding-left: 8px;
+}
+.ui-ib-btn--quiet {
+  background: none;
+  box-shadow: none;
+  color: var(--ui-shell-text);
+}
+.ui-ib-btn--quiet:hover {
+  background: var(--ui-shell-chip);
+  box-shadow: none;
+  color: var(--ui-shell-ink);
+}
+.ui-ib-btn--send {
+  background: var(--ui-primary, var(--ui-shell-ink));
+  box-shadow: none;
+  color: var(--ui-on-primary, var(--ui-shell-card));
+}
+.ui-ib-btn--send:hover {
+  box-shadow: none;
+  filter: brightness(1.15);
+}
+.ui-ib-btn--send[aria-disabled] {
+  opacity: 0.4;
+  cursor: default;
+  filter: none;
+}
+.ui-ib-btn:active:not([aria-disabled]) {
+  transform: scale(0.97);
+}
+
+/* Sent: the answer area turns into a confirmation, a check draws itself */
+.ui-ib-sent__text b {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--ui-shell-ink);
+  --tw-enter-opacity: 0;
+  --tw-enter-translate-y: 3px;
+  animation: enter 360ms var(--ib-out) 120ms both;
+}
+.ui-ib-sent__text span {
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ui-shell-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  --tw-enter-opacity: 0;
+  --tw-enter-translate-y: 3px;
+  animation: enter 360ms var(--ib-out) 200ms both;
+}
+
+/* Done: what you chose and when */
+.ui-ib-context--done {
+  margin: -16px 0 0;
+}
+.ui-ib-chosen__row > svg {
+  flex: none;
+  color: var(--ib-c-green);
+}
+.ui-ib-chosen__row[data-declined] > svg {
+  color: var(--ui-shell-muted);
+}
+.ui-ib-chosen__lines .ui-ib-opt__line:first-child {
+  margin-top: 0;
+}
+.ui-ib-chosen__sum + .ui-ib-opt__line {
+  margin-top: 4px;
+}
+.ui-ib-chosen__fact > span:first-child {
+  color: var(--ui-shell-muted);
+}
+.ui-ib-chosen__fact > span:last-child {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ui-shell-ink);
+}
+/* Since then: a few plain lines and what came out of it */
+.ui-ib-since__list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ui-shell-text);
+}
+.ui-ib-since__list li::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ui-shell-faint);
+}
+
+/* Nothing left */
+.ui-ib-caught__title:focus {
+  outline: none;
+}
+.ui-ib .ui-ib-caught__title:focus-visible {
+  outline: none;
+}
+
+/* ---------- Task panel – in the shell's work area on the right ---------- */
+.ui-ib-task__props > div {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  min-height: 28px;
+}
+.ui-ib-task__props dt {
+  font-size: 12px;
+  color: var(--ui-shell-muted);
+}
+.ui-ib-task__props dd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  font-size: 13px;
+  color: var(--ui-shell-ink);
+}
+.ui-ib-task__props dd > span:not(.ui-ib-task__faint) {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-ib-task__props dd > svg {
+  flex: none;
+  color: var(--ui-shell-muted);
+}
+/* Steps: ticked circles, the next one an empty ring – the one waiting for you says so */
+/* The plan on its own light gray tray that reaches out past the column – the steps stay in line with the rest */
+.ui-ib-steps {
+  --ib-tray: color-mix(in srgb, var(--ui-shell-ink) 2%, var(--ui-shell-panel));
+}
+.ui-ib-steps .ui-ib-step__mark {
+  background-color: var(--ib-tray);
+}
+.ui-ib-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  bottom: -6px;
+  left: 7px;
+  width: 1px;
+  background: var(--ui-shell-line);
+}
+/* Done steps filled blue; the one it is on keeps its ring and gets a light, opaque fill of the same color – orange when it waits on you, blue while it runs */
+.ui-ib-step[data-state="done"] .ui-ib-step__mark {
+  background: var(--ib-c-blue);
+  box-shadow: none;
+}
+.ui-ib-step[data-state="done"] .ui-ib-step__label {
+  color: var(--ui-shell-muted);
+}
+.ui-ib-step[data-state="you"] .ui-ib-step__mark {
+  background: color-mix(in srgb, var(--ib-c-orange) 18%, var(--ib-tray, var(--ui-shell-panel)));
+  box-shadow: inset 0 0 0 1.5px var(--ib-c-orange);
+}
+.ui-ib-step[data-state="now"] .ui-ib-step__mark {
+  background: color-mix(in srgb, var(--ib-c-blue) 18%, var(--ib-tray, var(--ui-shell-panel)));
+  box-shadow: inset 0 0 0 1.5px var(--ib-c-blue);
+}
+.ui-ib-step[data-state="later"] .ui-ib-step__label {
+  color: var(--ui-shell-muted);
+}
+/* Decided: what you answered before, for this task */
+/* Decided on a white card with the hairline stroke, reaching out like the steps */
+.ui-ib-decided__row:hover {
+  background: var(--ui-shell-hover);
+}
+.ui-ib-decided__row:focus-visible {
+  outline-offset: -2px;
+}
+.ui-ib-decided__row > svg {
+  flex: none;
+  color: var(--ib-c-green);
+}
+
+/* Phones: the list, or the item with a back button */
+.ui-ib[data-narrow] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ui-ib[data-narrow] .ui-ib-list {
+  box-shadow: none;
+}
+.ui-ib-back .ui-ib-btn {
+  padding-left: 6px;
+}
+.ui-ib[data-narrow] .ui-ib-col {
+  padding: 12px 20px 40px;
+}
+.ui-ib[data-narrow] .ui-ib-q {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.2px;
+}
+.ui-ib[data-narrow] .ui-ib-answer,
+.ui-ib[data-narrow] .ui-ib-sent {
+  margin-top: 24px;
+}
+.ui-ib[data-narrow] .ui-ib-foot {
+  flex-wrap: wrap;
+}
+.ui-ib[data-narrow] .ui-ib-reply:not(.ui-ib-reply--area) {
+  flex-basis: 100%;
+}
+.ui-ib[data-narrow] .ui-ib-variants {
+  gap: 2px;
+  margin: -4px;
+}
+.ui-ib[data-narrow] .ui-ib-variant {
+  padding: 4px 4px 6px;
+}
+.ui-ib[data-narrow] .ui-ib-variant__num {
+  display: none;
+}
+.ui-ib[data-narrow] .ui-ib-fact {
+  grid-template-columns: 60px minmax(0, 1fr);
+}
+
+/*
+ * The shell's buttons wait in the corners – the sidebar's on the left, the folded work area's on the right: the heads
+ * step aside for them. The heads are the shell's head row (--as-head-h), so they share the buttons' centerline
+ */
+@container ui-as (max-width: 900px) {
+  .ui-ib-list__head {
+    padding-left: 46px;
+  }
+  .ui-ib-back {
+    padding-left: 42px;
+  }
+  .ui-as-app[data-panel="closed"] .ui-ib[data-narrow] .ui-ib-list__head {
+    padding-right: 52px;
+  }
+}
+
+/* Loading: the same rows, column and panel – gray bars in place of the text */
+:is(.ui-ib, .ui-ib-task) [data-skel] {
+  pointer-events: none;
+}
+.ui-ib[data-narrow] .ui-ib-skel-q {
+  height: 28px;
+}
+.ui-ib-context.ui-ib-skel-context {
+  display: grid;
+}
+.ui-ib-foot > .ui-ib-skel-reply {
+  flex: 1;
+  min-width: 0;
+}
+.ui-ib[data-narrow] .ui-ib-foot > .ui-ib-skel-reply {
+  flex-basis: 100%;
+}
+.ui-ib-task__props[data-skel] dd {
+  height: 20px;
+}
+
+@keyframes ui-ib-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-ib-col,
+  .ui-ib-caught,
+  .ui-ib-sent,
+  .ui-ib-sent__ring,
+  .ui-ib-sent__text b,
+  .ui-ib-sent__text span {
+    animation: none !important;
+  }
+  .ui-ib-sent__tick {
+    animation: none !important;
+    stroke-dashoffset: 0;
+  }
+  .ui-ib-row-wrap,
+  .ui-ib-opt__more,
+  .ui-ib-dot {
+    transition: none;
+  }
+}
+
+/* Touch: every control at least 36px, no shortcut hints */
+@media (pointer: coarse) {
+  .ui-ib-btn,
+  .ui-ib-seg button,
+  .ui-ib-chip {
+    min-height: 36px;
+  }
+  .ui-ib-reply:not(.ui-ib-reply--area) {
+    height: 40px;
+  }
+}

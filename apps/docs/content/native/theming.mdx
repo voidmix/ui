@@ -1,0 +1,126 @@
+---
+title: "Theming & Haptics"
+description: "Configure light/dark modes, Lagoon and Iris palettes, density modes, and platform haptics."
+---
+
+## Zero-provider fallback
+
+Components in `@voidmix/ui-native` read styling tokens via Uniwind `className` utilities and call `useVoidmixTheme()` for runtime platform properties (shadow depth, `ActivityIndicator` colors, `TextInput` placeholder colors, and control heights). If no provider is mounted, `useVoidmixTheme()` falls back to React Native's `useColorScheme()`.
+
+## VoidmixNativeProvider
+
+Wrap your application root in `VoidmixNativeProvider` to control appearance mode, palette preset, control density, and haptics in one place. The provider automatically synchronizes Uniwind via `Uniwind.setTheme(...)`.
+
+```tsx title="native/theme-provider.tsx"
+import type { ReactNode } from "react";
+import { VoidmixNativeProvider, type HapticIntent } from "@voidmix/ui-native";
+
+function handleHaptic(intent: HapticIntent) {
+  // Wire directly to expo-haptics or any native haptics bridge in your app.
+  void intent;
+}
+
+export function AppProviders({ children }: { children: ReactNode }) {
+  return (
+    <VoidmixNativeProvider
+      defaultMode="system"
+      defaultPalette="default"
+      defaultDensity="touch"
+      onHaptic={handleHaptic}
+    >
+      {children}
+    </VoidmixNativeProvider>
+  );
+}
+```
+
+### Provider props
+
+| Prop                         | Type                                | Default     | Description                                                    |
+| ---------------------------- | ----------------------------------- | ----------- | -------------------------------------------------------------- |
+| `mode` / `defaultMode`       | `"system" \| "light" \| "dark"`     | `"system"`  | Controlled or uncontrolled color scheme preference.            |
+| `onModeChange`               | `(mode: ThemePreference) => void`   | —           | Called when mode changes via `useVoidmixThemeControls()`.      |
+| `palette` / `defaultPalette` | `"default" \| "lagoon" \| "iris"`   | `"default"` | Active Voidmix color palette.                                  |
+| `onPaletteChange`            | `(palette: VoidmixPalette) => void` | —           | Called when the palette changes.                               |
+| `density` / `defaultDensity` | `"touch" \| "compact"`              | `"touch"`   | Switches control heights, card padding, and row height.        |
+| `onDensityChange`            | `(density: DensityMode) => void`    | —           | Called when density changes.                                   |
+| `syncUniwind`                | `boolean`                           | `true`      | Automatically calls `Uniwind.setTheme(...)` on theme changes.  |
+| `onHaptic`                   | `(intent: HapticIntent) => void`    | —           | Optional haptics callback triggered by interactive components. |
+
+## Switching themes at runtime
+
+Use `useVoidmixThemeControls()` inside any screen or settings panel to switch appearance, palette, or density:
+
+```tsx title="native/theme-controls.tsx"
+import { View } from "react-native";
+import { Button, Switch, useVoidmixThemeControls } from "@voidmix/ui-native";
+
+export function AppearanceSettings() {
+  const { theme, palette, density, setPreference, setPalette, setDensity } =
+    useVoidmixThemeControls();
+
+  return (
+    <View className="gap-3">
+      <Switch
+        label="Dark appearance"
+        checked={theme.dark}
+        onCheckedChange={(checked) => setPreference(checked ? "dark" : "light")}
+      />
+      <Switch
+        label="Compact density"
+        description="Tighter rows for dense activity and diff views."
+        checked={density === "compact"}
+        onCheckedChange={(checked) => setDensity(checked ? "compact" : "touch")}
+      />
+      <View className="flex-row gap-2">
+        <Button
+          size="sm"
+          variant={palette === "default" ? "primary" : "secondary"}
+          onPress={() => setPalette("default")}
+        >
+          Default
+        </Button>
+        <Button
+          size="sm"
+          variant={palette === "lagoon" ? "primary" : "secondary"}
+          onPress={() => setPalette("lagoon")}
+        >
+          Lagoon
+        </Button>
+        <Button
+          size="sm"
+          variant={palette === "iris" ? "primary" : "secondary"}
+          onPress={() => setPalette("iris")}
+        >
+          Iris
+        </Button>
+      </View>
+    </View>
+  );
+}
+```
+
+## Palettes and Metro config
+
+Make sure `@voidmix/ui-native/palettes.css` is imported in `global.css` and `extraThemes` in `metro.config.js` includes `["lagoon-light", "lagoon-dark", "iris-light", "iris-dark"]`.
+
+## Wiring `expo-haptics`
+
+`@voidmix/ui-native` never hard-locks you into Expo. Pass an `onHaptic` handler to map semantic intents (`"tap"`, `"selection"`, `"toggle"`, `"confirm"`, `"approve"`, `"destructive"`) to `expo-haptics`:
+
+```ts
+import * as Haptics from "expo-haptics";
+import type { HapticIntent } from "@voidmix/ui-native";
+
+export function triggerExpoHaptic(intent: HapticIntent) {
+  if (intent === "selection" || intent === "toggle") {
+    void Haptics.selectionAsync();
+  } else if (intent === "destructive") {
+    void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+  } else if (intent === "approve") {
+    void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+  } else {
+    void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+  }
+}
+```

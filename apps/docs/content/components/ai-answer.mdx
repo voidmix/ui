@@ -1,0 +1,35 @@
+---
+title: "AI Answer"
+description: "Read a generated answer and explore the supporting information for its recommendation."
+---
+
+<ComponentPreview id="components/ai-answer">
+  <include cwd lang="tsx" meta='title="examples/ai-answer.tsx"'>
+    src/examples/ai-answer.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AIAnswer } from "@voidmix/ui/components/ai-answer";
+```
+
+## Props
+
+| Prop              | Type                                               | Default | Description |
+| ----------------- | -------------------------------------------------- | ------- | ----------- |
+| `question`        | `string`                                           | —       | —           |
+| `sources`\*       | `AnswerSource[]`                                   | —       | —           |
+| `answer`\*        | `string`                                           | —       | —           |
+| `streaming`       | `boolean`                                          | `false` | —           |
+| `animate`         | `boolean`                                          | `true`  | —           |
+| `speed`           | `number`                                           | `38`    | —           |
+| `followUps`       | `string[]`                                         | `[]`    | —           |
+| `onFollowUp`      | `(question: string) => void`                       | —       | —           |
+| `onRegenerate`    | `() => void`                                       | —       | —           |
+| `onStop`          | `() => void`                                       | —       | —           |
+| `onFeedback`      | `(value: "up" \| "down", reason?: string) => void` | —       | —           |
+| `feedbackReasons` | `string[]`                                         | —       | —           |
+| `onCopy`          | `(text: string) => void`                           | —       | —           |
+| `className`       | `string`                                           | —       | —           |

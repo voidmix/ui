@@ -1,0 +1,29 @@
+---
+title: "Billing Schedule"
+description: "Arrange invoice dates and payment amounts across the milestones of a project."
+---
+
+<ComponentPreview id="components/billing-schedule">
+  <include cwd lang="tsx" meta='title="examples/billing-schedule.tsx"'>
+    src/examples/billing-schedule.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { BillingSchedule } from "@voidmix/ui/components/billing-schedule";
+```
+
+## Props
+
+| Prop           | Type                                                                                         | Default                       | Description |
+| -------------- | -------------------------------------------------------------------------------------------- | ----------------------------- | ----------- |
+| `title`        | `string`                                                                                     | `"Create a billing schedule"` | —           |
+| `phase`        | `string`                                                                                     | `"Build-out phase"`           | —           |
+| `currency`     | `string`                                                                                     | `"$"`                         | —           |
+| `catalog`      | `CatalogItem[]`                                                                              | `defaultCatalog`              | —           |
+| `defaultLines` | `ScheduleLine[]`                                                                             | `[`                           | —           |
+| `defaultStart` | `string`                                                                                     | `"2026-01-01"`                | —           |
+| `onChange`     | `(schedule: { phase: string; start: string; duration: string; lines: ScheduleLine[]; }) ...` | —                             | —           |
+| `className`    | `string`                                                                                     | —                             | —           |

@@ -1,0 +1,21 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": ["packages/ui/src/components/deep-research-progress.tsx"],
+        "createdAt": "2026-12-07T13:30:18.561Z",
+        "reason": "Agent review: SHINE_CLASS indicates the active reading source or writing section only while research is running. The existing reduced-motion fallback restores solid text."
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-09T04:15:24.582Z",
+        "reason": "Agent review: Geist is the established primary sans in the Voidmix theme, and the docs explicitly self-host the same font."
+      }
+    ]
+  }
+}

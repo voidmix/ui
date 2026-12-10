@@ -1,0 +1,51 @@
+@import "tailwindcss" source(none);
+@import "@voidmix/ui/theme.css";
+
+@source "./screen-commands.tsx";
+@source "../screens";
+
+/* Examples used by standalone / iframe screen previews (verified by scripts/audit.mjs). */
+@source "../examples/model-usage-analytics.tsx";
+@source "../examples/execution-timeline.tsx";
+@source "../examples/policy-monitor.tsx";
+@source "../examples/handoff-explorer.tsx";
+@source "../examples/release-rollout.tsx";
+@source "../examples/step-evidence.tsx";
+@source "../examples/conversation-to-workflow.tsx";
+@source "../examples/workspace-shell-flat.tsx";
+@source "../examples/workspace-shell.tsx";
+@source "../examples/regional-search-visibility.tsx";
+@source "../examples/command-menu.tsx";
+@source "../examples/personal-preferences.tsx";
+
+/* Components transitively imported by screens/ and screen-commands.tsx (verified by scripts/audit.mjs). */
+@source "../../../../packages/ui/src/components/run-plan-editor.tsx";
+@source "../../../../packages/ui/src/components/approval-card.tsx";
+@source "../../../../packages/ui/src/components/badge.tsx";
+@source "../../../../packages/ui/src/components/button.tsx";
+@source "../../../../packages/ui/src/components/chat-composer.tsx";
+@source "../../../../packages/ui/src/components/checkbox.tsx";
+@source "../../../../packages/ui/src/components/command-menu.tsx";
+@source "../../../../packages/ui/src/components/context-map.tsx";
+@source "../../../../packages/ui/src/components/data-table.tsx";
+@source "../../../../packages/ui/src/components/dropdown-menu.tsx";
+@source "../../../../packages/ui/src/components/filter-menu.tsx";
+@source "../../../../packages/ui/src/components/handoff-swimlanes.tsx";
+@source "../../../../packages/ui/src/components/inline-diff.tsx";
+@source "../../../../packages/ui/src/components/integration-picker.tsx";
+@source "../../../../packages/ui/src/components/kbd.tsx";
+@source "../../../../packages/ui/src/components/kpi-chart.tsx";
+@source "../../../../packages/ui/src/components/model-usage.tsx";
+@source "../../../../packages/ui/src/components/segmented-control.tsx";
+@source "../../../../packages/ui/src/components/select.tsx";
+@source "../../../../packages/ui/src/components/setup-guide.tsx";
+@source "../../../../packages/ui/src/components/skeleton.tsx";
+@source "../../../../packages/ui/src/components/spinner.tsx";
+@source "../../../../packages/ui/src/components/switch.tsx";
+@source "../../../../packages/ui/src/components/text-area.tsx";
+@source "../../../../packages/ui/src/components/text-field.tsx";
+@source "../../../../packages/ui/src/components/thinking-loader.tsx";
+@source "../../../../packages/ui/src/components/thinking-state.tsx";
+@source "../../../../packages/ui/src/components/toaster.tsx";
+@source "../../../../packages/ui/src/components/tool-call-card.tsx";
+@source "../../../../packages/ui/src/components/trend-chart.tsx";

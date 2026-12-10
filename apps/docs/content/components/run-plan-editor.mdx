@@ -1,0 +1,31 @@
+---
+title: "Run Plan Editor"
+description: "Track a multi-step plan and check which steps remain before the agent can finish."
+---
+
+<ComponentPreview id="components/run-plan-editor">
+  <include cwd lang="tsx" meta='title="examples/run-plan-editor.tsx"'>
+    src/examples/run-plan-editor.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { RunPlanEditor } from "@voidmix/ui/components/run-plan-editor";
+```
+
+## Props
+
+| Prop           | Type                             | Default   | Description |
+| -------------- | -------------------------------- | --------- | ----------- |
+| `steps`        | `PlanStep[]`                     | —         | —           |
+| `defaultSteps` | `PlanStep[]`                     | `[]`      | —           |
+| `status`       | `"draft" \| "running" \| "done"` | `"draft"` | —           |
+| `onChange`     | `(steps: PlanStep[]) => void`    | —         | —           |
+| `onRun`        | `(steps: PlanStep[]) => void`    | —         | —           |
+| `onCancel`     | `() => void`                     | —         | —           |
+| `onRetry`      | `(stepId: string) => void`       | —         | —           |
+| `title`        | `string`                         | —         | —           |
+| `estimate`     | `string`                         | —         | —           |
+| `className`    | `string`                         | —         | —           |

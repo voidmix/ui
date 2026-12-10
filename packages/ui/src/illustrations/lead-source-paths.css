@@ -1,0 +1,21 @@
+@reference "../styles/dark-variant.css";
+/* illustrations/lead-source-paths */
+/* Dark palette */
+@variant dark {
+  .ui-ls-tile {
+    fill: #232326;
+    stroke: rgba(255, 255, 255, 0.08);
+  }
+  .ui-ls-drop {
+    flood-opacity: 0.4;
+  }
+  .ui-ls-sliver {
+    flood-color: #1a1a1c;
+  }
+  .ui-ls-gray {
+    stop-color: #3a3a3f;
+  }
+  .ui-ls-mark {
+    fill: #ededed;
+  }
+}

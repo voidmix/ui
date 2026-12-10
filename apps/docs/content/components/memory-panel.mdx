@@ -1,0 +1,38 @@
+---
+title: "Memory Panel"
+description: "Review what the assistant remembers and choose whether it can use saved information."
+---
+
+<ComponentPreview id="components/memory-panel">
+  <include cwd lang="tsx" meta='title="examples/memory-panel.tsx"'>
+    src/examples/memory-panel.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { MemoryPanel } from "@voidmix/ui/components/memory-panel";
+```
+
+## Props
+
+| Prop              | Type                                     | Default       | Description |
+| ----------------- | ---------------------------------------- | ------------- | ----------- |
+| `memories`\*      | `Memory[]`                               | —             | —           |
+| `onChange`        | `(memories: Memory[]) => void`           | —             | —           |
+| `onAdd`           | `(memory: Memory) => void`               | —             | —           |
+| `onEdit`          | `(id: string, text: string) => void`     | —             | —           |
+| `onPause`         | `(id: string, paused: boolean) => void`  | —             | —           |
+| `onForget`        | `(id: string) => void`                   | —             | —           |
+| `onRestore`       | `(memory: Memory) => void`               | —             | —           |
+| `enabled`         | `boolean`                                | —             | —           |
+| `defaultEnabled`  | `boolean`                                | `true`        | —           |
+| `onEnabledChange` | `(enabled: boolean) => void`             | —             | —           |
+| `categories`      | `string[]`                               | —             | —           |
+| `title`           | `string`                                 | `"Memory"`    | —           |
+| `maxHeight`       | `number`                                 | `360`         | —           |
+| `undoFor`         | `number`                                 | `5000`        | —           |
+| `addedSource`     | `string`                                 | `"You added"` | —           |
+| `action`          | `{ label: string; onClick: () => void }` | —             | —           |
+| `className`       | `string`                                 | —             | —           |

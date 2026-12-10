@@ -1,0 +1,31 @@
+{
+  "title": "Components",
+  "defaultOpen": true,
+  "pages": [
+    "---Agent workflows---",
+    "approval-card",
+    "chat-composer",
+    "thinking-loader",
+    "progress-tracker",
+    "change-summary",
+    "---Controls & forms---",
+    "button",
+    "segmented-control",
+    "text-field",
+    "switch",
+    "checkbox",
+    "---Overlays & layout---",
+    "bottom-sheet",
+    "card",
+    "list-row",
+    "text",
+    "separator",
+    "---Display & feedback---",
+    "avatar",
+    "badge",
+    "empty-state",
+    "skeleton",
+    "spinner",
+    "toast"
+  ]
+}

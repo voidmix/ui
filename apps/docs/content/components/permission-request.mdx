@@ -1,0 +1,40 @@
+---
+title: "Permission Request"
+description: "Inspect the exact action an agent wants to take before granting or denying permission."
+---
+
+<ComponentPreview id="components/permission-request">
+  <include cwd lang="tsx" meta='title="examples/permission-request.tsx"'>
+    src/examples/permission-request.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { PermissionRequest } from "@voidmix/ui/components/permission-request";
+```
+
+## Props
+
+| Prop               | Type                                                   | Default              | Description |
+| ------------------ | ------------------------------------------------------ | -------------------- | ----------- |
+| `agent`\*          | `{ name: string; model?: string; avatar?: ReactNode }` | —                    | —           |
+| `action`\*         | `string`                                               | —                    | —           |
+| `target`           | `string`                                               | —                    | —           |
+| `toolIcon`         | `ReactNode`                                            | —                    | —           |
+| `risk`             | `PermissionRisk`                                       | `"risky"`            | —           |
+| `reason`           | `string`                                               | —                    | —           |
+| `preview`          | `PermissionPreviewItem[]`                              | `[]`                 | —           |
+| `previewTitle`     | `string`                                               | `"What will happen"` | —           |
+| `previewLimit`     | `number`                                               | `3`                  | —           |
+| `scopes`           | `PermissionScope[]`                                    | —                    | —           |
+| `scope`            | `PermissionScope`                                      | —                    | —           |
+| `defaultScope`     | `PermissionScope`                                      | `"once"`             | —           |
+| `onScopeChange`    | `(scope: PermissionScope) => void`                     | —                    | —           |
+| `duration`         | `number`                                               | `60`                 | —           |
+| `decision`         | `PermissionDecision \| null`                           | —                    | —           |
+| `defaultDecision`  | `PermissionDecision \| null`                           | `null`               | —           |
+| `onDecisionChange` | `(decision: PermissionDecision \| null) => void`       | —                    | —           |
+| `now`              | `number`                                               | —                    | —           |
+| `className`        | `string`                                               | —                    | —           |

@@ -1,0 +1,283 @@
+@reference "../styles/dark-variant.css";
+
+@layer components {
+  .ui-agent-team-reveal {
+    stroke: #fff;
+    stroke-width: 8;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 700ms var(--ui-agent-team-ease);
+  }
+  .ui-agent-team-line {
+    stroke: var(--ui-agent-team-dash);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-dasharray: 6 7.23;
+  }
+  .ui-agent-team-halo {
+    top: calc(52 * var(--u));
+    width: calc(400 * var(--u));
+    height: calc(68 * var(--u));
+    transform: translateX(-50%) scale(0.9);
+    background: linear-gradient(
+      90deg,
+      var(--ui-agent-team-halo-from),
+      var(--ui-agent-team-halo-to)
+    );
+    filter: blur(calc(22 * var(--u)));
+    transition:
+      opacity 700ms ease,
+      transform 900ms var(--ui-agent-team-ease);
+  }
+  .ui-agent-team-prompt {
+    top: calc(60 * var(--u));
+    gap: calc(12 * var(--u));
+    width: calc(380 * var(--u));
+    height: calc(52 * var(--u));
+    padding: 0 calc(8 * var(--u)) 0 calc(20 * var(--u));
+    transform: translateX(-50%);
+    background: var(--ui-agent-team-surface);
+    box-shadow:
+      0 0 0 calc(1 * var(--u)) var(--ui-agent-team-ring),
+      var(--ui-agent-team-shadow);
+  }
+  .ui-agent-team-text {
+    font-size: calc(15 * var(--u));
+    letter-spacing: -0.01em;
+    color: var(--ui-agent-team-text);
+  }
+  .ui-agent-team-caret {
+    width: calc(1.6 * var(--u));
+    height: calc(17 * var(--u));
+    margin-left: calc(2 * var(--u));
+    vertical-align: calc(-3 * var(--u));
+    background: var(--ui-agent-team-caret);
+    animation: ui-agent-team-blink 1s steps(1) infinite;
+  }
+  .ui-agent-team-send {
+    width: calc(36 * var(--u));
+    height: calc(36 * var(--u));
+    background: var(--ui-agent-team-accent);
+    transition:
+      transform 200ms var(--ui-agent-team-pop),
+      filter 200ms ease;
+  }
+  .ui-agent-team-agent {
+    top: calc(196 * var(--u));
+    gap: calc(14 * var(--u));
+    transform: translateX(-50%);
+  }
+  .ui-agent-team-node {
+    width: calc(84 * var(--u));
+    height: calc(84 * var(--u));
+    padding: calc(5 * var(--u));
+    background: var(--ui-agent-team-surface);
+    box-shadow:
+      inset 0 0 0 calc(1 * var(--u)) var(--ui-agent-team-ring),
+      var(--ui-agent-team-shadow);
+  }
+  .ui-agent-team-face {
+    background: var(--ui-agent-team-face);
+  }
+  .ui-agent-team-dot {
+    right: calc(1 * var(--u));
+    bottom: calc(3 * var(--u));
+    width: calc(24 * var(--u));
+    height: calc(24 * var(--u));
+    background: var(--ui-agent-team-online);
+    box-shadow: 0 0 0 calc(2 * var(--u)) var(--ui-agent-team-dot-edge);
+    transform: scale(0);
+    transition: transform 420ms var(--ui-agent-team-pop);
+  }
+  .ui-agent-team-role {
+    gap: calc(10 * var(--u));
+    height: calc(42 * var(--u));
+    padding: 0 calc(15 * var(--u)) 0 calc(7 * var(--u));
+    background: var(--ui-agent-team-surface);
+    box-shadow:
+      0 0 0 calc(1 * var(--u)) var(--ui-agent-team-ring),
+      var(--ui-agent-team-shadow);
+    font-size: calc(12.5 * var(--u));
+    letter-spacing: -0.01em;
+    color: var(--ui-agent-team-text);
+  }
+  .ui-agent-team-tool {
+    width: calc(26 * var(--u));
+    height: calc(26 * var(--u));
+    background: var(--ui-agent-team-surface);
+    box-shadow:
+      0 0 0 calc(1 * var(--u)) var(--ui-agent-team-tool-ring),
+      0 calc(1.5 * var(--u)) calc(3 * var(--u)) rgba(0, 0, 0, 0.08);
+  }
+}
+
+/* illustrations/agent-team-scene */
+.ui-agent-team {
+  /* 1 unit of the 600 × 400 layout grid */
+  --u: calc(100cqw / 600);
+  --ui-agent-team-surface: #ffffff;
+  --ui-agent-team-ring: rgba(10, 10, 10, 0.06);
+  --ui-agent-team-text: #171717;
+  --ui-agent-team-accent: #2f6bff;
+  --ui-agent-team-caret: #171717;
+  /* Same pink → violet as the Get Pro button */
+  --ui-agent-team-halo-from: rgba(221, 6, 116, 0.18);
+  --ui-agent-team-halo-to: rgba(94, 62, 224, 0.18);
+  --ui-agent-team-dash: #e4e7ec; /* same gray as the lines in Outreach Branches */
+  --ui-agent-team-face: #eef0f4;
+  --ui-agent-team-online: #34c46a;
+  --ui-agent-team-dot-ring: #e2f6e9;
+  --ui-agent-team-dot-edge: rgba(52, 196, 106, 0.1);
+  --ui-agent-team-tool-ring: #e5e5e5;
+  --ui-agent-team-shadow:
+    0 calc(10 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, 0.07),
+    0 calc(2 * var(--u)) calc(5 * var(--u)) rgba(0, 0, 0, 0.05);
+  --ui-agent-team-ease: cubic-bezier(0.7, 0, 0.25, 1);
+  --ui-agent-team-pop: cubic-bezier(0.34, 1.4, 0.64, 1);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  container-type: inline-size;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.ui-agent-team *,
+.ui-agent-team *::before,
+.ui-agent-team *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Dashed lines, revealed top to bottom ---------- */
+.ui-agent-team:is([data-phase="sent"], [data-phase="team"]) .ui-agent-team-reveal {
+  stroke-dashoffset: 0;
+}
+.ui-agent-team[data-phase="reset"] .ui-agent-team-lines {
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+/* ---------- Prompt ---------- */
+.ui-agent-team:is([data-phase="sent"], [data-phase="team"]) .ui-agent-team-halo {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+.ui-agent-team-send svg {
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ui-agent-team[data-phase="sent"] .ui-agent-team-send {
+  animation: ui-agent-team-press 380ms var(--ui-agent-team-ease);
+}
+.ui-agent-team[data-phase="reset"] .ui-agent-team-text {
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+/* ---------- Agents ---------- */
+.ui-agent-team-node,
+.ui-agent-team-role {
+  opacity: 0;
+  transform: translateY(calc(10 * var(--u))) scale(0.92);
+  transition:
+    opacity 360ms ease,
+    transform 520ms var(--ui-agent-team-pop);
+}
+.ui-agent-team[data-phase="team"] .ui-agent-team-node {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--i) * 160ms);
+}
+.ui-agent-team[data-phase="team"] .ui-agent-team-role {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--i) * 160ms + 120ms);
+}
+.ui-agent-team[data-phase="reset"] .ui-agent-team-node,
+.ui-agent-team[data-phase="reset"] .ui-agent-team-role {
+  transform: none;
+  transition: opacity 500ms ease;
+}
+.ui-agent-team-face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+.ui-agent-team-dot {
+  border: calc(7 * var(--u)) solid var(--ui-agent-team-dot-ring);
+  border-radius: 50%;
+}
+.ui-agent-team[data-phase="team"] .ui-agent-team-dot {
+  transform: scale(1);
+  transition-delay: calc(var(--i) * 160ms + 360ms);
+}
+
+/* Role pill: overlapping tool circles first, then the role */
+.ui-agent-team-role:not(:has(.ui-agent-team-tools)) {
+  padding-left: calc(15 * var(--u));
+}
+/* The second circle sits slightly over the first */
+.ui-agent-team-tool + .ui-agent-team-tool {
+  margin-left: calc(-8 * var(--u));
+}
+.ui-agent-team-tool svg {
+  width: calc(14 * var(--u));
+  height: calc(14 * var(--u));
+}
+
+@keyframes ui-agent-team-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes ui-agent-team-press {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(0.86);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-agent-team *,
+  .ui-agent-team *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Dark palette */
+@variant dark {
+  .ui-agent-team {
+    --ui-agent-team-surface: #232326;
+    --ui-agent-team-ring: rgba(255, 255, 255, 0.08);
+    --ui-agent-team-text: #ededed;
+    --ui-agent-team-accent: #2f6bff;
+    --ui-agent-team-caret: #ededed;
+    --ui-agent-team-halo-from: rgba(244, 114, 182, 0.16);
+    --ui-agent-team-halo-to: rgba(167, 139, 250, 0.16);
+    --ui-agent-team-dash: rgba(255, 255, 255, 0.14);
+    --ui-agent-team-face: #2e2e33;
+    --ui-agent-team-online: #3fd17a;
+    --ui-agent-team-dot-ring: #24392c;
+    --ui-agent-team-dot-edge: rgba(63, 209, 122, 0.12);
+    --ui-agent-team-tool-ring: rgba(255, 255, 255, 0.12);
+    --ui-agent-team-shadow:
+      0 calc(10 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, 0.4),
+      0 calc(2 * var(--u)) calc(5 * var(--u)) rgba(0, 0, 0, 0.3);
+  }
+  .ui-agent-team-tool {
+    background: #f4f4f5;
+  }
+}

@@ -1,0 +1,265 @@
+"use client";
+
+import {
+  LayoutRightIcon,
+  Maximize01Icon,
+  Message01Icon,
+  Minimize01Icon,
+  SentIcon,
+  SparklesIcon,
+} from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { type ComponentPropsWithoutRef, type FormEvent, useState } from "react";
+import { useControllableState } from "../hooks";
+import { cn } from "../lib/utils";
+import { focus } from "../ui/control-styles";
+import { Badge } from "./badge";
+
+export type QuickChatMode = "pill" | "popover" | "drawer";
+
+export interface QuickChatMessage {
+  id: string;
+  role: "user" | "assistant";
+  content: string;
+  timestamp?: string;
+}
+
+export interface QuickChatProps extends Omit<ComponentPropsWithoutRef<"section">, "onSubmit"> {
+  assistantName?: string;
+  contextLabel?: string;
+  mode?: QuickChatMode;
+  defaultMode?: QuickChatMode;
+  onModeChange?: (mode: QuickChatMode) => void;
+  messages?: QuickChatMessage[];
+  defaultMessages?: QuickChatMessage[];
+  onSend?: (prompt: string) => void;
+  suggestions?: string[];
+  placeholder?: string;
+}
+
+export function QuickChat({
+  assistantName = "Rune",
+  contextLabel = "Current workspace",
+  mode: controlledMode,
+  defaultMode = "popover",
+  onModeChange,
+  messages: controlledMessages,
+  defaultMessages = [],
+  onSend,
+  suggestions = [],
+  placeholder = "Ask anything about this page…",
+  className,
+  ...props
+}: QuickChatProps) {
+  const [mode, setMode] = useControllableState<QuickChatMode>({
+    value: controlledMode,
+    defaultValue: defaultMode,
+    onChange: onModeChange,
+  });
+
+  const [messages, setMessages] = useControllableState<QuickChatMessage[]>({
+    value: controlledMessages,
+    defaultValue: defaultMessages,
+  });
+
+  const [draft, setDraft] = useState("");
+
+  const submitPrompt = (text: string) => {
+    const clean = text.trim();
+    if (!clean) return;
+    if (onSend) {
+      onSend(clean);
+    } else {
+      const nextUser: QuickChatMessage = {
+        id: `u-${Date.now()}`,
+        role: "user",
+        content: clean,
+        timestamp: "Just now",
+      };
+      const nextReply: QuickChatMessage = {
+        id: `a-${Date.now() + 1}`,
+        role: "assistant",
+        content: `Checking "${clean}" in ${contextLabel}. Ready to draft the next action or inspect linked records.`,
+        timestamp: "Just now",
+      };
+      setMessages([...messages, nextUser, nextReply]);
+    }
+    setDraft("");
+  };
+
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    submitPrompt(draft);
+  };
+
+  if (mode === "pill") {
+    return (
+      <div data-slot="quick-chat" data-mode="pill" className={cn("inline-flex", className)}>
+        <button
+          type="button"
+          onClick={() => setMode("popover")}
+          className={cn(
+            "inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-border bg-card px-4 text-xs font-medium text-foreground shadow-float transition-colors hover:bg-muted",
+            focus,
+          )}
+        >
+          <HugeiconsIcon
+            icon={SparklesIcon}
+            size={14}
+            className="text-primary"
+            aria-hidden="true"
+          />
+          <span>Ask {assistantName}</span>
+          <Badge tone="neutral" size="sm">
+            ⌘Y
+          </Badge>
+        </button>
+      </div>
+    );
+  }
+
+  const isDrawer = mode === "drawer";
+
+  return (
+    <section
+      data-slot="quick-chat"
+      data-mode={mode}
+      aria-label={`${assistantName} quick chat`}
+      className={cn(
+        "flex flex-col overflow-hidden rounded-panel border border-border bg-card text-card-foreground shadow-float",
+        isDrawer ? "h-[460px] w-full max-w-[440px]" : "h-[360px] w-full max-w-[360px]",
+        className,
+      )}
+      {...props}
+    >
+      <header className="flex items-center justify-between gap-2 border-b border-border bg-muted/40 px-3.5 py-2.5">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-control bg-accent text-accent-foreground">
+            <HugeiconsIcon icon={SparklesIcon} size={13} aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <div className="truncate text-xs font-semibold text-foreground">{assistantName}</div>
+            <div className="truncate text-[11px] text-muted-foreground">{contextLabel}</div>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            aria-label={isDrawer ? "Switch to compact popover" : "Expand to side drawer"}
+            title={isDrawer ? "Compact popover" : "Side drawer"}
+            onClick={() => setMode(isDrawer ? "popover" : "drawer")}
+            className={cn(
+              "inline-flex size-7 cursor-pointer items-center justify-center rounded-control text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+              focus,
+            )}
+          >
+            <HugeiconsIcon
+              icon={isDrawer ? Maximize01Icon : LayoutRightIcon}
+              size={14}
+              aria-hidden="true"
+            />
+          </button>
+          <button
+            type="button"
+            aria-label="Minimize quick chat"
+            title="Minimize"
+            onClick={() => setMode("pill")}
+            className={cn(
+              "inline-flex size-7 cursor-pointer items-center justify-center rounded-control text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+              focus,
+            )}
+          >
+            <HugeiconsIcon icon={Minimize01Icon} size={14} aria-hidden="true" />
+          </button>
+        </div>
+      </header>
+
+      <div className="flex-1 space-y-3 overflow-y-auto bg-background/40 p-3.5">
+        {messages.length === 0 ? (
+          <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
+            <HugeiconsIcon
+              icon={Message01Icon}
+              size={20}
+              className="text-muted-foreground"
+              aria-hidden="true"
+            />
+            <p className="m-0 max-w-[26ch] text-xs text-muted-foreground">
+              Ask {assistantName} to summarize activity, draft replies, or trigger a workflow.
+            </p>
+          </div>
+        ) : (
+          messages.map((msg) => (
+            <div
+              key={msg.id}
+              className={cn(
+                "flex flex-col gap-1",
+                msg.role === "user" ? "items-end" : "items-start",
+              )}
+            >
+              <div
+                className={cn(
+                  "max-w-[85%] rounded-control px-3 py-2 text-xs leading-relaxed",
+                  msg.role === "user"
+                    ? "bg-primary text-primary-foreground"
+                    : "border border-border bg-card text-card-foreground",
+                )}
+              >
+                {msg.content}
+              </div>
+              {msg.timestamp && (
+                <span className="px-1 text-[10px] text-muted-foreground">{msg.timestamp}</span>
+              )}
+            </div>
+          ))
+        )}
+      </div>
+
+      {suggestions.length > 0 && messages.length <= 2 && (
+        <div className="flex flex-wrap gap-1.5 border-t border-border bg-card px-3 py-2">
+          {suggestions.map((item) => (
+            <button
+              key={item}
+              type="button"
+              onClick={() => submitPrompt(item)}
+              className={cn(
+                "cursor-pointer rounded-full border border-border bg-background px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+                focus,
+              )}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <form
+        onSubmit={handleSubmit}
+        className="flex items-center gap-1.5 border-t border-border bg-card p-2.5"
+      >
+        <input
+          type="text"
+          value={draft}
+          onChange={(event) => setDraft(event.target.value)}
+          placeholder={placeholder}
+          aria-label="Quick chat prompt"
+          className={cn(
+            "h-8 min-w-0 flex-1 rounded-control border border-border bg-background px-2.5 text-xs text-foreground outline-none placeholder:text-muted-foreground",
+            focus,
+          )}
+        />
+        <button
+          type="submit"
+          disabled={!draft.trim()}
+          aria-label="Send message"
+          className={cn(
+            "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-control bg-primary text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40",
+            focus,
+          )}
+        >
+          <HugeiconsIcon icon={SentIcon} size={14} aria-hidden="true" />
+        </button>
+      </form>
+    </section>
+  );
+}

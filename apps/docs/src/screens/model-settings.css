@@ -1,0 +1,245 @@
+@layer base {
+  .ui-sm-auto__text ul {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@layer components {
+  .ui-sm-flag {
+    box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1);
+  }
+  .ui-as-page-title {
+    letter-spacing: -0.02em;
+    color: var(--ui-shell-ink);
+  }
+  .ui-as-page-sub {
+    margin: 6px 0 0;
+    color: var(--ui-shell-muted);
+  }
+  .ui-sm-region__head {
+    margin: 0 0 10px;
+    color: var(--strong);
+  }
+  .ui-sm-provider__head {
+    padding: 0 14px 0 14px;
+    border-radius: calc(var(--ui-radius-lg, 10px) + 2px);
+  }
+  .ui-sm-models {
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 320ms var(--ui-shell-ease);
+  }
+  .ui-ss-badge {
+    padding: 1px 7px;
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-muted);
+  }
+  .ui-ss-range {
+    font-family: var(--ui-font-mono, var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace));
+    color: var(--strong);
+  }
+  .ui-sm-added {
+    color: var(--ui-shell-faint);
+  }
+}
+
+/* screens/model-settings */
+.ui-sm .ui-sg-card + .ui-sg-card {
+  margin-top: 8px;
+}
+.ui-sm-mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* The model pickers: the model's mark in front */
+/* Model and access: the library's Select at a fixed width */
+
+/* How Auto works: a gray block inside the card, the pick sliding between three providers */
+.ui-sm-auto__text b {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--strong);
+}
+.ui-sm-auto__text p {
+  max-width: 400px;
+  margin: 2px 0 10px;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--ui-shell-muted);
+}
+.ui-sm-auto__text ul {
+  display: grid;
+  gap: 4px;
+  list-style: none;
+}
+.ui-sm-auto__text li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--ui-shell-text, var(--ui-shell-ink));
+}
+.ui-sm-auto__text li svg {
+  flex: none;
+  color: var(--ui-shell-muted);
+}
+/* The Model Wheel: shorter than on its own, the model in the middle on a white card */
+.ui-sm-wheel .ui-mw {
+  height: 196px;
+  --ui-mw-fill: var(--ui-shell-card);
+  --ui-mw-ink: var(--strong);
+  --ui-mw-mark: var(--strong);
+  --ui-mw-muted: var(--ui-shell-faint);
+}
+.ui-sm-wheel .ui-mw-fill {
+  box-shadow: var(--card-shadow);
+}
+.ui-sm-wheel .ui-mw-row {
+  font-size: 14px;
+}
+.ui-sm-wheel .ui-mw-row svg {
+  width: 16px;
+  height: 16px;
+}
+.ui-sm-auto + .ui-sg-row {
+  box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+}
+/* Loading: a gray wheel at the wheel's height – the pick in the middle, a model above and below */
+
+/* Filter, search and add in one bar */
+.ui-sm-bar > :first-child {
+  margin-right: auto;
+}
+/* Nothing to list: the empty state at the regions' distance */
+.ui-sm .ui-sm-bar + .ui-as-empty {
+  margin-top: 20px;
+}
+/* Search: the library's Text Field with a search icon; × and Esc clear it */
+
+/* A custom model: name and endpoint side by side */
+.ui-sm-form > b {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--strong);
+}
+.ui-sm-form > span {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ui-shell-muted);
+}
+.ui-sm-form__fields .ui-sg-field {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+
+/* Regions, then a card per provider that folds open */
+.ui-sm-region__head > svg {
+  flex: none;
+  color: var(--ui-shell-muted);
+}
+.ui-sm-region__head small {
+  margin-left: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ui-shell-faint);
+}
+.ui-sm-provider__head b {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--strong);
+}
+.ui-sm-provider__head > svg {
+  flex: none;
+  color: var(--ui-shell-faint);
+  transition: rotate 260ms var(--ui-shell-ease);
+}
+.ui-sm-provider[data-open] .ui-sm-provider__head > svg {
+  rotate: 180deg;
+}
+.ui-sm-provider__head:focus-visible {
+  outline: 2px solid var(--ui-as-focus);
+  outline-offset: 2px;
+}
+.ui-sm-logo svg {
+  width: 15px;
+  height: 15px;
+}
+.ui-sm-models > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.ui-sm-provider[data-open] .ui-sm-models {
+  grid-template-rows: 1fr;
+}
+.ui-sm-model .ui-sg-label b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ui-sm-model .ui-ss-badge {
+  font-size: 11px;
+  line-height: 16px;
+}
+.ui-sm-model[data-off] .ui-sg-label {
+  opacity: 0.5;
+  transition: opacity 200ms ease;
+}
+[data-slot="text-field-input"].ui-sm-keyfield {
+  font-family: var(--ui-font-mono, var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace));
+}
+
+@container ui-as-main (max-width: 600px) {
+  .ui-sm-auto {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    margin: 0 14px 12px;
+  }
+  .ui-sm-wheel {
+    width: auto;
+    margin: 0;
+  }
+  .ui-sm-pick {
+    width: 100%;
+  }
+  .ui-sm-bar {
+    flex-wrap: wrap;
+  }
+  .ui-sm-bar > :first-child {
+    margin-right: 0;
+    width: 100%;
+  }
+  .ui-sm-search {
+    flex: 1;
+    width: auto;
+  }
+  .ui-sm-form__fields {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ui-sm-model .ui-sg-control {
+    justify-content: space-between;
+  }
+  .ui-sm-region__head small {
+    display: none;
+  }
+  /* A key row keeps the provider and the key; when it was added gives way */
+  .ui-sm-added {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-sm-models {
+    transition: none;
+  }
+}

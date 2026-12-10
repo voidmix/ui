@@ -1,0 +1,5 @@
+/* screens/search-prompt-research */
+.ui-pex-hero__bg {
+  --ui-prompt-glow-inset: -46% -12% 6%;
+  mask-image: linear-gradient(180deg, #000 0%, #000 50%, transparent 94%);
+}

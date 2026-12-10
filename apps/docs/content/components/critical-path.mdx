@@ -1,0 +1,29 @@
+---
+title: "Critical Path"
+description: "Find the chain of dependent tasks that determines when a run can finish."
+---
+
+<ComponentPreview id="components/critical-path">
+  <include cwd lang="tsx" meta='title="examples/critical-path.tsx"'>
+    src/examples/critical-path.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { CriticalPath } from "@voidmix/ui/components/critical-path";
+```
+
+## Props
+
+| Prop             | Type                               | Default       | Description                                            |
+| ---------------- | ---------------------------------- | ------------- | ------------------------------------------------------ |
+| `lanes`\*        | `CriticalLane[]`                   | —             | —                                                      |
+| `spans`\*        | `CriticalSpan[]`                   | —             | —                                                      |
+| `title`          | `string`                           | `"Agent run"` | —                                                      |
+| `step`           | `number`                           | `500`         | The keyboard step for ⇧← / ⇧→, in ms (default 500)     |
+| `hint`           | `ReactNode \| false`               | —             | A quiet hint until the first edit – false hides it     |
+| `onChange`       | `(whatIf: CriticalWhatIf) => void` | —             | Called after every edit and on reset                   |
+| `formatDuration` | `(ms: number) => string`           | `seconds`     | Formats every duration – defaults to "3.4 s", "1m 42s" |
+| `className`      | `string`                           | —             | —                                                      |

@@ -1,0 +1,27 @@
+---
+title: "Custom Fields"
+description: "Edit and dynamically add typed record properties including text, currency, dates, and toggles."
+---
+
+<ComponentPreview id="components/custom-fields">
+  <include cwd lang="tsx" meta='title="examples/custom-fields.tsx"'>
+    src/examples/custom-fields.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { CustomFields } from "@voidmix/ui/components/custom-fields";
+```
+
+## Props
+
+| Prop            | Type                                  | Default           | Description |
+| --------------- | ------------------------------------- | ----------------- | ----------- |
+| `fields`        | `CustomFieldItem[]`                   | —                 | —           |
+| `defaultFields` | `CustomFieldItem[]`                   | `[]`              | —           |
+| `onChange`      | `(fields: CustomFieldItem[]) => void` | —                 | —           |
+| `title`         | `string`                              | `"Custom fields"` | —           |
+| `allowAdd`      | `boolean`                             | `true`            | —           |
+| `readOnly`      | `boolean`                             | `false`           | —           |

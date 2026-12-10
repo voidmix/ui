@@ -1,0 +1,56 @@
+---
+title: "File Library"
+description: "Find workspace files using search, sorting, and a choice of grid or list."
+full: true
+---
+
+<ComponentPreview id="screens/file-library">
+
+```tsx title="examples/file-library-workspace.tsx"
+"use client";
+
+import { useState } from "react";
+import { FileLibraryScreen, type Folder } from "./file-library";
+import { FolderContentsScreen } from "./folder-contents";
+
+const folders: Folder[] = [
+  {
+    name: "Q3 Campaign",
+    access: "Shared",
+    files: [{ name: "Launch-Plan", type: "PDF", edited: "Yesterday" }],
+  },
+];
+
+export default function Example() {
+  const [folder, setFolder] = useState<string | null>(null);
+
+  function navigate(label: string) {
+    if (label === "Folders") setFolder(null);
+    else if (folders.some((item) => item.name === label)) setFolder(label);
+  }
+
+  return folder ? (
+    <FolderContentsScreen folder={folder} folders={folders} onNavigate={navigate} />
+  ) : (
+    <FileLibraryScreen folders={folders} onNavigate={navigate} />
+  );
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+Copy **file-library.tsx** and **workspace-shell.tsx** from **Code** into the same directory. To add the folder detail view, copy **folder-contents.tsx** from the [Folder screen](/docs/screens/folder-contents) into that directory. Both screens render the same App Shell.
+
+The **Example** tab shows how to pass the same folder data to both screens. `onNavigate` receives the folder name when you click a card, and the detail screen sends `"Folders"` when you go back.
+
+Use React 19 and the [Tailwind setup](/docs/installation#choose-a-stylesheet). Include the copied files and the UI package in Tailwind's source scan.
+
+## Props
+
+| Prop         | Type                      | Default     | Description                            |
+| ------------ | ------------------------- | ----------- | -------------------------------------- |
+| `folders`    | `Folder[]`                | `folders`   | —                                      |
+| `templates`  | `Template[]`              | `templates` | —                                      |
+| `onNavigate` | `(label: string) => void` | —           | Receives the name of a clicked folder. |

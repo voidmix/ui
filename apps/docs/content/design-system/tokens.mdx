@@ -1,0 +1,19 @@
+---
+title: Token reference
+description: Preview the active theme and copy the CSS variables used in your workspace.
+---
+
+import { DesignSystemTheme } from "@/docs/design-system-theme";
+import { DesignSystemTokens } from "@/docs/design-system-tokens";
+
+<DesignSystemTheme>
+  <DesignSystemTokens />
+</DesignSystemTheme>
+
+## Use the foundations
+
+Import `@voidmix/ui/theme.css` for the semantic tokens and control sizes. Import `@voidmix/ui/palettes.css` after it to enable Lagoon and Iris. See [Theming](/docs/theming) for palette setup and scoped overlays.
+
+- Pair surfaces and text using `--background` and `--foreground`, `--card` and `--card-foreground`, or `--primary` and `--primary-foreground`.
+- Use `--font-sans` for interface text and `--font-mono` for code and identifiers. Use `--spacing-control-sm`, `--spacing-control-md`, and `--spacing-control-lg` for control heights.
+- Use `--radius-control` for buttons and fields, `--radius-panel` for containers, and `--ring` for keyboard focus. Use `--shadow-card` and `--shadow-float` when a surface needs elevation.

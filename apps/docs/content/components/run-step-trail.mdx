@@ -1,0 +1,30 @@
+---
+title: "Run Step Trail"
+description: "Follow a checkout fix from the bug report to the approval required to open a pull request."
+---
+
+<ComponentPreview id="components/run-step-trail">
+  <include cwd lang="tsx" meta='title="examples/run-step-trail.tsx"'>
+    src/examples/run-step-trail.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { RunStepTrail } from "@voidmix/ui/components/run-step-trail";
+```
+
+## Props
+
+| Prop               | Type                                 | Default | Description |
+| ------------------ | ------------------------------------ | ------- | ----------- |
+| `steps`\*          | `TrailStep[]`                        | —       | —           |
+| `title`            | `string`                             | —       | —           |
+| `agent`            | `{ name: string; logo?: ReactNode }` | —       | —           |
+| `expanded`         | `string[]`                           | —       | —           |
+| `onExpandedChange` | `(ids: string[]) => void`            | —       | —           |
+| `onApprove`        | `(step: TrailStep) => void`          | —       | —           |
+| `onDecline`        | `(step: TrailStep) => void`          | —       | —           |
+| `labels`           | `Partial<RunStepTrailLabels>`        | —       | —           |
+| `className`        | `string`                             | —       | —           |

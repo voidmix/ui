@@ -1,0 +1,36 @@
+---
+title: "Memory Graph"
+description: "Trace connections between saved memories, the assistant and the tools it can reach."
+---
+
+<ComponentPreview id="components/memory-graph">
+  <include cwd lang="tsx" meta='title="examples/memory-graph.tsx"'>
+    src/examples/memory-graph.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { MemoryGraph } from "@voidmix/ui/components/memory-graph";
+```
+
+## Props
+
+| Prop         | Type                                                                | Default | Description |
+| ------------ | ------------------------------------------------------------------- | ------- | ----------- |
+| `agent`\*    | `{ id: string; name: string; subtitle?: string; logo?: ReactNode }` | —       | —           |
+| `memories`\* | `Memory[]`                                                          | —       | —           |
+| `tools`      | `MemoryTool[]`                                                      | `[]`    | —           |
+| `recalling`  | `string[]`                                                          | `[]`    | —           |
+| `using`      | `string[]`                                                          | `[]`    | —           |
+| `title`      | `string`                                                            | —       | —           |
+| `onSelect`   | `(memory: Memory \| null) => void`                                  | —       | —           |
+| `onForget`   | `(memory: Memory) => void`                                          | —       | —           |
+| `onToggle`   | `(kind: "memory" \| "tool", id: string, enabled: boolean) => void`  | —       | —           |
+| `catalog`    | `MemoryTool[]`                                                      | `[]`    | —           |
+| `onAddTool`  | `(tool: MemoryTool) => void`                                        | —       | —           |
+| `onAddFiles` | `(files: File[]) => void`                                           | —       | —           |
+| `formatDate` | `(ms: number) => string`                                            | `day`   | —           |
+| `now`        | `number`                                                            | —       | —           |
+| `className`  | `string`                                                            | —       | —           |

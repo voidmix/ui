@@ -1,0 +1,29 @@
+---
+title: "Cited Answer"
+description: "Trace claims in an answer back to their numbered sources."
+---
+
+<ComponentPreview id="components/cited-answer">
+  <include cwd lang="tsx" meta='title="examples/cited-answer.tsx"'>
+    src/examples/cited-answer.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { CitedAnswer } from "@voidmix/ui/components/cited-answer";
+```
+
+## Props
+
+| Prop              | Type                                     | Default | Description |
+| ----------------- | ---------------------------------------- | ------- | ----------- |
+| `segments`\*      | `CitedSegment[]`                         | —       | —           |
+| `sources`\*       | `CitedSource[]`                          | —       | —           |
+| `pagesRead`       | `number`                                 | —       | —           |
+| `defaultOpen`     | `string`                                 | —       | —           |
+| `onOpenSource`    | `(source: CitedSource) => void`          | —       | —           |
+| `onPreviewChange` | `(id: string \| null) => void`           | —       | —           |
+| `action`          | `{ label: string; onClick: () => void }` | —       | —           |
+| `className`       | `string`                                 | —       | —           |

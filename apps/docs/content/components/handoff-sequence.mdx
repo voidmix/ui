@@ -1,0 +1,32 @@
+---
+title: "Handoff Sequence"
+description: "Follow a brief as it moves from one agent to the next."
+---
+
+<ComponentPreview id="components/handoff-sequence">
+  <include cwd lang="tsx" meta='title="examples/handoff-sequence.tsx"'>
+    src/examples/handoff-sequence.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { HandoffSequence } from "@voidmix/ui/components/handoff-sequence";
+```
+
+## Props
+
+| Prop         | Type                                         | Default           | Description                                                                                |
+| ------------ | -------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------ |
+| `agents`\*   | `RelayAgent[]`                               | —                 | —                                                                                          |
+| `events`\*   | `RelayEvent[]`                               | —                 | —                                                                                          |
+| `task`       | `string`                                     | —                 | What the run is about, next to the title – e.g. "Summarize churn drivers from Q2 tickets"  |
+| `title`      | `string`                                     | `"Handoff Relay"` | —                                                                                          |
+| `time`       | `number`                                     | —                 | Drive it from your own run: the elapsed time in ms – the clock and the controls step aside |
+| `autoPlay`   | `boolean`                                    | `true`            | Starts playing on mount (default true)                                                     |
+| `speed`      | `number`                                     | `1`               | Playback speed (default 1)                                                                 |
+| `onHandoff`  | `(from: RelayAgent, to: RelayAgent) => void` | —                 | A handoff just happened during playback                                                    |
+| `onFinish`   | `() => void`                                 | —                 | The run reached its end during playback                                                    |
+| `formatCost` | `(amount: number) => string`                 | `dollars`         | Formats the cost – defaults to dollars, e.g. "$0.42"                                       |
+| `className`  | `string`                                     | —                 | —                                                                                          |

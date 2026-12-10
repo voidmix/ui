@@ -1,0 +1,33 @@
+---
+title: "Spinner"
+description: "Theme-aware native activity indicator with semantic tone presets and accessible progress labels."
+---
+
+<NativePreview id="spinner" />
+
+## Usage
+
+```tsx title="native/spinner.tsx"
+import { View } from "react-native";
+import { Spinner, Text } from "@voidmix/ui-native";
+
+export function LoadingRun() {
+  return (
+    <View className="flex-row items-center gap-2">
+      <Spinner size="sm" tone="primary" label="Loading run events" />
+      <Text variant="caption" tone="muted">
+        Streaming runner output…
+      </Text>
+    </View>
+  );
+}
+```
+
+## Props
+
+| Prop    | Type                     | Default   | Description                                                      |
+| ------- | ------------------------ | --------- | ---------------------------------------------------------------- |
+| `size`  | `"sm" \| "md" \| number` | `"sm"`    | Maps to native `"small"` / `"large"` or a numeric size.          |
+| `tone`  | `SpinnerTone`            | `"muted"` | Resolves color automatically from `useVoidmixTheme()`.           |
+| `color` | `ColorValue`             | —         | Optional explicit color override.                                |
+| `label` | `string`                 | —         | Sets `accessibilityRole="progressbar"` and `accessibilityLabel`. |

@@ -1,0 +1,35 @@
+---
+title: "Flow Builder"
+description: "Inspect the steps of an automated workflow and run a test to follow the result."
+---
+
+<ComponentPreview id="components/flow-builder">
+  <include cwd lang="tsx" meta='title="examples/flow-builder.tsx"'>
+    src/examples/flow-builder.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { FlowBuilder } from "@voidmix/ui/components/flow-builder";
+```
+
+## Props
+
+| Prop              | Type                             | Default               | Description |
+| ----------------- | -------------------------------- | --------------------- | ----------- |
+| `name`            | `string`                         | `"Untitled workflow"` | —           |
+| `steps`           | `FlowStep[]`                     | —                     | —           |
+| `defaultSteps`    | `FlowStep[]`                     | —                     | —           |
+| `onStepsChange`   | `(steps: FlowStep[]) => void`    | —                     | —           |
+| `templates`       | `FlowTemplate[]`                 | `TEMPLATES`           | —           |
+| `triggers`        | `FlowTemplate[]`                 | `TRIGGERS`            | —           |
+| `status`          | `Record<string, FlowStepStatus>` | —                     | —           |
+| `selected`        | `string \| null`                 | —                     | —           |
+| `defaultSelected` | `string \| null`                 | `null`                | —           |
+| `onSelect`        | `(id: string \| null) => void`   | —                     | —           |
+| `onRun`           | `() => void`                     | —                     | —           |
+| `onStop`          | `() => void`                     | —                     | —           |
+| `height`          | `number`                         | `420`                 | —           |
+| `className`       | `string`                         | —                     | —           |

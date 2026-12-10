@@ -1,0 +1,27 @@
+---
+title: "Scroll Area"
+description: "Browse a long list of sources within a fixed area while the rest of the page stays in place."
+---
+
+<ComponentPreview id="components/scroll-area">
+  <include cwd lang="tsx" meta='title="examples/scroll-area.tsx"'>
+    src/examples/scroll-area.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ScrollArea } from "@voidmix/ui/components/scroll-area";
+```
+
+## Props
+
+| Prop          | Type                                   | Default      | Description |
+| ------------- | -------------------------------------- | ------------ | ----------- |
+| `orientation` | `"vertical" \| "horizontal" \| "both"` | `"vertical"` | —           |
+| `type`        | `"hover" \| "scroll" \| "always"`      | `"hover"`    | —           |
+| `fade`        | `boolean`                              | `false`      | —           |
+| `maxHeight`   | `number \| string`                     | —            | —           |
+| `viewportRef` | `Ref<HTMLDivElement>`                  | —            | —           |
+| `onScroll`    | `UIEventHandler<HTMLDivElement>`       | —            | —           |

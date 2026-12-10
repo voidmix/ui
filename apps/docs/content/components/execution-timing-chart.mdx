@@ -1,0 +1,28 @@
+---
+title: "Execution Timing Chart"
+description: "Replay a run to see how tool calls and agent work overlap in time."
+---
+
+<ComponentPreview id="components/execution-timing-chart">
+  <include cwd lang="tsx" meta='title="examples/execution-timing-chart.tsx"'>
+    src/examples/execution-timing-chart.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ExecutionTimingChart } from "@voidmix/ui/components/execution-timing-chart";
+```
+
+## Props
+
+| Prop             | Type                  | Default | Description                                                                         |
+| ---------------- | --------------------- | ------- | ----------------------------------------------------------------------------------- |
+| `participants`\* | `TimingParticipant[]` | —       | —                                                                                   |
+| `segments`       | `TimingSegment[]`     | —       | —                                                                                   |
+| `handoffs`       | `TimingHandoff[]`     | —       | —                                                                                   |
+| `now`            | `number`              | —       | Seconds since the run started – draws the now line; leave it out for a finished run |
+| `duration`       | `number`              | —       | How many seconds the axis shows – by default the run's length, with a little room   |
+| `title`          | `string`              | `"Run"` | The run's name in the bar                                                           |
+| `className`      | `string`              | —       | —                                                                                   |

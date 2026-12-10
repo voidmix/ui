@@ -1,0 +1,26 @@
+---
+title: "Checkbox"
+description: "Select several notification preferences independently or update the whole group."
+---
+
+<ComponentPreview id="components/checkbox">
+  <include cwd lang="tsx" meta='title="examples/checkbox.tsx"'>
+    src/examples/checkbox.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { Checkbox } from "@voidmix/ui/components/checkbox";
+```
+
+## Props
+
+| Prop            | Type                | Default   | Description |
+| --------------- | ------------------- | --------- | ----------- |
+| `label`         | `ReactNode`         | —         | —           |
+| `description`   | `ReactNode`         | —         | —           |
+| `indeterminate` | `boolean`           | `false`   | —           |
+| `error`         | `ReactNode`         | —         | —           |
+| `variant`       | `"plain" \| "card"` | `"plain"` | —           |

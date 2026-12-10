@@ -1,0 +1,79 @@
+---
+title: "Installation"
+description: "Add @voidmix/ui-native to an Expo or React Native app with Uniwind and Tailwind CSS v4."
+---
+
+## Prerequisites
+
+`@voidmix/ui-native` targets **React 19**, **React Native 0.81+**, **Uniwind 1.14+**, and **Tailwind CSS v4**.
+
+## 1. Install packages
+
+```bash
+bun add @voidmix/ui-native uniwind tailwindcss
+# or
+npm install @voidmix/ui-native uniwind tailwindcss
+```
+
+## 2. Configure Metro for Uniwind
+
+Wrap your Metro config with `withUniwindConfig` so Tailwind CSS v4 compiles into native styles at build time. Register `extraThemes` if you plan to use the optional Lagoon or Iris palettes.
+
+```js title="metro.config.js"
+const { getDefaultConfig } = require("expo/metro-config");
+const { withUniwindConfig } = require("uniwind/metro");
+
+const config = getDefaultConfig(__dirname);
+
+module.exports = withUniwindConfig(config, {
+  cssEntryFile: "./src/global.css",
+  dtsFile: "./src/uniwind-types.d.ts",
+  extraThemes: ["lagoon-light", "lagoon-dark", "iris-light", "iris-dark"],
+});
+```
+
+## 3. Import the stylesheet
+
+Create `src/global.css` and load Tailwind, Uniwind, and `@voidmix/ui-native/styles.css`. Import `palettes.css` after it if you want Lagoon and Iris palettes.
+
+```css title="src/global.css"
+@import "tailwindcss";
+@import "uniwind";
+@import "@voidmix/ui-native/styles.css";
+
+/* Optional palettes */
+@import "@voidmix/ui-native/palettes.css";
+```
+
+Import `./global.css` once near the top of your root layout (for example `src/app/_layout.tsx` in Expo Router), rather than inside the bare `index.ts` registration entry.
+
+## 4. Render your first component
+
+Every component works immediately without a provider by reading the device color scheme. Wrap your app in `VoidmixNativeProvider` when you want theme/palette controls, density switching, or haptic feedback.
+
+```tsx title="native/first-screen.tsx"
+import { View } from "react-native";
+import { ApprovalCard, VoidmixNativeProvider } from "@voidmix/ui-native";
+
+export function ReviewScreen() {
+  return (
+    <VoidmixNativeProvider defaultMode="system">
+      <View className="flex-1 bg-background p-4">
+        <ApprovalCard
+          title="Deploy release v0.2"
+          description="All checks and size budgets passed."
+          risk="medium"
+          details={[
+            { label: "Environment", value: "production" },
+            { label: "Commit", value: "8f4c1a2" },
+          ]}
+          onApprove={() => {}}
+          onDeny={() => {}}
+        />
+      </View>
+    </VoidmixNativeProvider>
+  );
+}
+```
+
+Next, read [Theming & Haptics](/docs/native/theming) to wire `expo-haptics` and switch palettes at runtime.

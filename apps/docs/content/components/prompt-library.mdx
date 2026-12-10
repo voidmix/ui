@@ -1,0 +1,30 @@
+---
+title: "Prompt Library"
+description: "Browse reusable prompts by category and choose one to start a task."
+---
+
+<ComponentPreview id="components/prompt-library">
+  <include cwd lang="tsx" meta='title="examples/prompt-library.tsx"'>
+    src/examples/prompt-library.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { PromptLibrary } from "@voidmix/ui/components/prompt-library";
+```
+
+## Props
+
+| Prop           | Type                                                                                 | Default        | Description |
+| -------------- | ------------------------------------------------------------------------------------ | -------------- | ----------- |
+| `templates`\*  | `PromptTemplate[]`                                                                   | —              | —           |
+| `value`        | `string`                                                                             | —              | —           |
+| `defaultValue` | `string`                                                                             | —              | —           |
+| `onSelect`     | `(id: string) => void`                                                               | —              | —           |
+| `onUse`        | `(prompt: string, template: PromptTemplate, values: Record<string, string>) => void` | —              | —           |
+| `onCopy`       | `(prompt: string) => void`                                                           | —              | —           |
+| `title`        | `string`                                                                             | `"Prompts"`    | —           |
+| `useLabel`     | `string`                                                                             | `"Use prompt"` | —           |
+| `className`    | `string`                                                                             | —              | —           |

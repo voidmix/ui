@@ -1,0 +1,30 @@
+---
+title: "Thinking Loader"
+description: "Show that the assistant is preparing an answer before the first words arrive."
+---
+
+<ComponentPreview id="components/thinking-loader">
+  <include cwd lang="tsx" meta='title="examples/thinking-loader.tsx"'>
+    src/examples/thinking-loader.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ThinkingLoader } from "@voidmix/ui/components/thinking-loader";
+```
+
+## Props
+
+| Prop        | Type                                      | Default          | Description |
+| ----------- | ----------------------------------------- | ---------------- | ----------- |
+| `phases`    | `string[]`                                | `DEFAULT_PHASES` | —           |
+| `interval`  | `number`                                  | `2200`           | —           |
+| `phase`     | `number`                                  | —                | —           |
+| `loop`      | `boolean`                                 | `false`          | —           |
+| `done`      | `boolean`                                 | `false`          | —           |
+| `doneLabel` | `string \| ((seconds: number) => string)` | —                | —           |
+| `size`      | `"sm" \| "md"`                            | `"md"`           | —           |
+| `variant`   | `"pill" \| "plain"`                       | `"pill"`         | —           |
+| `className` | `string`                                  | —                | —           |

@@ -1,0 +1,28 @@
+---
+title: "Comment Thread"
+description: "Follow replies to a comment and add a response in context."
+---
+
+<ComponentPreview id="components/comment-thread">
+  <include cwd lang="tsx" meta='title="examples/comment-thread.tsx"'>
+    src/examples/comment-thread.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { CommentThread } from "@voidmix/ui/components/comment-thread";
+```
+
+## Props
+
+| Prop            | Type                                                                        | Default     | Description |
+| --------------- | --------------------------------------------------------------------------- | ----------- | ----------- |
+| `title`         | `string`                                                                    | `"Comment"` | —           |
+| `messages`\*    | `ThreadMessage[]`                                                           | —           | —           |
+| `currentUser`\* | `ThreadAuthor`                                                              | —           | —           |
+| `assistant`     | `ThreadAuthor`                                                              | —           | —           |
+| `onReply`       | `(text: string) => ThreadMessage \| Promise<ThreadMessage \| void> \| void` | —           | —           |
+| `onClose`       | `() => void`                                                                | —           | —           |
+| `className`     | `string`                                                                    | —           | —           |

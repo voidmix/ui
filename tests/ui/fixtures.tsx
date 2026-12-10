@@ -1,0 +1,446 @@
+import { useRef, useState } from "react";
+import { useControllableState } from "@voidmix/ui/hooks/use-controllable-state";
+import { createRoot } from "react-dom/client";
+import { ChatComposer, defaultModels } from "@voidmix/ui/components/chat-composer";
+import { DataTable, type DataColumn, type DataRow } from "@voidmix/ui/components/data-table";
+import { Command, useCommandState } from "base-cmdk";
+import { CommandMenu, CommandMenuDialog } from "@voidmix/ui/components/command-menu";
+import { AlertDialog, Dialog as ModalDialog } from "@voidmix/ui/components/dialog";
+import { Checkbox } from "@voidmix/ui/components/checkbox";
+import { CodeBlock } from "@voidmix/ui/components/code-block";
+import { DropdownMenu } from "@voidmix/ui/components/dropdown-menu";
+import { Popover } from "@voidmix/ui/components/popover";
+import { Select } from "@voidmix/ui/components/select";
+import { Switch } from "@voidmix/ui/components/switch";
+import { DateRangePicker } from "@voidmix/ui/components/date-range-picker";
+import { Combobox } from "@voidmix/ui/components/combobox";
+import { NumberInput } from "@voidmix/ui/components/number-input";
+import { ResizableHandle, ResizablePanel, Resizable } from "@voidmix/ui/components/resizable";
+import { ResponseStream } from "@voidmix/ui/components/response-stream";
+import { Toaster, toast } from "@voidmix/ui/components/toaster";
+import {
+  WorkspaceConversationScreen,
+  type ThreadMessage,
+} from "../../apps/docs/src/screens/workspace-conversation";
+import { Composer } from "../../apps/docs/src/screens/new-conversation";
+
+import { RootProvider } from "@fumadocs/base-ui/provider/base";
+import CommandMenuExample from "../../apps/docs/src/examples/command-menu";
+import NotificationStackExample from "../../apps/docs/src/examples/notification-stack";
+import PreferencesExample from "../../apps/docs/src/examples/personal-preferences";
+import { MotionRoot, OnboardingProvider } from "@voidmix/ui";
+import { AnimateIcon, Notification01 } from "@voidmix/ui/icons";
+import { AutoHeight } from "@voidmix/ui/motion/auto-height";
+import { Highlight } from "@voidmix/ui/motion/highlight";
+import { SlidingNumber } from "@voidmix/ui/motion/sliding-number";
+import { AssistantSetupReviewScreen } from "../../apps/docs/src/screens/assistant-setup-review";
+import { StyledContextMenu } from "@voidmix/ui/ui/context-menu";
+
+function Preferences() {
+  return (
+    <RootProvider search={{ enabled: false }}>
+      <PreferencesExample />
+      <CommandMenuExample />
+      <NotificationStackExample />
+    </RootProvider>
+  );
+}
+
+function Onboarding() {
+  const [done, setDone] = useState(false);
+  return (
+    <OnboardingProvider layout="flat" onLogout={() => setDone(true)}>
+      <AssistantSetupReviewScreen />
+      <output>{done ? "signed out" : ""}</output>
+    </OnboardingProvider>
+  );
+}
+
+function Chat() {
+  const [accept, setAccept] = useState(false);
+  const [models, setModels] = useState<typeof defaultModels>([]);
+  return (
+    <>
+      <button onClick={() => setAccept(true)}>Accept</button>
+      <button onClick={() => setModels(defaultModels)}>Load models</button>
+      <button onClick={() => setModels(defaultModels.slice(1, 2))}>Replace models</button>
+      <ChatComposer models={models} onSend={() => accept} />
+      <Composer
+        onSend={() => {
+          document.title = "IME submitted";
+        }}
+      />
+      <ResponseStream status="streaming" text="正在检查用户输入" />
+    </>
+  );
+}
+
+const initialRows: DataRow[] = [{ id: "r", name: "First", amount: 25 }];
+const columns: DataColumn[] = [
+  { key: "name", label: "Name" },
+  { key: "amount", label: "Amount", type: "number" },
+];
+function Table() {
+  const [rows, setRows] = useState(initialRows);
+  const [cols, setCols] = useState(columns);
+  return (
+    <>
+      <button onClick={() => setRows([{ id: "s", name: "Replacement", amount: 30 }])}>
+        Replace rows
+      </button>
+      <button onClick={() => setCols([])}>Remove columns</button>
+      <DataTable title="Numbers" rows={rows} columns={cols} onRowsChange={setRows} />
+      <output>{JSON.stringify(rows)}</output>
+    </>
+  );
+}
+
+function Controls() {
+  const handle = useRef<HTMLDivElement>(null);
+  const [extra, setExtra] = useState(false);
+  return (
+    <>
+      <NumberInput name="arabic" label="Arabic" locale="ar-EG" />
+      <NumberInput
+        name="accounting"
+        label="Accounting"
+        locale="en-US"
+        formatOptions={{ style: "currency", currency: "USD", currencySign: "accounting" }}
+      />
+      <button onClick={() => setExtra(true)}>Add panel</button>
+      <Resizable style={{ display: "flex", width: 600, height: 90 }}>
+        <ResizablePanel defaultSize={10} minSize={25}>
+          A
+        </ResizablePanel>
+        <ResizableHandle
+          ref={handle}
+          onKeyDown={() => {
+            document.title = "Host handler";
+          }}
+        />
+        <ResizablePanel defaultSize={90}>B</ResizablePanel>
+        {extra && <ResizablePanel>C</ResizablePanel>}
+      </Resizable>
+    </>
+  );
+}
+
+const messages: ThreadMessage[] = [];
+function Thread() {
+  const [online, setOnline] = useState(false);
+  const [mounted, setMounted] = useState(true);
+  const [sent, setSent] = useState<string[]>([]);
+  return (
+    <>
+      <button onClick={() => setOnline(!online)}>Toggle connection</button>
+      <button onClick={() => setMounted(false)}>Unmount thread</button>
+      <output>{JSON.stringify(sent)}</output>
+      {mounted && (
+        <WorkspaceConversationScreen
+          messages={messages}
+          decisions={[]}
+          connection={online ? "online" : "offline"}
+          upload={() => Promise.reject(new Error("Upload failed"))}
+          onSend={(text) => setSent((prior) => [...prior, text])}
+        />
+      )}
+    </>
+  );
+}
+
+function Notifications() {
+  const first = useRef<() => void>(undefined);
+  const latest = useRef<() => void>(undefined);
+  function start() {
+    for (const [name, ref] of [
+      ["Old", first],
+      ["Latest", latest],
+    ] as const) {
+      void toast.promise(
+        new Promise<void>((resolve) => {
+          ref.current = resolve;
+        }),
+        {
+          loading: name + " loading",
+          success: name + " done",
+          error: name + " failed",
+        },
+        { id: "shared", duration: Infinity },
+      );
+    }
+  }
+  return (
+    <>
+      <button onClick={start}>Start both</button>
+      <button onClick={() => first.current?.()}>Finish old</button>
+      <button onClick={() => latest.current?.()}>Finish latest</button>
+      <Toaster inline />
+    </>
+  );
+}
+
+function Calendar() {
+  return <DateRangePicker today={new Date(2026, 3, 21)} defaultOpen />;
+}
+
+function Dialog() {
+  const attempts = useRef(0);
+  return (
+    <AlertDialog
+      defaultOpen
+      title="Publish release"
+      onConfirm={async () => {
+        if (!attempts.current++) throw new Error("Temporary failure");
+      }}
+    >
+      Publish these changes?
+    </AlertDialog>
+  );
+}
+
+function CreateOption() {
+  return (
+    <Combobox
+      label="Environment"
+      multiple
+      creatable
+      options={[{ value: "staging", label: "Staging environment" }]}
+      defaultValue={["staging"]}
+    />
+  );
+}
+
+function BatchedUpdates() {
+  const [value, setValue] = useState(0);
+  const [outer, updateOuter] = useControllableState({ value, defaultValue: 0, onChange: setValue });
+  const [inner, updateInner] = useControllableState({ defaultValue: 0 });
+  return (
+    <>
+      <button
+        onClick={() => {
+          for (const update of [updateOuter, updateInner]) {
+            update((n) => n + 1);
+            update((n) => n + 1);
+          }
+        }}
+      >
+        Increment twice
+      </button>
+      <output>
+        {outer},{inner}
+      </output>
+    </>
+  );
+}
+
+function MatchCount() {
+  const count = useCommandState((state) => state.filtered.count);
+  return <output aria-label="Matching commands">{count}</output>;
+}
+
+function CommandPrimitives() {
+  const [chosen, setChosen] = useState("");
+  return (
+    <Command label="Project commands" loop>
+      <Command.Input />
+      <Command.List>
+        <Command.Empty>No matching commands.</Command.Empty>
+        <Command.Group heading="Files">
+          <Command.Item value="Rename" disabled>
+            Rename
+          </Command.Item>
+          <Command.Item value="Archive" keywords={["asset"]} onSelect={setChosen}>
+            Archive
+          </Command.Item>
+        </Command.Group>
+        <Command.Separator />
+        <Command.Group heading="Workspace">
+          <Command.Item value="Settings" keywords={["preferences"]} onSelect={setChosen}>
+            Settings
+          </Command.Item>
+        </Command.Group>
+      </Command.List>
+      <MatchCount />
+      <output aria-label="Chosen command">{chosen}</output>
+    </Command>
+  );
+}
+
+function ControlledCommands() {
+  const [value, setValue] = useState("Archive");
+  const [requested, setRequested] = useState("");
+  return (
+    <>
+      <Command label="Fixed selection" value={value} onValueChange={setRequested}>
+        <Command.Input />
+        <Command.List>
+          <Command.Item>Archive</Command.Item>
+          <Command.Item>Settings</Command.Item>
+        </Command.List>
+      </Command>
+      <button onClick={() => setValue(requested)}>Accept selection</button>
+      <output>{requested}</output>
+    </>
+  );
+}
+
+function Commands() {
+  const [open, setOpen] = useState(false);
+  const [result, setResult] = useState("");
+  const [empty, setEmpty] = useState(false);
+  const [secondMenu, setSecondMenu] = useState(false);
+  const groups = [
+    {
+      id: "suggestions",
+      label: "Suggested",
+      commands: [
+        { id: "mail", label: "Café inbox", keywords: "letters" },
+        { id: "write", label: "Compose", hint: "Email" },
+      ],
+    },
+    { id: "actions", label: "Actions", commands: [{ id: "save", label: "Save" }] },
+  ];
+  const onRun = (id: string, query?: string) => setResult(JSON.stringify([id, query]));
+  return (
+    <>
+      <div style={{ height: "150vh" }} />
+      <CommandMenu
+        groups={empty ? [] : groups}
+        onRun={onRun}
+        onClose={() => setResult("closed")}
+        globalShortcut={false}
+      />
+      <button onClick={() => setOpen(true)}>Open palette</button>
+      <button onClick={() => setEmpty(!empty)}>Change groups</button>
+      <button onClick={() => setSecondMenu(true)}>Mount second palette</button>
+      {secondMenu && <CommandMenu groups={groups} globalShortcut={false} />}
+      <CommandMenuDialog open={open} onOpenChange={setOpen} groups={groups} onRun={onRun} />
+      <output>{result}</output>
+    </>
+  );
+}
+
+function AnimatedPrimitives() {
+  const [checked, setChecked] = useState(false);
+  const [switched, setSwitched] = useState(false);
+  const [popoverOpen, setPopoverOpen] = useState(false);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [env, setEnv] = useState("staging");
+  const [picked, setPicked] = useState("");
+  const [ctxChecked, setCtxChecked] = useState(false);
+  const anchor = useRef<HTMLButtonElement>(null);
+
+  return (
+    <MotionRoot tempo={1} checkAnimation="draw">
+      <div className="relative p-4">
+        <Checkbox
+          label="Accept checks"
+          checked={checked}
+          onChange={(event) => setChecked(event.target.checked)}
+        />
+        <Checkbox label="Partial checks" indeterminate />
+        <Switch
+          label="Live updates"
+          checked={switched}
+          onChange={(event) => setSwitched(event.target.checked)}
+        />
+        <Select
+          label="Target environment"
+          value={env}
+          onChange={(next) => setEnv(next)}
+          options={[
+            { value: "staging", label: "Staging" },
+            { value: "production", label: "Production" },
+          ]}
+        />
+        <DropdownMenu
+          trigger={({ triggerProps }) => (
+            <button type="button" {...triggerProps}>
+              Open menu
+            </button>
+          )}
+          items={[{ label: "Run check", onSelect: () => setPicked("run") }]}
+        />
+        <button ref={anchor} type="button" onClick={() => setPopoverOpen((v) => !v)}>
+          Toggle popover
+        </button>
+        <Popover
+          open={popoverOpen}
+          onClose={() => setPopoverOpen(false)}
+          anchor={anchor}
+          title="Popover title"
+        >
+          <p>Popover body</p>
+        </Popover>
+        <ModalDialog
+          open={dialogOpen}
+          onOpenChange={setDialogOpen}
+          contained
+          trigger={<button type="button">Open modal</button>}
+          title="Modal title"
+        >
+          <p>Modal body</p>
+        </ModalDialog>
+        <AutoHeight deps={[expanded]}>
+          <p>{expanded ? "Expanded details line one and two" : "Short summary"}</p>
+        </AutoHeight>
+        <button type="button" onClick={() => setExpanded((v) => !v)}>
+          Toggle height
+        </button>
+        <div style={{ marginTop: 120 }}>
+          <Highlight defaultValue="one">
+            <button type="button" data-value="one">
+              Tab One
+            </button>
+            <button type="button" data-value="two">
+              Tab Two
+            </button>
+          </Highlight>
+        </div>
+        <SlidingNumber number={checked ? 200 : 100} />
+        <AnimateIcon animateOnHover>
+          <Notification01 size={18} />
+        </AnimateIcon>
+        <CodeBlock code="echo hello" language="bash" />
+        <StyledContextMenu
+          items={[
+            {
+              label: "Pin item",
+              type: "checkbox",
+              checked: ctxChecked,
+              keepOpen: true,
+              onSelect: () => setCtxChecked((v) => !v),
+            },
+          ]}
+        >
+          <div data-testid="ctx-target" tabIndex={0}>
+            Context target
+          </div>
+        </StyledContextMenu>
+        <output>{`${checked}|${switched}|${env}|${picked}|${ctxChecked}`}</output>
+      </div>
+    </MotionRoot>
+  );
+}
+
+const scenarios = {
+  onboarding: Onboarding,
+  preferences: Preferences,
+  commands: Commands,
+  primitives: CommandPrimitives,
+  controlledCommands: ControlledCommands,
+  batch: BatchedUpdates,
+  calendar: Calendar,
+  dialog: Dialog,
+  combobox: CreateOption,
+  chat: Chat,
+  table: Table,
+  controls: Controls,
+  thread: Thread,
+  toast: Notifications,
+  animated: AnimatedPrimitives,
+};
+const scenario = location.pathname.slice(1) as keyof typeof scenarios;
+const Fixture = scenarios[scenario];
+createRoot(document.getElementById("root")!).render(<Fixture />);

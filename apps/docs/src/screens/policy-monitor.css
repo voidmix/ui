@@ -1,0 +1,763 @@
+@reference "@voidmix/ui/theme.css";
+
+@layer base {
+  .ui-agd ul,
+  .ui-agd-panel ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+@layer components {
+  .ui-agd-mark {
+    grid-template-columns: repeat(3, 3px);
+    grid-auto-rows: 3px;
+    place-content: center;
+  }
+  .ui-agd {
+    container: ui-agd / inline-size;
+  }
+  .ui-agd-head {
+    height: var(--as-head-h, 48px);
+    padding: 0 12px 0 20px;
+  }
+  .ui-agd-head__title {
+    color: var(--ui-shell-ink);
+  }
+  .ui-agd-live {
+    border-radius: calc(var(--ui-radius, 7px) + 1px);
+    color: var(--ui-shell-muted);
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+  .ui-agd-live__dot {
+    background: #12a150;
+  }
+  .ui-agd__in {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 8px 20px 40px;
+  }
+  .ui-agd-sum__title {
+    color: var(--ui-shell-muted);
+  }
+  .ui-agd-sum__ask {
+    background: var(--agd-warn-bg);
+    color: var(--agd-warn-ink);
+  }
+  .ui-agd-sum__legend {
+    gap: 4px 16px;
+    color: var(--ui-shell-muted);
+  }
+  .ui-agd-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ui-agd-cols {
+    padding: 0 56px 0 10px;
+    color: var(--ui-shell-faint, var(--ui-shell-muted));
+  }
+  .ui-agd-row {
+    transition:
+      background-color 120ms ease,
+      opacity 200ms ease;
+  }
+  .ui-agd-row__main {
+    padding: 0 0 0 10px;
+    border-radius: inherit;
+  }
+  .ui-agd-sr {
+    clip-path: inset(50%);
+  }
+  .ui-agd-row__name {
+    color: var(--ui-shell-ink);
+  }
+  .ui-agd-row__desc {
+    color: var(--ui-shell-muted);
+  }
+  .ui-agd-tip {
+    bottom: calc(100% + 8px);
+    width: max-content;
+    background: var(--ui-shell-card);
+    box-shadow:
+      0 0 0 0.5px var(--agd-edge),
+      0 6px 20px rgba(0, 0, 0, 0.12),
+      0 1px 3px rgba(0, 0, 0, 0.06);
+    translate: -14px 0;
+    --tw-enter-opacity: 0;
+    --tw-enter-translate-y: -4px;
+    animation: enter 140ms var(--agd-ease);
+  }
+  .ui-agd-tip__who {
+    color: var(--ui-shell-ink);
+  }
+  .ui-agd-tip__text {
+    color: var(--ui-shell-ink);
+  }
+  .ui-agd-badge {
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-muted);
+  }
+  .ui-agd-panel__name {
+    display: -webkit-box;
+    color: var(--ui-shell-ink);
+  }
+  .ui-agd-panel__sub {
+    color: var(--ui-shell-muted);
+  }
+  .ui-agd-props {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+  .ui-agd-call {
+    padding: 10px 10px 10px 12px;
+    background: var(--agd-warn-bg);
+    box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--agd-warn) 28%, transparent);
+    --tw-enter-opacity: 0;
+    --tw-enter-translate-y: -4px;
+    animation: enter 260ms var(--agd-ease) backwards;
+  }
+  .ui-agd-call__who {
+    color: var(--agd-warn-ink);
+  }
+  .ui-agd-panel__section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ui-agd-link {
+    color: var(--ui-shell-muted);
+  }
+  .ui-agd-test {
+    background: var(--ui-shell-card);
+    box-shadow:
+      0 0 0 0.5px var(--agd-edge),
+      inset 0 0 0 1px var(--ui-shell-line);
+    transition: box-shadow 140ms ease;
+  }
+  .ui-agd-test__result {
+    border-top: 1px solid var(--ui-shell-line);
+    color: var(--ui-shell-muted);
+    --tw-enter-opacity: 0;
+    --tw-enter-translate-y: -4px;
+    animation: enter 180ms var(--agd-ease);
+  }
+  .ui-agd-hits__who {
+    color: var(--ui-shell-muted);
+  }
+  .ui-agd-note {
+    color: var(--ui-shell-muted);
+  }
+}
+
+/* screens/policy-monitor */
+.ui-agd,
+.ui-agd-panel {
+  --ui-agd-focus: var(--ui-focus, rgba(0, 96, 226, 0.7));
+  --agd-edge: rgba(0, 0, 0, 0.09);
+  --agd-bg: var(--ui-shell-panel, var(--ui-shell-card));
+  --agd-warn: #e8a200;
+  --agd-warn-ink: #b25e00;
+  --agd-warn-bg: #ff9c0021;
+  --agd-bad: #f04438;
+  --agd-bad-ink: #d72400da;
+  --agd-bad-bg: #f52b0018;
+  --agd-ok: #1e7a47;
+  --agd-ok-bg: color-mix(in srgb, #1e8a4f 12%, var(--ui-shell-card));
+  --agd-mark: rgba(0, 96, 226, 0.78);
+  --agd-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+}
+@variant dark {
+  :is(.ui-agd, .ui-agd-panel) {
+    --ui-agd-focus: var(--ui-focus, rgba(77, 141, 255, 0.8));
+    --agd-edge: rgba(255, 255, 255, 0.09);
+    --agd-warn: #ffb224;
+    --agd-warn-ink: #ffb84d;
+    --agd-warn-bg: rgba(255, 178, 36, 0.14);
+    --agd-bad: #ff6b5f;
+    --agd-bad-ink: #ff8a7a;
+    --agd-bad-bg: #ff35232b;
+    --agd-ok: #7dcf9f;
+    --agd-ok-bg: color-mix(in srgb, #5fc88a 14%, var(--ui-shell-card));
+    --agd-mark: rgba(77, 141, 255, 0.85);
+  }
+}
+:is(.ui-agd, .ui-agd-panel) :focus-visible {
+  outline: 2px solid var(--ui-agd-focus);
+  outline-offset: 2px;
+}
+.ui-agd [data-skel] {
+  pointer-events: none;
+}
+
+/* Head – in the bar's row, level with the work area's tabs; the page scrolls and fades out under it */
+.ui-agd-head::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: 20px;
+  background: linear-gradient(var(--agd-bg), transparent);
+  pointer-events: none;
+}
+.ui-agd-live:hover:not(:disabled) {
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-ink);
+}
+.ui-agd-live:disabled {
+  opacity: 0.4;
+}
+.ui-agd-live__dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0;
+  animation: ui-agd-ping 1.8s ease-out infinite;
+}
+.ui-agd-btn:has(> svg) {
+  padding-left: 8px;
+}
+.ui-agd-btn:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+.ui-agd-btn--dark {
+  background: var(--strong);
+  box-shadow: none;
+  color: var(--ui-shell-card);
+}
+.ui-agd-btn--dark:hover {
+  box-shadow: none;
+  opacity: 0.88;
+}
+
+/* ---------- Everything checked, as one bar ---------- */
+.ui-agd-sum__title b {
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+}
+.ui-agd-sum__ask:hover {
+  background: color-mix(in srgb, var(--agd-warn) 22%, transparent);
+}
+.ui-agd-sum__bar > i {
+  flex-basis: 0;
+  min-width: 2px;
+  border-radius: 1.5px;
+  background: var(--k);
+  transition: flex-grow 500ms var(--agd-ease);
+}
+:is(.ui-agd-sum__bar > i, .ui-agd-sum__legend li)[data-k="passed"] {
+  --k: color-mix(in srgb, var(--ui-shell-ink) 9%, transparent);
+}
+:is(.ui-agd-sum__bar > i, .ui-agd-sum__legend li)[data-k="flagged"] {
+  --k: color-mix(in srgb, var(--ui-shell-ink) 24%, transparent);
+}
+:is(.ui-agd-sum__bar > i, .ui-agd-sum__legend li)[data-k="redacted"] {
+  --k: color-mix(in srgb, var(--ui-shell-ink) 42%, transparent);
+}
+:is(.ui-agd-sum__bar > i, .ui-agd-sum__legend li)[data-k="asked"] {
+  --k: var(--agd-warn);
+}
+:is(.ui-agd-sum__bar > i, .ui-agd-sum__legend li)[data-k="blocked"] {
+  --k: var(--agd-bad);
+}
+.ui-agd-sum__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.ui-agd-sum__legend li > i {
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--k);
+}
+.ui-agd-sum__legend li > span {
+  color: var(--ui-shell-ink);
+}
+
+/* ---------- Rules ---------- */
+.ui-agd-cols,
+.ui-agd-row__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px 168px 64px 76px;
+  align-items: center;
+  column-gap: 16px;
+}
+.ui-agd-cols > .ui-agd-c-count,
+.ui-agd-row__main > .ui-agd-c-count {
+  text-align: right;
+}
+.ui-agd-row + .ui-agd-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 10px;
+  left: 10px;
+  height: 1px;
+  background: var(--ui-shell-line);
+}
+.ui-agd-row:hover,
+.ui-agd-row[data-open] {
+  background: color-mix(in srgb, var(--ui-shell-ink) 3%, transparent);
+}
+.ui-agd-row:is(:hover, [data-open])::before,
+.ui-agd-row:is(:hover, [data-open]) + .ui-agd-row::before {
+  opacity: 0;
+}
+.ui-agd-row__main:focus-visible {
+  outline-offset: -2px;
+}
+.ui-agd-row[data-off] .ui-agd-row__main > * {
+  opacity: 0.45;
+}
+.ui-agd-tile--lg {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+}
+.ui-agd-tile--agent {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+}
+.ui-agd-tile--agent .ui-agd-mark {
+  transform: scale(0.82);
+}
+.ui-agd-tile[data-action="block"] {
+  color: var(--agd-bad-ink);
+}
+.ui-agd-tile[data-action="ask"] {
+  color: var(--agd-warn-ink);
+}
+.ui-agd-agents > .ui-agd-tile + .ui-agd-tile {
+  margin-left: -4px;
+}
+.ui-agd-row__main > .ui-agd-c-count {
+  font-size: 13px;
+  color: var(--ui-shell-ink);
+}
+.ui-agd-cols > span {
+  white-space: nowrap;
+}
+
+/* The last minute – a catch drops in on the right and slides on */
+.ui-agd-lane > i {
+  position: absolute;
+  top: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ui-shell-ink) 34%, transparent);
+  animation: ui-agd-drop 420ms var(--agd-ease) backwards;
+}
+.ui-agd-lane > i[data-outcome="blocked"] {
+  background: var(--agd-bad);
+}
+.ui-agd-lane
+  > i:is([data-outcome="waiting"], [data-outcome="approved"], [data-outcome="rejected"]) {
+  background: var(--agd-warn);
+}
+.ui-agd-lane > i[data-outcome="redacted"] {
+  background: color-mix(in srgb, var(--ui-shell-ink) 58%, transparent);
+}
+
+/* What a rule does – color only for Block and Ask you */
+.ui-agd-badge[data-action="block"] {
+  background: var(--agd-bad-bg);
+  color: var(--agd-bad-ink);
+}
+.ui-agd-badge[data-action="ask"] {
+  background: var(--agd-warn-bg);
+  color: var(--agd-warn-ink);
+}
+.ui-agd-badge[data-action="monitor"] {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--ui-shell-line-strong);
+}
+
+/* The agent's pixel mark */
+.ui-agd-mark {
+  --m: var(--agd-mark);
+}
+.ui-agd-mark i {
+  border-radius: 0.75px;
+  background: var(--m);
+  opacity: 0;
+}
+.ui-agd-mark i[data-on] {
+  opacity: 1;
+}
+
+/* ---------- Panel ---------- */
+.ui-agd-panel--empty {
+  display: grid;
+  min-height: 240px;
+  place-items: center;
+}
+.ui-agd-panel__head > .ui-agd-tile {
+  margin-top: 1px;
+}
+.ui-agd-panel__head > :last-child {
+  flex: none;
+  margin-top: 2px;
+}
+.ui-agd-panel__name {
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.ui-agd-props dt {
+  color: var(--ui-shell-muted);
+}
+.ui-agd-props dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  color: var(--ui-shell-ink);
+  overflow-wrap: anywhere;
+}
+.ui-agd-props small {
+  font-size: 12px;
+  color: var(--ui-shell-muted);
+}
+.ui-agd-props code {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--ui-shell-chip);
+  font-family: var(--ui-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ui-shell-ink);
+  overflow-wrap: anywhere;
+}
+.ui-agd-panel__label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--ui-shell-muted);
+}
+
+/* Enforce or Monitor – no outline around the group, only the picked one filled */
+.ui-agd-seg button {
+  flex: 1;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: calc(var(--ui-radius, 7px) - 1px);
+  font-size: 12.5px;
+  color: var(--ui-shell-muted);
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+.ui-agd-seg button:hover {
+  color: var(--ui-shell-ink);
+}
+.ui-agd-seg button[aria-checked="true"] {
+  background: var(--ui-shell-chip);
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+}
+
+/* What waits on you – the catch and its buttons on one tinted card */
+.ui-agd-call__who small {
+  font-weight: 400;
+  opacity: 0.8;
+}
+.ui-agd-call > p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--ui-shell-ink);
+  overflow-wrap: anywhere;
+}
+
+/* Latest catches, newest on top */
+.ui-agd-hits li {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  --tw-enter-opacity: 0;
+  --tw-enter-translate-y: -4px;
+  animation: enter 260ms var(--agd-ease) backwards;
+}
+.ui-agd-hits__who > span:not(.ui-agd-mark):not(.ui-agd-hits__out) {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ui-shell-ink);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-agd-hits__who > small,
+.ui-agd-hits__out,
+.ui-agd-call__who small {
+  flex: none;
+  white-space: nowrap;
+}
+.ui-agd-hits__out[data-outcome="blocked"],
+.ui-agd-hits__out[data-outcome="rejected"] {
+  color: var(--agd-bad-ink);
+}
+.ui-agd-hits__out[data-outcome="approved"] {
+  color: var(--agd-ok);
+}
+.ui-agd-hits li > p {
+  margin: 0 0 0 22px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--ui-shell-ink);
+  overflow-wrap: anywhere;
+}
+:is(.ui-agd-hits, .ui-agd-call) mark {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ui-shell-ink) 9%, transparent);
+  color: inherit;
+}
+:is(.ui-agd-hits, .ui-agd-call) mark:is([data-outcome="blocked"], [data-outcome="rejected"]) {
+  background: var(--agd-bad-bg);
+  color: var(--agd-bad-ink);
+}
+:is(.ui-agd-hits, .ui-agd-call) mark:is([data-outcome="waiting"], [data-outcome="approved"]) {
+  background: color-mix(in srgb, var(--agd-warn) 24%, transparent);
+}
+:is(.ui-agd-hits, .ui-agd-call) mark[data-outcome="redacted"] {
+  font-family: var(--ui-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+/* A catch under the pointer grows and tells what it caught */
+.ui-agd-lane > i {
+  transition: transform 120ms ease;
+}
+.ui-agd-lane > i[data-hot] {
+  z-index: 1;
+  transform: scale(1.5);
+  box-shadow: 0 0 0 2px var(--agd-bg);
+}
+.ui-agd-tip[data-flip] {
+  translate: calc(-100% + 14px) 0;
+}
+.ui-agd-tip__who small {
+  font-weight: 400;
+  color: var(--ui-shell-muted);
+}
+.ui-agd-tip mark {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ui-shell-ink) 9%, transparent);
+  color: inherit;
+}
+.ui-agd-tip mark[data-outcome="blocked"] {
+  background: var(--agd-bad-bg);
+  color: var(--agd-bad-ink);
+}
+.ui-agd-tip
+  mark:is([data-outcome="waiting"], [data-outcome="approved"], [data-outcome="rejected"]) {
+  background: color-mix(in srgb, var(--agd-warn) 24%, transparent);
+}
+
+/* The catch picked in a lane lights up in the list */
+.ui-agd-hits li[data-picked] {
+  margin: -6px -8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ui-shell-ink) 4%, transparent);
+  animation: ui-agd-pick 1.4s var(--agd-ease);
+}
+
+/* Test this rule – no ring on the field, its edge firms up */
+.ui-agd-panel__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ui-agd-link:hover {
+  color: var(--ui-shell-ink);
+}
+.ui-agd-test:focus-within {
+  box-shadow:
+    0 0 0 0.5px var(--agd-edge),
+    inset 0 0 0 1px
+      var(--ui-shell-line-strong, color-mix(in srgb, var(--ui-shell-ink) 22%, transparent));
+}
+.ui-agd-test textarea {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  padding: 9px 11px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--ui-shell-ink);
+  resize: vertical;
+  field-sizing: content;
+  max-height: 160px;
+}
+.ui-agd-test textarea:focus-visible {
+  outline: none;
+}
+.ui-agd-test textarea::placeholder {
+  color: var(--ui-shell-faint, var(--ui-shell-muted));
+}
+.ui-agd-test__result > svg {
+  flex: none;
+  margin-top: 2.5px;
+}
+.ui-agd-test__result b {
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+}
+.ui-agd-test__result[data-hit="pass"] > svg {
+  color: var(--agd-ok);
+}
+.ui-agd-test__result[data-hit="blocked"] {
+  background: var(--agd-bad-bg);
+}
+.ui-agd-test__result[data-hit="blocked"] :is(svg, b) {
+  color: var(--agd-bad-ink);
+}
+.ui-agd-test__result[data-hit="waiting"] {
+  background: var(--agd-warn-bg);
+}
+.ui-agd-test__result[data-hit="waiting"] :is(svg, b) {
+  color: var(--agd-warn-ink);
+}
+.ui-agd-test__result mark {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ui-shell-ink) 9%, transparent);
+  color: var(--ui-shell-ink);
+}
+.ui-agd-test__result mark[data-outcome="redacted"] {
+  font-family: var(--ui-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px;
+}
+
+/* Paused: the drops and pings hold still with the clock */
+.ui-agd[data-paused] .ui-agd-lane > i,
+.ui-agd[data-paused] .ui-agd-live__dot::after {
+  animation-play-state: paused;
+}
+
+@keyframes ui-agd-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-7px) scale(0.4);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(1px) scale(1.15);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes ui-agd-pick {
+  from {
+    background: color-mix(in srgb, var(--ui-agd-focus) 16%, transparent);
+  }
+}
+@keyframes ui-agd-ping {
+  0% {
+    opacity: 0.5;
+    transform: scale(0.6);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+/* With the work area folded away its icon sits at the bar's right end, on its centerline – the tools make room */
+.ui-as-app:has(.ui-agd) > .ui-as-panel-open {
+  right: calc(var(--ui-shell-frame-gap) + 12px);
+}
+.ui-as-app[data-panel="closed"] .ui-agd-head__acts {
+  margin-right: 34px;
+  transition: margin-right 420ms var(--agd-ease);
+}
+/* Room for the sidebar icon on narrow screens, where the sidebar is a drawer */
+@container ui-as (max-width: 900px) {
+  .ui-agd-head {
+    padding-left: 52px;
+  }
+}
+@container ui-agd (max-width: 760px) {
+  .ui-agd-cols,
+  .ui-agd-row__main {
+    grid-template-columns: minmax(0, 1fr) 120px 48px 76px;
+  }
+  .ui-agd-c-agents {
+    display: none;
+  }
+}
+@container ui-agd (max-width: 560px) {
+  .ui-agd__in {
+    padding: 8px 12px 32px;
+  }
+  .ui-agd-head {
+    padding-right: 8px;
+  }
+  .ui-agd-cols,
+  .ui-agd-row__main {
+    grid-template-columns: minmax(0, 1fr) 64px;
+    column-gap: 10px;
+  }
+  .ui-agd-cols > .ui-agd-c-lane,
+  .ui-agd-c-count {
+    display: none;
+  }
+  /* Phones: the lane moves under the rule's name, in place of the description */
+  .ui-agd-row {
+    height: 64px;
+  }
+  .ui-agd-row__main {
+    grid-template-areas: "label action" "lane action";
+    grid-template-rows: auto auto;
+    align-content: center;
+    row-gap: 7px;
+  }
+  .ui-agd-row__label {
+    grid-area: label;
+  }
+  .ui-agd-row__main > .ui-agd-c-action {
+    grid-area: action;
+  }
+  .ui-agd-row__main > .ui-agd-c-lane {
+    grid-area: lane;
+    height: 12px;
+    margin-left: 32px;
+  }
+  .ui-agd-row__desc {
+    display: none;
+  }
+  .ui-agd-cols {
+    padding-right: 52px;
+  }
+  .ui-agd-row__switch {
+    width: 52px;
+  }
+  .ui-agd-sum {
+    padding: 0 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.ui-agd, .ui-agd-panel) *,
+  :is(.ui-agd, .ui-agd-panel) *::before,
+  :is(.ui-agd, .ui-agd-panel) *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

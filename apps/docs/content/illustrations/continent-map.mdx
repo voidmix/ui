@@ -1,0 +1,33 @@
+---
+title: "Continent Map"
+description: "Switch the active continent to highlight a different geographic region."
+---
+
+<ComponentPreview id="illustrations/continent-map">
+
+```tsx title="examples/continent-map.tsx"
+import { ContinentMap } from "@voidmix/ui/illustrations/continent-map";
+
+export default function Example() {
+  return <ContinentMap />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ContinentMap } from "@voidmix/ui/illustrations/continent-map";
+```
+
+## Props
+
+| Prop                | Type                                           | Default    | Description |
+| ------------------- | ---------------------------------------------- | ---------- | ----------- |
+| `continent`         | `Continent`                                    | —          | —           |
+| `defaultContinent`  | `Continent`                                    | `"europe"` | —           |
+| `onContinentChange` | `(continent: Continent) => void`               | —          | —           |
+| `showSwitcher`      | `boolean`                                      | `true`     | —           |
+| `className`         | `string`                                       | —          | —           |
+| `label`             | `string \| ((continent: Continent) => string)` | —          | —           |

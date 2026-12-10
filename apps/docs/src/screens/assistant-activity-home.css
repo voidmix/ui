@@ -1,0 +1,270 @@
+@reference "@voidmix/ui/theme.css";
+
+@layer components {
+  .ui-ov-brand {
+    letter-spacing: -0.02em;
+    color: var(--ui-shell-ink);
+  }
+  .ui-ov-list {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0 -6px;
+  }
+  .ui-ov-row {
+    padding: 3px 6px;
+    border-radius: calc(var(--ui-radius-sm, 5px) + 3px);
+    transition: background-color 120ms ease;
+  }
+  .ui-ov-row__meta {
+    color: var(--ui-shell-muted);
+  }
+  .ui-ov-head {
+    color: var(--ui-shell-ink);
+  }
+  .ui-ov-heat__week {
+    grid-template-rows: repeat(7, auto);
+  }
+  .ui-ov-sr {
+    clip-path: inset(50%);
+  }
+  .ui-ov-tip {
+    top: var(--tip-y);
+    left: clamp(70px, var(--tip-x), calc(100% - 70px));
+    translate: -50% calc(-100% - 6px);
+    padding: 3px 8px;
+    background: var(--ui-shell-ink);
+    color: var(--ui-shell-panel);
+    box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.25);
+  }
+  .ui-ov-foot {
+    margin: auto 0 0;
+    color: var(--ui-shell-text);
+  }
+  .ui-ov-more {
+    margin: -2px -6px -2px 0;
+    padding: 2px 6px;
+    border-radius: calc(var(--ui-radius-sm, 5px) + 1px);
+    color: var(--ui-shell-text);
+    transition:
+      background-color 120ms ease,
+      color 120ms ease;
+  }
+  .ui-ov-big {
+    margin: auto 0 0;
+    letter-spacing: -0.01em;
+    color: var(--ui-shell-ink);
+  }
+  .ui-ov-meter {
+    background: var(--ui-shell-chip);
+  }
+  .ui-ov-stats {
+    margin: auto 0 0;
+  }
+  .ui-ov-stat {
+    color: var(--ui-shell-ink);
+  }
+  .ui-ov-delta {
+    color: var(--ui-shell-muted);
+  }
+}
+
+/* screens/assistant-activity-home */
+/* The board under the composer: five quiet cards in a grid of four columns */
+/* The board's blue – the activity squares and the usage bar */
+.ui-ov {
+  --ov-blue: var(--ui-blue, #0190fe);
+  --ui-ov-focus: var(--ui-focus, rgba(0, 96, 226, 0.7));
+}
+/* A new workspace: one empty state across the board's full width */
+.ui-ov > .ui-as-empty {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+/* The brand over the composer, in the heading's place */
+.ui-ov-card {
+  border: 1px solid var(--ui-shell-line);
+  border-radius: calc(var(--ui-radius-lg, 10px) + 2px);
+}
+.ui-ov-card--activity,
+.ui-ov-card--recent,
+.ui-ov-card--files {
+  grid-column: span 2;
+}
+.ui-ov-head svg {
+  color: var(--ui-shell-muted);
+}
+.ui-ov-foot > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Activity: a week per column, newest on the right – the weeks share the card's width, every day a square */
+.ui-ov-heat {
+  display: grid;
+  grid-template-columns: repeat(40, minmax(0, 1fr));
+  gap: 2px;
+}
+.ui-ov-heat i {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: var(--ui-shell-chip);
+}
+.ui-ov-heat i[data-level="1"] {
+  background: color-mix(in srgb, var(--ov-blue) 22%, var(--ui-shell-panel));
+}
+.ui-ov-heat i[data-level="2"] {
+  background: color-mix(in srgb, var(--ov-blue) 45%, var(--ui-shell-panel));
+}
+.ui-ov-heat i[data-level="3"] {
+  background: color-mix(in srgb, var(--ov-blue) 70%, var(--ui-shell-panel));
+}
+.ui-ov-heat i[data-level="4"] {
+  background: var(--ov-blue);
+}
+/* Hovering a square: it gets a ring, the tip above it says how many chats on which day */
+.ui-ov-card--activity {
+  position: relative;
+}
+.ui-ov-heat {
+  border-radius: 4px;
+}
+.ui-ov-heat:focus {
+  outline: none;
+}
+.ui-ov-heat:focus-visible {
+  outline: 2px solid var(--ui-ov-focus);
+  outline-offset: 2px;
+}
+.ui-ov-heat i[data-on] {
+  box-shadow:
+    0 0 0 1.5px var(--ui-shell-panel),
+    0 0 0 2.5px var(--ui-shell-ink);
+}
+.ui-ov-tip b {
+  font-weight: 500;
+}
+
+/* Loading: the same cards, rows and boxes with gray shapes in place of the numbers – nothing moves when the data lands */
+.ui-ov [data-skel] {
+  pointer-events: none;
+}
+/* A bar centered in the line it stands in for, at that line's own height */
+/* Activity: the grid of squares keeps its size unseen, one gray block over it */
+.ui-ov-skel-heat i {
+  visibility: hidden;
+}
+.ui-ov-skel-heat > .ui-as-skel {
+  position: absolute;
+  inset: 0;
+}
+/* Usage: the number, the meter and the reset line, spaced like the real ones */
+
+/* Lists: chats and files – a line each, the rest behind "N more" in the card's head */
+.ui-ov-row:hover {
+  background: var(--ui-shell-hover);
+}
+.ui-ov-row__title--file {
+  display: flex;
+}
+.ui-ov-row__title--file > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ui-ov-more:hover {
+  background: var(--ui-shell-hover);
+  color: var(--ui-shell-ink);
+}
+
+/* Usage: the number, a thin meter, when it starts over */
+.ui-ov-big .ui-ov-muted {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ui-ov-meter[data-over] i {
+  background: var(--ui-danger, #c4320a);
+}
+@variant dark {
+  .ui-ov {
+    --ui-ov-focus: var(--ui-focus, rgba(77, 141, 255, 0.8));
+  }
+  .ui-ov-meter[data-over] i {
+    background: var(--ui-danger, #ff8a7a);
+  }
+}
+.ui-ov-meter i {
+  display: block;
+  width: calc(var(--ov-share) * 100%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ov-blue);
+}
+
+/* This month: two numbers, each with how it moved since last month – the only other color on the board */
+.ui-ov-stats > div {
+  min-width: 0;
+}
+.ui-ov-stats dt {
+  overflow: hidden;
+  font-size: 11.5px;
+  line-height: 16px;
+  color: var(--ui-shell-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-ov-stats dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 6px;
+  margin: 2px 0 0;
+}
+.ui-ov-delta[data-dir="up"] {
+  color: var(--ui-success, #1e8a4f);
+}
+.ui-ov-delta[data-dir="down"] {
+  color: var(--ui-danger, #c4320a);
+}
+@variant dark {
+  .ui-ov-delta[data-dir="up"] {
+    color: var(--ui-green, #5fc88a);
+  }
+  .ui-ov-delta[data-dir="down"] {
+    color: var(--ui-danger, #ff8a7a);
+  }
+}
+
+/* Touch: rows and links big enough for a finger */
+@media (pointer: coarse) {
+  .ui-ov-row {
+    min-height: 40px;
+  }
+  .ui-ov-more {
+    min-height: 32px;
+    margin-top: -8px;
+    margin-bottom: -8px;
+  }
+}
+
+/* Narrower: two columns – the wide cards stay wide, usage and this month share a row; a phone stacks them all.
+   Measured on AI Chat / Start's column (ui-start), the board's parent – a container can't restyle itself */
+@container ui-start (max-width: 640px) {
+  .ui-ov {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ui-ov-card--files {
+    order: 1;
+  }
+}
+@container ui-start (max-width: 420px) {
+  .ui-ov {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ui-ov-card--activity,
+  .ui-ov-card--recent,
+  .ui-ov-card--files {
+    grid-column: auto;
+  }
+}

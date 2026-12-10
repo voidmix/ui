@@ -1,0 +1,28 @@
+---
+title: "Parallel Attempts"
+description: "Compare three approaches to the same test failure and see which one succeeds."
+---
+
+<ComponentPreview id="components/parallel-attempts">
+  <include cwd lang="tsx" meta='title="examples/parallel-attempts.tsx"'>
+    src/examples/parallel-attempts.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ParallelAttempts } from "@voidmix/ui/components/parallel-attempts";
+```
+
+## Props
+
+| Prop         | Type                         | Default   | Description |
+| ------------ | ---------------------------- | --------- | ----------- |
+| `attempts`\* | `Attempt[]`                  | —         | —           |
+| `task`       | `string`                     | —         | —           |
+| `picked`     | `string \| null`             | —         | —           |
+| `onPick`     | `(attempt: Attempt) => void` | —         | —           |
+| `formatCost` | `(amount: number) => string` | `dollars` | —           |
+| `title`      | `string`                     | —         | —           |
+| `className`  | `string`                     | —         | —           |

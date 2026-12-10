@@ -1,0 +1,37 @@
+---
+title: "Live Session Panel"
+description: "Follow a live task and inspect what has happened so far."
+---
+
+<ComponentPreview id="blocks/live-session-panel">
+  <include cwd lang="tsx" meta='title="examples/live-session-panel.tsx"'>
+    src/examples/live-session-panel.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { LiveSessionPanel } from "@voidmix/ui/blocks/live-session-panel";
+```
+
+## Props
+
+| Prop                 | Type                                                                  | Default     | Description |
+| -------------------- | --------------------------------------------------------------------- | ----------- | ----------- |
+| `agents`\*           | `StreamAgent[]`                                                       | —           | —           |
+| `messages`\*         | `StreamMessage[]`                                                     | —           | —           |
+| `task`\*             | `string`                                                              | —           | —           |
+| `steps`\*            | `SessionStep[]`                                                       | —           | —           |
+| `status`             | `SteerRunStatus`                                                      | `"running"` | —           |
+| `startedAt`          | `number \| Date`                                                      | —           | —           |
+| `context`            | `SessionContext`                                                      | —           | —           |
+| `live`               | `boolean`                                                             | —           | —           |
+| `logos`              | `Record<string, ReactNode>`                                           | —           | —           |
+| `focusAgent`         | `string \| null`                                                      | —           | —           |
+| `onFocusAgentChange` | `(id: string \| null) => void`                                        | —           | —           |
+| `onSend`             | `(message: { text: string; to: string[]; replyTo?: string }) => void` | —           | —           |
+| `onPause`            | `() => void`                                                          | —           | —           |
+| `onResume`           | `() => void`                                                          | —           | —           |
+| `maxHeight`          | `number`                                                              | `560`       | —           |
+| `className`          | `string`                                                              | —           | —           |

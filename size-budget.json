@@ -1,0 +1,17 @@
+{
+  "docs:app.css (gzip)": 36000,
+  "docs:index.js (gzip)": 339700,
+  "docs:screen-commands.css (gzip)": 44600,
+  "docs:shadow-preview.js (gzip)": 9600,
+  "docs:shadow-components-button.css (gzip)": 2300,
+  "docs:cf/worker.mjs (gzip)": 11000,
+  "@voidmix/ui/theme.css (gzip)": 3200,
+  "@voidmix/ui/components/button (gzip)": 1600,
+  "@voidmix/ui/components/dialog (gzip)": 3300,
+  "@voidmix/ui/components/select (gzip)": 2200,
+  "@voidmix/ui/components/command-menu (gzip)": 9500,
+  "@voidmix/ui/components/approval-card (gzip)": 5900,
+  "@voidmix/ui/components/tree-view (gzip)": 3700,
+  "@voidmix/ui/components/data-table (gzip)": 9000,
+  "@voidmix/ui/components/drawer (gzip)": 2000
+}

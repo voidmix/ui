@@ -1,0 +1,587 @@
+@reference "@voidmix/ui/theme.css";
+
+@layer base {
+  .ui-aex ul,
+  .ui-aex-panel ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+@layer components {
+  .ui-aex-mark {
+    grid-template-columns: repeat(3, 3px);
+    grid-auto-rows: 3px;
+    place-content: center;
+  }
+  .ui-aex-st {
+    color: var(--ui-shell-muted);
+  }
+  .ui-aex {
+    container: ui-aex / inline-size;
+  }
+  .ui-aex-head {
+    height: var(--as-head-h, 48px);
+    padding: 0 12px 0 20px;
+  }
+  .ui-aex-head__title {
+    color: var(--ui-shell-ink);
+  }
+  .ui-aex-live {
+    border-radius: calc(var(--ui-radius, 7px) + 1px);
+    color: var(--ui-shell-muted);
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+  .ui-aex-live__dot {
+    background: #12a150;
+  }
+  .ui-aex__in {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 8px 20px 40px;
+  }
+  .ui-aex-skelbar {
+    top: calc(50% - 7px);
+    background: var(--ui-shell-chip);
+  }
+  .ui-aex-now {
+    background: var(--aex-blue);
+  }
+  .ui-aex-sr {
+    clip-path: inset(50%);
+  }
+  .ui-aex-row__name {
+    color: var(--ui-shell-ink);
+  }
+  .ui-aex-gbar {
+    top: calc(50% - 7px);
+    background: color-mix(in srgb, var(--k) 10%, var(--ui-shell-card));
+    box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--k) 34%, transparent);
+    transition: box-shadow 160ms ease;
+    animation: clip-reveal 360ms var(--aex-ease) backwards;
+  }
+  .ui-aex-hand {
+    color: var(--ui-shell-ink);
+  }
+  .ui-aex-panel__name {
+    color: var(--ui-shell-ink);
+  }
+  .ui-aex-panel__sub {
+    color: var(--ui-shell-muted);
+  }
+  .ui-aex-status {
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-muted);
+  }
+  .ui-aex-props {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+  .ui-aex-call {
+    padding: 10px 10px 10px 12px;
+    background: var(--t-bg);
+    box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--t) 28%, transparent);
+  }
+  .ui-aex-note {
+    background: color-mix(in srgb, var(--ui-shell-ink) 3.5%, var(--ui-shell-card));
+    color: var(--ui-shell-muted);
+  }
+  .ui-aex-panel__section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ui-aex-panel__label {
+    color: var(--ui-shell-muted);
+  }
+  .ui-aex-hands {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* screens/execution-timeline */
+.ui-aex,
+.ui-aex-panel {
+  --ui-aex-focus: var(--ui-focus, rgba(0, 96, 226, 0.7));
+  --aex-edge: rgba(0, 0, 0, 0.09);
+  --aex-bg: var(--ui-shell-panel, var(--ui-shell-card));
+  --aex-blue: #0190fe;
+  --aex-blue-ink: #0a6fc2;
+  --aex-warn: #e8a200;
+  --aex-warn-ink: #b25e00;
+  --aex-warn-bg: #ff9c0021;
+  --aex-bad: #f04438;
+  --aex-bad-ink: #d72400da;
+  --aex-bad-bg: #f52b0018;
+  --aex-ok: #1e7a47;
+  --aex-ok-bg: color-mix(in srgb, #1e8a4f 12%, var(--ui-shell-card));
+  --aex-mark: rgba(0, 96, 226, 0.78);
+  --aex-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+}
+@variant dark {
+  :is(.ui-aex, .ui-aex-panel) {
+    --ui-aex-focus: var(--ui-focus, rgba(77, 141, 255, 0.8));
+    --aex-edge: rgba(255, 255, 255, 0.09);
+    --aex-blue: #4fb0fe;
+    --aex-blue-ink: #7cc3fe;
+    --aex-warn: #ffb224;
+    --aex-warn-ink: #ffb84d;
+    --aex-warn-bg: rgba(255, 178, 36, 0.14);
+    --aex-bad: #ff6b5f;
+    --aex-bad-ink: #ff8a7a;
+    --aex-bad-bg: #ff35232b;
+    --aex-ok: #7dcf9f;
+    --aex-ok-bg: color-mix(in srgb, #5fc88a 14%, var(--ui-shell-card));
+    --aex-mark: rgba(77, 141, 255, 0.85);
+  }
+}
+:is(.ui-aex, .ui-aex-panel) :focus-visible {
+  outline: 2px solid var(--ui-aex-focus);
+  outline-offset: 2px;
+}
+.ui-aex [data-skel] {
+  pointer-events: none;
+}
+
+/* Head */
+/* The head sits in the bar's row, level with the work area's tabs; the runs scroll and fade out under it */
+.ui-aex-head::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: 20px;
+  background: linear-gradient(var(--aex-bg), transparent);
+  pointer-events: none;
+}
+.ui-aex-live:hover:not(:disabled) {
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-ink);
+}
+.ui-aex-live:disabled {
+  opacity: 0.4;
+}
+.ui-aex-live__dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0;
+  animation: ui-aex-ping 1.8s ease-out infinite;
+}
+.ui-aex-btn:hover:not(:disabled) {
+  box-shadow: var(--card-shadow-hover);
+}
+.ui-aex-btn:disabled {
+  opacity: 0.4;
+}
+.ui-aex-btn > svg {
+  color: var(--ui-shell-muted);
+}
+.ui-aex-btn--dark {
+  background: var(--strong);
+  box-shadow: none;
+  color: var(--ui-shell-card);
+}
+.ui-aex-btn--dark:hover:not(:disabled) {
+  box-shadow: none;
+  opacity: 0.88;
+}
+.ui-aex-btn--dark > svg {
+  color: inherit;
+}
+
+/* Status and span – only the picked option filled */
+
+/* ---------- The time axis ---------- */
+.ui-aex-grid {
+  --aex-label: 250px;
+}
+.ui-aex-axis,
+.ui-aex-row__main,
+.ui-aex-lines {
+  display: grid;
+  grid-template-columns: var(--aex-label) minmax(0, 1fr);
+  column-gap: 12px;
+}
+.ui-aex-lines__track > i {
+  position: absolute;
+  top: -4px;
+  bottom: 0;
+  width: 0;
+  border-left: 1px dashed color-mix(in srgb, var(--ui-shell-ink) 7%, transparent);
+}
+.ui-aex-now::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -2.25px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--aex-blue);
+}
+
+/* Rows */
+.ui-aex-row:hover,
+.ui-aex-row[data-open] {
+  background: color-mix(in srgb, var(--ui-shell-ink) 3%, transparent);
+}
+.ui-aex-row__main:focus-visible {
+  outline-offset: -2px;
+}
+.ui-aex-tile .ui-aex-mark {
+  transform: scale(0.82);
+}
+.ui-aex-tile--lg {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+}
+.ui-aex-tile--lg .ui-aex-mark {
+  transform: none;
+}
+
+/* A run's bar – a light tint of its agent's color with a hairline edge, as in Run Detail */
+.ui-aex-gbar {
+  --k: var(--a);
+}
+.ui-aex-gbar > i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: color-mix(in srgb, var(--k) 16%, transparent);
+}
+.ui-aex-gbar[data-state="failed"] {
+  --k: var(--aex-bad);
+}
+.ui-aex-gbar[data-state="waiting"] {
+  --k: var(--aex-warn);
+}
+.ui-aex-gbar[data-state="canceled"] {
+  --k: var(--ui-shell-muted);
+}
+.ui-aex-gbar:is([data-state="queued"], [data-state="blocked"]) {
+  background: var(--ui-shell-card);
+  box-shadow: inset 0 0 0 1px var(--ui-shell-line-strong);
+}
+.ui-aex-gbar[data-state="blocked"] {
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 4px, var(--ui-shell-chip) 4px 6px),
+    var(--ui-shell-card);
+}
+.ui-aex-row:is(:hover, [data-open])
+  .ui-aex-gbar:not([data-state="queued"]):not([data-state="blocked"]) {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 70%, transparent);
+}
+/* Running: a sheen sweeps along it, its leading edge glows */
+.ui-aex-gbar[data-state="running"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--ui-shell-card), transparent) -60px 0 / 60px
+    100% no-repeat;
+  opacity: 0.7;
+  animation: shimmer-glint 1500ms linear infinite;
+}
+.ui-aex-gbar[data-state="running"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(28px, 100%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--k) 34%, transparent));
+  animation: fade-half 1100ms ease-in-out infinite alternate;
+}
+.ui-aex-gbar[data-state="waiting"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--k);
+  animation: fade-half 900ms ease-in-out infinite alternate;
+}
+/* How long it took or how far it is – on the card's color, so the tick lines pass behind it */
+.ui-aex-tag[data-state="failed"] {
+  color: var(--aex-bad-ink);
+}
+.ui-aex-tag[data-state="waiting"] {
+  color: var(--aex-warn-ink);
+}
+.ui-aex-tag[data-state="running"] {
+  color: var(--aex-blue-ink);
+}
+.ui-aex-row:is(:hover, [data-open]) .ui-aex-tag {
+  background: none;
+}
+
+/* Status: a small glyph, color only for running, failed and waiting */
+.ui-aex-st[data-state="running"] {
+  color: var(--aex-blue);
+}
+.ui-aex-st[data-state="failed"] {
+  color: var(--aex-bad-ink);
+}
+.ui-aex-st[data-state="waiting"] {
+  color: var(--aex-warn-ink);
+}
+.ui-aex-st[data-state="done"] {
+  color: var(--ui-shell-faint, var(--ui-shell-muted));
+}
+.ui-aex-status[data-state="running"] {
+  background: color-mix(in srgb, var(--aex-blue) 12%, var(--ui-shell-card));
+  color: var(--aex-blue-ink);
+}
+.ui-aex-status[data-state="failed"] {
+  background: var(--aex-bad-bg);
+  color: var(--aex-bad-ink);
+}
+.ui-aex-status[data-state="waiting"] {
+  background: var(--aex-warn-bg);
+  color: var(--aex-warn-ink);
+}
+.ui-aex-status[data-state="done"] {
+  background: var(--aex-ok-bg);
+  color: var(--aex-ok);
+}
+
+/* The agent's pixel mark */
+.ui-aex-mark {
+  --m: var(--aex-mark);
+}
+.ui-aex-mark i {
+  border-radius: 0.75px;
+  background: var(--m);
+  opacity: 0;
+}
+.ui-aex-mark i[data-on] {
+  opacity: 1;
+}
+.ui-aex-mark[data-busy] i {
+  animation: blink 1.2s ease-in-out infinite both;
+}
+.ui-aex-mark[data-busy] i:not([data-on]) {
+  opacity: 0.16;
+}
+
+/* ---------- Panel ---------- */
+.ui-aex-panel--empty {
+  display: grid;
+  min-height: 240px;
+  place-items: center;
+}
+.ui-aex-props dt {
+  color: var(--ui-shell-muted);
+}
+.ui-aex-props dd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  margin: 0;
+  color: var(--ui-shell-ink);
+}
+.ui-aex-props small {
+  font-size: 12px;
+  color: var(--ui-shell-muted);
+}
+.ui-aex-panel__label > span {
+  font-weight: 400;
+}
+/* What needs you, or what went wrong – the text and its buttons on one tinted card */
+.ui-aex-call {
+  --t: var(--aex-warn);
+  --t-ink: var(--aex-warn-ink);
+  --t-bg: var(--aex-warn-bg);
+}
+.ui-aex-call[data-tone="bad"] {
+  --t: var(--aex-bad);
+  --t-ink: var(--aex-bad-ink);
+  --t-bg: var(--aex-bad-bg);
+}
+.ui-aex-call > p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--t-ink);
+  overflow-wrap: anywhere;
+}
+.ui-aex-call .ui-aex-btn {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: calc(var(--ui-radius, 7px) - 1px);
+}
+.ui-aex-call .ui-aex-btn:has(> svg) {
+  padding-left: 8px;
+}
+.ui-aex-steps li {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 3px 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ui-shell-ink);
+}
+.ui-aex-steps li > i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: 6px 4px 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.25px var(--ui-shell-line-strong);
+}
+/* The line to the next step – it runs on however many lines a step's name takes */
+.ui-aex-steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  bottom: -9px;
+  left: 7.25px;
+  width: 1.5px;
+  background: var(--ui-shell-line);
+}
+.ui-aex-steps li[data-state="done"] > i {
+  background: var(--ui-shell-muted);
+  box-shadow: none;
+}
+.ui-aex-steps li[data-state="running"] > i {
+  box-shadow: inset 0 0 0 1.5px var(--aex-blue);
+  animation: fade-half 900ms ease-in-out infinite alternate;
+}
+.ui-aex-steps li[data-state="failed"] > i {
+  background: var(--aex-bad);
+  box-shadow: none;
+}
+.ui-aex-steps li[data-state="waiting"] > i {
+  background: var(--aex-warn);
+  box-shadow: none;
+}
+.ui-aex-steps li:is([data-state="queued"], [data-state="skipped"]) > span {
+  color: var(--ui-shell-muted);
+}
+.ui-aex-steps li > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ui-aex-steps li > small {
+  font-size: 12px;
+  color: var(--ui-shell-muted);
+}
+.ui-aex-steps li[data-state="failed"] > small {
+  color: var(--aex-bad-ink);
+}
+.ui-aex-steps li[data-state="waiting"] > small {
+  color: var(--aex-warn-ink);
+}
+.ui-aex-steps li[data-state="running"] > small {
+  color: var(--aex-blue-ink);
+}
+.ui-aex-hand:hover {
+  background: var(--ui-shell-chip);
+}
+.ui-aex-hand > svg {
+  flex: none;
+  color: var(--ui-shell-muted);
+}
+.ui-aex-hand > span[dir] {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Paused: the sheens, glows and marks hold still with the clock */
+.ui-aex[data-paused] .ui-aex-gbar::before,
+.ui-aex[data-paused] .ui-aex-gbar::after,
+.ui-aex[data-paused] .ui-aex-mark i,
+.ui-as-app:has(.ui-aex[data-paused]) .ui-aex-panel .ui-aex-mark i,
+.ui-as-app:has(.ui-aex[data-paused]) .ui-aex-steps li > i {
+  animation-play-state: paused;
+}
+
+.ui-aex-rows[data-many] .ui-aex-row,
+.ui-aex-rows[data-many] .ui-aex-gbar {
+  animation: none;
+}
+.ui-aex-row[data-skel] {
+  position: relative;
+}
+.ui-aex-tag[data-edge] {
+  color: var(--ui-shell-faint, var(--ui-shell-muted));
+}
+
+@keyframes ui-aex-ping {
+  0% {
+    opacity: 0.5;
+    transform: scale(0.6);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+/* With the work area folded away its icon sits at the bar's right end, on its centerline – the tools make room */
+.ui-as-app:has(.ui-aex) > .ui-as-panel-open {
+  right: calc(var(--ui-shell-frame-gap) + 12px);
+}
+.ui-as-app[data-panel="closed"] .ui-aex-head__acts {
+  margin-right: 34px;
+  transition: margin-right 420ms var(--aex-ease);
+}
+/* Room for the sidebar icon on narrow screens, where the sidebar is a drawer */
+@container ui-as (max-width: 900px) {
+  .ui-aex-head {
+    padding-left: 52px;
+  }
+}
+@container ui-aex (max-width: 640px) {
+  .ui-aex-grid {
+    --aex-label: 150px;
+  }
+}
+@container ui-aex (max-width: 480px) {
+  .ui-aex__in {
+    padding: 8px 12px 32px;
+  }
+  .ui-aex-head {
+    padding-right: 8px;
+  }
+  .ui-aex-grid {
+    --aex-label: 120px;
+  }
+  .ui-aex-axis,
+  .ui-aex-row__main,
+  .ui-aex-lines {
+    column-gap: 8px;
+    padding: 0 6px;
+  }
+  /* Phones: only what needs you or went wrong keeps its word beside the bar */
+  .ui-aex-tag:not([data-state="waiting"]):not([data-state="failed"]) {
+    display: none;
+  }
+}
+@media (pointer: coarse) {
+  .ui-aex-btn,
+  .ui-aex-live {
+    min-height: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.ui-aex, .ui-aex-panel) *,
+  :is(.ui-aex, .ui-aex-panel) *::before,
+  :is(.ui-aex, .ui-aex-panel) *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Agents",
+  "pages": [
+    "agent-board",
+    "agent-team-status",
+    "active-agent-overview",
+    "agent-dependency-graph",
+    "agent-handoff",
+    "agent-ownership-chart",
+    "agent-conflict-map",
+    "agent-queue",
+    "agent-work-context"
+  ]
+}

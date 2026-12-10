@@ -1,0 +1,841 @@
+@reference "@voidmix/ui/theme.css";
+
+@layer components {
+  .ui-asi-agent-mark {
+    grid-template-columns: repeat(3, 3px);
+    grid-auto-rows: 3px;
+    place-content: center;
+  }
+  .ui-asi-tile {
+    color: var(--ui-shell-muted);
+  }
+  .ui-asi-sr {
+    clip-path: inset(50%);
+  }
+  .ui-asi-empty {
+    color: var(--ui-shell-placeholder, var(--ui-shell-muted));
+  }
+  .ui-asi-ev {
+    grid-template-columns: 16px minmax(0, 1fr);
+    --tw-enter-opacity: 0;
+    --tw-enter-translate-y: 4px;
+    animation: enter 260ms var(--ui-shell-ease) both;
+  }
+  .ui-asi-ev__dot {
+    color: var(--ui-shell-muted);
+  }
+  .ui-asi-more {
+    color: var(--ui-shell-muted);
+  }
+  .ui-asi-ev__track {
+    background: linear-gradient(var(--ui-shell-line), var(--ui-shell-line)) 0 50% / 100% 1px
+      no-repeat;
+  }
+  .ui-asi-bar {
+    left: calc(var(--s) * 100%);
+    width: max(3px, calc(var(--d) * 100%));
+    background: var(--k-bg);
+    box-shadow: inset 0 0 0 0.5px var(--k-edge);
+    animation: ui-asi-grow 560ms var(--ui-shell-ease) backwards;
+  }
+  .ui-asi-ev__detail {
+    color: var(--ui-shell-muted);
+  }
+  .ui-asi-qa {
+    --tw-enter-opacity: 0;
+    --tw-enter-translate-y: 4px;
+    animation: enter 260ms var(--ui-shell-ease) both;
+  }
+  .ui-asi-q {
+    justify-self: end;
+    border-radius: 12px 12px 4px 12px;
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-ink);
+  }
+  .ui-asi-a {
+    grid-template-columns: 16px minmax(0, 1fr);
+  }
+  .ui-asi-dots {
+    color: var(--ui-shell-muted);
+  }
+  .ui-asi-caret {
+    background: var(--asi-info);
+    vertical-align: -2px;
+    animation: ui-asi-blink 900ms steps(2) infinite;
+  }
+  .ui-asi-done {
+    color: var(--ui-shell-muted);
+  }
+  .ui-asi-link {
+    color: var(--ui-shell-muted);
+  }
+  .ui-asi-card {
+    border-radius: var(--ui-radius-lg, 10px);
+    box-shadow: var(--asi-shadow);
+  }
+  .ui-asi-fix {
+    gap: 6px 8px;
+    padding: 8px 8px 8px 12px;
+    border-radius: var(--ui-radius-lg, 10px);
+    background: var(--ui-subtle, rgba(0, 0, 0, 0.03));
+    color: var(--ui-shell-ink);
+  }
+  .ui-asi-none {
+    color: var(--ui-shell-muted);
+  }
+  .ui-asi-again {
+    margin: 4px 0 8px;
+    color: var(--ui-shell-muted);
+  }
+  .ui-asi {
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+  .ui-asi-head {
+    padding: 0 12px 0 20px;
+  }
+  .ui-asi-head__titles {
+    flex: 0 1 auto;
+  }
+  .ui-asi-step {
+    padding: 0 10px 0 8px;
+    border-radius: calc(var(--ui-radius, 7px) - 1px);
+    color: var(--ui-shell-muted);
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+  .ui-asi-step__spin {
+    color: var(--ui-shell-muted);
+  }
+  .ui-asi-step__warn {
+    background: var(--asi-wait-fg);
+  }
+  .ui-asi-list__head {
+    padding: 0 24px 0 22px;
+    color: var(--ui-shell-muted);
+  }
+  .ui-asi-items {
+    align-content: start;
+    padding: 0 0 10px;
+  }
+  .ui-asi-item__spin {
+    color: var(--ui-shell-muted);
+  }
+  .ui-asi-item__warn {
+    border-radius: var(--ui-radius-sm, 5px);
+    background: var(--asi-wait-bg);
+    color: var(--asi-wait-fg);
+  }
+  .ui-asi-detail {
+    background: var(--ui-shell-card);
+    box-shadow: -0.5px 0 0 var(--ui-shell-line);
+  }
+  .ui-asi-detail__scroll {
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  }
+  .ui-asi-detail__inner {
+    padding: 22px 28px 28px;
+  }
+  .ui-asi-start {
+    justify-items: center;
+  }
+  .ui-asi-ask {
+    padding: 0 28px 20px;
+  }
+  .ui-asi-ask__field {
+    padding: 0 6px 0 12px;
+    border-radius: var(--ui-radius-lg, 10px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--asi-shadow);
+    transition: box-shadow 160ms ease;
+  }
+  .ui-asi-send {
+    background: var(--ui-primary, var(--ui-shell-ink));
+    color: var(--ui-on-primary, var(--ui-shell-card));
+  }
+}
+
+/* screens/step-evidence */
+.ui-asi {
+  --ui-asi-focus: var(--ui-focus, rgba(0, 96, 226, 0.7));
+  /* Every colour from the design system's tokens – the fallbacks are its clean light values */
+  --asi-info: var(--ui-info, #0070d6);
+  --asi-shadow: var(
+    --ui-shadow-card,
+    0 0 0 0.5px rgba(0, 0, 0, 0.06),
+    0 1px 1px -1px rgba(0, 0, 0, 0.1),
+    0 1px 2px 0 rgba(0, 0, 0, 0.05)
+  );
+  --asi-wait-bg: var(--ui-warning-soft, rgba(242, 138, 46, 0.12));
+  --asi-wait-fg: var(--ui-warning, #b25e00);
+  --asi-ok-fg: var(--ui-success, #1e8a4f);
+  --asi-del-bg: var(--ui-danger-soft, rgba(240, 68, 56, 0.1));
+  --asi-del-fg: var(--ui-danger, #c4320a);
+  --asi-ins-bg: var(--ui-success-soft, rgba(95, 200, 138, 0.14));
+  --asi-ins-fg: var(--ui-success, #1e8a4f);
+  --asi-list: min(var(--asi-list-w, 280px), calc(100% - 380px));
+}
+@variant dark {
+  .ui-asi {
+    --ui-asi-focus: var(--ui-focus, rgba(77, 141, 255, 0.8));
+    --asi-info: var(--ui-info, #4fb0fe);
+    --asi-shadow: var(
+      --ui-shadow-card,
+      0 0 0 0.5px rgba(255, 255, 255, 0.1),
+      0 1px 2px 0 rgba(0, 0, 0, 0.4)
+    );
+    --asi-wait-bg: var(--ui-warning-soft, rgba(242, 161, 92, 0.14));
+    --asi-wait-fg: var(--ui-warning, #ffb35c);
+    --asi-ok-fg: var(--ui-success, #7dcf9f);
+    --asi-del-bg: var(--ui-danger-soft, rgba(255, 107, 95, 0.14));
+    --asi-del-fg: var(--ui-danger, #ff8a7a);
+    --asi-ins-bg: var(--ui-success-soft, rgba(125, 207, 159, 0.14));
+    --asi-ins-fg: var(--ui-success, #7dcf9f);
+  }
+}
+.ui-asi button:focus-visible {
+  outline: 2px solid var(--ui-asi-focus);
+  outline-offset: 2px;
+}
+.ui-asi button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* The agent's pixel mark – blue, twinkling while it writes */
+.ui-asi-agent-mark {
+  --asi-mark: rgba(0, 96, 226, 0.78);
+}
+@variant dark {
+  .ui-asi-agent-mark {
+    --asi-mark: rgba(77, 141, 255, 0.85);
+  }
+}
+.ui-asi-agent-mark i {
+  border-radius: 0.75px;
+  background: var(--asi-mark);
+  opacity: 0;
+}
+.ui-asi-agent-mark i[data-on] {
+  opacity: 1;
+}
+.ui-asi-agent-mark[data-busy] i {
+  animation: blink 1.2s ease-in-out infinite both;
+}
+.ui-asi-agent-mark[data-busy] i:not([data-on]) {
+  opacity: 0.16;
+}
+
+/* A step's mark: the app's logo, the agent's pixels or a line icon – no tile, it sits in quiet tabs */
+.ui-asi-tile > svg:not(.ui-asi-agent-mark) {
+  width: 14px;
+  height: 14px;
+}
+.ui-asi-btn:not(:disabled):hover {
+  box-shadow: var(--card-shadow-hover);
+}
+.ui-asi-btn > svg {
+  color: var(--ui-shell-muted);
+}
+.ui-asi-btn[data-primary] {
+  background: var(--ui-primary, var(--ui-shell-ink));
+  box-shadow: none;
+  color: var(--ui-on-primary, var(--ui-shell-card));
+}
+.ui-asi-btn[data-primary] > svg {
+  color: inherit;
+}
+.ui-asi-btn[data-primary]:not(:disabled):hover {
+  filter: brightness(1.15);
+}
+
+/* ---------- Head and the steps ---------- */
+.ui-asi-head h1 {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--strong);
+}
+.ui-asi-head small {
+  flex: none;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--ui-shell-muted);
+}
+.ui-asi-steps::-webkit-scrollbar {
+  display: none;
+}
+.ui-asi-step:hover {
+  color: var(--ui-shell-ink);
+}
+/* A short vertical line between the tabs */
+.ui-asi-step + .ui-asi-step::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: -7px;
+  width: 1px;
+  background: var(--ui-shell-line-strong);
+  pointer-events: none;
+}
+.ui-asi-step[aria-selected="true"] {
+  background: var(--ui-shell-chip);
+  color: var(--strong);
+}
+.ui-asi .ui-asi-step:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ---------- The items on the left, the picked one on the right ---------- */
+.ui-asi-list__head > span:first-child {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-asi-item:first-child {
+  border-top: 0.5px solid var(--ui-shell-line);
+}
+.ui-asi-item > .ui-asi-item__text {
+  align-self: center;
+}
+/* Rows from edge to edge: the same hairline above, between and under them – the fill stops at the lines, so they look the same next to a picked row */
+.ui-asi-item:hover {
+  background-color: var(--ui-shell-hover);
+}
+.ui-asi-item[aria-selected="true"] {
+  background-color: var(--ui-shell-chip);
+}
+.ui-asi-item:focus {
+  outline: none;
+}
+.ui-asi-item:focus-visible {
+  outline: 2px solid var(--ui-asi-focus);
+  outline-offset: -2px;
+}
+.ui-asi-item[data-flash] {
+  animation: ui-asi-flash 1400ms var(--ui-shell-ease) both;
+}
+@keyframes ui-asi-flash {
+  0% {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--asi-info) 55%, transparent);
+  }
+  100% {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--asi-info) 0%, transparent);
+  }
+}
+.ui-asi-item__text b {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--strong);
+}
+.ui-asi-item__text small {
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 17px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ui-shell-muted);
+}
+/* In the list the number sits on the title's line, not between the two lines */
+.ui-asi-item > .ui-asi-row {
+  align-self: flex-start;
+  margin-top: 11.5px;
+}
+.ui-asi-item[aria-selected="true"] > .ui-asi-row {
+  background: var(--ui-shell-card);
+}
+
+/* The edge between list and item belongs to the item's side, so a filled row never covers it */
+.ui-asi-detail__title h2 {
+  min-width: 0;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+  color: var(--strong);
+}
+
+/* Sections: a quiet label, then the content */
+.ui-asi-sec h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ui-shell-muted);
+}
+.ui-asi-sec h3 small {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 400;
+}
+.ui-asi-card[data-flash] {
+  animation: ui-asi-glow 1400ms var(--ui-shell-ease) both;
+}
+@keyframes ui-asi-glow {
+  0% {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--asi-info) 60%, transparent),
+      0 0 0 4px color-mix(in srgb, var(--asi-info) 14%, transparent);
+  }
+  100% {
+    box-shadow: var(--asi-shadow);
+  }
+}
+.ui-asi-fields > div {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 12px;
+}
+.ui-asi-fields dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  align-self: start;
+  height: 20px;
+  font-size: 12px;
+  color: var(--ui-shell-muted);
+}
+.ui-asi-fields dt > svg {
+  flex: none;
+  opacity: 0.8;
+}
+.ui-asi-fields dd {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+  color: var(--ui-shell-ink);
+}
+.ui-asi del,
+.ui-asi ins {
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.ui-asi del {
+  background: var(--asi-del-bg);
+  color: var(--asi-del-fg);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+}
+.ui-asi ins {
+  background: var(--asi-ins-bg);
+  color: var(--asi-ins-fg);
+  text-decoration: none;
+}
+/* An item running again: two gray lines with a sheen, about the height of its text */
+.ui-asi-wait i {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(
+      90deg,
+      var(--ui-shell-chip) 0 30%,
+      color-mix(in srgb, var(--asi-info) 16%, transparent) 50%,
+      var(--ui-shell-chip) 70% 100%
+    )
+    100% 0 / 260% 100%;
+  animation: ui-asi-shine 1.4s linear infinite;
+}
+.ui-asi-wait i + i {
+  width: 60%;
+}
+.ui-asi-link:hover,
+.ui-asi-link[aria-pressed="true"] {
+  color: var(--ui-shell-ink);
+}
+
+/* What it did: a thin line with a dot per step – no tiles, the agent's mark where it thought */
+.ui-asi-ev:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  bottom: -2px;
+  left: 7.5px;
+  width: 1px;
+  background: var(--ui-shell-line);
+}
+.ui-asi-ev__dot:empty::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ui-shell-line-strong);
+}
+.ui-asi-ev[data-warn] .ui-asi-ev__dot:empty::after {
+  background: var(--asi-wait-fg);
+}
+.ui-asi-ev__title b {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ui-shell-ink);
+}
+.ui-asi-ev[data-warn] .ui-asi-ev__title b {
+  color: var(--asi-wait-fg);
+}
+.ui-asi-ev__title small {
+  margin-left: auto;
+  flex: none;
+  font-size: 12px;
+  color: var(--ui-shell-muted);
+}
+.ui-asi-ev__title b + .ui-asi-ev__track,
+.ui-asi-more + .ui-asi-ev__track {
+  margin-left: auto;
+}
+/* Running: Agent Crew's shimmer over what it does */
+.ui-asi-ev__detail[data-live] {
+  background: linear-gradient(
+      90deg,
+      var(--ui-shell-muted) 0 35%,
+      var(--strong) 50%,
+      var(--ui-shell-muted) 65% 100%
+    )
+    100% 0 / 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: ui-asi-shine 2s linear infinite;
+}
+@keyframes ui-asi-shine {
+  to {
+    background-position: 0 0;
+  }
+}
+/* Time bars: every step on one axis for the whole step, as in Trace Waterfall – a light tint, a hairline edge, grown in */
+.ui-asi-ev__track + small {
+  margin-left: 0;
+  min-width: 40px;
+  text-align: right;
+}
+.ui-asi-bar {
+  --k-bg: color-mix(in srgb, var(--ui-cyan, #14b3f0) 8.5%, transparent);
+  --k-edge: color-mix(in srgb, var(--ui-cyan, #14b3f0) 28%, transparent);
+}
+.ui-asi-bar[data-kind="llm"] {
+  --k-bg: color-mix(in srgb, var(--ui-purple, #a651f0) 10%, transparent);
+  --k-edge: color-mix(in srgb, var(--ui-purple, #a651f0) 30%, transparent);
+}
+.ui-asi-bar[data-kind="warn"] {
+  --k-bg: color-mix(in srgb, var(--ui-orange, #f28a2e) 13%, transparent);
+  --k-edge: color-mix(in srgb, var(--ui-orange, #f28a2e) 42%, transparent);
+}
+@variant dark {
+  .ui-asi-bar {
+    --k-bg: color-mix(in srgb, var(--ui-cyan, #5cc6ee) 13%, transparent);
+    --k-edge: color-mix(in srgb, var(--ui-cyan, #5cc6ee) 34%, transparent);
+  }
+  .ui-asi-bar[data-kind="llm"] {
+    --k-bg: color-mix(in srgb, var(--ui-purple, #b98af0) 16%, transparent);
+    --k-edge: color-mix(in srgb, var(--ui-purple, #b98af0) 38%, transparent);
+  }
+  .ui-asi-bar[data-kind="warn"] {
+    --k-bg: color-mix(in srgb, var(--ui-orange, #f2a15c) 17%, transparent);
+    --k-edge: color-mix(in srgb, var(--ui-orange, #f2a15c) 45%, transparent);
+  }
+}
+/* Running: a sheen sweeps along and the leading edge glows */
+.ui-asi-bar[data-running]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--ui-shell-card), transparent) -40px 0 / 40px
+    100% no-repeat;
+  opacity: 0.7;
+  animation: ui-asi-sweep 1500ms linear infinite;
+}
+.ui-asi-bar[data-running]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(20px, 100%);
+  background: linear-gradient(90deg, transparent, var(--k-edge));
+  animation: ui-asi-glow 1100ms ease-in-out infinite alternate;
+}
+.ui-asi-bar[data-running] {
+  animation-duration: 520ms;
+}
+@keyframes ui-asi-grow {
+  from {
+    clip-path: inset(0 100% 0 0 round 3px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 3px);
+  }
+}
+@keyframes ui-asi-sweep {
+  to {
+    background-position: calc(100% + 40px) 0;
+  }
+}
+@keyframes ui-asi-glow {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.ui-asi-more:hover {
+  color: var(--ui-shell-ink);
+}
+.ui-asi-again::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--ui-shell-line);
+}
+
+/* Needs a fix: one line under the output – the reason, then what to do */
+@variant dark {
+  .ui-asi-fix {
+    background: var(--ui-subtle, rgba(255, 255, 255, 0.04));
+  }
+}
+.ui-asi-fix > svg {
+  flex: none;
+  color: var(--asi-wait-fg);
+}
+.ui-asi-fix > span:not(.ui-asi-actions) {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.ui-asi-fix .ui-asi-btn {
+  height: 26px;
+  font-size: 12px;
+}
+.ui-asi-done > svg {
+  color: var(--asi-ok-fg);
+}
+
+/* Ask – the question on a gray bubble, the answer beside the agent's mark */
+.ui-asi-a > .ui-asi-agent-mark {
+  margin-top: 2px;
+}
+.ui-asi-a p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+  color: var(--ui-shell-ink);
+}
+.ui-asi-a b {
+  font-weight: 600;
+  color: var(--strong);
+}
+.ui-asi-a .ui-asi-actions {
+  margin-top: 10px;
+}
+@keyframes ui-asi-blink {
+  50% {
+    opacity: 0;
+  }
+}
+/* The field: no ring – only its edge firms up */
+.ui-asi-ask__field:focus-within {
+  box-shadow:
+    0 0 0 0.5px var(--ui-border-strong, rgba(0, 0, 0, 0.13)),
+    0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+@variant dark {
+  .ui-asi-ask__field:focus-within {
+    box-shadow: 0 0 0 0.5px var(--ui-border-strong, rgba(255, 255, 255, 0.2));
+  }
+}
+.ui-asi-ask__field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ui-shell-ink);
+  outline: none;
+}
+.ui-asi-ask__field input::placeholder {
+  color: var(--ui-shell-muted);
+}
+
+/* Before the run */
+.ui-asi-start > .ui-asi-tile {
+  margin-bottom: 6px;
+}
+.ui-asi-start b {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--strong);
+}
+.ui-asi-start > span:not(.ui-asi-tile) {
+  max-width: 280px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ui-shell-muted);
+}
+.ui-asi-start .ui-asi-btn {
+  margin-top: 8px;
+}
+.ui-asi-skel > span {
+  display: grid;
+  gap: 10px;
+}
+.ui-asi-skel--list {
+  gap: 22px;
+  padding: 8px 16px;
+}
+.ui-asi-skel--list > span {
+  gap: 8px;
+}
+
+/* The splitter – as the sidebar's edge */
+.ui-asi-split::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 5.5px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--ui-shell-edge-active, var(--ui-shell-line-strong)) 22%,
+    var(--ui-shell-edge-active, var(--ui-shell-line-strong)) 78%,
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+.ui-asi-split:hover::after {
+  opacity: 1;
+  transition-delay: 100ms;
+}
+.ui-asi-split[data-dragging]::after,
+.ui-asi-split:focus-visible::after {
+  opacity: 1;
+  transition-delay: 0ms;
+}
+.ui-asi-split:focus {
+  outline: none;
+}
+.ui-asi-split:focus-visible {
+  outline: 2px solid var(--ui-asi-focus);
+  outline-offset: -2px;
+}
+.ui-asi-split--list {
+  left: calc(var(--asi-list) - 6px);
+}
+.ui-asi[data-resizing] {
+  cursor: col-resize;
+  user-select: none;
+}
+
+/* Room for the sidebar icon on narrow screens, where the sidebar is a drawer */
+@container ui-as (max-width: 900px) {
+  .ui-asi-head {
+    padding-left: 52px;
+  }
+  .ui-asi-head__titles small {
+    display: none;
+  }
+}
+/* Phones: the items, then one item at a time – a back arrow returns to the list */
+@container ui-as (max-width: 760px) {
+  .ui-asi-head__label {
+    display: none;
+  }
+  .ui-asi-head__run {
+    padding: 0 8px;
+  }
+  .ui-asi-steps {
+    padding: 0 10px 8px;
+  }
+  .ui-asi-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ui-asi-split {
+    display: none;
+  }
+  .ui-asi-detail {
+    box-shadow: none;
+  }
+  .ui-asi[data-view="detail"] .ui-asi-list,
+  .ui-asi[data-view="list"] .ui-asi-detail {
+    display: none;
+  }
+  .ui-asi-back {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    margin: -3px 0 -3px -6px;
+    border-radius: calc(var(--ui-radius, 7px) - 1px);
+    color: var(--ui-shell-muted);
+  }
+  .ui-asi-detail__inner {
+    gap: 20px;
+    padding: 14px 16px 20px;
+  }
+  .ui-asi-ask {
+    padding: 0 16px 16px;
+  }
+  .ui-asi-ev__track {
+    width: 64px;
+  }
+  .ui-asi-fields > div {
+    grid-template-columns: 68px minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+@media (pointer: coarse) {
+  .ui-asi-split {
+    width: 20px;
+    margin-left: -4px;
+  }
+  /* Small text buttons get a bigger touch area than they show */
+  .ui-asi-more,
+  .ui-asi-link {
+    position: relative;
+  }
+  .ui-asi-more::after,
+  .ui-asi-link::after {
+    content: "";
+    position: absolute;
+    inset: -10px -6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-asi *,
+  .ui-asi *::before,
+  .ui-asi *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .ui-asi-ev__detail[data-live] {
+    -webkit-text-fill-color: currentColor;
+    background: none;
+  }
+}

@@ -1,0 +1,29 @@
+---
+title: "Extraction Review"
+description: "Compare extracted fields with the original document before accepting them."
+---
+
+<ComponentPreview id="components/extraction-review">
+  <include cwd lang="tsx" meta='title="examples/extraction-review.tsx"'>
+    src/examples/extraction-review.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ExtractionReview } from "@voidmix/ui/components/extraction-review";
+```
+
+## Props
+
+| Prop           | Type                                                                      | Default   | Description                                                                                            |
+| -------------- | ------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------ |
+| `docs`\*       | `ReviewDoc[]`                                                             | —         | —                                                                                                      |
+| `model`\*      | `{ id: string; name: string; subtitle?: string; }`                        | —         | The agent that reads them – its name and a line under it                                               |
+| `cases`        | `FailureCase[]`                                                           | `[]`      | Failure cases saved before                                                                             |
+| `initialDoc`   | `string`                                                                  | —         | The document open at first – the first by default                                                      |
+| `initialField` | `string`                                                                  | —         | The field open at first – by default the selection follows the fields as they fill, until you pick one |
+| `reasons`      | `{ label: string; lesson: (field: string, source: string) => string; }[]` | `REASONS` | What can go wrong, each with the lesson it teaches                                                     |
+| `onSaveCase`   | `(c: FailureCase, doc: ReviewDoc) => void`                                | —         | Called when a failure case is saved – send it to the agent's memory                                    |
+| `className`    | `string`                                                                  | —         | —                                                                                                      |

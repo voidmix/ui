@@ -1,0 +1,38 @@
+---
+title: "Trend Chart"
+description: "Switch chart styles and compare the amount of footage restored across time ranges."
+---
+
+<ComponentPreview id="components/trend-chart">
+  <include cwd lang="tsx" meta='title="examples/trend-chart.tsx"'>
+    src/examples/trend-chart.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { TrendChart } from "@voidmix/ui/components/trend-chart";
+```
+
+## Props
+
+| Prop            | Type                                       | Default         | Description |
+| --------------- | ------------------------------------------ | --------------- | ----------- |
+| `labels`\*      | `string[]`                                 | `[]`            | —           |
+| `tooltipLabels` | `string[]`                                 | —               | —           |
+| `series`\*      | `TrendSeries[]`                            | `[]`            | —           |
+| `variant`       | `"line" \| "area" \| "bar" \| "sparkline"` | `"line"`        | —           |
+| `fill`          | `{ opacity?: number; fade?: number }`      | —               | —           |
+| `format`        | `(n: number) => string`                    | `compact`       | —           |
+| `axisFormat`    | `(n: number) => string`                    | —               | —           |
+| `height`        | `number`                                   | —               | —           |
+| `axis`          | `boolean \| "x"`                           | —               | —           |
+| `tooltip`       | `boolean`                                  | `true`          | —           |
+| `zero`          | `boolean`                                  | `true`          | —           |
+| `index`         | `number \| null`                           | —               | —           |
+| `onIndexChange` | `(index: number \| null) => void`          | —               | —           |
+| `defaultIndex`  | `number`                                   | —               | —           |
+| `label`         | `string`                                   | `"Chart"`       | —           |
+| `emptyText`     | `string`                                   | `"No data yet"` | —           |
+| `className`     | `string`                                   | —               | —           |

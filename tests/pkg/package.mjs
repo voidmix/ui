@@ -1,0 +1,163 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+const root = resolve(import.meta.dir, "../..");
+const temp = mkdtempSync(join(tmpdir(), "voidmix-ui-consumer-"));
+try {
+  execFileSync("node", [join(root, "scripts/pack-ui.mjs"), temp], { stdio: "inherit" });
+  const { name, version } = JSON.parse(
+    readFileSync(join(root, "packages/ui/package.json"), "utf8"),
+  );
+  const { devDependencies } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  const tarball = `${name.replace(/^@/, "").replace("/", "-")}-${version}.tgz`;
+  const voiceCss = execFileSync(
+    "tar",
+    ["-xOzf", tarball, "package/dist/illustrations/dictation-scene.css"],
+    { cwd: temp, encoding: "utf8" },
+  );
+  assert.match(voiceCss, /@scope/);
+  assert.match(voiceCss, /prefers-color-scheme: dark/);
+  assert.doesNotMatch(voiceCss, /@(?:variant|reference)\b/);
+  const files = execFileSync("tar", ["-tzf", tarball], { cwd: temp, encoding: "utf8" }).split("\n");
+  const manifest = JSON.parse(
+    execFileSync("tar", ["-xOzf", tarball, "package/package.json"], {
+      cwd: temp,
+      encoding: "utf8",
+    }),
+  );
+  assert.ok(Object.keys(manifest.exports).every((key) => !key.includes("screens")));
+  assert.ok(
+    files.every((file) => !file.includes("/screens/") && !file.endsWith("/patterns-screens.css")),
+  );
+  assert.ok(files.every((file) => !file.endsWith(".tsx")));
+  for (const file of [
+    "LICENSE",
+    "dist/index.js",
+    "dist/index.d.ts",
+    "dist/styles/source.css",
+    "dist/styles/theme.css",
+    "dist/styles/palettes.css",
+    "dist/icons/index.js",
+    "dist/icons/index.d.ts",
+    "dist/icons/notification-01.js",
+    "dist/icons/notification-01.d.ts",
+    "dist/motion/auto-height.js",
+    "dist/motion/highlight.js",
+    "dist/motion/sliding-number.js",
+    "dist/ui/motion-utils.js",
+    "dist/ui/motion-utils.d.ts",
+  ]) {
+    assert.ok(files.includes("package/" + file), file);
+  }
+  assert.ok(
+    files.every(
+      (file) =>
+        !/(?:^|\/)\.\.(?:\/|$)|\/node_modules\/|^package\/(?:content|src\/(?:docs|examples))\//.test(
+          file,
+        ),
+    ),
+  );
+  writeFileSync(
+    join(temp, "package.json"),
+    JSON.stringify({
+      private: true,
+      type: "module",
+      dependencies: {
+        [name]: "file:./" + tarball,
+        react: devDependencies.react,
+        "react-dom": devDependencies["react-dom"],
+        tailwindcss: devDependencies.tailwindcss,
+      },
+    }),
+  );
+  execFileSync("bun", ["install", "--prefer-offline", "--ignore-scripts"], {
+    cwd: temp,
+    stdio: "inherit",
+  });
+  writeFileSync(
+    join(temp, "consumer.tsx"),
+    `
+import assert from "node:assert/strict";
+import { createElement } from "react";
+import { renderToString } from "react-dom/server";
+import { MotionRoot, OnboardingProvider } from "@voidmix/ui";
+import { useOnboardingConfig } from "@voidmix/ui/ui/onboarding-provider";
+function Product() {
+  return <b>{useOnboardingConfig({}).product}</b>;
+}
+assert.equal(renderToString(<OnboardingProvider product="Shared brand"><Product /></OnboardingProvider>), "<b>Shared brand</b>");
+import { ConnectionMonitor } from "@voidmix/ui/blocks/connection-monitor";
+import { IntegrationRecipes } from "@voidmix/ui/blocks/integration-recipes";
+import { IntegrationShowcase } from "@voidmix/ui/blocks/integration-showcase";
+import { Button } from "@voidmix/ui/components/button";
+import { RunBranchTimeline } from "@voidmix/ui/components/run-branch-timeline";
+import { RunRecap } from "@voidmix/ui/components/run-recap";
+import { Checkbox } from "@voidmix/ui/components/checkbox";
+import { CommandMenu } from "@voidmix/ui/components/command-menu";
+import { Select } from "@voidmix/ui/components/select";
+import { Switch } from "@voidmix/ui/components/switch";
+import { useControllableState } from "@voidmix/ui/hooks";
+import { AnimateIcon, Check, FolderOpenIcon, Notification01Icon, Search01, Search01Icon, Search01IconData, StaticIcon, Tick02Icon, Tick02IconData } from "@voidmix/ui/icons";
+import { AutoHeight } from "@voidmix/ui/motion/auto-height";
+import { Highlight } from "@voidmix/ui/motion/highlight";
+import { SlidingNumber } from "@voidmix/ui/motion/sliding-number";
+import { spring } from "@voidmix/ui/motion/utils";
+assert.ok(useControllableState && spring.pop);
+assert.ok(import.meta.resolve("@voidmix/ui/theme.css").endsWith("/theme.css"));
+assert.ok(import.meta.resolve("@voidmix/ui/palettes.css").endsWith("/palettes.css"));
+assert.equal(typeof RunBranchTimeline, "function");
+assert.match(renderToString(<RunRecap events={[]} since="2026-01-01" />), /While you were away/);
+assert.ok(import.meta.resolve("@voidmix/ui/illustrations/model-ecosystem.css").endsWith("/model-ecosystem.css"));
+assert.equal(Search01Icon, Search01);
+assert.equal(Tick02Icon, Check);
+assert.ok(Array.isArray(Search01IconData) && Array.isArray(Tick02IconData));
+const html = renderToString(
+  <MotionRoot tempo={0.9} checkAnimation="draw">
+    <Button>Accept</Button>
+    <Checkbox label="Checks" defaultChecked />
+    <Switch label="Alerts" defaultChecked />
+    <Select options={[{ value: "prod", label: "Production" }]} defaultValue="prod" />
+    <AutoHeight><span>Panel</span></AutoHeight>
+    <Highlight defaultValue="a"><button type="button" data-value="a">Tab A</button></Highlight>
+    <SlidingNumber number={420} />
+    <AnimateIcon animateOnHover><Notification01Icon size={18} /></AnimateIcon>
+    <StaticIcon icon={FolderOpenIcon} size={16} data-static-icon="" aria-hidden />
+    <CommandMenu />
+  </MotionRoot>
+);
+assert.match(renderToString(<IntegrationShowcase title="Tool coverage" groups={[]} />), /Tool coverage/);
+assert.match(renderToString(<IntegrationRecipes title="Sample recipes" recipes={[]} />), /Sample recipes/);
+assert.match(renderToString(<ConnectionMonitor connections={[]} />), /No services are connected/);
+assert.match(html, /Accept/);
+assert.match(html, /cmdk-item/);
+assert.match(html, /Production/);
+assert.match(html, /Tab A/);
+assert.match(html, /<svg[^>]*data-static-icon/);
+`,
+  );
+  execFileSync("bun", ["consumer.tsx"], { cwd: temp, stdio: "inherit" });
+  // Also verify compiled ESM works directly in Node.js without any TS transpiler.
+  execFileSync(
+    "node",
+    [
+      "--input-type=module",
+      "-e",
+      `import assert from "node:assert/strict";
+       import { createElement } from "react";
+       import { renderToString } from "react-dom/server";
+       import { MotionRoot, OverlayContainer } from "@voidmix/ui";
+       import { Button } from "@voidmix/ui/components/button";
+       import { useControllableState } from "@voidmix/ui/hooks";
+       assert.ok(OverlayContainer && typeof MotionRoot === "function");
+       assert.equal(typeof useControllableState, "function");
+       assert.match(renderToString(createElement(Button, null, "Ship")), /Ship/);`,
+    ],
+    { cwd: temp, stdio: "inherit" },
+  );
+  console.log("Packed @voidmix/ui passed an isolated installation and SSR checks.");
+} finally {
+  rmSync(temp, { recursive: true, force: true });
+}

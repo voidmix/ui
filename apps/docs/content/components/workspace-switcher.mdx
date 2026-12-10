@@ -1,0 +1,27 @@
+---
+title: "Workspace Switcher"
+description: "Searchable sidebar switcher for changing active workspaces, viewing plans, and creating tenants."
+---
+
+<ComponentPreview id="components/workspace-switcher">
+  <include cwd lang="tsx" meta='title="examples/workspace-switcher.tsx"'>
+    src/examples/workspace-switcher.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { WorkspaceSwitcher } from "@voidmix/ui/components/workspace-switcher";
+```
+
+## Props
+
+| Prop                | Type                            | Default | Description |
+| ------------------- | ------------------------------- | ------- | ----------- |
+| `workspaces`\*      | `WorkspaceOption[]`             | —       | —           |
+| `value`             | `string`                        | —       | —           |
+| `defaultValue`      | `string`                        | —       | —           |
+| `onChange`          | `(workspaceId: string) => void` | —       | —           |
+| `onCreateWorkspace` | `() => void`                    | —       | —           |
+| `searchable`        | `boolean`                       | `true`  | —           |

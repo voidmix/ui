@@ -1,0 +1,32 @@
+---
+title: "Model Ecosystem"
+description: "An orbital arrangement shows models feeding a shared agent."
+---
+
+<ComponentPreview id="illustrations/model-ecosystem">
+
+```tsx title="examples/model-ecosystem.tsx"
+import { ModelEcosystem } from "@voidmix/ui/illustrations/model-ecosystem";
+
+export default function Example() {
+  return <ModelEcosystem />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ModelEcosystem } from "@voidmix/ui/illustrations/model-ecosystem";
+```
+
+## Props
+
+| Prop        | Type           | Default | Description                                                   |
+| ----------- | -------------- | ------- | ------------------------------------------------------------- |
+| `models`    | `OrbitModel[]` | —       | The models on the rim, in order around it – eight by default  |
+| `labels`    | `boolean`      | `true`  | Show the small numbers next to the chips                      |
+| `draggable` | `boolean`      | `true`  | Drag (or use the arrow keys) to turn the ring – on by default |
+| `className` | `string`       | —       | —                                                             |
+| `label`     | `string`       | —       | Accessible description of the scene                           |

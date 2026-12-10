@@ -1,0 +1,43 @@
+---
+title: "Segmented Control"
+description: "Tray or underline option switcher with item counts, full-width layout, horizontal scroll, and selection haptics."
+---
+
+<NativePreview id="segmented-control" />
+
+## Usage
+
+```tsx title="native/segmented-control.tsx"
+import { useState } from "react";
+import { SegmentedControl } from "@voidmix/ui-native/components/segmented-control";
+
+export function RunFilter() {
+  const [filter, setFilter] = useState<"all" | "pending" | "merged">("pending");
+
+  return (
+    <SegmentedControl
+      fullWidth
+      value={filter}
+      onChange={setFilter}
+      options={[
+        { value: "all", label: "All", count: 12 },
+        { value: "pending", label: "Pending", count: 3 },
+        { value: "merged", label: "Merged" },
+      ]}
+    />
+  );
+}
+```
+
+## Props
+
+| Prop           | Type                    | Default  | Description                                                     |
+| -------------- | ----------------------- | -------- | --------------------------------------------------------------- |
+| `options`\*    | `SegmentOption<T>[]`    | —        | Option objects (`value`, `label`, `icon`, `count`, `disabled`). |
+| `value`        | `T`                     | —        | Controlled selected value.                                      |
+| `defaultValue` | `T`                     | —        | Defaults to the first enabled option.                           |
+| `onChange`     | `(value: T) => void`    | —        | Called when selection changes.                                  |
+| `size`         | `ControlSize`           | `"md"`   | Height matched to the active density scale.                     |
+| `variant`      | `"tray" \| "underline"` | `"tray"` | Sunken pill tray or bottom-bordered tab strip.                  |
+| `fullWidth`    | `boolean`               | `false`  | Distributes options evenly across the container width.          |
+| `disabled`     | `boolean`               | `false`  | Disables all options.                                           |

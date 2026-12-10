@@ -1,0 +1,42 @@
+---
+title: "Line Chart"
+description: "Multi-series line charts with monotone, linear, or step curves and optional data point markers."
+---
+
+<ChartPreview id="line-chart" />
+
+## Usage
+
+```tsx twoslash
+import { ChartCard, LineChart } from "@voidmix/charts";
+
+export function VelocityLine({ data }: { data: Array<Record<string, unknown>> }) {
+  return (
+    <ChartCard title="Automation velocity" description="Multi-series comparison">
+      <LineChart
+        data={data}
+        index="month"
+        series={["automated", "reviewed"]}
+        config={{
+          automated: { label: "Automated" },
+          reviewed: { label: "Reviewed" },
+        }}
+        showDots
+        showYAxis
+      />
+    </ChartCard>
+  );
+}
+```
+
+## Props
+
+| Prop          | Type                                            | Default      | Description                                |
+| ------------- | ----------------------------------------------- | ------------ | ------------------------------------------ |
+| `data`        | `Record<string, unknown>[]`                     | —            | Row array to plot.                         |
+| `index`       | `string`                                        | —            | Key used for the X axis.                   |
+| `series`      | `string[]`                                      | —            | Ordered keys rendered as lines.            |
+| `curve`       | `"monotone" \| "natural" \| "linear" \| "step"` | `"monotone"` | Line interpolation curve.                  |
+| `strokeWidth` | `number`                                        | `2`          | Stroke thickness in pixels.                |
+| `showDots`    | `boolean`                                       | `false`      | Renders static markers at each data point. |
+| `height`      | `number`                                        | `280`        | Container height in pixels.                |

@@ -1,0 +1,32 @@
+---
+title: "Workspace Settings"
+description: "Edit the workspace identity, defaults, and general configuration."
+full: true
+---
+
+<ComponentPreview id="screens/workspace-settings">
+
+```tsx title="examples/workspace-settings.tsx"
+import { WorkspaceSettingsScreen } from "@/screens/workspace-settings";
+
+export default function Example() {
+  return <WorkspaceSettingsScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { WorkspaceSettingsScreen } from "@/screens/workspace-settings";
+```
+
+## Props
+
+| Prop        | Type                                   | Default  | Description |
+| ----------- | -------------------------------------- | -------- | ----------- |
+| `workspace` | `WorkspaceValues`                      | `sample` | —           |
+| `onSave`    | `(workspace: WorkspaceValues) => void` | —        | —           |
+| `onDelete`  | `() => void`                           | —        | —           |
+| `loading`   | `boolean`                              | —        | —           |

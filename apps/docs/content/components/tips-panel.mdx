@@ -1,0 +1,26 @@
+---
+title: "Tips Panel"
+description: "Explore workspace tips and track which ones you have completed."
+---
+
+<ComponentPreview id="components/tips-panel">
+  <include cwd lang="tsx" meta='title="examples/tips-panel.tsx"'>
+    src/examples/tips-panel.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { TipsPanel } from "@voidmix/ui/components/tips-panel";
+```
+
+## Props
+
+| Prop         | Type         | Default   | Description |
+| ------------ | ------------ | --------- | ----------- |
+| `title`      | `string`     | `"Tips"`  | —           |
+| `tips`\*     | `Tip[]`      | —         | —           |
+| `onClose`    | `() => void` | —         | —           |
+| `closeLabel` | `string`     | `"Close"` | —           |
+| `className`  | `string`     | —         | —           |

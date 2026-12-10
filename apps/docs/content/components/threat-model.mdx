@@ -1,0 +1,29 @@
+---
+title: "Threat Model"
+description: "Select a risk on the data flow diagram to inspect its impact and suggested mitigation."
+---
+
+<ComponentPreview id="components/threat-model">
+  <include cwd lang="tsx" meta='title="examples/threat-model.tsx"'>
+    src/examples/threat-model.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ThreatModel } from "@voidmix/ui/components/threat-model";
+```
+
+## Props
+
+| Prop         | Type                       | Default | Description                                                                                              |
+| ------------ | -------------------------- | ------- | -------------------------------------------------------------------------------------------------------- |
+| `name`\*     | `string`                   | —       | "Support agent" – names the diagram for screen readers                                                   |
+| `nodes`\*    | `ThreatNode[]`             | —       | —                                                                                                        |
+| `boundaries` | `ThreatBoundary[]`         | `[]`    | —                                                                                                        |
+| `flows`\*    | `ThreatFlow[]`             | —       | —                                                                                                        |
+| `trace`      | `string[]`                 | —       | Flow ids in the order a request takes – traced one by one, again and again. Default: every flow in order |
+| `pace`       | `number`                   | `1300`  | Milliseconds per flow while tracing – default 1300                                                       |
+| `onResolve`  | `(flowId: string) => void` | —       | Called with a flow id when its risk is marked fixed                                                      |
+| `className`  | `string`                   | —       | —                                                                                                        |

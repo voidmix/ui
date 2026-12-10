@@ -1,0 +1,95 @@
+@reference "../styles/dark-variant.css";
+
+@layer components {
+  .ui-glow-cloud__eye-shade {
+    stroke: var(--ui-glow-cloud-eye-shade);
+  }
+  .ui-glow-cloud__shadow {
+    fill: var(--ui-glow-cloud-shadow);
+  }
+  .ui-glow-cloud__halo {
+    fill: var(--ui-glow-cloud-halo);
+  }
+  .ui-glow-cloud__edge {
+    fill: var(--ui-glow-cloud-edge);
+  }
+}
+
+/* illustrations/illuminated-cloud */
+/* Palette as variables – blue, or red-orange via data-color="orange" */
+.ui-glow-cloud {
+  --ui-glow-cloud-sky-top: #2475ea;
+  --ui-glow-cloud-sky-bottom: #4ac8f5;
+  --ui-glow-cloud-sky-light: rgba(110, 225, 255, 0.55);
+  --ui-glow-cloud-white: #ffffff;
+  --ui-glow-cloud-rim: #f4fcff;
+  --ui-glow-cloud-body-1: #06a3ff;
+  --ui-glow-cloud-body-2: #18b2ff;
+  --ui-glow-cloud-body-3: #58cdff;
+  --ui-glow-cloud-eye: #cdeeff;
+  --ui-glow-cloud-eye-shade: rgba(30, 140, 230, 0.3);
+  --ui-glow-cloud-halo: rgba(30, 150, 255, 0.2);
+  --ui-glow-cloud-edge: rgba(20, 120, 240, 0.4);
+  --ui-glow-cloud-shadow: rgba(10, 90, 200, 0.55);
+  --ui-glow-cloud-ground: rgba(10, 80, 190, 0.4);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.ui-glow-cloud[data-color="orange"] {
+  --ui-glow-cloud-sky-top: #e94135;
+  --ui-glow-cloud-sky-bottom: #fa9842;
+  --ui-glow-cloud-sky-light: rgba(255, 205, 150, 0.5);
+  --ui-glow-cloud-rim: #fff9f5;
+  --ui-glow-cloud-body-1: #f45434;
+  --ui-glow-cloud-body-2: #fa7342;
+  --ui-glow-cloud-body-3: #ffb175;
+  --ui-glow-cloud-eye: #ffe8db;
+  --ui-glow-cloud-eye-shade: rgba(230, 90, 50, 0.3);
+  --ui-glow-cloud-halo: rgba(240, 100, 60, 0.2);
+  --ui-glow-cloud-edge: rgba(220, 80, 40, 0.4);
+  --ui-glow-cloud-shadow: rgba(170, 50, 20, 0.5);
+  --ui-glow-cloud-ground: rgba(150, 30, 10, 0.36);
+}
+.ui-glow-cloud svg {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  overflow: visible;
+}
+
+/* The sky: darker at the top, lighter at the bottom, a brighter patch behind the cloud – fills the whole box */
+.ui-glow-cloud[data-bg] {
+  --ui-glow-cloud-halo: rgba(255, 255, 255, 0.55);
+  --ui-glow-cloud-edge: rgba(255, 255, 255, 0.3);
+  --ui-glow-cloud-shadow: var(--ui-glow-cloud-ground);
+  background:
+    radial-gradient(60% 55% at 62% 42%, var(--ui-glow-cloud-sky-light), transparent 70%),
+    linear-gradient(180deg, var(--ui-glow-cloud-sky-top), var(--ui-glow-cloud-sky-bottom));
+}
+
+/* Dark palette – a deeper sky */
+@variant dark {
+  .ui-glow-cloud {
+    --ui-glow-cloud-sky-top: #1659c8;
+    --ui-glow-cloud-sky-bottom: #2aa6e6;
+    --ui-glow-cloud-sky-light: rgba(90, 205, 255, 0.45);
+    --ui-glow-cloud-ground: rgba(5, 50, 140, 0.5);
+  }
+  .ui-glow-cloud[data-color="orange"] {
+    --ui-glow-cloud-sky-top: #bf2722;
+    --ui-glow-cloud-sky-bottom: #ed701d;
+    --ui-glow-cloud-sky-light: rgba(255, 175, 120, 0.42);
+    --ui-glow-cloud-ground: rgba(110, 15, 5, 0.5);
+  }
+  .ui-glow-cloud:not([data-bg]) {
+    --ui-glow-cloud-halo: rgba(255, 255, 255, 0.35);
+    --ui-glow-cloud-edge: rgba(255, 255, 255, 0.25);
+  }
+}

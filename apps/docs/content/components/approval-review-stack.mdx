@@ -1,0 +1,27 @@
+---
+title: "Approval Review Stack"
+description: "Review pending approval requests and see how each decision affects the steps that follow."
+---
+
+<ComponentPreview id="components/approval-review-stack">
+  <include cwd lang="tsx" meta='title="examples/approval-review-stack.tsx"'>
+    src/examples/approval-review-stack.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ApprovalReviewStack } from "@voidmix/ui/components/approval-review-stack";
+```
+
+## Props
+
+| Prop        | Type                                                           | Default       | Description |
+| ----------- | -------------------------------------------------------------- | ------------- | ----------- |
+| `gates`\*   | `ApprovalGate[]`                                               | —             | —           |
+| `task`      | `string`                                                       | —             | —           |
+| `live`      | `boolean`                                                      | `false`       | —           |
+| `onDecide`  | `(id: string, decision: GateDecision, value?: string) => void` | —             | —           |
+| `title`     | `string`                                                       | `"Approvals"` | —           |
+| `className` | `string`                                                       | —             | —           |

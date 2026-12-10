@@ -1,0 +1,37 @@
+---
+title: "Tool Call Card"
+description: "Inspect the inputs and output of a single tool call within a conversation."
+---
+
+<ComponentPreview id="components/tool-call-card">
+  <include cwd lang="tsx" meta='title="examples/tool-call-card.tsx"'>
+    src/examples/tool-call-card.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ToolCallCard } from "@voidmix/ui/components/tool-call-card";
+```
+
+## Props
+
+| Prop            | Type                      | Default | Description |
+| --------------- | ------------------------- | ------- | ----------- |
+| `name`\*        | `string`                  | —       | —           |
+| `summary`       | `ReactNode`               | —       | —           |
+| `icon`          | `ReactNode`               | —       | —           |
+| `status`\*      | `ToolCallStatus`          | —       | —           |
+| `args`          | `unknown`                 | —       | —           |
+| `result`        | `unknown`                 | —       | —           |
+| `error`         | `string`                  | —       | —           |
+| `startedAt`     | `number`                  | —       | —           |
+| `duration`      | `number`                  | —       | —           |
+| `defaultOpen`   | `boolean`                 | `false` | —           |
+| `open`          | `boolean`                 | —       | —           |
+| `onOpenChange`  | `(open: boolean) => void` | —       | —           |
+| `openOnError`   | `boolean`                 | `true`  | —           |
+| `onRetry`       | `() => void`              | —       | —           |
+| `maxCodeHeight` | `number`                  | `220`   | —           |
+| `className`     | `string`                  | —       | —           |

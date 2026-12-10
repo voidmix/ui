@@ -1,0 +1,32 @@
+---
+title: "Integration Picker"
+description: "Find a connected app or choose a new integration to add to your workspace."
+---
+
+<ComponentPreview id="components/integration-picker">
+  <include cwd lang="tsx" meta='title="examples/integration-picker.tsx"'>
+    src/examples/integration-picker.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { IntegrationPicker } from "@voidmix/ui/components/integration-picker";
+```
+
+## Props
+
+| Prop              | Type                                       | Default               | Description |
+| ----------------- | ------------------------------------------ | --------------------- | ----------- |
+| `labels`          | `{ title?: string; search?: string }`      | —                     | —           |
+| `action`          | `"connect" \| "explore"`                   | `"explore"`           | —           |
+| `integrations`    | `Integration[]`                            | `defaultIntegrations` | —           |
+| `appName`         | `string`                                   | `"Workspace"`         | —           |
+| `appIcon`         | `ReactNode`                                | —                     | —           |
+| `defaultSelected` | `string`                                   | —                     | —           |
+| `onToggle`        | `(id: string, connected: boolean) => void` | —                     | —           |
+| `onExplore`       | `(id: string) => void`                     | —                     | —           |
+| `onBack`          | `() => void`                               | —                     | —           |
+| `onClose`         | `() => void`                               | —                     | —           |
+| `className`       | `string`                                   | —                     | —           |

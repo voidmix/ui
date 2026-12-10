@@ -1,0 +1,28 @@
+---
+title: "Plan Cards"
+description: "Compare subscription tiers with a monthly or annual billing switch and feature checklists."
+---
+
+<ComponentPreview id="components/plan-cards">
+  <include cwd lang="tsx" meta='title="examples/plan-cards.tsx"'>
+    src/examples/plan-cards.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { PlanCards } from "@voidmix/ui/components/plan-cards";
+```
+
+## Props
+
+| Prop                  | Type                                                  | Default      | Description |
+| --------------------- | ----------------------------------------------------- | ------------ | ----------- |
+| `plans`\*             | `PlanTier[]`                                          | —            | —           |
+| `interval`            | `BillingInterval`                                     | —            | —           |
+| `defaultInterval`     | `BillingInterval`                                     | `"annual"`   | —           |
+| `onIntervalChange`    | `(interval: BillingInterval) => void`                 | —            | —           |
+| `annualDiscountLabel` | `string`                                              | `"Save 20%"` | —           |
+| `showBillingToggle`   | `boolean`                                             | `true`       | —           |
+| `onSelectPlan`        | `(planId: string, interval: BillingInterval) => void` | —            | —           |

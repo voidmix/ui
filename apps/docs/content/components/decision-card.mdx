@@ -1,0 +1,28 @@
+---
+title: "Decision Card"
+description: "Answer an agent’s question now or defer it while you review the other options."
+---
+
+<ComponentPreview id="components/decision-card">
+  <include cwd lang="tsx" meta='title="examples/decision-card.tsx"'>
+    src/examples/decision-card.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { DecisionCard } from "@voidmix/ui/components/decision-card";
+```
+
+## Props
+
+| Prop            | Type                                           | Default | Description |
+| --------------- | ---------------------------------------------- | ------- | ----------- |
+| `decisions`\*   | `Decision[]`                                   | —       | —           |
+| `onDecide`      | `(id: string, answer: DecisionAnswer) => void` | —       | —           |
+| `onLater`       | `(id: string) => void`                         | —       | —           |
+| `defaultFolded` | `boolean`                                      | `false` | —           |
+| `reveal`        | `number`                                       | —       | —           |
+| `labels`        | `Partial<DecisionCardLabels>`                  | —       | —           |
+| `className`     | `string`                                       | —       | —           |

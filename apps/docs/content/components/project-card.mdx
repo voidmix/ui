@@ -1,0 +1,36 @@
+---
+title: "Project Card"
+description: "Scan a project’s status, collaborators and due date before opening it."
+---
+
+<ComponentPreview id="components/project-card">
+  <include cwd lang="tsx" meta='title="examples/project-card.tsx"'>
+    src/examples/project-card.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ProjectCard } from "@voidmix/ui/components/project-card";
+```
+
+## Props
+
+| Prop             | Type                                     | Default            | Description |
+| ---------------- | ---------------------------------------- | ------------------ | ----------- |
+| `title`\*        | `string`                                 | —                  | —           |
+| `tasks`\*        | `ProjectTask[]`                          | —                  | —           |
+| `onTasksChange`  | `(tasks: ProjectTask[]) => void`         | —                  | —           |
+| `statuses`       | `ProjectOption[]`                        | `DEFAULT_STATUSES` | —           |
+| `status`         | `string`                                 | —                  | —           |
+| `onStatusChange` | `(id: string) => void`                   | —                  | —           |
+| `due`            | `string`                                 | —                  | —           |
+| `members`        | `ProjectMember[]`                        | `[]`               | —           |
+| `action`         | `{ label: string; onClick: () => void }` | —                  | —           |
+| `hint`           | `ReactNode`                              | —                  | —           |
+| `trigger`        | `"hover" \| "click"`                     | `"hover"`          | —           |
+| `open`           | `boolean`                                | —                  | —           |
+| `defaultOpen`    | `boolean`                                | `false`            | —           |
+| `onOpenChange`   | `(open: boolean) => void`                | —                  | —           |
+| `className`      | `string`                                 | —                  | —           |

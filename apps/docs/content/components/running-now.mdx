@@ -1,0 +1,32 @@
+---
+title: "Running Now"
+description: "Check which tasks are active in the background and which ones need your input."
+---
+
+<ComponentPreview id="components/running-now">
+  <include cwd lang="tsx" meta='title="examples/running-now.tsx"'>
+    src/examples/running-now.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { RunningNow } from "@voidmix/ui/components/running-now";
+```
+
+## Props
+
+| Prop           | Type                        | Default | Description |
+| -------------- | --------------------------- | ------- | ----------- |
+| `tasks`\*      | `RunningTask[]`             | —       | —           |
+| `onPause`      | `(id: string) => void`      | —       | —           |
+| `onResume`     | `(id: string) => void`      | —       | —           |
+| `onOpen`       | `(id: string) => void`      | —       | —           |
+| `onOpenAll`    | `() => void`                | —       | —           |
+| `defaultOpen`  | `boolean`                   | `false` | —           |
+| `open`         | `boolean`                   | —       | —           |
+| `onOpenChange` | `(open: boolean) => void`   | —       | —           |
+| `align`        | `"start" \| "end"`          | `"end"` | —           |
+| `labels`       | `Partial<RunningNowLabels>` | —       | —           |
+| `className`    | `string`                    | —       | —           |

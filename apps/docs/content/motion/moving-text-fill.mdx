@@ -1,0 +1,27 @@
+---
+title: "Moving Text Fill"
+description: "Animate a color fill inside display text when it enters view."
+---
+
+<ComponentPreview id="motion/moving-text-fill">
+  <include cwd lang="tsx" meta='title="examples/moving-text-fill.tsx"'>
+    src/examples/moving-text-fill.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { MovingTextFill } from "@voidmix/ui/motion/moving-text-fill";
+```
+
+## Props
+
+| Prop         | Type                            | Default  | Description |
+| ------------ | ------------------------------- | -------- | ----------- |
+| `children`\* | `ReactNode`                     | —        | —           |
+| `colors`     | `string[]`                      | —        | —           |
+| `speed`      | `number`                        | `8`      | —           |
+| `sweep`      | `boolean`                       | `true`   | —           |
+| `as`         | `"span" \| "h1" \| "h2" \| "p"` | `"span"` | —           |
+| `className`  | `string`                        | —        | —           |

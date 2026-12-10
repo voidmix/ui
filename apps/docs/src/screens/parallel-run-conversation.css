@@ -1,0 +1,686 @@
+@reference "@voidmix/ui/theme.css";
+
+@layer components {
+  .ui-cag {
+    grid-template-columns: var(--cag-chat-w) minmax(0, 1fr);
+  }
+}
+
+/* AI Chat Agents diagram, state decorations and responsive shell placement. */
+.ui-cag {
+  --cag-chat-w: 380px;
+  --cag-canvas: color-mix(in srgb, var(--background) 90%, var(--card));
+  --cag-dot: color-mix(in srgb, var(--foreground) 16%, transparent);
+  --cag-line-muted: color-mix(in srgb, var(--foreground) 18%, transparent);
+  --cag-light: var(--info);
+  --cag-float: var(--ui-shadow-popover, var(--shadow-float));
+  --cag-run-bg: var(--info-soft);
+  --cag-run-fg: var(--info);
+  --cag-ok-bg: var(--success-soft);
+  --cag-ok-fg: var(--success);
+  --cag-wait-bg: var(--warning-soft);
+  --cag-wait-fg: var(--warning);
+  --cag-wait-edge: color-mix(in srgb, var(--warning) 48%, transparent);
+  --cag-err-bg: color-mix(in srgb, var(--destructive) 14%, transparent);
+  --cag-err-fg: var(--destructive);
+  --cag-err-edge: color-mix(in srgb, var(--destructive) 48%, transparent);
+}
+/* The agent's pixel mark – each agent its own pattern, blue; it twinkles while the agent works */
+.ui-cag-agent-mark i {
+  border-radius: 0.75px;
+  background: var(--cag-mark, var(--info));
+  opacity: 0;
+}
+.ui-cag-agent-mark i[data-on] {
+  opacity: 1;
+}
+.ui-cag-agent-mark[data-busy] i {
+  animation: blink 1.2s ease-in-out infinite both;
+}
+.ui-cag-agent-mark[data-busy] i:not([data-on]) {
+  opacity: 0.16;
+}
+
+.ui-cag-icon:hover {
+  background: var(--accent);
+  color: var(--foreground);
+}
+.ui-cag [data-tip]:not(:disabled):hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  translate: -50% 0;
+  z-index: 9;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--popover);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+  color: var(--popover-foreground);
+  pointer-events: none;
+}
+.ui-cag-tb [data-tip]:hover::after {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+
+/* Buttons for a block: white with the card's hairline; the way forward dark */
+
+/* Status chips – the only colour: blue working, amber needs you, green done */
+.ui-cag-chip[data-status="running"] {
+  background: var(--cag-run-bg);
+  color: var(--cag-run-fg);
+}
+.ui-cag-chip[data-status="blocked"] {
+  background: var(--cag-wait-bg);
+  color: var(--cag-wait-fg);
+}
+.ui-cag-chip[data-status="done"] {
+  background: var(--cag-ok-bg);
+  color: var(--cag-ok-fg);
+}
+
+/* ---------- Chat ---------- */
+.ui-cag-chat__head b {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+.ui-cag-msg p {
+  margin: 0;
+}
+.ui-cag-caret {
+  animation: ui-cag-blink 900ms steps(2) infinite;
+}
+@keyframes ui-cag-blink {
+  50% {
+    opacity: 0;
+  }
+}
+/* A block in the chat: who is stuck, on what, and the same buttons as on its card */
+.ui-cag-block {
+  box-shadow:
+    inset 0 0 0 1px var(--cag-wait-edge),
+    var(--shadow-xs);
+}
+.ui-cag-block[data-done] {
+  box-shadow: var(--shadow-xs);
+}
+.ui-cag-block__who:hover {
+  background: var(--accent);
+  color: var(--foreground);
+}
+.ui-cag-block__who:focus-visible {
+  outline-offset: -2px;
+}
+.ui-cag-block b {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+.ui-cag-block__done > svg {
+  color: var(--cag-ok-fg);
+}
+.ui-cag-file:hover {
+  box-shadow: var(--shadow-card);
+}
+.ui-cag-file > span {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+.ui-cag-file b {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+.ui-cag-file small {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.ui-cag-next button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 30px;
+  padding: 5px 6px;
+  border-radius: calc(var(--ui-radius, 7px) - 1px);
+  font-size: 13px;
+  text-align: left;
+  color: var(--foreground);
+}
+.ui-cag-next button > svg {
+  flex: none;
+  color: var(--muted-foreground);
+}
+.ui-cag-next button:hover {
+  background: var(--accent);
+}
+.ui-cag-next button:focus-visible {
+  outline-offset: -2px;
+}
+.ui-cag-skel > :first-child {
+  justify-self: end;
+  margin-bottom: 6px;
+}
+
+/* ---------- The agents: a quiet dot grid, the orchestrator over its agents ---------- */
+/* No head row: what runs floats on the canvas, top left and right – as Orchestration's path and controls */
+.ui-cag-work__head > * {
+  pointer-events: auto;
+}
+.ui-cag-work__head[hidden] {
+  display: none;
+}
+.ui-cag-work__head .ui-cag-chip {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: calc(var(--ui-radius, 7px) - 1px);
+  font-size: 12px;
+}
+.ui-cag-detail-open .ui-cag-work__head {
+  right: 372px;
+}
+.ui-cag-run b {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--foreground);
+}
+.ui-cag-stage {
+  background-image: radial-gradient(circle at 1px 1px, var(--cag-dot) 0.7px, transparent 1.05px);
+}
+.ui-cag-stage:active {
+  cursor: grabbing;
+}
+
+/* Lines: thin blue toward agents that started, gray toward the ones waiting; a light keeps running to the busy ones */
+/* Agent Crew's connectors: soft blue, a hollow dot where they leave the orchestrator and where they reach each agent */
+.ui-cag-line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--cag-lc, var(--cag-light)) 50%, var(--card));
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  transition: stroke 300ms ease;
+}
+.ui-cag-dot {
+  fill: var(--card);
+  stroke: color-mix(in srgb, var(--cag-lc, var(--cag-light)) 50%, var(--card));
+  stroke-width: 1.5;
+  transition: stroke 300ms ease;
+}
+.ui-cag-dot:is([data-status="idle"], [data-status="queued"]) {
+  stroke: var(--cag-line-muted);
+}
+.ui-cag-dot[data-status="blocked"] {
+  stroke: var(--cag-wait-edge);
+}
+/* Its light: short, deeper blue, a soft glow – faint stacked dashes add up to full in the middle */
+.ui-cag-light path {
+  fill: none;
+  stroke: var(--cag-lc, var(--cag-light));
+  filter: drop-shadow(
+    0 0 1.5px color-mix(in srgb, var(--cag-lc, var(--cag-light)) 30%, transparent)
+  );
+  stroke-width: 1.5;
+  stroke-linecap: butt;
+  stroke-opacity: 0.2;
+  opacity: 0;
+}
+.ui-cag-lines g:is([data-status="idle"], [data-status="queued"]) .ui-cag-line {
+  stroke: var(--cag-line-muted);
+}
+.ui-cag-lines g[data-status="blocked"] .ui-cag-line {
+  stroke: var(--cag-wait-edge);
+  stroke-dasharray: 4 4;
+}
+
+/* An agent: its mark, name and state; what it does; its last three steps – one fixed size */
+.ui-cag-card:hover,
+.ui-cag-card[data-open] {
+  box-shadow: var(--shadow-card);
+}
+.ui-cag-card:focus {
+  outline: none;
+}
+.ui-cag-card:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.ui-cag-card:is([data-status="idle"], [data-status="queued"]) {
+  opacity: 0.62;
+}
+.ui-cag-card[data-status="blocked"] {
+  box-shadow:
+    0 0 0 1px var(--cag-wait-edge),
+    0 4px 16px -6px color-mix(in srgb, var(--warning) 20%, transparent);
+}
+.ui-cag-card[data-skel] {
+  cursor: default;
+  pointer-events: none;
+}
+.ui-cag-card > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.ui-cag-card__head b {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--foreground);
+}
+.ui-cag-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 22px;
+  font-size: 12px;
+  color: var(--foreground);
+}
+.ui-cag-steps li > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  font-style: normal;
+  color: var(--primary-foreground);
+  background: var(--muted-foreground);
+}
+.ui-cag-steps li[data-state="running"] > i {
+  background: none;
+  color: var(--cag-run-fg);
+}
+.ui-cag-card[data-status="blocked"] .ui-cag-steps li[data-state="running"] > i,
+.ui-cag-detail .ui-cag-steps li[data-state="running"] > i:has(svg:not(.ui-cag-spin)) {
+  color: var(--cag-wait-fg);
+}
+.ui-cag-steps li[data-state="skipped"] > i {
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+.ui-cag-steps li[data-state="skipped"] > span {
+  color: var(--muted-foreground);
+  text-decoration: line-through;
+}
+.ui-cag-steps li > span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-cag-steps li[data-state="running"] > span {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.ui-cag-steps li[data-state="idle"] {
+  color: var(--muted-foreground);
+}
+.ui-cag-steps li .ui-cag-spin {
+  width: 12px;
+  height: 12px;
+}
+/* Stuck: the block hangs under the card, amber edge, with the actions */
+.ui-cag-card__block {
+  box-shadow:
+    0 0 0 1px var(--cag-wait-edge),
+    var(--cag-float);
+  animation: ui-cag-drop 280ms var(--ui-ease) both;
+}
+.ui-cag-card__block::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 1.5px;
+  height: 10px;
+  background: var(--cag-wait-edge);
+}
+.ui-cag-card__block b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+.ui-cag-card__block b > svg {
+  flex: none;
+  color: var(--cag-wait-fg);
+}
+.ui-cag-card__block > span {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+.ui-cag-card__block b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* Compact: title and one line, the two actions side by side */
+.ui-cag-card__block:not(.ui-cag-card__block--panel) {
+  gap: 4px;
+  padding: 10px 10px 10px 12px;
+}
+.ui-cag-card__block:not(.ui-cag-card__block--panel) > span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-cag-card__block:not(.ui-cag-card__block--panel) b {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-cag-card__block:not(.ui-cag-card__block--panel) .ui-cag-actions {
+  flex-wrap: nowrap;
+  margin-top: 6px;
+}
+.ui-cag-card__block--panel .ui-cag-actions {
+  flex-wrap: wrap;
+}
+.ui-cag-card__block--panel {
+  position: static;
+  animation: none;
+}
+.ui-cag-card__block--panel::before {
+  display: none;
+}
+@keyframes ui-cag-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* An agent's details: every step, on the right */
+/* An agent's steps: the App Shell's work area – 360 wide, its padding, its 28px head, its body */
+.ui-cag-detail h3 {
+  display: flex;
+  gap: 6px;
+  margin: 4px 0 0;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.ui-cag-steps--all li {
+  height: 30px;
+  box-shadow: inset 0 -0.5px 0 var(--border);
+  font-size: 13px;
+}
+.ui-cag-steps--all li:last-child {
+  box-shadow: none;
+}
+.ui-cag-steps--all li > span {
+  flex: 1;
+}
+.ui-cag-steps--all li > small {
+  flex: none;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+/* Toolbar: zoom, fit, run again – bottom left */
+.ui-cag-tb button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: calc(var(--ui-radius-sm, 5px) + 1px);
+  color: var(--muted-foreground);
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+.ui-cag-tb button:hover {
+  background: var(--accent);
+  color: var(--foreground);
+}
+.ui-cag-tb > span {
+  width: 0.5px;
+  height: 16px;
+  margin: 0 4px;
+  background: var(--border);
+}
+
+@container ui-as-main (max-width: 1100px) {
+  .ui-cag {
+    --cag-chat-w: 330px;
+  }
+  .ui-cag-detail {
+    width: 300px;
+  }
+  .ui-cag-detail-open .ui-cag-work__head {
+    right: 320px;
+  }
+}
+/* Phones: one side at a time, switched on top – a dot on Agents when one needs you */
+@container ui-as-main (max-width: 760px) {
+  .ui-cag {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    padding-top: 52px;
+  }
+  .ui-cag-switch {
+    position: absolute;
+    top: 10px;
+    left: 52px;
+    right: 12px;
+    display: flex;
+    gap: 2px;
+  }
+  .ui-cag-switch button {
+    position: relative;
+    flex: 1;
+    height: 30px;
+    border-radius: calc(var(--ui-radius, 7px) - 1px);
+    font-size: 13px;
+    color: var(--muted-foreground);
+  }
+  .ui-cag-switch button[aria-selected="true"] {
+    background: var(--muted);
+    font-weight: 500;
+    color: var(--foreground);
+  }
+  .ui-cag-switch button:focus-visible {
+    outline-offset: -2px;
+  }
+  .ui-cag-switch__dot {
+    position: absolute;
+    top: 8px;
+    right: calc(50% - 40px);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cag-wait-fg);
+  }
+  .ui-cag-chat,
+  .ui-cag-work {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  .ui-cag[data-pane="chat"] .ui-cag-work,
+  .ui-cag[data-pane="run"] .ui-cag-chat {
+    display: none;
+  }
+  .ui-cag-chat {
+    border-right: 0;
+  }
+  .ui-cag-chat__head {
+    display: none;
+  }
+  .ui-cag-detail {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+    max-height: 70%;
+  }
+  .ui-cag-detail-open .ui-cag-work__head {
+    right: 10px;
+  }
+  .ui-cag-run {
+    max-width: 55%;
+  }
+}
+@media (pointer: coarse) {
+  .ui-cag-tb button {
+    width: 36px;
+    height: 36px;
+  }
+  .ui-cag-next button {
+    min-height: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-cag-agent-mark i,
+  .ui-cag-caret,
+  .ui-cag-card__block {
+    animation: none;
+  }
+}
+
+/* Failed: the same as a block, in red – the chip, the card's edge, the line, the note with Retry */
+.ui-cag-chip[data-status="failed"] {
+  background: var(--cag-err-bg);
+  color: var(--cag-err-fg);
+}
+.ui-cag-card[data-status="failed"] {
+  box-shadow:
+    0 0 0 1px var(--cag-err-edge),
+    0 4px 16px -6px color-mix(in srgb, var(--destructive) 18%, transparent);
+}
+.ui-cag-card[data-status="failed"] .ui-cag-steps li[data-state="running"] > i {
+  color: var(--cag-err-fg);
+}
+.ui-cag-lines g[data-status="failed"] .ui-cag-line {
+  stroke: var(--cag-err-edge);
+  stroke-dasharray: 4 4;
+}
+.ui-cag-dot[data-status="failed"] {
+  stroke: var(--cag-err-edge);
+}
+.ui-cag-card__block[data-tone="error"],
+.ui-cag-block[data-tone="error"] {
+  box-shadow:
+    0 0 0 1px var(--cag-err-edge),
+    var(--cag-float);
+}
+.ui-cag-card__block[data-tone="error"]::before {
+  background: var(--cag-err-edge);
+}
+.ui-cag-card__block[data-tone="error"] b > svg {
+  color: var(--cag-err-fg);
+}
+/* A new block: the card glows once in its color, so you find it even zoomed out */
+.ui-cag-card[data-flash] {
+  animation: ui-cag-flash 1.8s cubic-bezier(0.25, 0.8, 0.3, 1) both;
+}
+.ui-cag-card[data-flash][data-status="blocked"] {
+  --cag-glow: var(--cag-wait-edge);
+}
+.ui-cag-card[data-flash][data-status="failed"] {
+  --cag-glow: var(--cag-err-edge);
+}
+@keyframes ui-cag-flash {
+  0% {
+    outline: 1.5px solid var(--cag-glow);
+    outline-offset: 0;
+  }
+  100% {
+    outline: 1px solid transparent;
+    outline-offset: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-cag-card[data-flash] {
+    animation: none;
+  }
+}
+
+/* Needs you or failed: once, a wave – it starts where the line comes in, runs out over the card's white in a soft ring and is gone */
+@property --cag-wave {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+.ui-cag-card:is([data-status="blocked"], [data-status="failed"])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 0,
+    transparent calc(var(--cag-wave) - 150px),
+    color-mix(in srgb, var(--cag-pulse) 35%, transparent) calc(var(--cag-wave) - 95px),
+    color-mix(in srgb, var(--cag-pulse) 80%, transparent) calc(var(--cag-wave) - 50px),
+    var(--cag-pulse) calc(var(--cag-wave) - 22px),
+    color-mix(in srgb, var(--cag-pulse) 45%, transparent) calc(var(--cag-wave) + 6px),
+    transparent calc(var(--cag-wave) + 34px)
+  );
+  animation: ui-cag-wave 1100ms cubic-bezier(0.25, 0.8, 0.3, 1) both;
+}
+.ui-cag-card[data-status="blocked"] {
+  --cag-pulse: color-mix(in srgb, var(--warning) 24%, transparent);
+}
+.ui-cag-card[data-status="failed"] {
+  --cag-pulse: color-mix(in srgb, var(--destructive) 20%, transparent);
+}
+@variant dark {
+  .ui-cag-card[data-status="blocked"] {
+    --cag-pulse: color-mix(in srgb, var(--warning) 24%, transparent);
+  }
+  .ui-cag-card[data-status="failed"] {
+    --cag-pulse: color-mix(in srgb, var(--destructive) 24%, transparent);
+  }
+}
+.ui-cag-card > :not(.ui-cag-card__block) {
+  position: relative;
+  z-index: 1;
+}
+@keyframes ui-cag-wave {
+  0% {
+    --cag-wave: 0px;
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    --cag-wave: 400px;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-cag-card:is([data-status="blocked"], [data-status="failed"])::before {
+    animation: none;
+    opacity: 0;
+  }
+}

@@ -1,0 +1,45 @@
+---
+title: "Funnel Chart"
+description: "Multi-stage conversion funnel chart powered by Recharts with semantic stage tokens and labels."
+---
+
+<ChartPreview id="funnel-chart" />
+
+## Usage
+
+```tsx twoslash
+import { ChartCard, FunnelChart, type ChartConfig } from "@voidmix/charts";
+
+const data = [
+  { stage: "visits", count: 4800 },
+  { stage: "signups", count: 2140 },
+  { stage: "activated", count: 1290 },
+  { stage: "converted", count: 540 },
+];
+
+const config: ChartConfig = {
+  visits: { label: "Visits" },
+  signups: { label: "Sign-ups" },
+  activated: { label: "Activated" },
+  converted: { label: "Converted" },
+};
+
+export function PipelineFunnel() {
+  return (
+    <ChartCard title="Activation funnel" description="30-day workspace conversion">
+      <FunnelChart data={data} nameKey="stage" dataKey="count" config={config} />
+    </ChartCard>
+  );
+}
+```
+
+## Props
+
+| Prop         | Type                        | Default | Description                                     |
+| ------------ | --------------------------- | ------- | ----------------------------------------------- |
+| `data`       | `Record<string, unknown>[]` | —       | Ordered funnel stages from widest to narrowest. |
+| `nameKey`    | `string`                    | —       | Stage label / config key.                       |
+| `dataKey`    | `string`                    | —       | Numeric count or value key.                     |
+| `showLabels` | `boolean`                   | `true`  | Displays right-aligned stage labels.            |
+| `showLegend` | `boolean`                   | `true`  | Renders legend below the funnel.                |
+| `height`     | `number`                    | `280`   | Container height in pixels.                     |

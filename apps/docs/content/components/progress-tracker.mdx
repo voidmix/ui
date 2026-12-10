@@ -1,0 +1,27 @@
+---
+title: "Progress Tracker"
+description: "Track setup tasks and see how many steps are left."
+---
+
+<ComponentPreview id="components/progress-tracker">
+  <include cwd lang="tsx" meta='title="examples/progress-tracker.tsx"'>
+    src/examples/progress-tracker.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ProgressTracker } from "@voidmix/ui/components/progress-tracker";
+```
+
+## Props
+
+| Prop        | Type                              | Default             | Description |
+| ----------- | --------------------------------- | ------------------- | ----------- |
+| `title`     | `string`                          | `"Getting started"` | —           |
+| `steps`\*   | `ProgressStep[]`                  | —                   | —           |
+| `autoPlay`  | `boolean`                         | `false`             | —           |
+| `interval`  | `number`                          | `2200`              | —           |
+| `onChange`  | `(steps: ProgressStep[]) => void` | —                   | —           |
+| `className` | `string`                          | —                   | —           |

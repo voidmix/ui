@@ -1,0 +1,44 @@
+---
+title: "Orchestration Canvas"
+description: "Follow relationships between active workers and inspect the work assigned to each one."
+full: true
+---
+
+<ComponentPreview id="screens/orchestration-canvas">
+
+```tsx title="examples/orchestration-canvas.tsx"
+import { OrchestrationCanvasScreen } from "@/screens/orchestration-canvas";
+
+export default function Example() {
+  return <OrchestrationCanvasScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { OrchestrationCanvasScreen } from "@/screens/orchestration-canvas";
+```
+
+## Props
+
+| Prop           | Type                                                                                   | Default           | Description |
+| -------------- | -------------------------------------------------------------------------------------- | ----------------- | ----------- |
+| `workspace`    | `string`                                                                               | `"Harborline"`    | —           |
+| `project`      | `string`                                                                               | `"Refund review"` | —           |
+| `runId`        | `string`                                                                               | `"RB-2417"`       | —           |
+| `agents`       | `AoAgent[]`                                                                            | `sampleAgents`    | —           |
+| `tools`        | `AoTool[]`                                                                             | `sampleTools`     | —           |
+| `spans`        | `AoSpan[]`                                                                             | —                 | —           |
+| `events`       | `AoEvent[]`                                                                            | `sampleEvents`    | —           |
+| `elapsed`      | `number`                                                                               | `30600`           | —           |
+| `live`         | `boolean`                                                                              | `true`            | —           |
+| `defaultTab`   | `AoRunTab`                                                                             | `"Trace"`         | —           |
+| `onSelect`     | `(agent: AoAgent \| null) => void`                                                     | —                 | —           |
+| `onResolve`    | `(agent: AoAgent, answer: "approve" \| "reject") => void`                              | —                 | —           |
+| `onRunControl` | `(action: "start" \| "pause" \| "resume" \| "stop" \| "restart") => void`              | —                 | —           |
+| `labels`       | `{ start?: string; pause?: string; resume?: string; stop?: string; restart?: string }` | —                 | —           |
+| `loading`      | `boolean`                                                                              | `false`           | —           |
+| `empty`        | `boolean`                                                                              | `false`           | —           |

@@ -1,0 +1,31 @@
+---
+title: "Stepper Form"
+description: "Move through a multi-step form and review your choices before completing setup."
+---
+
+<ComponentPreview id="components/stepper-form">
+  <include cwd lang="tsx" meta='title="examples/stepper-form.tsx"'>
+    src/examples/stepper-form.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { StepperForm } from "@voidmix/ui/components/stepper-form";
+```
+
+## Props
+
+| Prop              | Type                                          | Default | Description |
+| ----------------- | --------------------------------------------- | ------- | ----------- |
+| `steps`\*         | `Step<V>[]`                                   | —       | —           |
+| `initialValues`\* | `V`                                           | —       | —           |
+| `onComplete`      | `(values: V) => void \| Promise<void>`        | —       | —           |
+| `initialStep`     | `number`                                      | —       | —           |
+| `step`            | `number`                                      | —       | —           |
+| `onStepChange`    | `(step: number) => void`                      | —       | —           |
+| `submitLabel`     | `string`                                      | —       | —           |
+| `submittingLabel` | `string`                                      | —       | —           |
+| `success`         | `(values: V, reset: () => void) => ReactNode` | —       | —           |
+| `className`       | `string`                                      | —       | —           |

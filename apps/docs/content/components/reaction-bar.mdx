@@ -1,0 +1,25 @@
+---
+title: "Reaction Bar"
+description: "Add or remove an emoji reaction and see the count change."
+---
+
+<ComponentPreview id="components/reaction-bar">
+  <include cwd lang="tsx" meta='title="examples/reaction-bar.tsx"'>
+    src/examples/reaction-bar.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ReactionBar } from "@voidmix/ui/components/reaction-bar";
+```
+
+## Props
+
+| Prop        | Type                                                         | Default | Description |
+| ----------- | ------------------------------------------------------------ | ------- | ----------- |
+| `reactions` | `Partial<Record<ReactionKey, ReactionState>>`                | —       | —           |
+| `onReact`   | `(key: ReactionKey, state: Required<ReactionState>) => void` | —       | —           |
+| `actions`   | `ReactionKey[]`                                              | —       | —           |
+| `className` | `string`                                                     | —       | —           |

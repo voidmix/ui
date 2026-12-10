@@ -1,0 +1,27 @@
+---
+title: "Thinking State"
+description: "Follow a response through thinking, searching and other stages of work."
+---
+
+<ComponentPreview id="components/thinking-state">
+  <include cwd lang="tsx" meta='title="examples/thinking-state.tsx"'>
+    src/examples/thinking-state.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ThinkingState } from "@voidmix/ui/components/thinking-state";
+```
+
+## Props
+
+| Prop        | Type                        | Default               | Description |
+| ----------- | --------------------------- | --------------------- | ----------- |
+| `steps`\*   | `ThinkingStep[]`            | —                     | —           |
+| `doneLabel` | `string`                    | `"Finished thinking"` | —           |
+| `stepMs`    | `number`                    | `1300`                | —           |
+| `loop`      | `boolean`                   | `false`               | —           |
+| `onDone`    | `(seconds: number) => void` | —                     | —           |
+| `className` | `string`                    | —                     | —           |

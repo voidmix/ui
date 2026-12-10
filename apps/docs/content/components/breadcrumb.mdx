@@ -1,0 +1,24 @@
+---
+title: "Breadcrumb"
+description: "Navigate back through a long workspace path and reveal levels hidden behind the ellipsis."
+---
+
+<ComponentPreview id="components/breadcrumb">
+  <include cwd lang="tsx" meta='title="examples/breadcrumb.tsx"'>
+    src/examples/breadcrumb.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { Breadcrumb } from "@voidmix/ui/components/breadcrumb";
+```
+
+## Props
+
+| Prop        | Type                                | Default   | Description |
+| ----------- | ----------------------------------- | --------- | ----------- |
+| `items`\*   | `BreadcrumbItem[]`                  | —         | —           |
+| `separator` | `"slash" \| "chevron" \| ReactNode` | `"slash"` | —           |
+| `maxItems`  | `number`                            | `4`       | —           |

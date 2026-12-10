@@ -1,0 +1,27 @@
+---
+title: "Agent Ownership Chart"
+description: "Trace reporting lines and open a person’s pending approval from their card."
+---
+
+<ComponentPreview id="components/agent-ownership-chart">
+  <include cwd lang="tsx" meta='title="examples/agent-ownership-chart.tsx"'>
+    src/examples/agent-ownership-chart.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AgentOwnershipChart } from "@voidmix/ui/components/agent-ownership-chart";
+```
+
+## Props
+
+| Prop          | Type                                  | Default       | Description                                                     |
+| ------------- | ------------------------------------- | ------------- | --------------------------------------------------------------- |
+| `nodes`\*     | `OrgNode[]`                           | —             | —                                                               |
+| `escalations` | `OrgEscalation[]`                     | —             | Open escalations – a new one travels up the lines to its person |
+| `onApprove`   | `(escalation: OrgEscalation) => void` | —             | Shows Approve on an escalation in its person's card             |
+| `onReply`     | `(escalation: OrgEscalation) => void` | —             | Shows Reply on an escalation in its person's card               |
+| `title`       | `string`                              | `"Org chart"` | —                                                               |
+| `className`   | `string`                              | —             | —                                                               |

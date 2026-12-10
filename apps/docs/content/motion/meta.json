@@ -1,0 +1,23 @@
+{
+  "title": "Motion",
+  "defaultOpen": false,
+  "pages": [
+    "---Text and numbers---",
+    "moving-text-fill",
+    "highlight",
+    "count-up",
+    "shimmer-loading",
+    "sliding-number",
+    "staggered-text",
+    "---Transitions and interaction---",
+    "auto-height",
+    "soft-content-swap",
+    "pointer-tilt",
+    "---Backgrounds and gradients---",
+    "apricot-surface",
+    "rising-color-wash",
+    "drifting-grid",
+    "iris-surface",
+    "lagoon-surface"
+  ]
+}

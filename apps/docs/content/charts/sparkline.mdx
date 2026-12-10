@@ -1,0 +1,32 @@
+---
+title: "Sparkline"
+description: "Compact inline trend lines and micro-areas designed to embed cleanly inside KPI cards and table rows."
+---
+
+<ChartPreview id="sparkline" />
+
+## Usage
+
+```tsx twoslash
+import { Sparkline } from "@voidmix/charts";
+
+export function StatTile() {
+  return (
+    <div className="rounded-panel border border-border bg-card p-4">
+      <div className="text-xs text-muted-foreground">Daily active workspaces</div>
+      <div className="mt-1 text-2xl font-semibold tabular-nums">1,428</div>
+      <Sparkline data={[24, 31, 28, 42, 39, 54, 62]} tone="success" height={36} className="mt-2" />
+    </div>
+  );
+}
+```
+
+## Props
+
+| Prop          | Type                                                            | Default   | Description                                 |
+| ------------- | --------------------------------------------------------------- | --------- | ------------------------------------------- |
+| `data`        | `number[] \| Record<string, unknown>[]`                         | —         | Raw numeric array or structured records.    |
+| `variant`     | `"area" \| "line"`                                              | `"area"`  | Micro area with fade gradient or pure line. |
+| `tone`        | `"primary" \| "success" \| "destructive" \| "chart" \| "muted"` | `"chart"` | Semantic stroke & fill tone.                |
+| `height`      | `number`                                                        | `36`      | Height in pixels.                           |
+| `showTooltip` | `boolean`                                                       | `true`    | Hover tooltip readout.                      |

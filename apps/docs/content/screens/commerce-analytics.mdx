@@ -1,0 +1,32 @@
+---
+title: "Commerce Analytics"
+description: "Compare sales channels, traffic, and order value across reporting periods."
+full: true
+---
+
+<ComponentPreview id="screens/commerce-analytics">
+
+```tsx title="examples/commerce-analytics.tsx"
+import { CommerceAnalyticsScreen } from "@/screens/commerce-analytics";
+
+export default function Example() {
+  return <CommerceAnalyticsScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { CommerceAnalyticsScreen } from "@/screens/commerce-analytics";
+```
+
+## Props
+
+| Prop        | Type                 | Default     | Description |
+| ----------- | -------------------- | ----------- | ----------- |
+| `stats`     | `AnalyticsStat[]`    | `stats`     | —           |
+| `breakdown` | `AnalyticsLine[]`    | `breakdown` | —           |
+| `products`  | `AnalyticsProduct[]` | `products`  | —           |
+| `channels`  | `KpiSeries[]`        | `series`    | —           |

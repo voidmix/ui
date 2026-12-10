@@ -1,0 +1,26 @@
+---
+title: "Root Cause Tree"
+description: "Follow a failed checkout test through competing hypotheses. Select a cause to inspect its evidence."
+---
+
+<ComponentPreview id="components/root-cause-tree">
+  <include cwd lang="tsx" meta='title="examples/root-cause-tree.tsx"'>
+    src/examples/root-cause-tree.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { RootCauseTree } from "@voidmix/ui/components/root-cause-tree";
+```
+
+## Props
+
+| Prop         | Type                                               | Default        | Description |
+| ------------ | -------------------------------------------------- | -------------- | ----------- |
+| `failure`\*  | `Cause & { detail?: string }`                      | —              | —           |
+| `onAction`   | `(cause: Cause, action: "fix" \| "retry") => void` | —              | —           |
+| `formatTime` | `(ms: number) => string`                           | `clock`        | —           |
+| `title`      | `string`                                           | `"Root cause"` | —           |
+| `className`  | `string`                                           | —              | —           |

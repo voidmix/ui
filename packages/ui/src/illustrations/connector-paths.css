@@ -1,0 +1,361 @@
+@reference "../styles/dark-variant.css";
+
+@layer components {
+  .ui-integration-beam__tool {
+    background: var(--ui-integration-beam-card);
+    box-shadow: var(--ui-integration-beam-shadow);
+    color: var(--ui-integration-beam-ink);
+    font: inherit;
+    transition:
+      background-color 300ms var(--ui-integration-beam-ease),
+      box-shadow 300ms var(--ui-integration-beam-ease);
+  }
+  .ui-integration-beam__logo {
+    transition:
+      transform 300ms var(--ui-integration-beam-ease),
+      filter 300ms var(--ui-integration-beam-ease),
+      opacity 300ms var(--ui-integration-beam-ease);
+  }
+  .ui-integration-beam__tip {
+    left: calc(100% + 10px);
+    padding: 5px 9px;
+    background: var(--ui-integration-beam-tooltip);
+    color: var(--ui-integration-beam-tooltip-text);
+    transform: var(--ui-integration-beam-tip-from);
+    transition:
+      opacity 180ms ease,
+      transform 260ms var(--ui-integration-beam-ease);
+  }
+  .ui-integration-beam__tip-state {
+    opacity: 0.6;
+  }
+  .ui-integration-beam__stop-tail {
+    stop-color: var(--ui-integration-beam-pulse);
+    stop-opacity: 0;
+  }
+  .ui-integration-beam__stop-mid {
+    stop-color: var(--ui-integration-beam-pulse);
+    stop-opacity: 0.9;
+  }
+  .ui-integration-beam__stop-head {
+    stop-color: var(--ui-integration-beam-tip-color);
+    stop-opacity: 1;
+  }
+  .ui-integration-beam__line {
+    stroke: var(--ui-integration-beam-line);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    transition:
+      stroke 300ms var(--ui-integration-beam-ease),
+      opacity 300ms var(--ui-integration-beam-ease);
+  }
+  .ui-integration-beam__pulse {
+    transition: opacity 240ms ease;
+  }
+  .ui-integration-beam__glow {
+    stroke-width: 6;
+    opacity: 0.45;
+  }
+  .ui-integration-beam__core {
+    stroke-width: 2;
+  }
+  .ui-integration-beam__scene {
+    grid-template-columns: auto minmax(40px, 1fr) auto minmax(40px, 1fr) auto;
+    padding: 6px 0;
+  }
+  .ui-integration-beam__center {
+    grid-area: hub;
+    background: var(--ui-integration-beam-hub);
+    box-shadow:
+      0 0 0 1px var(--ui-integration-beam-hub-edge),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 14px 28px -12px rgba(0, 0, 0, 0.38);
+    color: var(--ui-integration-beam-hub-mark);
+  }
+  .ui-integration-beam__chip {
+    top: calc(100% + 12px);
+    translate: -50% 0;
+    background: var(--ui-integration-beam-card);
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.07),
+      0 1px 2px rgba(0, 0, 0, 0.04);
+    transition: width 320ms var(--ui-integration-beam-ease);
+  }
+  .ui-integration-beam__chip-inner {
+    width: max-content;
+    padding: 0 11px 0 10px;
+    color: var(--ui-integration-beam-text);
+  }
+  .ui-integration-beam__dot {
+    background: var(--ui-integration-beam-accent);
+    transition: background-color 300ms ease;
+  }
+  .ui-integration-beam__status {
+    animation: ui-integration-beam-in 320ms var(--ui-integration-beam-ease) both;
+  }
+  .ui-integration-beam__sr {
+    clip-path: inset(50%);
+  }
+}
+
+/* illustrations/connector-paths */
+.ui-integration-beam {
+  --ui-integration-beam-ink: #171717;
+  --ui-integration-beam-text: #404040;
+  --ui-integration-beam-muted: #8f8f8f;
+  --ui-integration-beam-faint: #b5b5b5;
+  --ui-integration-beam-line: #e2e2e2;
+  --ui-integration-beam-line-hi: #a9c0ff;
+  --ui-integration-beam-card: #ffffff;
+  --ui-integration-beam-tray: #f0f0f0;
+  --ui-integration-beam-accent: #2f6bff;
+  /* Pulse: clear tail, accent body, a pale tip that reads as light */
+  --ui-integration-beam-pulse: #2f6bff;
+  --ui-integration-beam-tip-color: #b9cdff;
+  --ui-integration-beam-ring: rgba(47, 107, 255, 0.2);
+  --ui-integration-beam-glow: rgba(47, 107, 255, 0.26);
+  --ui-integration-beam-hub: #171717;
+  --ui-integration-beam-hub-mark: #ffffff;
+  --ui-integration-beam-hub-edge: rgba(0, 0, 0, 0.9);
+  --ui-integration-beam-tooltip: #171717;
+  --ui-integration-beam-tooltip-text: #ffffff;
+  --ui-integration-beam-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.04),
+    0 8px 18px -10px rgba(0, 0, 0, 0.18);
+  --ui-integration-beam-focus: rgba(23, 23, 23, 0.22);
+  --ui-integration-beam-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+  color: var(--ui-integration-beam-text);
+  -webkit-tap-highlight-color: transparent;
+}
+.ui-integration-beam *,
+.ui-integration-beam *::before,
+.ui-integration-beam *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Beams ---------- */
+
+/* Absolute, so it paints below the (positioned) tiles */
+.ui-integration-beam__line[data-off] {
+  stroke: var(--ui-integration-beam-faint);
+  stroke-dasharray: 2 5;
+  opacity: 0.75;
+}
+.ui-integration-beam[data-focus] .ui-integration-beam__line:not([data-focus]) {
+  opacity: 0.35;
+}
+.ui-integration-beam__line[data-focus]:not([data-off]) {
+  stroke: var(--ui-integration-beam-line-hi);
+}
+.ui-integration-beam__pulse path {
+  fill: none;
+  stroke-linecap: round;
+  transition: opacity 300ms var(--ui-integration-beam-ease);
+}
+.ui-integration-beam[data-focus] .ui-integration-beam__pulse:not([data-focus]) path {
+  opacity: 0.25;
+}
+.ui-integration-beam__pulse[data-focus] .ui-integration-beam__glow {
+  opacity: 0.7;
+}
+
+/* ---------- Layout: side by side, stacked on narrow widths ---------- */
+
+.ui-integration-beam__scene {
+  --ui-integration-beam-stack: 0;
+  grid-template-areas: "in . hub . out";
+}
+.ui-integration-beam__group--in {
+  grid-area: in;
+}
+.ui-integration-beam__group--out {
+  grid-area: out;
+}
+
+/* ---------- Tools ---------- */
+
+.ui-integration-beam__tool {
+  border: 0;
+  border-radius: 18px;
+}
+.ui-integration-beam__tool:focus-visible {
+  outline: 2px solid var(--ui-integration-beam-focus);
+  outline-offset: 3px;
+}
+.ui-integration-beam__logo > svg {
+  width: 100%;
+  height: 100%;
+}
+@media (hover: hover) {
+  .ui-integration-beam__tool:hover .ui-integration-beam__logo {
+    transform: scale(1.08);
+  }
+}
+.ui-integration-beam__tool[data-off] {
+  background: var(--ui-integration-beam-tray);
+}
+.ui-integration-beam__tool[data-off] .ui-integration-beam__logo {
+  filter: grayscale(1);
+  opacity: 0.4;
+}
+
+/* Arrival glow – played with the Web Animations API */
+
+/* Tooltip: points toward the centre, so it never leaves the scene */
+.ui-integration-beam__tip {
+  --ui-integration-beam-tip-from: translate(-4px, -50%);
+}
+.ui-integration-beam__group--out .ui-integration-beam__tip {
+  --ui-integration-beam-tip-from: translate(4px, -50%);
+  left: auto;
+  right: calc(100% + 10px);
+}
+.ui-integration-beam__tool[data-tip] .ui-integration-beam__tip {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+/* ---------- Centre ---------- */
+.ui-integration-beam__mark > svg {
+  width: 100%;
+  height: 100%;
+}
+.ui-integration-beam__ring--center {
+  inset: -1px;
+}
+
+/* Status chip under the hub – absolute, so the hub itself stays centred on the beams */
+.ui-integration-beam__dot[data-idle] {
+  background: var(--ui-integration-beam-faint);
+}
+.ui-integration-beam__center[data-syncing] .ui-integration-beam__dot {
+  animation: ui-integration-beam-breathe 1.1s ease-in-out infinite;
+}
+
+@keyframes ui-integration-beam-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes ui-integration-beam-breathe {
+  50% {
+    box-shadow: 0 0 0 3px var(--ui-integration-beam-ring);
+  }
+}
+
+/* Narrow: senders above, receivers below, vertical beams */
+@container (max-width: 459px) {
+  .ui-integration-beam__scene {
+    --ui-integration-beam-stack: 1;
+    grid-template-columns: 1fr;
+    grid-template-areas: "in" "hub" "out";
+    justify-items: center;
+    row-gap: 78px;
+    padding: 0 0 4px;
+  }
+  .ui-integration-beam__group {
+    flex-direction: row;
+    gap: clamp(14px, 7cqw, 34px);
+  }
+  .ui-integration-beam__tool {
+    width: 56px;
+    height: 56px;
+    border-radius: 17px;
+  }
+  .ui-integration-beam__center {
+    width: 76px;
+    height: 76px;
+    border-radius: 23px;
+  }
+  /* Tooltips sit between the rows; the outer tools align theirs to their edge */
+  .ui-integration-beam__tip,
+  .ui-integration-beam__group--out .ui-integration-beam__tip {
+    --ui-integration-beam-tip-from: translate(-50%, -4px);
+    top: calc(100% + 8px);
+    right: auto;
+    left: 50%;
+  }
+  .ui-integration-beam__group--out .ui-integration-beam__tip {
+    --ui-integration-beam-tip-from: translate(-50%, 4px);
+    top: auto;
+    bottom: calc(100% + 8px);
+  }
+  .ui-integration-beam__tool[data-tip] .ui-integration-beam__tip {
+    transform: translate(-50%, 0);
+  }
+  .ui-integration-beam__tool:first-child .ui-integration-beam__tip {
+    left: 0;
+    translate: 50% 0;
+  }
+  .ui-integration-beam__tool:last-child .ui-integration-beam__tip {
+    left: 100%;
+    translate: -50% 0;
+  }
+}
+
+/* Touch: the tiles are already 56px+; tooltips are shown after a tap instead of on hover */
+@media (hover: none) and (pointer: coarse) {
+  .ui-integration-beam__tool {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-integration-beam__line,
+  .ui-integration-beam__tool,
+  .ui-integration-beam__logo,
+  .ui-integration-beam__tip,
+  .ui-integration-beam__chip,
+  .ui-integration-beam__dot {
+    transition: none;
+  }
+  .ui-integration-beam__status,
+  .ui-integration-beam__center[data-syncing] .ui-integration-beam__dot {
+    animation: none;
+  }
+}
+
+/* Dark palette */
+@variant dark {
+  .ui-integration-beam {
+    --ui-integration-beam-ink: var(--ui-ink, #ededed);
+    --ui-integration-beam-text: #c8c8cc;
+    --ui-integration-beam-muted: var(--ui-muted, #8b8b92);
+    --ui-integration-beam-faint: #5c5c63;
+    --ui-integration-beam-line: var(--ui-border, #2e2e33);
+    --ui-integration-beam-line-hi: #4b5f9e;
+    --ui-integration-beam-card: var(--ui-surface, #19191b);
+    --ui-integration-beam-tray: var(--ui-subtle, #111113);
+    --ui-integration-beam-accent: #6d8bff;
+    --ui-integration-beam-pulse: #6d8bff;
+    --ui-integration-beam-tip-color: #ffffff;
+    --ui-integration-beam-ring: rgba(109, 139, 255, 0.24);
+    --ui-integration-beam-glow: rgba(109, 139, 255, 0.3);
+    --ui-integration-beam-hub: #26262a;
+    --ui-integration-beam-hub-mark: #ffffff;
+    --ui-integration-beam-hub-edge: rgba(255, 255, 255, 0.12);
+    --ui-integration-beam-tooltip: #ededed;
+    --ui-integration-beam-tooltip-text: #111113;
+    --ui-integration-beam-shadow:
+      0 0 0 1px #2a2a2e, 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 18px -10px rgba(0, 0, 0, 0.6);
+    --ui-integration-beam-focus: rgba(255, 255, 255, 0.3);
+  }
+  .ui-integration-beam__chip {
+    box-shadow:
+      0 0 0 1px #2a2a2e,
+      0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+}

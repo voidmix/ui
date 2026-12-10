@@ -1,0 +1,27 @@
+---
+title: "Pointer Tilt"
+description: "Tilt a surface toward the pointer and ease it back on exit."
+---
+
+<ComponentPreview id="motion/pointer-tilt">
+  <include cwd lang="tsx" meta='title="examples/pointer-tilt.tsx"'>
+    src/examples/pointer-tilt.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { PointerTilt } from "@voidmix/ui/motion/pointer-tilt";
+```
+
+## Props
+
+| Prop          | Type        | Default | Description |
+| ------------- | ----------- | ------- | ----------- |
+| `children`    | `ReactNode` | —       | —           |
+| `maxTilt`     | `number`    | `10`    | —           |
+| `glare`       | `boolean`   | `true`  | —           |
+| `scale`       | `number`    | `1.02`  | —           |
+| `perspective` | `number`    | `900`   | —           |
+| `className`   | `string`    | —       | —           |

@@ -1,0 +1,29 @@
+---
+title: "Model Usage"
+description: "Break down token usage by model and compare it with the previous period."
+---
+
+<ComponentPreview id="components/model-usage">
+  <include cwd lang="tsx" meta='title="examples/model-usage.tsx"'>
+    src/examples/model-usage.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ModelUsage } from "@voidmix/ui/components/model-usage";
+```
+
+## Props
+
+| Prop            | Type                                                                 | Default       | Description                             |
+| --------------- | -------------------------------------------------------------------- | ------------- | --------------------------------------- |
+| `companies`\*   | `UsageCompany[]`                                                     | —             | —                                       |
+| `metrics`       | `UsageMetric[]`                                                      | —             | —                                       |
+| `defaultMetric` | `UsageMetric`                                                        | —             | —                                       |
+| `title`         | `string`                                                             | —             | Optional heading above the usage total. |
+| `previous`      | `Amount`                                                             | —             | —                                       |
+| `since`         | `string`                                                             | `"last week"` | —                                       |
+| `kinds`         | `Record<string, { label: string; color: string; icon?: ReactNode }>` | —             | —                                       |
+| `className`     | `string`                                                             | —             | —                                       |

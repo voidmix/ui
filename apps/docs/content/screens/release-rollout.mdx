@@ -1,0 +1,38 @@
+---
+title: "Release Rollout"
+description: "Follow a version through checks and rollout stages, with access to the action needed at each stage."
+full: true
+---
+
+<ComponentPreview id="screens/release-rollout">
+  <include cwd lang="tsx" meta='title="examples/release-rollout.tsx"'>
+    src/examples/release-rollout.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ReleaseRolloutScreen } from "@/screens/release-rollout";
+```
+
+## Props
+
+| Prop           | Type                                             | Default                   | Description                                                                                              |
+| -------------- | ------------------------------------------------ | ------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `workspace`    | `string`                                         | `"Tideglass Observatory"` | —                                                                                                        |
+| `title`        | `string`                                         | `"Releases"`              | The page's title in the bar                                                                              |
+| `agent`        | `ArlAgent`                                       | `AGENT`                   | —                                                                                                        |
+| `releases`     | `ArlRelease[]`                                   | —                         | Every release of the agent, newest first – the one rolling out has status canary or paused and its share |
+| `metrics`      | `ArlMetric[]`                                    | —                         | The live version and the new one side by side                                                            |
+| `runs`         | `{ stable: number; canary: number }`             | —                         | Runs on each version since the rollout started                                                           |
+| `stages`       | `number[]`                                       | `STAGES`                  | The steps of a rollout, as shares – defaults to 5, 25, 50 and 100 %                                      |
+| `nextStepAt`   | `number`                                         | —                         | When the next step comes, epoch ms                                                                       |
+| `now`          | `number`                                         | —                         | Where now stands, epoch ms – defaults to the clock                                                       |
+| `defaultOpen`  | `string \| null`                                 | `"r15"`                   | The release open on the right when the screen starts                                                     |
+| `onPromote`    | `(release: ArlRelease, share: number) => void`   | —                         | —                                                                                                        |
+| `onPause`      | `(release: ArlRelease, paused: boolean) => void` | —                         | —                                                                                                        |
+| `onRollback`   | `(release: ArlRelease) => void`                  | —                         | —                                                                                                        |
+| `onNewRelease` | `() => void`                                     | —                         | —                                                                                                        |
+| `loading`      | `boolean`                                        | `false`                   | —                                                                                                        |
+| `empty`        | `boolean`                                        | `false`                   | No releases yet                                                                                          |

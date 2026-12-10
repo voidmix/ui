@@ -1,0 +1,35 @@
+---
+title: "Parallel Run Conversation"
+description: "Follow a prompt alongside the agent diagram that shows how the work was divided."
+full: true
+---
+
+<ComponentPreview id="screens/parallel-run-conversation">
+
+```tsx title="examples/parallel-run-conversation.tsx"
+import { ParallelRunConversationScreen } from "@/screens/parallel-run-conversation";
+
+export default function Example() {
+  return <ParallelRunConversationScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ParallelRunConversationScreen } from "@/screens/parallel-run-conversation";
+```
+
+## Props
+
+| Prop        | Type                                                     | Default         | Description                                                                                         |
+| ----------- | -------------------------------------------------------- | --------------- | --------------------------------------------------------------------------------------------------- |
+| `workspace` | `string`                                                 | `"Northwind"`   | The workspace in the sidebar                                                                        |
+| `prompt`    | `string`                                                 | `SAMPLE_PROMPT` | The prompt the screen opens with – the sample run plays it (leave empty to start with an idle team) |
+| `onPrompt`  | `(prompt: string) => void`                               | —               | Called when a prompt is sent – start your run here                                                  |
+| `onResolve` | `(agent: string, block: string, action: string) => void` | —               | Called when a block is answered, in the chat or on the card                                         |
+| `chats`     | `ShellChat[]`                                            | —               | The chats in the sidebar                                                                            |
+| `loading`   | `boolean`                                                | `false`         | Gray lines and cards while it loads                                                                 |
+| `empty`     | `boolean`                                                | `false`         | No run yet – the team waits, idle                                                                   |

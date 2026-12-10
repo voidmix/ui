@@ -1,0 +1,575 @@
+@reference "@voidmix/ui/theme.css";
+
+@layer components {
+  .ui-as-icon-btn {
+    color: var(--ui-shell-muted);
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+  .ui-as-chat__thread {
+    padding: 40px 32px 16px;
+  }
+  .ui-as-chat__column {
+    margin: 0 auto;
+  }
+  .ui-as-chat__user {
+    padding: 8px 14px;
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-ink);
+  }
+  .ui-as-chat__answer {
+    color: var(--ui-shell-ink);
+  }
+  .ui-as-chat__avatar {
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-ink);
+  }
+  .ui-as-chat__worked {
+    color: var(--ui-shell-muted);
+  }
+  .ui-as-chat__label {
+    color: var(--ui-shell-muted);
+  }
+  .ui-as-chat__agent {
+    padding: 0 12px 0 10px;
+    box-shadow: inset 0 0 0 1px var(--ui-shell-line);
+    color: var(--ui-shell-text);
+  }
+  .ui-as-chat__composer {
+    margin: 0 auto;
+    padding: 8px 32px 24px;
+  }
+  .ui-as-chat__route {
+    color: var(--ui-shell-muted);
+  }
+  .ui-as-brief {
+    border-left: 1px solid var(--ui-shell-line-soft);
+  }
+  .ui-as-brief__seg {
+    margin: 20px 20px 0;
+    background: var(--ui-shell-chip);
+  }
+  .ui-as-brief__product {
+    margin: 18px 20px 6px;
+  }
+  .ui-as-brief__thumb {
+    background: #efe7da;
+    color: #7c6a4f;
+  }
+  .ui-as-brief__pinfo {
+    color: var(--ui-shell-muted);
+  }
+  .ui-as-brief__chip {
+    padding: 2px 8px;
+    background: rgba(22, 163, 74, 0.1);
+    color: #15803d;
+  }
+  .ui-as-brief__label {
+    color: var(--ui-shell-faint);
+  }
+  .ui-as-brief__option {
+    margin: 0 -10px;
+    padding: 0 10px;
+    color: var(--ui-shell-muted);
+    transition:
+      background-color 140ms ease,
+      color 140ms ease,
+      box-shadow 140ms ease;
+  }
+  .ui-as-brief__radio {
+    box-shadow: inset 0 0 0 1.5px var(--ui-shell-line-strong);
+    transition: box-shadow 160ms ease;
+  }
+  .ui-as-brief__name {
+    color: var(--ui-shell-ink);
+  }
+  .ui-as-brief__none {
+    margin: 24px 20px;
+    color: var(--ui-shell-muted);
+  }
+  .ui-as-brief__go {
+    padding: 16px 20px 20px;
+    border-top: 1px solid var(--ui-shell-line-soft);
+    background: var(--ui-shell-panel);
+  }
+  .ui-as-ad__art {
+    background: var(--ad);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+    color: var(--ad-ink);
+  }
+  .ui-as-activity__icon {
+    box-shadow: inset 0 0 0 1px var(--ui-shell-line);
+    color: var(--ui-shell-muted);
+  }
+  .ui-as-activity__text {
+    color: var(--ui-shell-ink);
+  }
+}
+
+/* screens/campaign-brief-review */
+/* Agent chat: thread and composer on the left, the brief as a panel on the right */
+.ui-as-chat__main {
+  flex: 1;
+  flex-direction: column;
+}
+
+.ui-as-chat__bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  padding: 0 12px 0 20px;
+  border-bottom: 1px solid var(--ui-shell-line-soft);
+  color: var(--ui-shell-muted);
+}
+.ui-as-chat__crumbs i {
+  font-style: normal;
+  color: var(--ui-shell-faint);
+}
+.ui-as-chat__crumbs > * {
+  flex: none;
+}
+/* Long chat and brief names stay on one line */
+.ui-as-chat__crumbs > b {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ui-shell-ink);
+}
+.ui-as-chat__bar {
+  gap: 12px;
+}
+.ui-as-chat__bar > .ui-as-icon-btn {
+  flex: none;
+}
+.ui-as-chat__crumbs .ui-as-icon-btn {
+  width: 24px;
+  height: 24px;
+  margin-left: -2px;
+}
+.ui-as-chat__tools .ui-as-icon-btn[aria-pressed="true"] {
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-ink);
+}
+.ui-as-chat__answer p {
+  margin: 0;
+}
+.ui-as-chat__who,
+.ui-as-chat__route {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+.ui-as-chat__agent svg {
+  flex: none;
+  color: var(--ui-shell-muted);
+}
+.ui-as-chat__agent span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-as-chat__agent[data-active] {
+  background: var(--ui-shell-chip);
+  box-shadow: none;
+  color: var(--ui-shell-ink);
+}
+.ui-as-chat__agent[data-active] svg {
+  color: var(--ui-shell-ink);
+}
+.ui-as-chat__route b {
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+}
+
+/* Brief panel: flat sections divided by fine lines, the generate row pinned to the bottom */
+.ui-as-brief {
+  flex: none;
+  flex-direction: column;
+}
+.ui-as-brief__body {
+  flex: 1;
+  flex-direction: column;
+}
+.ui-as-brief__seg button {
+  flex: 1;
+  height: 28px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ui-shell-muted);
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+.ui-as-brief__seg button:hover {
+  color: var(--ui-shell-ink);
+}
+.ui-as-brief__seg button[aria-selected="true"] {
+  background: var(--ui-shell-card);
+  box-shadow:
+    0 0 0 1px var(--ui-shell-line),
+    var(--ui-shell-shadow);
+  color: var(--ui-shell-ink);
+}
+.ui-as-brief__pinfo {
+  flex: 1;
+  flex-direction: column;
+}
+.ui-as-brief__pinfo b {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--ui-shell-ink);
+}
+.ui-as-brief__pinfo > * {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-as-brief__product + .ui-as-brief__section {
+  margin-top: 14px;
+}
+.ui-as-brief__section--split {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+.ui-as-brief__option:hover {
+  background: var(--ui-shell-hover);
+  color: var(--ui-shell-ink);
+}
+.ui-as-brief__option[aria-checked="true"] {
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-ink);
+}
+.ui-as-brief__option[aria-checked="true"] .ui-as-brief__radio {
+  box-shadow: inset 0 0 0 4px var(--ui-shell-ink);
+}
+.ui-as-brief__name {
+  flex: 1;
+  flex-direction: column;
+}
+.ui-as-brief__option .ui-as-brief__name {
+  color: inherit;
+}
+.ui-as-brief__name > * {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-as-brief__name small {
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 17px;
+  color: var(--ui-shell-faint);
+}
+.ui-as-brief__signal i {
+  width: 3px;
+  border-radius: 1px;
+  background: #d9d9d9;
+}
+.ui-as-brief__signal i:nth-child(1) {
+  height: 5px;
+}
+.ui-as-brief__signal i:nth-child(2) {
+  height: 8px;
+}
+.ui-as-brief__signal i:nth-child(3) {
+  height: 11px;
+}
+.ui-as-brief__signal i[data-on] {
+  background: #16a34a;
+}
+.ui-as-brief__pills span {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 4px 10px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--ui-shell-line);
+  font-size: 12.5px;
+  color: var(--ui-shell-text);
+}
+.ui-as-brief__channel > svg {
+  flex: none;
+  color: var(--ui-shell-muted);
+}
+
+.ui-as-brief__swatches,
+.ui-as-brief__formats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ui-shell-muted);
+}
+.ui-as-brief__swatches span,
+.ui-as-brief__formats span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.ui-as-brief__swatches i {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+.ui-as-brief__formats span {
+  justify-content: flex-end;
+  height: 44px;
+}
+.ui-as-brief__formats i {
+  height: 24px;
+  max-width: 36px;
+  border: 1.5px solid var(--ui-shell-faint);
+  border-radius: 4px;
+}
+.ui-as-brief__details div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.ui-as-brief__details div {
+  gap: 16px;
+}
+.ui-as-brief__details dt {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  color: var(--ui-shell-muted);
+}
+.ui-as-brief__details dd {
+  min-width: 0;
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-as-brief__panel {
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+/* Long headlines break where they must and stop after four lines */
+.ui-as-ad__art b {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.ui-as-ad figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+}
+.ui-as-ad figcaption > * {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-as-ad figcaption b {
+  flex: none;
+  max-width: 60%;
+  font-weight: 500;
+}
+.ui-as-ad figcaption span {
+  font-weight: 400;
+  color: var(--ui-shell-muted);
+}
+.ui-as-brief__assets > .ui-as-brief__label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-as-brief__empty {
+  flex: 1;
+  flex-direction: column;
+}
+.ui-as-brief__empty > span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-muted);
+}
+.ui-as-brief__empty b {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+}
+.ui-as-brief__empty p {
+  max-width: 240px;
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--ui-shell-muted);
+}
+.ui-as-activity li {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding-bottom: 18px;
+}
+/* A fine line joins the icons into a timeline */
+.ui-as-activity li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  bottom: 2px;
+  left: 13px;
+  width: 1px;
+  background: var(--ui-shell-line);
+}
+.ui-as-activity__text small {
+  font-size: 12.5px;
+  color: var(--ui-shell-faint);
+}
+.ui-as-brief__tags span {
+  padding: 3px 9px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--ui-shell-line);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ui-shell-text);
+}
+
+@variant dark {
+  .ui-as-brief__thumb {
+    background: #3a3329;
+    color: #d9c6a5;
+  }
+  .ui-as-brief__signal i:not([data-on]) {
+    background: #3a3a3f;
+  }
+}
+
+.ui-as-chat__main > .ui-as-chat__bar {
+  transition: padding-left 420ms var(--ui-shell-ease);
+}
+
+/* Narrow panels: the brief becomes a layer that slides in from the right over the chat */
+@container ui-as-main (max-width: 900px) {
+  .ui-as-brief {
+    position: absolute;
+    z-index: 12;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(400px, calc(100% - 32px));
+    border-left: 0;
+    border-radius: 0 var(--ui-shell-radius-panel) var(--ui-shell-radius-panel) 0;
+    background: var(--ui-shell-panel);
+    box-shadow:
+      -1px 0 0 var(--ui-shell-line),
+      -20px 0 40px -16px rgba(0, 0, 0, 0.2);
+    animation: ui-as-brief-in 420ms var(--ui-shell-ease) both;
+  }
+  .ui-as-chat__scrim {
+    display: block;
+    position: absolute;
+    z-index: 11;
+    inset: 0;
+    border-radius: inherit;
+    background: rgba(0, 0, 0, 0.18);
+    animation: fade-in 300ms ease both;
+  }
+}
+@keyframes ui-as-brief-in {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@container ui-as (max-width: 900px) {
+  .ui-as-chat__main > .ui-as-chat__bar {
+    padding-left: 52px;
+  }
+}
+@container ui-as (max-width: 600px) {
+  /* Only the chat's name stays in the bar */
+  .ui-as-chat__main .ui-as-chat__crumbs {
+    min-width: 0;
+  }
+  .ui-as-chat__main .ui-as-chat__crumbs > svg,
+  .ui-as-chat__main .ui-as-chat__crumbs > i {
+    display: none;
+  }
+  .ui-as-chat__main .ui-as-chat__crumbs {
+    font-size: 0;
+  }
+  .ui-as-chat__main .ui-as-chat__crumbs > b {
+    overflow: hidden;
+    font-size: 13.5px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .ui-as-chat__bar {
+    padding-right: 8px;
+  }
+  .ui-as-brief .ui-as-chat__bar {
+    padding-left: 52px;
+  }
+  .ui-as-chat__thread {
+    padding: 24px 16px 12px;
+  }
+  .ui-as-chat__composer {
+    padding: 6px 8px 8px;
+  }
+  .ui-as-chat__route {
+    padding-left: 6px;
+  }
+  .ui-as-brief {
+    width: 100%;
+    border-radius: var(--ui-shell-radius-panel);
+  }
+  .ui-as-brief__seg {
+    margin: 16px 16px 0;
+  }
+  .ui-as-brief__product {
+    margin: 16px 16px 6px;
+  }
+  .ui-as-brief__section {
+    padding: 16px;
+  }
+  .ui-as-brief__section--split {
+    flex-wrap: wrap;
+  }
+  .ui-as-brief__go {
+    padding: 14px 16px 16px;
+  }
+}

@@ -1,0 +1,27 @@
+---
+title: "Empty State"
+description: "Show why a list is empty and give the user a way to create the first item."
+---
+
+<ComponentPreview id="components/empty-state">
+  <include cwd lang="tsx" meta='title="examples/empty-state.tsx"'>
+    src/examples/empty-state.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { EmptyState } from "@voidmix/ui/components/empty-state";
+```
+
+## Props
+
+| Prop      | Type                    | Default | Description |
+| --------- | ----------------------- | ------- | ----------- |
+| `title`\* | `ReactNode`             | —       | —           |
+| `text`    | `ReactNode`             | —       | —           |
+| `action`  | `ReactNode`             | —       | —           |
+| `icon`    | `ReactNode \| HugeIcon` | `FILE`  | —           |
+| `bare`    | `boolean`               | —       | —           |
+| `tall`    | `boolean`               | —       | —           |

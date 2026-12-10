@@ -1,0 +1,585 @@
+@reference "@voidmix/ui/theme.css";
+
+@layer components {
+  .ui-arh-mark {
+    grid-template-columns: repeat(3, 3px);
+    grid-auto-rows: 3px;
+    place-content: center;
+  }
+  .ui-arh-step__who {
+    grid-column: 1;
+    color: var(--ui-shell-ink);
+  }
+  .ui-arh-step__text {
+    grid-column: 2 / span 2;
+  }
+  .ui-arh-step__state {
+    grid-column: 4;
+  }
+  .ui-arh-badge {
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-muted);
+  }
+  .ui-arh {
+    padding: 20px 28px 0;
+  }
+  .ui-arh-sr {
+    clip-path: inset(50%);
+  }
+  .ui-arh-skel {
+    border-radius: calc(var(--ui-radius-lg, 10px) + 4px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+  }
+  .ui-arh-emptycard {
+    border-radius: calc(var(--ui-radius-lg, 10px) + 4px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+  }
+  .ui-arh-grip {
+    cursor: row-resize;
+    touch-action: none;
+  }
+  .ui-arh-body {
+    flex: 1 1 auto;
+    overscroll-behavior: contain;
+  }
+  .ui-arh-what {
+    color: var(--ui-shell-muted);
+  }
+  .ui-arh-askcell {
+    grid-column: 4 / -1;
+  }
+  .ui-arh-more {
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 360ms var(--arh-ease);
+  }
+  .ui-arh-more__body {
+    padding: 0 0 8px;
+    transform: translateY(-4px);
+    transition:
+      opacity 200ms ease,
+      transform 360ms var(--arh-ease);
+  }
+  .ui-arh-link {
+    color: var(--ui-shell-ink);
+  }
+}
+
+/* screens/handoff-explorer */
+.ui-arh {
+  --ui-arh-focus: var(--ui-focus, rgba(0, 96, 226, 0.7));
+  --arh-blue: rgba(0, 96, 226, 0.78);
+  --arh-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+  /* The handoffs' columns – the rows and what opens under them share them */
+  --arh-cols: minmax(110px, 1fr) minmax(130px, 1.1fr) minmax(140px, 1.6fr) 128px 72px;
+  --arh-run: #006dcbf2;
+  --arh-run-bg: rgba(0, 96, 226, 0.08);
+  --arh-ok: #007d2ee0;
+  --arh-ok-bg: #00a43319;
+  --arh-warn: var(--ui-warning, #b25e00);
+  --arh-warn-dot: #e8a200;
+  --arh-warn-bg: #ff9c0029;
+  --arh-bad: #d72400da;
+  --arh-bad-bg: #f52b0018;
+}
+@variant dark {
+  .ui-arh {
+    --ui-arh-focus: var(--ui-focus, rgba(77, 141, 255, 0.8));
+    --arh-blue: rgba(77, 141, 255, 0.85);
+    --arh-run: #5ea2ff;
+    --arh-run-bg: rgba(77, 141, 255, 0.14);
+    --arh-ok: #3dd68c;
+    --arh-ok-bg: rgba(61, 214, 140, 0.13);
+    --arh-warn: #ffb84d;
+    --arh-warn-dot: #ffb224;
+    --arh-warn-bg: rgba(255, 178, 36, 0.14);
+    --arh-bad: #ff6369;
+    --arh-bad-bg: rgba(255, 99, 105, 0.14);
+  }
+}
+.ui-arh > * {
+  flex: none;
+}
+/* The diagram always shows whole; the handoffs fill the rest down to the page's edge and scroll inside */
+.ui-arh > .ui-arh-panel {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+}
+/* The diagram takes what it needs; when the log is pulled up it gives way and its lanes scroll inside */
+.ui-arh-panel > .ui-arh-diagram {
+  flex: 0 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 120px;
+  margin-inline: -14px;
+}
+.ui-arh-diagram > [data-slot="handoff-swimlanes"] {
+  flex: 0 1 auto;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+/* The list's own length doesn't count towards the card's height – it fills what's left and scrolls */
+/* The log docks to the bottom like a run panel: a line across the whole width, its rows on the page's own grid */
+.ui-arh-panel > .ui-arh-card {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 150px;
+  margin: 8px -28px 0;
+  background: var(--ui-shell-panel, var(--ui-shell-card));
+  box-shadow: inset 0 0.5px 0 var(--ui-shell-line-strong, var(--ui-shell-line));
+  contain: size;
+}
+.ui-arh-panel > .ui-arh-card[data-sized] {
+  flex: 0 0 var(--log-h);
+  min-height: 0;
+}
+/* A log pulled smaller than it was stays docked at the bottom – the diagram takes the room */
+.ui-arh-panel:has(> .ui-arh-card[data-sized]) > .ui-arh-diagram {
+  flex-grow: 1;
+}
+.ui-arh-grip::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: transparent;
+  transition: background-color 140ms ease;
+}
+.ui-arh-grip:hover::after,
+.ui-arh[data-resizing] .ui-arh-grip::after {
+  background: var(--ui-shell-edge-active, var(--ui-shell-line-strong));
+}
+.ui-arh-grip:focus-visible {
+  outline: 2px solid var(--ui-arh-focus);
+  outline-offset: -2px;
+}
+.ui-arh[data-resizing] {
+  cursor: row-resize;
+  user-select: none;
+}
+.ui-arh-card > .ui-arh-table {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.ui-arh-table > .ui-arh-row--head {
+  flex: none;
+}
+
+/* Head */
+.ui-arh-titlerow h1 {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 24px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--strong);
+}
+
+/* Buttons */
+.ui-arh-btn:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+.ui-arh-btn > svg {
+  flex: none;
+  color: var(--ui-shell-muted);
+}
+.ui-arh-btn--icon {
+  width: 28px;
+  padding: 0;
+}
+.ui-arh-btn--primary {
+  background: var(--strong);
+  box-shadow: none;
+  color: var(--ui-shell-card);
+}
+.ui-arh-btn--primary > svg {
+  color: inherit;
+  opacity: 0.8;
+}
+.ui-arh-btn--primary:hover {
+  box-shadow: none;
+  opacity: 0.88;
+}
+
+/* The diagram – the Swimlanes are their own card */
+.ui-arh-skel__lane + .ui-arh-skel__lane {
+  box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+}
+.ui-arh-skel__box--0 {
+  margin-left: 4%;
+}
+.ui-arh-skel__box--1 {
+  margin-left: 22%;
+}
+.ui-arh-skel__box--2 {
+  margin-left: 40%;
+}
+.ui-arh-emptycard .ui-as-empty[data-bare] {
+  padding: 72px 16px;
+}
+
+/* Handoffs */
+.ui-arh-what .ui-arh-badge {
+  margin-right: 8px;
+}
+.ui-arh-item[data-ask] .ui-arh-what {
+  color: var(--ui-shell-ink);
+}
+.ui-arh-btn--sm {
+  height: 26px;
+  padding: 0 9px;
+  gap: 5px;
+  font-size: 12px;
+}
+/* No titles over the two cards – the diagram's own head goes, the lanes start right away */
+.ui-arh-diagram > [data-slot="handoff-swimlanes"] {
+  padding: 6px 12px 4px;
+  gap: 0;
+}
+.ui-arh-diagram [data-slot="handoff-swimlanes-scroll"] {
+  margin: 0 -12px;
+  padding: 0 12px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+/* No scrollbar – it would take width from the diagram, which then scales down instead of scrolling */
+.ui-arh-diagram [data-slot="handoff-swimlanes-scroll"]::-webkit-scrollbar {
+  display: none;
+}
+.ui-arh-diagram [data-slot="handoff-swimlanes-scroll"][data-pan] {
+  overflow-x: auto;
+}
+/* Panned, the lane names cover the strip left of them too, so no box peeks out on the page's edge */
+.ui-arh-diagram
+  [data-slot="handoff-swimlanes-scroll"][data-pan]
+  [data-slot="handoff-swimlanes-lane-btn"] {
+  border-radius: 0;
+  box-shadow: -14px 0 0 var(--ui-shell-panel, var(--ui-shell-card));
+}
+.ui-arh-diagram div[data-slot="handoff-swimlanes-head"] {
+  display: none;
+}
+.ui-arh-diagram [data-slot="handoff-swimlanes-lane"]:first-child {
+  border-top: 0;
+}
+/* The two cards reach out by their own inset, so the lanes' names and the rows start in line with the page title */
+/* Inside the one card the parts drop their own card look */
+/* The diagram sits right on the page – no card of its own; its background color (sticky lane names, arrowhead knockouts) is the page's */
+.ui-arh-panel [data-slot="handoff-swimlanes"],
+.ui-arh-panel .ui-arh-skel,
+.ui-arh-panel .ui-arh-emptycard {
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.ui-arh-panel [data-slot="handoff-swimlanes"] {
+  --ui-hsc-card: var(--ui-shell-panel, var(--ui-shell-card));
+}
+.ui-arh-row:not(.ui-arh-row--head):hover {
+  background: var(--ui-shell-hover);
+}
+.ui-arh-row:focus-visible {
+  outline: 2px solid var(--ui-arh-focus);
+  outline-offset: -2px;
+}
+.ui-arh-row--head {
+  min-height: 32px;
+  font-size: 12px;
+  color: var(--ui-shell-muted);
+  cursor: default;
+}
+.ui-arh-row[data-skel] {
+  pointer-events: none;
+}
+.ui-arh-row[data-skel] + .ui-arh-row[data-skel] {
+  box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+}
+/* A handoff: its row and what opens under it. A new one grows in at the top, so the rows below glide down */
+.ui-arh-item {
+  display: grid;
+  grid-template-rows: 1fr;
+  box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+  animation: ui-arh-grow 460ms var(--arh-ease) both;
+}
+/* An opened handoff is one gray layer – its row and what folds out under it */
+.ui-arh-item {
+  border-radius: calc(var(--ui-radius, 7px) - 1px);
+  transition: background-color 160ms ease;
+}
+.ui-arh-item[data-open] {
+  background: var(--ui-shell-hover);
+  box-shadow: none;
+}
+.ui-arh-item[data-open] + .ui-arh-item {
+  box-shadow: none;
+}
+.ui-arh-item[data-open] .ui-arh-row:hover {
+  background: none;
+}
+.ui-arh-at {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.ui-arh-at > svg {
+  flex: none;
+  color: var(--ui-shell-muted);
+  transition: transform 240ms var(--arh-ease);
+}
+.ui-arh-item[data-open] .ui-arh-at > svg {
+  transform: rotate(180deg);
+}
+.ui-arh-item[data-open] .ui-arh-more {
+  grid-template-rows: 1fr;
+}
+.ui-arh-item[data-open] .ui-arh-more__body {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 260ms ease 80ms,
+    transform 360ms var(--arh-ease);
+}
+/* An opened handoff: who gave and who took it, one line each on the table's columns, joined by a thin line */
+.ui-arh-step:first-child::before {
+  content: "";
+  position: absolute;
+  left: 15.5px;
+  top: 27px;
+  bottom: -3px;
+  width: 1px;
+  background: var(--ui-shell-line-strong, var(--ui-shell-line));
+}
+.ui-arh-step__text b {
+  overflow: hidden;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ui-shell-ink);
+}
+.ui-arh-step__text span {
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ui-shell-muted);
+}
+.ui-arh-step--foot {
+  padding-top: 2px;
+}
+.ui-arh-step--foot > .ui-arh-link {
+  grid-column: 2;
+  justify-self: start;
+  margin: 0 0 0 -6px;
+}
+.ui-arh-link:hover {
+  background: var(--ui-shell-hover);
+}
+.ui-arh-link > svg {
+  color: var(--ui-shell-muted);
+}
+/* The diagram's cards, wider on this page – the text wraps less, so they stay lower */
+.ui-arh [data-slot="handoff-swimlanes-card"] {
+  width: min(340px, calc(100vw - 24px));
+}
+.ui-arh-row > * {
+  min-width: 0;
+}
+.ui-arh-row [data-num] {
+  text-align: right;
+}
+.ui-arh-who > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-arh-to > svg {
+  flex: none;
+  color: var(--ui-shell-muted);
+}
+.ui-arh-at {
+  color: var(--ui-shell-muted);
+}
+.ui-arh-logo > svg {
+  width: 12px;
+  height: 12px;
+}
+.ui-arh-mark i {
+  border-radius: 0.75px;
+  background: var(--c);
+  opacity: 0;
+}
+.ui-arh-mark i[data-on] {
+  opacity: 1;
+}
+.ui-arh-mark[data-busy] i {
+  animation: blink 1.2s ease-in-out infinite both;
+}
+.ui-arh-mark[data-busy] i:not([data-on]) {
+  opacity: 0.16;
+}
+.ui-arh-badge[data-state="live"] {
+  background: var(--arh-run-bg);
+  color: var(--arh-run);
+}
+.ui-arh-badge[data-state="waiting"] {
+  background: var(--arh-warn-bg);
+  color: var(--arh-warn);
+}
+.ui-arh-badge[data-state="failed"] {
+  background: var(--arh-bad-bg);
+  color: var(--arh-bad);
+}
+.ui-arh > .ui-as-toast {
+  position: sticky;
+  bottom: 20px;
+  left: auto;
+  align-self: center;
+  translate: 0 0;
+}
+
+@keyframes ui-arh-grow {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-arh-item {
+    animation: none;
+  }
+  .ui-arh-more,
+  .ui-arh-more__body,
+  .ui-arh-at > svg {
+    transition: none;
+  }
+}
+
+/* Narrower: the state column goes, then the table keeps from, to and what */
+@container ui-as (max-width: 1000px) {
+  .ui-arh {
+    --arh-cols: minmax(100px, 1fr) minmax(120px, 1fr) minmax(120px, 1.4fr) 64px;
+  }
+  .ui-arh-row > :nth-child(4) {
+    display: none;
+  }
+  .ui-arh-row > .ui-arh-askcell {
+    display: flex;
+  }
+  .ui-arh-step__time {
+    display: none;
+  }
+  .ui-arh-step__state {
+    justify-content: flex-end;
+  }
+  .ui-arh-item[data-ask] .ui-arh-row {
+    grid-template-columns: minmax(100px, 1fr) minmax(120px, 1fr) minmax(0, 1.4fr) auto;
+  }
+}
+@container ui-as (max-width: 900px) {
+  .ui-arh {
+    padding-top: 56px;
+  }
+}
+@container ui-as (max-width: 600px) {
+  .ui-arh > .ui-arh-panel {
+    flex: none;
+    min-height: 0;
+  }
+  .ui-arh-panel > .ui-arh-diagram {
+    margin-inline: 0;
+  }
+  .ui-arh-panel > .ui-arh-card {
+    flex: none;
+    min-height: 0;
+    margin-inline: -12px;
+    contain: none;
+  }
+  .ui-arh-table {
+    padding: 2px 4px 8px;
+  }
+  .ui-arh-body {
+    overflow: visible;
+  }
+  .ui-arh-grip {
+    display: none;
+  }
+  .ui-arh-panel > .ui-arh-card[data-sized] {
+    flex: none;
+  }
+  .ui-arh-panel > .ui-arh-diagram {
+    flex: none;
+  }
+  .ui-arh-diagram [data-slot="handoff-swimlanes-scroll"] {
+    overflow: hidden;
+  }
+  .ui-arh {
+    padding: 52px 12px 0;
+    gap: 12px;
+  }
+  .ui-arh-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto;
+    gap: 10px;
+  }
+  .ui-arh-row > :nth-child(3) {
+    display: none;
+  }
+  .ui-arh-item[data-ask] .ui-arh-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+  .ui-arh-askcell .ui-arh-btn__label {
+    display: none;
+  }
+  .ui-arh-step {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 10px;
+  }
+  .ui-arh-step__who {
+    grid-column: 1;
+  }
+  .ui-arh-step__state {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .ui-arh-step__text {
+    grid-column: 1 / -1;
+    padding-left: 24px;
+  }
+  .ui-arh-step:first-child::before {
+    display: none;
+  }
+  .ui-arh-step--foot > .ui-arh-link {
+    grid-column: 1;
+    margin-left: 18px;
+  }
+  .ui-arh-actions .ui-arh-btn:not(.ui-arh-btn--icon) {
+    width: 28px;
+    padding: 0;
+    font-size: 0;
+    gap: 0;
+  }
+}
+@media (pointer: coarse) {
+  .ui-arh-btn {
+    min-height: 36px;
+  }
+  .ui-arh-btn--icon {
+    width: 36px;
+  }
+}

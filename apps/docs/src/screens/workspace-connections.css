@@ -1,0 +1,219 @@
+@layer components {
+  .ui-as-integrations {
+    width: min(957px, calc(100% - 64px));
+    margin: 0 auto;
+    padding: 40px 0 64px;
+  }
+  .ui-as-page-title {
+    letter-spacing: -0.02em;
+    color: var(--ui-shell-ink);
+  }
+  .ui-as-page-sub {
+    margin: 6px 0 0;
+    color: var(--ui-shell-muted);
+  }
+  .ui-as-int-section__title {
+    color: var(--ui-shell-ink);
+  }
+  .ui-as-int-more {
+    padding: 4px 8px 4px 4px;
+    color: var(--ui-shell-text);
+    transition: background-color 140ms ease;
+  }
+  .ui-as-int-more__logos {
+    background: var(--ui-shell-card);
+    box-shadow:
+      0 0 0 1px var(--ui-shell-line),
+      var(--ui-shell-shadow);
+  }
+  .ui-as-int-logo {
+    background: var(--ui-shell-card);
+    box-shadow:
+      0 0 0 1px var(--ui-shell-line),
+      var(--ui-shell-shadow);
+  }
+  .ui-as-int-logo__letter {
+    color: var(--ui-shell-text);
+  }
+  .ui-as-int-row__name {
+    color: var(--ui-shell-ink);
+  }
+  .ui-as-int-row__badge {
+    color: var(--ui-shell-faint);
+  }
+  .ui-as-int-row__desc {
+    color: var(--ui-shell-muted);
+  }
+  .ui-as-int-add {
+    background: var(--ui-shell-card);
+    box-shadow:
+      0 0 0 1px var(--ui-shell-line),
+      var(--ui-shell-shadow);
+    color: var(--ui-shell-text);
+    transition:
+      box-shadow 140ms ease,
+      background-color 160ms ease,
+      color 160ms ease;
+  }
+  .ui-as-spinner {
+    animation: ui-as-spin 700ms linear infinite;
+  }
+}
+
+/* screens/workspace-connections */
+/* Integrations – centered column, two-column rows grouped in sections */
+/* Soft fade below the bar, so rows dissolve instead of being cut by a line */
+.ui-as-integrations__bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 32px;
+  background: linear-gradient(to bottom, var(--ui-shell-panel), transparent);
+  pointer-events: none;
+}
+.ui-as-int-section + .ui-as-int-section {
+  margin-top: 46px;
+}
+.ui-as-int-row:hover {
+  background: var(--ui-shell-subtle);
+}
+
+/* Logo tile: brand color behind white marks, or white with a thin edge */
+.ui-as-int-logo svg {
+  width: 17px;
+  height: 17px;
+}
+/* No logo: the first letter instead */
+.ui-as-int-logo__letter[data-tile] {
+  color: #fff;
+}
+.ui-as-int-more__logos .ui-as-int-logo__letter {
+  font-size: 10px;
+}
+/* Clip with a little margin, so letters that reach past their box are not cut */
+.ui-as-int-row__label {
+  overflow: clip;
+  overflow-clip-margin: 2px;
+}
+.ui-as-int-add:hover {
+  box-shadow:
+    0 0 0 1px var(--ui-shell-line-strong),
+    var(--ui-shell-shadow);
+  color: var(--ui-shell-ink);
+}
+.ui-as-int-add svg {
+  animation: ui-as-pop 260ms var(--ui-shell-ease);
+}
+/* Connected: a dark tile with a check */
+.ui-as-int-add[data-state="on"] {
+  background: var(--ui-shell-ink);
+  box-shadow: none;
+  color: var(--ui-shell-on-ink);
+}
+.ui-as-int-add[data-state="on"]:hover {
+  background: var(--ui-shell-ink-hover);
+  color: var(--ui-shell-on-ink);
+}
+.ui-as-spinner {
+  border: 2px solid var(--ui-shell-line);
+  border-top-color: var(--ui-shell-ink);
+  border-radius: 50%;
+}
+@keyframes ui-as-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ui-as-request form {
+  display: grid;
+  gap: 6px;
+}
+.ui-as-request b {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+}
+.ui-as-request span {
+  font-size: 12.5px;
+  color: var(--ui-shell-muted);
+}
+.ui-as-request input {
+  height: 34px;
+  margin: 6px 0 4px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--ui-shell-card);
+  box-shadow: 0 0 0 1px var(--ui-shell-line);
+  font: inherit;
+  font-size: 13px;
+  color: var(--ui-shell-ink);
+  outline: none;
+}
+.ui-as-request input:focus {
+  box-shadow:
+    0 0 0 1px var(--ui-shell-line-strong),
+    0 0 0 3px rgba(0, 0, 0, 0.04);
+}
+
+/* "… and more" with three logos stacked like a pill */
+.ui-as-int-more:hover {
+  background: var(--ui-shell-chip);
+}
+.ui-as-int-more > svg {
+  color: var(--ui-shell-faint);
+}
+.ui-as-int-more__logos .ui-as-int-logo {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--ui-shell-line);
+}
+.ui-as-int-more__logos .ui-as-int-logo + .ui-as-int-logo {
+  margin-left: 3px;
+}
+.ui-as-int-more__logos .ui-as-int-logo svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Narrow panels: one column of rows, the bar wraps */
+@container ui-as-main (max-width: 760px) {
+  .ui-as-int-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container ui-as (max-width: 900px) {
+  .ui-as-integrations {
+    width: calc(100% - 48px);
+  }
+}
+@container ui-as (max-width: 600px) {
+  .ui-as-integrations {
+    width: calc(100% - 32px);
+    padding: 52px 0 48px;
+  }
+  .ui-as-integrations__bar {
+    margin: 8px -12px 0;
+    padding: 18px 12px 10px;
+  }
+  .ui-as-int-section {
+    margin-top: 30px;
+  }
+  .ui-as-int-section + .ui-as-int-section {
+    margin-top: 36px;
+  }
+  .ui-as-int-more {
+    flex-wrap: wrap;
+    text-align: left;
+  }
+  /* Tabs and Request on one line, the search below */
+  .ui-as-integrations__bar .ui-as-toolbar__right {
+    display: contents;
+  }
+  .ui-as-integrations__bar .ui-as-anchor {
+    margin-left: auto;
+  }
+}

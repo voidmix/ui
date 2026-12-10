@@ -1,0 +1,26 @@
+---
+title: "Stage Bar"
+description: "Interactive linear stage progression bar for advancing records through pipeline milestones."
+---
+
+<ComponentPreview id="components/stage-bar">
+  <include cwd lang="tsx" meta='title="examples/stage-bar.tsx"'>
+    src/examples/stage-bar.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { StageBar } from "@voidmix/ui/components/stage-bar";
+```
+
+## Props
+
+| Prop           | Type                        | Default | Description |
+| -------------- | --------------------------- | ------- | ----------- |
+| `stages`\*     | `StageItem[]`               | —       | —           |
+| `value`        | `string`                    | —       | —           |
+| `defaultValue` | `string`                    | —       | —           |
+| `onChange`     | `(stageId: string) => void` | —       | —           |
+| `interactive`  | `boolean`                   | `true`  | —           |

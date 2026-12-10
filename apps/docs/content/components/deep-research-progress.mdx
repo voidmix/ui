@@ -1,0 +1,32 @@
+---
+title: "Deep Research Progress"
+description: "Track a research run as it gathers sources and works toward an answer."
+---
+
+<ComponentPreview id="components/deep-research-progress">
+  <include cwd lang="tsx" meta='title="examples/deep-research-progress.tsx"'>
+    src/examples/deep-research-progress.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { DeepResearchProgress } from "@voidmix/ui/components/deep-research-progress";
+```
+
+## Props
+
+| Prop         | Type                                                              | Default     | Description                                                                                          |
+| ------------ | ----------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------- |
+| `question`   | `string`                                                          | —           | What it was asked – not shown; it names the region for screen readers                                |
+| `sources`\*  | `ResearchSource[]`                                                | —           | —                                                                                                    |
+| `sections`\* | `ResearchSection[]`                                               | —           | —                                                                                                    |
+| `agent`      | `{ id: string; name: string; model?: string; logo?: ReactNode; }` | —           | The agent – id draws its mark                                                                        |
+| `elapsed`    | `number`                                                          | —           | Seconds since it started                                                                             |
+| `status`     | `"running" \| "done" \| "stopped"`                                | `"running"` | running (default), done or stopped                                                                   |
+| `onStop`     | `() => void`                                                      | —           | Shows Stop while it runs                                                                             |
+| `onDeeper`   | `(sectionId: string) => void`                                     | —           | Shows Dig deeper on every section that isn't done                                                    |
+| `onOpen`     | `() => void`                                                      | —           | Shows Open report when it is done                                                                    |
+| `rows`       | `number`                                                          | `4`         | The source list is as tall as the report beside it – but never shows fewer rows than this. Default 4 |
+| `className`  | `string`                                                          | —           | —                                                                                                    |

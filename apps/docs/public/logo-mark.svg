@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <style>
+    .vm-ink { fill: #18181b; }
+    .vm-accent { fill: #ea580c; }
+    @media (prefers-color-scheme: dark) {
+      .vm-ink { fill: #fafafa; }
+      .vm-accent { fill: #f97316; }
+    }
+  </style>
+  <defs>
+    <mask id="vm-m">
+      <rect width="24" height="24" fill="#fff" />
+      <path
+        d="M12 1.5A5.25 5.25 0 0 0 12 12A5.25 5.25 0 0 1 12 22.5"
+        stroke="#000"
+        stroke-width="1.5"
+      />
+      <circle cx="12" cy="12" r="3.8" fill="#000" />
+    </mask>
+  </defs>
+  <g mask="url(#vm-m)">
+    <path
+      class="vm-accent"
+      d="M12 1.5A10.5 10.5 0 0 0 12 22.5A5.25 5.25 0 0 0 12 12A5.25 5.25 0 0 1 12 1.5Z"
+    />
+    <path
+      class="vm-ink"
+      d="M12 1.5A10.5 10.5 0 0 1 12 22.5A5.25 5.25 0 0 0 12 12A5.25 5.25 0 0 1 12 1.5Z"
+    />
+  </g>
+</svg>

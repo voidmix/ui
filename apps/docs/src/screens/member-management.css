@@ -1,0 +1,358 @@
+@reference "@voidmix/ui/theme.css";
+
+@layer components {
+  .ui-as-page-title {
+    letter-spacing: -0.02em;
+    color: var(--ui-shell-ink);
+  }
+  .ui-as-page-sub {
+    margin: 6px 0 0;
+    color: var(--ui-shell-muted);
+  }
+  .ui-smb-panel {
+    animation: ui-as-rise 380ms var(--ui-shell-ease) both;
+  }
+  .ui-smb-stats {
+    border-radius: calc(var(--ui-radius-lg, 10px) + 2px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+  }
+  .ui-smb-seats {
+    background: var(--ui-shell-chip);
+  }
+  .ui-smb-note {
+    margin: 16px 0 0;
+    padding: 10px 12px;
+    border-radius: var(--ui-radius-lg, 10px);
+    background: var(--ui-shell-accent-soft);
+    color: var(--ui-shell-accent);
+  }
+  .ui-smb-invite__roles {
+    margin: 4px 0 6px;
+    border-radius: calc(var(--ui-radius, 7px) + 1px);
+    background: var(--ui-shell-chip);
+  }
+  .ui-smb-bulk__btn {
+    padding: 0 10px;
+    border-radius: calc(var(--ui-radius, 7px) - 1px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+    color: var(--ui-shell-ink);
+  }
+  .ui-smb-bulk__clear {
+    padding: 0 8px;
+    border-radius: calc(var(--ui-radius, 7px) - 1px);
+    color: var(--ui-shell-muted);
+  }
+  .ui-smb-table {
+    border-radius: calc(var(--ui-radius-lg, 10px) + 2px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+  }
+  .ui-smb-usage__bar {
+    background: var(--ui-shell-chip);
+  }
+  .ui-smb-avatar {
+    background: hsl(var(--h) 70% 94%);
+    color: hsl(var(--h) 45% 38%);
+  }
+  .ui-smb-count {
+    color: var(--ui-shell-muted);
+  }
+  .ui-smb-skel-face {
+    box-shadow: 0 0 0 2px var(--ui-shell-card);
+  }
+  .ui-smb-team__mark {
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-text);
+  }
+  .ui-smb-faces__more {
+    color: var(--ui-shell-muted);
+  }
+}
+
+/* screens/member-management */
+/* Settings / Teams */
+
+/* Three numbers in one card, split by hairlines */
+.ui-smb-stats > div {
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px;
+}
+.ui-smb-stats > div + div {
+  box-shadow: inset 0.5px 0 0 var(--ui-shell-line);
+}
+.ui-smb-stats span {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ui-shell-muted);
+}
+.ui-smb-stats b {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--strong);
+}
+.ui-smb-stats b i {
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--ui-shell-muted);
+}
+.ui-smb-stats small {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ui-shell-muted);
+}
+.ui-smb-seats i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ui-shell-accent);
+}
+
+/* A note in the accent's tint, its link underlined */
+.ui-smb-note svg {
+  flex: none;
+  margin-top: 2px;
+}
+.ui-smb-note button {
+  font-weight: 500;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ui-smb-invite form {
+  display: grid;
+  gap: 6px;
+}
+.ui-smb-invite b {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--strong);
+}
+.ui-smb-invite form > span:not([class]) {
+  font-size: 12px;
+  color: var(--ui-shell-muted);
+}
+/* The email: the library's Text Field */
+.ui-smb-invite__roles button {
+  flex: 1;
+  height: 26px;
+  border-radius: calc(var(--ui-radius, 7px) - 1px);
+  font-size: 12px;
+  color: var(--ui-shell-muted);
+}
+.ui-smb-invite__roles button[aria-checked="true"] {
+  background: var(--ui-shell-card);
+  box-shadow: var(--card-shadow);
+  color: var(--ui-shell-ink);
+}
+.ui-smb-invite__roles button:focus-visible {
+  outline: 2px solid var(--ui-as-focus);
+  outline-offset: 2px;
+  box-shadow: var(--card-shadow);
+}
+
+/* Bulk bar for picked rows */
+.ui-smb-bulk {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 6px 6px 6px 12px;
+  border-radius: var(--ui-radius-lg, 10px);
+  background: var(--frame);
+  box-shadow: inset 0 0 0 0.5px var(--ui-shell-line);
+  font-size: 13px;
+  animation: ui-as-rise 260ms var(--ui-shell-ease) both;
+}
+/* Its menu opens over the table, not under it */
+.ui-smb-bulk {
+  position: relative;
+  z-index: 11;
+}
+.ui-smb-bulk b {
+  margin-right: 6px;
+  font-weight: 500;
+  color: var(--strong);
+}
+.ui-smb-bulk__btn[data-danger] {
+  color: var(--ui-red, #f04438);
+}
+.ui-smb-bulk__clear:hover {
+  background: var(--ui-shell-hover);
+  color: var(--ui-shell-ink);
+}
+
+/* The table: one card, rows split by hairlines */
+.ui-smb-tr + .ui-smb-tr {
+  box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+}
+.ui-smb-tr:not(.ui-smb-tr--head):hover,
+.ui-smb-tr[data-picked] {
+  background: var(--ui-shell-hover);
+}
+.ui-smb-tr--head {
+  min-height: 40px;
+  font-size: 12px;
+  color: var(--ui-shell-muted);
+}
+.ui-smb-tr > span {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+/* Checkboxes: the library's Checkbox */
+.ui-smb-person__text b {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--strong);
+  white-space: nowrap;
+}
+.ui-smb-person__text b > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ui-smb-person__text b > :is(i, em) {
+  flex: none;
+}
+.ui-smb-team .ui-smb-person__text b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ui-smb-person__text b i {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--ui-shell-muted);
+}
+.ui-smb-person__text b em {
+  margin-left: 4px;
+  padding: 1px 6px;
+  border-radius: calc(var(--ui-radius-sm, 5px) - 1px);
+  background: var(--ui-shell-chip);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 500;
+  color: var(--ui-shell-muted);
+}
+.ui-smb-person__text small {
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ui-shell-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+@variant dark {
+  .ui-smb-avatar {
+    background: hsl(var(--h) 30% 22%);
+    color: hsl(var(--h) 60% 78%);
+  }
+}
+
+/* Role and plan: quiet buttons that open a menu */
+.ui-smb-pick:hover,
+.ui-smb-pick[aria-expanded="true"] {
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-ink);
+}
+.ui-smb-pick:focus-visible {
+  outline: 2px solid var(--ui-as-focus);
+  outline-offset: 2px;
+}
+.ui-smb-pick svg {
+  color: var(--ui-shell-muted);
+}
+.ui-smb-pick--chip {
+  height: 24px;
+  margin-left: 0;
+  padding: 0 6px 0 8px;
+  gap: 4px;
+  background: var(--ui-shell-chip);
+  font-size: 12px;
+  font-weight: 500;
+}
+.ui-smb-pick--chip[data-plan="Business"] {
+  background: var(--ui-shell-accent-soft);
+  color: var(--ui-shell-accent);
+}
+.ui-smb-pick--chip[data-plan="Business"] svg {
+  color: inherit;
+}
+.ui-smb-usage__bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ui-shell-faint);
+}
+.ui-smb-usage__bar[data-high] i {
+  background: #d97506;
+}
+.ui-smb-usage small {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-shell-muted);
+}
+/* Empty: in the table's place, at its distance */
+.ui-smb .ui-as-empty {
+  margin-top: 12px;
+}
+
+/* Teams */
+.ui-smb-team + .ui-smb-team {
+  box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+}
+.ui-smb-team:hover {
+  background: var(--ui-shell-hover);
+}
+.ui-smb-faces .ui-smb-avatar {
+  width: 26px;
+  height: 26px;
+  box-shadow: 0 0 0 2px var(--ui-shell-card);
+}
+.ui-smb-faces .ui-smb-avatar + .ui-smb-avatar {
+  margin-left: -6px;
+}
+
+/* Loading: the same stats, table and team rows, gray shapes in place of the data – faces overlap like the real ones */
+.ui-smb [data-skel] {
+  pointer-events: none;
+}
+.ui-smb-skel-face + .ui-smb-skel-face {
+  margin-left: -6px;
+}
+/* Where the row's ⋯ sits */
+
+/* Narrow: search on its own line, plan and usage give way */
+@container ui-as-main (max-width: 760px) {
+  .ui-smb-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ui-smb-stats > div + div {
+    box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+  }
+  .ui-smb-toolbar {
+    flex-wrap: wrap;
+  }
+  .ui-smb-toolbar .ui-as-search {
+    flex: 1 1 100%;
+    width: auto !important;
+    order: -1;
+  }
+  .ui-smb-tr {
+    grid-template-columns: 28px minmax(0, 1fr) 92px 36px;
+  }
+  .ui-smb-tr > :nth-child(4),
+  .ui-smb-tr > :nth-child(5) {
+    display: none;
+  }
+}

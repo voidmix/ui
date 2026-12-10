@@ -1,0 +1,38 @@
+---
+title: "Usage Meter"
+description: "Check how much of a plan’s allowance remains before the next reset."
+---
+
+<ComponentPreview id="components/usage-meter">
+  <include cwd lang="tsx" meta='title="examples/usage-meter.tsx"'>
+    src/examples/usage-meter.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { UsageMeter } from "@voidmix/ui/components/usage-meter";
+```
+
+## Props
+
+| Prop             | Type                          | Default         | Description |
+| ---------------- | ----------------------------- | --------------- | ----------- |
+| `total`\*        | `number`                      | —               | —           |
+| `used`\*         | `UsageItem[]`                 | —               | —           |
+| `limits`         | `UsageLimit[]`                | `[]`            | —           |
+| `periods`        | `UsagePeriod[]`               | —               | —           |
+| `period`         | `string`                      | —               | —           |
+| `defaultPeriod`  | `string`                      | —               | —           |
+| `onPeriodChange` | `(id: string) => void`        | —               | —           |
+| `resetAt`        | `Date \| string \| number`    | —               | —           |
+| `daily`          | `UsageDay[]`                  | —               | —           |
+| `onUpgrade`      | `(state: UsageState) => void` | —               | —           |
+| `title`          | `string`                      | `"Usage"`       | —           |
+| `plan`           | `string`                      | —               | —           |
+| `unit`           | `string`                      | `"credits"`     | —           |
+| `warnAt`         | `number`                      | `0.8`           | —           |
+| `upgradeLabel`   | `string`                      | `"Upgrade"`     | —           |
+| `topUpLabel`     | `string`                      | `"Add credits"` | —           |
+| `className`      | `string`                      | —               | —           |

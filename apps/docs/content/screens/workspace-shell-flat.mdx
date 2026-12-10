@@ -1,0 +1,21 @@
+---
+title: "Workspace Shell · Flat"
+description: "Compare the edge-to-edge version of the workspace frame with its inset counterpart."
+full: true
+---
+
+<ComponentPreview id="screens/workspace-shell-flat">
+  <include cwd lang="tsx" meta='title="examples/workspace-shell-flat.tsx"'>
+    src/examples/workspace-shell-flat.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+Open **Code**, select **workspace-shell-flat.tsx**, and copy it into your app. It includes the flat shell, its workspace search and details panel, and its scoped styles. The default export renders the example at the top of the file. Use the named export to supply your own header and content.
+
+Use React 19 and the [Tailwind setup](/docs/installation#choose-a-stylesheet). Include the copied file and the UI package in Tailwind's source scan. All icon imports in the file use `@voidmix/ui/icons`.
+
+```tsx
+import WorkspaceShellFlatExample from "./workspace-shell-flat";
+```

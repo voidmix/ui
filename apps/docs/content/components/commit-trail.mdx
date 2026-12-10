@@ -1,0 +1,39 @@
+---
+title: "Commit Trail"
+description: "Trace a branch’s history and inspect the changes in each commit."
+---
+
+<ComponentPreview id="components/commit-trail">
+  <include cwd lang="tsx" meta='title="examples/commit-trail.tsx"'>
+    src/examples/commit-trail.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { CommitTrail } from "@voidmix/ui/components/commit-trail";
+```
+
+## Props
+
+| Prop               | Type                                                 | Default   | Description |
+| ------------------ | ---------------------------------------------------- | --------- | ----------- |
+| `commits`\*        | `TrailCommit[]`                                      | —         | —           |
+| `branches`         | `string[]`                                           | —         | —           |
+| `branch`           | `string`                                             | —         | —           |
+| `defaultBranch`    | `string`                                             | —         | —           |
+| `onBranchChange`   | `(branch: string) => void`                           | —         | —           |
+| `open`             | `string \| null`                                     | —         | —           |
+| `defaultOpen`      | `string \| null`                                     | `null`    | —           |
+| `onOpenChange`     | `(id: string \| null) => void`                       | —         | —           |
+| `expanded`         | `string[]`                                           | —         | —           |
+| `defaultExpanded`  | `string[]`                                           | `[]`      | —           |
+| `onExpandedChange` | `(ids: string[]) => void`                            | —         | —           |
+| `hasMore`          | `boolean`                                            | `false`   | —           |
+| `maxHeight`        | `number`                                             | —         | —           |
+| `locale`           | `string`                                             | `"en-US"` | —           |
+| `kinds`            | `Record<string, { label?: string; color?: string }>` | —         | —           |
+| `refs`             | `Record<string, string>`                             | —         | —           |
+| `labels`           | `Partial<CommitTrailLabels>`                         | —         | —           |
+| `className`        | `string`                                             | —         | —           |

@@ -1,0 +1,36 @@
+---
+title: "Composer Anatomy"
+description: "Inspect the rows and controls that make up a composer."
+---
+
+<ComponentPreview id="illustrations/composer-anatomy">
+
+```tsx title="examples/composer-anatomy.tsx"
+import { ComposerAnatomy } from "@voidmix/ui/illustrations/composer-anatomy";
+
+export default function Example() {
+  return <ComposerAnatomy />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ComposerAnatomy } from "@voidmix/ui/illustrations/composer-anatomy";
+```
+
+## Props
+
+| Prop        | Type             | Default  | Description |
+| ----------- | ---------------- | -------- | ----------- |
+| `message`   | `string`         | —        | —           |
+| `above`     | `string \| null` | —        | —           |
+| `mode`      | `string`         | `"Auto"` | —           |
+| `playing`   | `boolean`        | `true`   | —           |
+| `hold`      | `number`         | `1600`   | —           |
+| `delay`     | `number`         | `600`    | —           |
+| `mirror`    | `boolean`        | `true`   | —           |
+| `flat`      | `boolean`        | `false`  | —           |
+| `className` | `string`         | —        | —           |

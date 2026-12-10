@@ -1,0 +1,29 @@
+---
+title: "Drifting Grid"
+description: "Move a fine grid behind content with a softened edge."
+---
+
+<ComponentPreview id="motion/drifting-grid">
+  <include cwd lang="tsx" meta='title="examples/drifting-grid.tsx"'>
+    src/examples/drifting-grid.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { DriftingGrid } from "@voidmix/ui/motion/drifting-grid";
+```
+
+## Props
+
+| Prop        | Type            | Default      | Description |
+| ----------- | --------------- | ------------ | ----------- |
+| `children`  | `ReactNode`     | —            | —           |
+| `size`      | `number`        | `48`         | —           |
+| `color`     | `string`        | —            | —           |
+| `speed`     | `number`        | `3`          | —           |
+| `direction` | `GridDirection` | `"diagonal"` | —           |
+| `reveal`    | `boolean`       | `true`       | —           |
+| `fade`      | `number`        | `70`         | —           |
+| `className` | `string`        | —            | —           |

@@ -1,0 +1,38 @@
+---
+title: "Message Actions"
+description: "Copy a response, rate its usefulness or request a new version."
+---
+
+<ComponentPreview id="components/message-actions">
+  <include cwd lang="tsx" meta='title="examples/message-actions.tsx"'>
+    src/examples/message-actions.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { MessageActions } from "@voidmix/ui/components/message-actions";
+```
+
+## Props
+
+| Prop              | Type                                                    | Default             | Description |
+| ----------------- | ------------------------------------------------------- | ------------------- | ----------- |
+| `text`            | `string`                                                | —                   | —           |
+| `actions`         | `MessageActionKey[]`                                    | `DEFAULT_ACTIONS`   | —           |
+| `versions`        | `number \| string[]`                                    | —                   | —           |
+| `version`         | `number`                                                | —                   | —           |
+| `defaultVersion`  | `number`                                                | —                   | —           |
+| `onVersionChange` | `(index: number) => void`                               | —                   | —           |
+| `onCopy`          | `(text?: string) => void`                               | —                   | —           |
+| `onRegenerate`    | `() => void`                                            | —                   | —           |
+| `regenerating`    | `boolean`                                               | `false`             | —           |
+| `onFeedback`      | `(kind: FeedbackKind \| null, reason?: string) => void` | —                   | —           |
+| `reasons`         | `string[]`                                              | `DEFAULT_REASONS`   | —           |
+| `onSpeak`         | `(playing: boolean) => void`                            | —                   | —           |
+| `speaking`        | `boolean`                                               | —                   | —           |
+| `speakDuration`   | `number`                                                | —                   | —           |
+| `quiet`           | `boolean`                                               | `true`              | —           |
+| `label`           | `string`                                                | `"Message actions"` | —           |
+| `className`       | `string`                                                | —                   | —           |

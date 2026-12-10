@@ -1,0 +1,34 @@
+---
+title: "Execution Tree"
+description: "Expand a branch to inspect a sub-agent, spawn another worker or resolve a pending request."
+---
+
+<ComponentPreview id="components/execution-tree">
+  <include cwd lang="tsx" meta='title="examples/execution-tree.tsx"'>
+    src/examples/execution-tree.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ExecutionTree } from "@voidmix/ui/components/execution-tree";
+```
+
+## Props
+
+| Prop                | Type                                                                                | Default    | Description |
+| ------------------- | ----------------------------------------------------------------------------------- | ---------- | ----------- |
+| `root`\*            | `TreeAgent`                                                                         | —          | —           |
+| `beside`            | `TreeAgent`                                                                         | —          | —           |
+| `selected`          | `string \| null`                                                                    | —          | —           |
+| `top`               | `ReactNode`                                                                         | —          | —           |
+| `collapsed`         | `string[]`                                                                          | —          | —           |
+| `defaultCollapsed`  | `string[]`                                                                          | `[]`       | —           |
+| `onCollapsedChange` | `(collapsed: string[]) => void`                                                     | —          | —           |
+| `onResolve`         | `(agent: TreeAgent, action: "approve" \| "reject" \| "retry" \| "dismiss") => void` | —          | —           |
+| `onSelect`          | `(agent: TreeAgent) => void`                                                        | —          | —           |
+| `now`               | `number`                                                                            | —          | —           |
+| `formatCost`        | `(amount: number) => string`                                                        | `dollars`  | —           |
+| `title`             | `string`                                                                            | `"Agents"` | —           |
+| `className`         | `string`                                                                            | —          | —           |

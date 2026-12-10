@@ -1,0 +1,31 @@
+---
+title: "Execution Swimlanes"
+description: "Compare concurrent runs on a shared timeline to see when each agent was active."
+---
+
+<ComponentPreview id="components/execution-swimlanes">
+  <include cwd lang="tsx" meta='title="examples/execution-swimlanes.tsx"'>
+    src/examples/execution-swimlanes.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ExecutionSwimlanes } from "@voidmix/ui/components/execution-swimlanes";
+```
+
+## Props
+
+| Prop        | Type                       | Default    | Description |
+| ----------- | -------------------------- | ---------- | ----------- |
+| `agents`\*  | `LaneAgent[]`              | —          | —           |
+| `tasks`\*   | `LaneTask[]`               | —          | —           |
+| `highlight` | `string \| null`           | —          | —           |
+| `span`      | `number`                   | `30 * MIN` | —           |
+| `now`       | `number`                   | —          | —           |
+| `onApprove` | `(task: LaneTask) => void` | —          | —           |
+| `onReject`  | `(task: LaneTask) => void` | —          | —           |
+| `onOpen`    | `(task: LaneTask) => void` | —          | —           |
+| `title`     | `string`                   | `"Agents"` | —           |
+| `className` | `string`                   | —          | —           |

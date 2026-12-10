@@ -1,0 +1,34 @@
+---
+title: "Account Security"
+description: "Manage account sign-in, security settings, and active sessions."
+full: true
+---
+
+<ComponentPreview id="screens/account-security">
+
+```tsx title="examples/account-security.tsx"
+import { AccountSecurityScreen } from "@/screens/account-security";
+
+export default function Example() {
+  return <AccountSecurityScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AccountSecurityScreen } from "@/screens/account-security";
+```
+
+## Props
+
+| Prop             | Type                                   | Default      | Description |
+| ---------------- | -------------------------------------- | ------------ | ----------- |
+| `security`       | `SecurityValues`                       | `sample`     | —           |
+| `onSave`         | `(security: SecurityValues) => void`   | —            | —           |
+| `onVerifyDomain` | `(domain: string) => Promise<boolean>` | `fakeVerify` | —           |
+| `onSignOutAll`   | `() => void`                           | —            | —           |
+| `loading`        | `boolean`                              | —            | —           |
+| `empty`          | `boolean`                              | —            | —           |

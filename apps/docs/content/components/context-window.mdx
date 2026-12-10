@@ -1,0 +1,33 @@
+---
+title: "Context Window"
+description: "See how much of the model’s context is in use and what occupies it."
+---
+
+<ComponentPreview id="components/context-window">
+  <include cwd lang="tsx" meta='title="examples/context-window.tsx"'>
+    src/examples/context-window.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ContextWindow } from "@voidmix/ui/components/context-window";
+```
+
+## Props
+
+| Prop           | Type                                        | Default            | Description |
+| -------------- | ------------------------------------------- | ------------------ | ----------- |
+| `parts`\*      | `ContextPart[]`                             | —                  | —           |
+| `limit`\*      | `number`                                    | —                  | —           |
+| `title`        | `string`                                    | `"Context window"` | —           |
+| `model`        | `string`                                    | —                  | —           |
+| `modelIcon`    | `ReactNode`                                 | —                  | —           |
+| `onRemoveItem` | `(partId: string, itemId: string) => void`  | —                  | —           |
+| `onCompact`    | `(partId: string) => void \| Promise<void>` | —                  | —           |
+| `action`       | `{ label: string; onClick: () => void }`    | —                  | —           |
+| `warnAt`       | `number`                                    | `0.8`              | —           |
+| `cells`        | `number`                                    | `216`              | —           |
+| `columns`      | `number`                                    | `36`               | —           |
+| `className`    | `string`                                    | —                  | —           |

@@ -1,0 +1,27 @@
+---
+title: "Composer Agent Mode"
+description: "A close view of a composer switching into agent mode."
+---
+
+<ComponentPreview id="illustrations/composer-agent-mode">
+  <include cwd lang="tsx" meta='title="examples/composer-agent-mode.tsx"'>
+    src/examples/composer-agent-mode.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ComposerAgentMode } from "@voidmix/ui/illustrations/composer-agent-mode";
+```
+
+## Props
+
+| Prop               | Type      | Default                   | Description                                                                    |
+| ------------------ | --------- | ------------------------- | ------------------------------------------------------------------------------ |
+| `placeholder`      | `string`  | `"Ask anything"`          | The placeholder while agent mode is off                                        |
+| `agentPlaceholder` | `string`  | `"Give the agent a task"` | The placeholder once agent mode is on                                          |
+| `label`            | `string`  | `"Agent"`                 | The pill's label                                                               |
+| `agent`            | `string`  | `"agent"`                 | The agent's id – its pixel pattern comes from it                               |
+| `active`           | `boolean` | —                         | true holds it on, false holds it off – leave it out and it follows the pointer |
+| `className`        | `string`  | —                         | —                                                                              |

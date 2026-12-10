@@ -1,0 +1,94 @@
+---
+title: "Action History"
+description: "Filter an agent’s actions, inspect their effects, and reverse changes that can still be undone."
+full: true
+---
+
+The preview starts with sample activity. Undo changes the preview's local activity list.
+
+<ComponentPreview id="screens/action-history">
+
+```tsx title="examples/action-history.tsx"
+import { ActionHistoryScreen } from "@/screens/action-history";
+
+export default function Example() {
+  return <ActionHistoryScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Connect your activity feed
+
+Pass `apps` and `items` from your app. Each activity has a stable `id`, a timestamp `at` in milliseconds since the Unix epoch, a display sentence, and an `app` value that matches an app ID. Replace the `items` array when a request resolves or you refresh the feed. Pass `[]` for a feed with zero records.
+
+Use `loading` during a fetch. Use `empty` to show the empty state even when there are records in `items`. For your own feed, set `defaultSelected` to an existing ID or `null` to start with no selected record.
+
+Render the screen in an app region with a defined height, such as a wrapper with `h-dvh`, so the activity list and details can scroll inside the shell.
+
+## Handle selection and undo
+
+`onSelect` receives the activity ID when the user opens a row. `onOpenTask` receives the selected item's `task` string, and `onNavigate` receives the sidebar destination label.
+
+To offer undo, supply `undo.until` as a timestamp in milliseconds and `undo.how` as a description of the reversal. The screen marks the item as undone immediately and passes that updated item to `onUndo`. Let the host perform the reversal and publish the authoritative `items` array. If the request fails, replace the array with the restored record and show an error.
+
+```tsx title="usage/workspace-activity.tsx"
+import { useState } from "react";
+import { ActionHistoryScreen, type ActivityApp, type ActivityItem } from "@/screens/action-history";
+
+type Props = {
+  apps: ActivityApp[];
+  initialItems: ActivityItem[];
+  undoOnServer: (id: string) => Promise<void>;
+  openTask: (task: string) => void;
+};
+
+// Mount with the initial feed after the host has fetched it.
+export function WorkspaceActivity({ apps, initialItems, undoOnServer, openTask }: Props) {
+  const [items, setItems] = useState(initialItems);
+  const [error, setError] = useState("");
+
+  async function undo(item: ActivityItem) {
+    const previous = items.find((row) => row.id === item.id);
+    if (!previous) return;
+    setError("");
+    setItems((rows) => rows.map((row) => (row.id === item.id ? item : row)));
+    try {
+      await undoOnServer(item.id);
+    } catch {
+      setItems((rows) => rows.map((row) => (row.id === item.id ? previous : row)));
+      setError("Could not undo this activity. Try again.");
+    }
+  }
+
+  return (
+    <>
+      {error && <p role="alert">{error}</p>}
+      <ActionHistoryScreen
+        apps={apps}
+        items={items}
+        defaultSelected={null}
+        onOpenTask={openTask}
+        onUndo={undo}
+      />
+    </>
+  );
+}
+```
+
+## Props
+
+| Prop                | Type                                  | Default         | Description                                         |
+| ------------------- | ------------------------------------- | --------------- | --------------------------------------------------- |
+| `workspace`         | `string`                              | `"Harborline"`  | Workspace name in the sidebar.                      |
+| `apps`              | `ActivityApp[]`                       | Sample apps     | Display metadata keyed by app ID.                   |
+| `items`             | `ActivityItem[]`                      | Sample activity | Feed entries. A new array replaces the local feed.  |
+| `defaultSelected`   | `string \| null`                      | `"a1"`          | Initial selection. Use `null` to start without one. |
+| `onSelect`          | `(id: string) => void`                | —               | Called when the user opens an activity row.         |
+| `onUndo`            | `(item: ActivityItem) => void`        | —               | Receives the item with `undone: true`.              |
+| `onOpenTask`        | `(task: string) => void`              | —               | Receives the task string from the selected item.    |
+| `onNavigate`        | `(label: string) => void`             | —               | Receives the sidebar destination label.             |
+| `user`, `className` | Inherited from `WorkspaceShellScreen` | —               | Sidebar user and additional shell styling.          |
+| `labels`            | `ActivityLabels`                      | English labels  | Override text such as Undo and Nothing yet.         |
+| `loading`           | `boolean`                             | `false`         | Shows the loading skeleton.                         |
+| `empty`             | `boolean`                             | `false`         | Forces the empty state after loading.               |

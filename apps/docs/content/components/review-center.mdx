@@ -1,0 +1,38 @@
+---
+title: "Review Center"
+description: "Work through a review queue and check how many items still need attention."
+---
+
+<ComponentPreview id="components/review-center">
+  <include cwd lang="tsx" meta='title="examples/review-center.tsx"'>
+    src/examples/review-center.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ReviewCenter } from "@voidmix/ui/components/review-center";
+```
+
+## Props
+
+| Prop             | Type                                               | Default           | Description |
+| ---------------- | -------------------------------------------------- | ----------------- | ----------- |
+| `items`\*        | `ReviewItem[]`                                     | —                 | —           |
+| `onDecide`       | `(item: ReviewItem, result: ReviewResult) => void` | —                 | —           |
+| `onUndo`         | `(item: ReviewItem, result: ReviewResult) => void` | —                 | —           |
+| `onSkip`         | `(item: ReviewItem) => void`                       | —                 | —           |
+| `reviewed`       | `number`                                           | `0`               | —           |
+| `total`          | `number`                                           | —                 | —           |
+| `sla`            | `number`                                           | `30 * 60_000`     | —           |
+| `now`            | `number`                                           | —                 | —           |
+| `lowConfidence`  | `number`                                           | `0.7`             | —           |
+| `reasons`        | `string[]`                                         | `REASONS`         | —           |
+| `order`          | `"risk" \| "oldest" \| "given"`                    | `"risk"`          | —           |
+| `filter`         | `ReviewFilter`                                     | —                 | —           |
+| `defaultFilter`  | `ReviewFilter`                                     | `"all"`           | —           |
+| `onFilterChange` | `(filter: ReviewFilter) => void`                   | —                 | —           |
+| `title`          | `string`                                           | `"Review center"` | —           |
+| `ref`            | `Ref<ReviewCenterHandle>`                          | —                 | —           |
+| `className`      | `string`                                           | —                 | —           |

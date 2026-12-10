@@ -1,0 +1,32 @@
+---
+title: "Illuminated Keyboard"
+description: "A keyboard with illuminated controls for a command or shortcut feature."
+---
+
+<ComponentPreview id="illustrations/illuminated-keyboard">
+
+```tsx title="examples/illuminated-keyboard.tsx"
+import { IlluminatedKeyboard } from "@voidmix/ui/illustrations/illuminated-keyboard";
+
+export default function Example() {
+  return <IlluminatedKeyboard />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { IlluminatedKeyboard } from "@voidmix/ui/illustrations/illuminated-keyboard";
+```
+
+## Props
+
+| Prop          | Type                     | Default                | Description |
+| ------------- | ------------------------ | ---------------------- | ----------- |
+| `prompts`     | `string[]`               | `defaultPrompts`       | —           |
+| `placeholder` | `string`                 | `"Ask AI anything..."` | —           |
+| `onSubmit`    | `(text: string) => void` | —                      | —           |
+| `className`   | `string`                 | —                      | —           |
+| `label`       | `string`                 | —                      | —           |

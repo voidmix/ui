@@ -1,0 +1,25 @@
+---
+title: "Decision Pipeline"
+description: "Trace one request through a series of model calls and inspect the data passed between steps."
+---
+
+<ComponentPreview id="components/decision-pipeline">
+  <include cwd lang="tsx" meta='title="examples/decision-pipeline.tsx"'>
+    src/examples/decision-pipeline.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { DecisionPipeline } from "@voidmix/ui/components/decision-pipeline";
+```
+
+## Props
+
+| Prop        | Type         | Default | Description                                                                              |
+| ----------- | ------------ | ------- | ---------------------------------------------------------------------------------------- |
+| `steps`\*   | `PipeStep[]` | —       | —                                                                                        |
+| `runs`\*    | `PipeRun[]`  | —       | —                                                                                        |
+| `autoPlay`  | `boolean`    | `true`  | Plays the runs one after another – on by default; reduced motion shows each one finished |
+| `className` | `string`     | —       | —                                                                                        |

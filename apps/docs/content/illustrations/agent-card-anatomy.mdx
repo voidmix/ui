@@ -1,0 +1,35 @@
+---
+title: "Agent Card Anatomy"
+description: "Inspect the structure and spacing of an agent card in a design-tool scene."
+---
+
+<ComponentPreview id="illustrations/agent-card-anatomy">
+
+```tsx title="examples/agent-card-anatomy.tsx"
+import { AgentCardAnatomy } from "@voidmix/ui/illustrations/agent-card-anatomy";
+
+export default function Example() {
+  return <AgentCardAnatomy />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AgentCardAnatomy } from "@voidmix/ui/illustrations/agent-card-anatomy";
+```
+
+## Props
+
+| Prop        | Type                   | Default      | Description |
+| ----------- | ---------------------- | ------------ | ----------- |
+| `agent`     | `InspectAgent`         | `CODER`      | —           |
+| `above`     | `InspectAgent \| null` | `RESEARCHER` | —           |
+| `playing`   | `boolean`              | `true`       | —           |
+| `hold`      | `number`               | `1600`       | —           |
+| `delay`     | `number`               | `600`        | —           |
+| `mirror`    | `boolean`              | `false`      | —           |
+| `flat`      | `boolean`              | `false`      | —           |
+| `className` | `string`               | —            | —           |

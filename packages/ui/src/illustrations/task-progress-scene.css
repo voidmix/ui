@@ -1,0 +1,234 @@
+@reference "../styles/dark-variant.css";
+
+@layer components {
+  .ui-ppl__mark {
+    grid-template-columns: repeat(3, 3px);
+    grid-auto-rows: 3px;
+    place-content: center;
+    transform: scale(1.25);
+  }
+  .ui-ppl {
+    zoom: min(1, calc(100cqi / var(--illustration-width)));
+    padding: 28px 0 76px 32px;
+    color: var(--ui-ppl-ink);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 110px), transparent 100%);
+  }
+  .ui-ppl__under {
+    mask-image: linear-gradient(180deg, transparent, #000 35%);
+  }
+  .ui-ppl__glow {
+    inset: 16px 36px 44px;
+    filter: blur(28px);
+    animation: ui-ppl-drift 9s ease-in-out infinite alternate;
+  }
+  .ui-ppl__card {
+    padding: 0 20px 0 10px;
+    background: var(--ui-ppl-card);
+    box-shadow: var(--ui-ppl-shadow);
+  }
+  .ui-ppl__tile {
+    background: var(--ui-ppl-tile);
+  }
+  .ui-ppl__pct {
+    color: var(--ui-ppl-text);
+  }
+  .ui-ppl__now {
+    color: var(--ui-ppl-muted);
+  }
+  .ui-ppl__label {
+    animation:
+      ui-ppl-in 420ms var(--ui-ppl-ease) both,
+      ui-ppl-shimmer 2.4s linear infinite;
+  }
+  .ui-ppl__track {
+    background: var(--ui-ppl-track);
+  }
+  .ui-ppl__bar {
+    border-radius: inherit;
+    background: var(--ui-ppl-fill);
+    clip-path: inset(0 calc((1 - var(--ui-ppl-fill-to, 0)) * 100%) 0 0 round 999px);
+    transition: clip-path 600ms var(--ui-ppl-ease);
+  }
+}
+
+/* illustrations/task-progress-scene */
+/* Colors and motion as variables – override them on .ui-ppl */
+.ui-ppl {
+  --ui-ppl-card: #ffffff;
+  --ui-ppl-ink: rgba(0, 0, 0, 0.84);
+  --ui-ppl-text: rgba(0, 0, 0, 0.62);
+  --ui-ppl-muted: rgba(0, 0, 0, 0.4);
+  --ui-ppl-faint: rgba(0, 0, 0, 0.28);
+  --ui-ppl-shine: rgba(0, 0, 0, 0.3);
+  --ui-ppl-tile: rgba(0, 0, 0, 0.035);
+  --ui-ppl-mark: rgba(0, 96, 226, 0.78);
+  --ui-ppl-track: rgba(0, 0, 0, 0.06);
+  --ui-ppl-fill: rgba(0, 0, 0, 0.78);
+  --ui-ppl-sheen: rgba(255, 255, 255, 0.7);
+  --ui-ppl-glint: rgba(0, 0, 0, 0.12);
+  --ui-ppl-blue: #0190fe;
+  --ui-ppl-purple: #a651f0;
+  --ui-ppl-pink: #ee3e9e;
+  --ui-ppl-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04),
+    0 12px 32px -14px rgba(0, 0, 0, 0.12);
+  --ui-ppl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Room for the shadow and the glow below; on the right the pill runs on past the fade */
+  font-family:
+    "Inter", "InterVariable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  /* Fades out to the right, like Voice Capture */
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 110px), transparent 100%);
+}
+.ui-ppl *,
+.ui-ppl *::before,
+.ui-ppl *::after {
+  box-sizing: border-box;
+}
+.ui-ppl svg {
+  display: block;
+  flex: none;
+}
+
+/* The glow: the blurred blue, purple and pink from Onboarding / Website, under the card – it starts behind the card's
+   lower half and fades in from the top, so it only shows below the pill, never above it */
+/* Longer than what shows – its right end lies in the fade */
+.ui-ppl__under {
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 35%);
+}
+.ui-ppl__glow {
+  /* Well inside its box, so the blur fades out before the box's edges and is never cut */
+  background:
+    radial-gradient(40% 70% at 18% 50%, var(--ui-ppl-blue), transparent 70%),
+    radial-gradient(40% 70% at 52% 45%, var(--ui-ppl-purple), transparent 70%),
+    radial-gradient(40% 70% at 86% 40%, var(--ui-ppl-pink), transparent 70%);
+}
+
+/* The pill: the agent's mark, then title and percentage, the step it is on, the bar */
+.ui-ppl__mark i {
+  border-radius: 0.75px;
+  background: var(--ui-ppl-mark);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+.ui-ppl__mark i[data-on] {
+  opacity: 1;
+}
+.ui-ppl__mark[data-busy] i {
+  animation: blink 1.2s ease-in-out infinite both;
+}
+.ui-ppl__mark[data-busy] i:not([data-on]) {
+  opacity: 0.16;
+}
+/* A fixed width, so the percentage and the bar's end stay clear of the fade */
+/* The step: comes in from below, a soft shimmer runs across it while the agent works */
+.ui-ppl__label {
+  background: linear-gradient(
+      90deg,
+      var(--ui-ppl-text) 0 40%,
+      var(--ui-ppl-shine) 50%,
+      var(--ui-ppl-text) 60% 100%
+    )
+    0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.ui-ppl__card[data-done] .ui-ppl__label {
+  background: none;
+  color: var(--ui-ppl-text);
+  animation: ui-ppl-in 420ms var(--ui-ppl-ease) both;
+}
+
+/* The bar: thin, in the ink color, growing as the step runs. A shimmer runs over the whole bar – a light glint over the
+   fill and a soft one over the empty track, in step, so it reads as one light passing */
+.ui-ppl__track::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -80px;
+  width: 80px;
+  background: linear-gradient(90deg, transparent, var(--ui-ppl-glint), transparent);
+  animation: ui-ppl-sheen 1.8s ease-in-out infinite;
+}
+.ui-ppl__bar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -80px;
+  width: 80px;
+  background: linear-gradient(90deg, transparent, var(--ui-ppl-sheen), transparent);
+  animation: ui-ppl-sheen 1.8s ease-in-out infinite;
+}
+.ui-ppl__card[data-done] .ui-ppl__track::after,
+.ui-ppl__card[data-done] .ui-ppl__bar::before {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes ui-ppl-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+    filter: blur(2px);
+  }
+}
+@keyframes ui-ppl-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+@keyframes ui-ppl-sheen {
+  to {
+    left: 100%;
+  }
+}
+@keyframes ui-ppl-drift {
+  to {
+    transform: translateX(12px) scale(1.04);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-ppl *,
+  .ui-ppl *::before,
+  .ui-ppl *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .ui-ppl__label {
+    background: none;
+    color: var(--ui-ppl-text);
+  }
+}
+
+/* Dark */
+@variant dark {
+  .ui-ppl__glow {
+    opacity: 0.36;
+  }
+  .ui-ppl {
+    --ui-ppl-card: var(--ui-surface, #161618);
+    --ui-ppl-ink: var(--ui-ink, rgba(255, 255, 255, 0.88));
+    --ui-ppl-text: rgba(255, 255, 255, 0.64);
+    --ui-ppl-muted: rgba(255, 255, 255, 0.4);
+    --ui-ppl-faint: rgba(255, 255, 255, 0.26);
+    --ui-ppl-shine: rgba(255, 255, 255, 0.3);
+    --ui-ppl-tile: rgba(255, 255, 255, 0.05);
+    --ui-ppl-mark: rgba(77, 141, 255, 0.85);
+    --ui-ppl-track: rgba(255, 255, 255, 0.08);
+    --ui-ppl-fill: rgba(255, 255, 255, 0.82);
+    --ui-ppl-sheen: rgba(0, 0, 0, 0.45);
+    --ui-ppl-glint: rgba(255, 255, 255, 0.16);
+    --ui-ppl-blue: #4fb0fe;
+    --ui-ppl-purple: #b98af0;
+    --ui-ppl-pink: #f06db5;
+    --ui-ppl-shadow:
+      0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px rgba(0, 0, 0, 0.4),
+      0 12px 32px -14px rgba(0, 0, 0, 0.5);
+  }
+}

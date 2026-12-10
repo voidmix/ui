@@ -1,0 +1,40 @@
+---
+title: "Triage Board"
+description: "Group outstanding agent requests by state and open a card to decide what happens next."
+full: true
+---
+
+<ComponentPreview id="screens/triage-board">
+
+```tsx title="examples/triage-board.tsx"
+import { TriageBoardScreen } from "@/screens/triage-board";
+
+export default function Example() {
+  return <TriageBoardScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { TriageBoardScreen } from "@/screens/triage-board";
+```
+
+## Props
+
+| Prop          | Type                        | Default        | Description |
+| ------------- | --------------------------- | -------------- | ----------- |
+| `workspace`   | `string`                    | `"Harborline"` | —           |
+| `tasks`       | `BoardTask[]`               | —              | —           |
+| `agents`      | `BoardAgent[]`              | `sampleAgents` | —           |
+| `defaultView` | `View`                      | `"board"`      | —           |
+| `defaultOpen` | `string \| null`            | `"RB-2417"`    | —           |
+| `onApprove`   | `(task: BoardTask) => void` | —              | —           |
+| `onReject`    | `(task: BoardTask) => void` | —              | —           |
+| `onRetry`     | `(task: BoardTask) => void` | —              | —           |
+| `onOpen`      | `(task: BoardTask) => void` | —              | —           |
+| `onCreate`    | `(task: BoardTask) => void` | —              | —           |
+| `loading`     | `boolean`                   | —              | —           |
+| `empty`       | `boolean`                   | —              | —           |

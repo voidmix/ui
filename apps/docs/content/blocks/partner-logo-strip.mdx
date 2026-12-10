@@ -1,0 +1,31 @@
+---
+title: "Partner Logo Strip"
+description: "Present a continuous strip of partner marks across a marketing section."
+---
+
+<ComponentPreview id="blocks/partner-logo-strip">
+  <include cwd lang="tsx" meta='title="examples/partner-logo-strip.tsx"'>
+    src/examples/partner-logo-strip.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { PartnerLogoStrip } from "@voidmix/ui/blocks/partner-logo-strip";
+```
+
+## Props
+
+| Prop           | Type                            | Default  | Description |
+| -------------- | ------------------------------- | -------- | ----------- |
+| `logos`\*      | `MarqueeLogo[]`                 | —        | —           |
+| `speed`        | `number`                        | `40`     | —           |
+| `direction`    | `"left" \| "right"`             | `"left"` | —           |
+| `rows`         | `1 \| 2`                        | `1`      | —           |
+| `gap`          | `number`                        | `56`     | —           |
+| `pauseOnHover` | `boolean`                       | `true`   | —           |
+| `grayscale`    | `boolean`                       | `true`   | —           |
+| `labels`       | `"none" \| "below" \| "beside"` | `"none"` | —           |
+| `label`        | `string`                        | —        | —           |
+| `className`    | `string`                        | —        | —           |

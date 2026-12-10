@@ -1,0 +1,32 @@
+---
+title: "Project Board"
+description: "Move tasks between stages, edit task details, and track project work in columns."
+full: true
+---
+
+<ComponentPreview id="screens/project-board">
+
+```tsx title="examples/project-board.tsx"
+import { ProjectBoardScreen } from "@/screens/project-board";
+
+export default function Example() {
+  return <ProjectBoardScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ProjectBoardScreen } from "@/screens/project-board";
+```
+
+## Props
+
+| Prop      | Type             | Default   | Description |
+| --------- | ---------------- | --------- | ----------- |
+| `columns` | `KanbanColumn[]` | `columns` | —           |
+| `cards`   | `KanbanCard[]`   | `cards`   | —           |
+| `loading` | `boolean`        | —         | —           |
+| `empty`   | `boolean`        | —         | —           |

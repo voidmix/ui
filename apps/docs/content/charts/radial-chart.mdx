@@ -1,0 +1,50 @@
+---
+title: "Radial Chart"
+description: "Concentric radial progress rings and semi-circle gauges with a center KPI readout."
+---
+
+<ChartPreview id="radial-chart" />
+
+## Usage
+
+```tsx twoslash
+import { ChartCard, RadialChart } from "@voidmix/charts";
+
+const data = [
+  { tier: "uptime", score: 99 },
+  { tier: "checks", score: 94 },
+  { tier: "cache", score: 82 },
+];
+
+export function SloRadial() {
+  return (
+    <ChartCard title="Reliability targets" description="SLO compliance rings">
+      <RadialChart
+        data={data}
+        nameKey="tier"
+        dataKey="score"
+        config={{
+          uptime: { label: "Edge Uptime" },
+          checks: { label: "Gate Pass" },
+          cache: { label: "KV Hit Rate" },
+        }}
+        centerValue="94.2%"
+        centerLabel="Composite SLO"
+        valueFormatter={(v) => `${v}%`}
+      />
+    </ChartCard>
+  );
+}
+```
+
+## Props
+
+| Prop                          | Type                        | Default       | Description                                     |
+| ----------------------------- | --------------------------- | ------------- | ----------------------------------------------- |
+| `data`                        | `Record<string, unknown>[]` | —             | Ring items.                                     |
+| `nameKey`                     | `string`                    | —             | Key identifying each ring name / config key.    |
+| `dataKey`                     | `string`                    | —             | Numeric progress value key.                     |
+| `maxValue`                    | `number`                    | `100`         | Upper bound for the polar angle scale.          |
+| `startAngle` / `endAngle`     | `number`                    | `90` / `-270` | Use `180` / `0` for a half-circle gauge.        |
+| `centerValue` / `centerLabel` | `string`                    | —             | Optional KPI readout centered inside the rings. |
+| `showBackground`              | `boolean`                   | `true`        | Displays muted track behind each ring.          |

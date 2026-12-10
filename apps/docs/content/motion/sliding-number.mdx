@@ -1,0 +1,30 @@
+---
+title: "Sliding Number"
+description: "Spring-driven odometer number whose digits smoothly roll to updated values."
+---
+
+<ComponentPreview id="motion/sliding-number">
+  <include cwd lang="tsx" meta='title="examples/sliding-number.tsx"'>
+    src/examples/sliding-number.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { SlidingNumber } from "@voidmix/ui/motion/sliding-number";
+```
+
+## Props
+
+| Prop                | Type            | Default | Description                                         |
+| ------------------- | --------------- | ------- | --------------------------------------------------- |
+| `number`\*          | `number`        | —       | Target numeric value to display.                    |
+| `fromNumber`        | `number`        | —       | Optional starting value to roll from on mount.      |
+| `padStart`          | `boolean`       | —       | Pad integer digits with leading zeros when rolling. |
+| `decimalSeparator`  | `string`        | —       | Decimal separator character.                        |
+| `decimalPlaces`     | `number`        | —       | Fixed number of decimal places to display.          |
+| `thousandSeparator` | `string`        | —       | Thousands grouping separator character.             |
+| `transition`        | `SpringOptions` | —       | Spring physics override for each digit wheel.       |
+| `delay`             | `number`        | —       | Delay before starting the roll in milliseconds.     |
+| `className`         | `string`        | —       | Additional classes for typography and alignment.    |

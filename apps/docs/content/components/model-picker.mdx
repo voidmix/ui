@@ -1,0 +1,40 @@
+---
+title: "Model Picker"
+description: "Compare model speed, quality and cost before choosing one for a task."
+---
+
+<ComponentPreview id="components/model-picker">
+  <include cwd lang="tsx" meta='title="examples/model-picker.tsx"'>
+    src/examples/model-picker.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ModelPicker } from "@voidmix/ui/components/model-picker";
+```
+
+## Props
+
+| Prop                | Type                            | Default    | Description |
+| ------------------- | ------------------------------- | ---------- | ----------- |
+| `models`\*          | `PickerModel[]`                 | —          | —           |
+| `value`             | `string`                        | —          | —           |
+| `defaultValue`      | `string`                        | —          | —           |
+| `onChange`          | `(id: string) => void`          | —          | —           |
+| `thinking`          | `boolean`                       | —          | —           |
+| `defaultThinking`   | `boolean`                       | `false`    | —           |
+| `onThinkingChange`  | `(on: boolean) => void`         | —          | —           |
+| `webSearch`         | `boolean`                       | —          | —           |
+| `defaultWebSearch`  | `boolean`                       | `false`    | —           |
+| `onWebSearchChange` | `(on: boolean) => void`         | —          | —           |
+| `effort`            | `ModelEffort`                   | —          | —           |
+| `defaultEffort`     | `ModelEffort`                   | `"medium"` | —           |
+| `onEffortChange`    | `(effort: ModelEffort) => void` | —          | —           |
+| `open`              | `boolean`                       | —          | —           |
+| `defaultOpen`       | `boolean`                       | `false`    | —           |
+| `onOpenChange`      | `(open: boolean) => void`       | —          | —           |
+| `align`             | `"start" \| "end"`              | `"start"`  | —           |
+| `side`              | `"bottom" \| "top"`             | `"bottom"` | —           |
+| `className`         | `string`                        | —          | —           |

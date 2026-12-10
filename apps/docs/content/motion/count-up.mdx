@@ -1,0 +1,27 @@
+---
+title: "Count Up"
+description: "Animate a value from its initial number when it enters view."
+---
+
+<ComponentPreview id="motion/count-up">
+  <include cwd lang="tsx" meta='title="examples/count-up.tsx"'>
+    src/examples/count-up.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { CountUp } from "@voidmix/ui/motion/count-up";
+```
+
+## Props
+
+| Prop        | Type                       | Default | Description |
+| ----------- | -------------------------- | ------- | ----------- |
+| `value`\*   | `number`                   | —       | —           |
+| `format`    | `Intl.NumberFormatOptions` | —       | —           |
+| `locale`    | `string`                   | —       | —           |
+| `duration`  | `number`                   | `900`   | —           |
+| `delay`     | `number`                   | `0`     | —           |
+| `className` | `string`                   | —       | —           |

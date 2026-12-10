@@ -1,0 +1,37 @@
+---
+title: "Voice Assistant Scene"
+description: "A sphere of points changes shape between listening, thinking, and speaking."
+---
+
+<ComponentPreview id="illustrations/voice-assistant-scene">
+
+```tsx title="examples/voice-assistant-scene.tsx"
+import { VoiceAssistantScene } from "@voidmix/ui/illustrations/voice-assistant-scene";
+
+export default function Example() {
+  return <VoiceAssistantScene />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { VoiceAssistantScene } from "@voidmix/ui/illustrations/voice-assistant-scene";
+```
+
+## Props
+
+| Prop          | Type                                                           | Default  | Description |
+| ------------- | -------------------------------------------------------------- | -------- | ----------- |
+| `state`       | `VoiceAssistantSceneState`                                     | `"idle"` | —           |
+| `level`       | `number`                                                       | —        | —           |
+| `size`        | `number`                                                       | `220`    | —           |
+| `dots`        | `number`                                                       | `520`    | —           |
+| `accent`      | `string`                                                       | —        | —           |
+| `label`       | `boolean \| Partial<Record<VoiceAssistantSceneState, string>>` | `true`   | —           |
+| `interactive` | `boolean`                                                      | `true`   | —           |
+| `onPress`     | `() => void`                                                   | —        | —           |
+| `className`   | `string`                                                       | —        | —           |
+| `style`       | `CSSProperties`                                                | —        | —           |

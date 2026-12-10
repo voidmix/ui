@@ -1,0 +1,30 @@
+---
+title: "Personal Preferences"
+description: "Adjust personal appearance, editor, and interaction preferences."
+full: true
+---
+
+<ComponentPreview id="screens/personal-preferences">
+  <include cwd lang="tsx" meta='title="examples/personal-preferences.tsx"'>
+    src/examples/personal-preferences.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { PersonalPreferencesScreen } from "@/screens/personal-preferences";
+```
+
+Pass your host’s current theme preference to `theme` and apply changes from `onSave` to the same theme provider. Use `"system"` to follow the device setting.
+
+## Props
+
+| Prop          | Type                                      | Default             | Description              |
+| ------------- | ----------------------------------------- | ------------------- | ------------------------ |
+| `preferences` | `PreferenceValues`                        | `sample`            | —                        |
+| `theme`       | `"system" \| "light" \| "dark"`           | `preferences.theme` | Current host preference. |
+| `providers`   | `Provider[]`                              | `providerSample`    | —                        |
+| `onSave`      | `(preferences: PreferenceValues) => void` | —                   | —                        |
+| `loading`     | `boolean`                                 | —                   | —                        |
+| `empty`       | `boolean`                                 | —                   | —                        |

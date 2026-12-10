@@ -1,0 +1,27 @@
+---
+title: "Customer Quotes"
+description: "Show a collection of customer quotes with attribution."
+---
+
+<ComponentPreview id="blocks/customer-quotes">
+  <include cwd lang="tsx" meta='title="examples/customer-quotes.tsx"'>
+    src/examples/customer-quotes.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { CustomerQuotes } from "@voidmix/ui/blocks/customer-quotes";
+```
+
+## Props
+
+| Prop           | Type            | Default                | Description |
+| -------------- | --------------- | ---------------------- | ----------- |
+| `items`\*      | `Testimonial[]` | —                      | —           |
+| `columns`      | `1 \| 2 \| 3`   | `3`                    | —           |
+| `speed`        | `number`        | `28`                   | —           |
+| `pauseOnHover` | `boolean`       | `true`                 | —           |
+| `label`        | `string`        | `"What customers say"` | —           |
+| `className`    | `string`        | —                      | —           |

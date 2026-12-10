@@ -1,0 +1,34 @@
+---
+title: "Popover"
+description: "Set a digest schedule and save or cancel the change without leaving the page."
+---
+
+<ComponentPreview id="components/popover">
+  <include cwd lang="tsx" meta='title="examples/popover.tsx"'>
+    src/examples/popover.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { Popover } from "@voidmix/ui/components/popover";
+```
+
+## Props
+
+| Prop          | Type                                     | Default    | Description |
+| ------------- | ---------------------------------------- | ---------- | ----------- |
+| `open`\*      | `boolean`                                | —          | —           |
+| `onClose`\*   | `() => void`                             | —          | —           |
+| `children`    | `ReactNode`                              | —          | —           |
+| `side`        | `"bottom" \| "top" \| "right" \| "left"` | `"bottom"` | —           |
+| `align`       | `"start" \| "center" \| "end"`           | `"start"`  | —           |
+| `offset`      | `number`                                 | `6`        | —           |
+| `anchor`      | `RefObject<HTMLElement \| null>`         | —          | —           |
+| `title`       | `ReactNode`                              | —          | —           |
+| `description` | `ReactNode`                              | —          | —           |
+| `width`       | `number \| string`                       | —          | —           |
+| `focusOnOpen` | `boolean`                                | `true`     | —           |
+| `unstyled`    | `boolean`                                | —          | —           |
+| `ref`         | `Ref<HTMLDivElement>`                    | —          | —           |

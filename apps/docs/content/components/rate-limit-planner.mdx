@@ -1,0 +1,35 @@
+---
+title: "Rate Limit Planner"
+description: "Compare scheduled runs against a token limit and find periods of peak demand."
+---
+
+<ComponentPreview id="components/rate-limit-planner">
+  <include cwd lang="tsx" meta='title="examples/rate-limit-planner.tsx"'>
+    src/examples/rate-limit-planner.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { RateLimitPlanner } from "@voidmix/ui/components/rate-limit-planner";
+```
+
+## Props
+
+| Prop               | Type                            | Default        | Description |
+| ------------------ | ------------------------------- | -------------- | ----------- |
+| `runs`             | `PlannedRun[]`                  | —              | —           |
+| `defaultRuns`      | `PlannedRun[]`                  | `[]`           | —           |
+| `onRunsChange`     | `(runs: PlannedRun[]) => void`  | —              | —           |
+| `limit`\*          | `number`                        | —              | —           |
+| `buffer`           | `number`                        | `0.8`          | —           |
+| `startHour`        | `number`                        | `6`            | —           |
+| `checkpoint`       | `{ at: number; label: string }` | —              | —           |
+| `now`              | `number`                        | —              | —           |
+| `today`            | `Day`                           | `"weekdays"`   | —           |
+| `actual`           | `number[]`                      | —              | —           |
+| `selected`         | `string`                        | —              | —           |
+| `onSelectedChange` | `(id: string) => void`          | —              | —           |
+| `title`            | `string`                        | `"Rate limit"` | —           |
+| `className`        | `string`                        | —              | —           |

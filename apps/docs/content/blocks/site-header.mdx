@@ -1,0 +1,34 @@
+---
+title: "Site Header"
+description: "Frosted navigation bar with platform dropdown panel, command search button, and responsive mobile menu."
+---
+
+<ComponentPreview id="blocks/site-header">
+
+```tsx title="examples/site-header.tsx"
+import { SiteHeader } from "@voidmix/ui/blocks/site-header";
+
+export default function Example() {
+  return <SiteHeader />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { SiteHeader } from "@voidmix/ui/blocks/site-header";
+```
+
+## Props
+
+| Prop            | Type               | Default            | Description |
+| --------------- | ------------------ | ------------------ | ----------- |
+| `brand`         | `string`           | `"Voidmix"`        | —           |
+| `products`      | `SiteHeaderItem[]` | `defaultProducts`  | —           |
+| `links`         | `SiteHeaderItem[]` | `defaultLinks`     | —           |
+| `ctaLabel`      | `string`           | `"Start building"` | —           |
+| `onSearchClick` | `() => void`       | —                  | —           |
+| `onCtaClick`    | `() => void`       | —                  | —           |
+| `className`     | `string`           | —                  | —           |

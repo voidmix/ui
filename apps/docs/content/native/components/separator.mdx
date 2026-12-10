@@ -1,0 +1,30 @@
+---
+title: "Separator"
+description: "Hairline horizontal or vertical divider with an optional centered text label."
+---
+
+<NativePreview id="separator" />
+
+## Usage
+
+```tsx title="native/separator.tsx"
+import { View } from "react-native";
+import { Separator } from "@voidmix/ui-native/components/separator";
+
+export function SectionDivider() {
+  return (
+    <View className="gap-4">
+      <Separator />
+      <Separator label="Or continue with" />
+    </View>
+  );
+}
+```
+
+## Props
+
+| Prop          | Type                         | Default        | Description                                                       |
+| ------------- | ---------------------------- | -------------- | ----------------------------------------------------------------- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Renders a `StyleSheet.hairlineWidth` horizontal or vertical line. |
+| `decorative`  | `boolean`                    | `true`         | Controls whether the divider is exposed to screen readers.        |
+| `label`       | `ReactNode`                  | —              | Centered horizontal label flanked by hairline rules.              |

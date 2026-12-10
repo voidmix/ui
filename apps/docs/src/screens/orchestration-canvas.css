@@ -1,0 +1,1378 @@
+@reference "@voidmix/ui/theme.css";
+
+@layer components {
+  .ui-ao-chip {
+    padding: 0 6px 0 5px;
+    border-radius: var(--ui-radius-sm, 5px);
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-muted);
+  }
+  .ui-ao-mark-ink {
+    color: var(--strong);
+  }
+  .ui-ao {
+    background: var(--ui-shell-panel);
+  }
+  .ui-ao-top {
+    container: ao-top / inline-size;
+    transition: right 300ms var(--ui-shell-ease);
+  }
+  .ui-ao-controls {
+    flex: 0 1 auto;
+  }
+  .ui-ao-vp {
+    touch-action: none;
+    background-color: var(--ui-shell-panel);
+    background-image: radial-gradient(circle at 1px 1px, var(--ao-dot) 0.7px, transparent 1.05px);
+    background-size: 20px 20px;
+  }
+  .ui-ao-world {
+    transform-origin: 0 0;
+  }
+  .ui-ao-scrim {
+    background: rgba(0, 0, 0, 0.16);
+    animation: fade-in 200ms ease both;
+  }
+  .ui-ao-crumb {
+    padding: 0 8px;
+    border-radius: calc(var(--ui-radius, 7px) - 1px);
+    color: var(--ui-shell-ink);
+  }
+  .ui-ao-path {
+    flex: 0 0.4 auto;
+    border-radius: calc(var(--ui-radius, 7px) - 1px);
+    background: var(--ao-solid-chip);
+  }
+  .ui-ao-card {
+    padding: 12px 12px 4px;
+    border-radius: var(--ui-radius-lg, 10px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+    transition:
+      box-shadow 160ms ease,
+      opacity 240ms ease;
+  }
+  .ui-ao-card__well {
+    margin: 0 -8px;
+    padding: 0 10px 0 8px;
+    border-radius: calc(var(--ui-radius-lg, 10px) - 3px);
+    background: var(--ao-well);
+  }
+  .ui-ao-card__cost {
+    color: var(--ui-shell-ink);
+  }
+  .ui-ao-card__time {
+    color: var(--ui-shell-muted);
+  }
+  .ui-ao-dot {
+    fill: var(--ui-shell-card);
+    stroke: var(--ao-link);
+    stroke-width: 1.5;
+    transition: opacity 240ms ease;
+  }
+  .ui-ao-link {
+    stroke: var(--ao-link);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    transition:
+      stroke 240ms ease,
+      opacity 240ms ease;
+  }
+  .ui-ao-flow__stop {
+    stop-color: var(--ao-flow);
+  }
+  .ui-ao-flow__line {
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .ui-ao-tb__btn {
+    border-radius: calc(var(--ui-radius-sm, 5px) + 1px);
+    color: var(--ui-shell-muted);
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+  .ui-ao-tb {
+    border-radius: var(--ui-radius-lg, 10px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--ao-float);
+    translate: -50% 0;
+    transition: left 300ms var(--ui-shell-ease);
+  }
+  .ui-ao-tb__sep {
+    margin: 0 4px;
+    background: var(--ui-shell-line-strong);
+  }
+  .ui-ao-tb__zoom {
+    border-radius: calc(var(--ui-radius-sm, 5px) + 1px);
+    color: var(--ui-shell-muted);
+  }
+  .ui-ao-run {
+    height: var(--run-h);
+    background: var(--ui-shell-panel);
+    box-shadow: inset 0 0.5px 0 var(--ui-shell-line-strong);
+    transition: height 300ms var(--ui-shell-ease);
+  }
+  .ui-ao-run__grip {
+    cursor: row-resize;
+    touch-action: none;
+  }
+  .ui-ao-run__head {
+    padding: 0 8px 0 10px;
+    box-shadow: inset 0 -0.5px 0 var(--ui-shell-line);
+  }
+  .ui-ao-tabs {
+    flex: 0 1 auto;
+    scrollbar-width: none;
+  }
+  .ui-ao-tabs__count {
+    padding: 0 4px;
+    border-radius: calc(var(--ui-radius-sm, 5px) - 1px);
+    background: var(--ao-err-bg);
+    color: var(--ao-err-fg);
+  }
+  .ui-ao-sum {
+    margin: 0 4px 0 0;
+    color: var(--ui-shell-muted);
+  }
+  .ui-ao-sr {
+    clip-path: inset(50%);
+  }
+  .ui-ao-events {
+    padding: 4px 6px 8px;
+  }
+  .ui-ao-event {
+    grid-template-columns: 44px 16px minmax(0, 140px) minmax(0, 1fr) auto;
+    padding: 0 10px 0 8px;
+    border-radius: calc(var(--ui-radius-sm, 5px) + 1px);
+    color: var(--ui-shell-ink);
+    transition: background-color 120ms ease;
+  }
+  .ui-ao-cost {
+    border-collapse: collapse;
+    table-layout: fixed;
+    color: var(--ui-shell-ink);
+  }
+  .ui-ao-cost__agent {
+    padding-left: calc(var(--level) * 14px);
+  }
+  .ui-ao-trace__axis {
+    background: var(--ui-shell-panel);
+    box-shadow: inset 0 -0.5px 0 var(--ui-shell-line);
+    letter-spacing: 0.5px;
+    color: var(--ui-shell-muted);
+  }
+  .ui-ao-trace__row {
+    height: var(--row);
+    color: var(--ui-shell-ink);
+    transition:
+      background-color 120ms ease,
+      opacity 200ms ease;
+  }
+  .ui-ao-trace__name {
+    padding-left: calc(var(--level) * 14px);
+  }
+  .ui-ao-trace__chev {
+    border-radius: calc(var(--ui-radius-sm, 5px) - 1px);
+    color: var(--ui-shell-faint);
+  }
+  .ui-ao-skel-bar {
+    top: calc(50% - 5px);
+  }
+  .ui-ao-bar {
+    top: calc(50% - 7px);
+    left: calc(var(--s) * 100% / var(--range));
+    width: max(3px, calc(var(--d) * 100% / var(--range)));
+    background: var(--k-bg);
+    box-shadow: inset 0 0 0 0.5px var(--k-edge);
+    animation: clip-reveal 560ms var(--ui-shell-ease) backwards;
+    transition:
+      width 1000ms linear,
+      left 720ms var(--ui-shell-ease),
+      box-shadow 160ms ease;
+  }
+  .ui-ao-bar__call {
+    background: var(--k-mark);
+    opacity: 0.45;
+  }
+  .ui-ao-trace__grid {
+    left: calc(var(--pad) + var(--name) + var(--gap));
+    right: calc(var(--pad) + var(--len) + var(--gap));
+  }
+  .ui-ao-trace__now {
+    left: calc(var(--v) * 100% / var(--range));
+    background: var(--ao-now);
+    transition: left 1000ms linear;
+  }
+  .ui-ao-swatch {
+    margin: 0 4px 0 6px;
+    background: var(--k-mark);
+  }
+  .ui-ao-trace__title {
+    flex: 0 1 auto;
+  }
+  .ui-ao-trace__detail {
+    flex: 1 1 0;
+    color: var(--ui-shell-muted);
+  }
+  .ui-ao-trace__state {
+    color: var(--ui-shell-muted);
+  }
+  .ui-ao-cost__bar {
+    background: var(--ao-field);
+  }
+  .ui-ao-event__who {
+    color: var(--strong);
+  }
+  .ui-ao-event__text {
+    color: var(--ui-shell-text);
+  }
+  .ui-ao-tag {
+    padding: 0 6px;
+    border-radius: calc(var(--ui-radius-sm, 5px) - 1px);
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-muted);
+  }
+  .ui-ao-row {
+    padding: 0 6px;
+    border-radius: calc(var(--ui-radius-sm, 5px) + 2px);
+    color: var(--ui-shell-ink);
+    transition: background-color 120ms ease;
+  }
+  .ui-ao-panel {
+    bottom: calc(10px + var(--run-h));
+    width: var(--ao-panel-w);
+    border-radius: calc(var(--ui-radius-lg, 10px) + 2px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--ao-float);
+    animation: ui-ao-in-right 260ms var(--ui-shell-ease) both;
+    transition: bottom 300ms var(--ui-shell-ease);
+  }
+  .ui-ao-panel__head {
+    padding: 0 8px 0 12px;
+  }
+  .ui-ao-panel__tabs {
+    padding: 0 10px 8px;
+    box-shadow: inset 0 -0.5px 0 var(--ui-shell-line);
+  }
+  .ui-ao-panel__count {
+    color: var(--ui-shell-faint);
+  }
+  .ui-ao-panel__body {
+    overscroll-behavior: contain;
+    padding: 14px 14px 16px;
+    scroll-padding: 8px 0;
+  }
+  .ui-ao-panel__task {
+    color: var(--ui-shell-ink);
+  }
+  .ui-ao-note {
+    padding: 10px 12px;
+    border-radius: calc(var(--ui-radius-lg, 10px) - 2px);
+    background: var(--ui-subtle, var(--ao-field));
+    box-shadow: inset 0 0 0 0.5px var(--ui-shell-line);
+  }
+  .ui-ao-note__text {
+    color: var(--ui-shell-ink);
+  }
+  .ui-ao-link-btn {
+    justify-self: start;
+    padding: 0 8px;
+    border-radius: calc(var(--ui-radius-sm, 5px) + 1px);
+    color: var(--ui-shell-text);
+  }
+  .ui-ao-stats {
+    border-radius: calc(var(--ui-radius-lg, 10px) - 2px);
+    box-shadow: inset 0 0 0 0.5px var(--ui-shell-line-strong);
+  }
+  .ui-ao-label {
+    letter-spacing: 0.5px;
+    color: var(--ui-shell-muted);
+  }
+  .ui-ao-list {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0 -6px;
+  }
+  .ui-ao-todo__item {
+    grid-template-columns: 16px minmax(0, 1fr) auto;
+    padding: 10px 0;
+    box-shadow: inset 0 -0.5px 0 var(--ui-shell-line);
+  }
+  .ui-ao-todo__check {
+    background: var(--ui-shell-muted);
+    color: var(--ui-shell-card);
+  }
+  .ui-ao-todo__task {
+    color: var(--ui-shell-ink);
+  }
+  .ui-ao-todo__meta {
+    color: var(--ui-shell-muted);
+  }
+}
+
+/* screens/orchestration-canvas */
+/* Agent Orchestration: the canvas fills the page, the run panel sits under it and stays; path, controls, toolbar and the agent's panel float on top */
+.ui-ao {
+  --ui-ao-focus: var(--ui-focus, rgba(0, 96, 226, 0.7));
+  --ao-solid-chip:
+    linear-gradient(var(--ui-shell-chip), var(--ui-shell-chip)), var(--ui-shell-panel);
+  --ao-dot: rgba(0, 0, 0, 0.16);
+  --ao-link: #83c7fe;
+  --ao-link-muted: rgba(0, 0, 0, 0.12);
+  --ao-flow: var(--ui-info, #0070d6);
+  --ao-well: var(--ui-subtle, rgba(0, 0, 0, 0.028));
+  --ao-field: rgba(0, 0, 0, 0.025);
+  --ao-grid: rgba(0, 0, 0, 0.05);
+  --ao-picked: rgba(0, 96, 226, 0.05);
+  --ao-now: rgba(0, 96, 226, 0.45);
+  /* Status chips: a soft tint and its ink */
+  --ao-run-bg: #008ff519;
+  --ao-run-fg: #006dcbf2;
+  --ao-ok-bg: #00a43319;
+  --ao-ok-fg: #007d2ee0;
+  --ao-wait-bg: #ff9c0029;
+  --ao-wait-fg: var(--ui-warning, #b25e00);
+  --ao-err-bg: #f52b0018;
+  --ao-err-fg: #d72400da;
+  /* Bars by kind: a light tint and a hairline edge */
+  --ao-agent-bg: rgba(0, 0, 0, 0.045);
+  --ao-agent-edge: rgba(0, 0, 0, 0.1);
+  --ao-agent-mark: rgba(0, 0, 0, 0.3);
+  --ao-llm-bg: color-mix(in srgb, var(--ui-purple, #a651f0) 10%, transparent);
+  --ao-llm-edge: color-mix(in srgb, var(--ui-purple, #a651f0) 30%, transparent);
+  --ao-llm-mark: color-mix(in srgb, var(--ui-purple, #a651f0) 72%, transparent);
+  --ao-tool-bg: color-mix(in srgb, var(--ui-cyan, #14b3f0) 8.5%, transparent);
+  --ao-tool-edge: color-mix(in srgb, var(--ui-cyan, #14b3f0) 28%, transparent);
+  --ao-tool-mark: color-mix(in srgb, var(--ui-cyan, #14b3f0) 62%, transparent);
+  --ao-error-bg: #f52b0018;
+  --ao-error-edge: color-mix(in srgb, var(--ui-red, #f04438) 34%, transparent);
+  --ao-error-mark: color-mix(in srgb, var(--ui-red, #f04438) 62%, transparent);
+  --ao-tip: rgba(0, 0, 0, 0.88);
+  --ao-tip-ink: #fcfcfc;
+  --ao-float:
+    0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1),
+    0 4px 16px -4px rgba(0, 0, 0, 0.08);
+  --ao-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ao-panel-w: 388px;
+  --mono: var(--ui-font-mono, ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace);
+}
+@variant dark {
+  .ui-ao {
+    --ui-ao-focus: var(--ui-focus, rgba(77, 141, 255, 0.8));
+    --ao-dot: rgba(255, 255, 255, 0.12);
+    --ao-link: color-mix(in srgb, var(--ui-blue, #4fb0fe) 62%, transparent);
+    --ao-link-muted: rgba(255, 255, 255, 0.14);
+    --ao-flow: #90cdfe;
+    --ao-well: var(--ui-subtle, rgba(255, 255, 255, 0.04));
+    --ao-field: rgba(255, 255, 255, 0.04);
+    --ao-grid: rgba(255, 255, 255, 0.05);
+    --ao-picked: color-mix(in srgb, var(--ui-blue, #4fb0fe) 8%, transparent);
+    --ao-now: color-mix(in srgb, var(--ui-blue, #4fb0fe) 55%, transparent);
+    --ao-run-bg: #0077ff3a;
+    --ao-run-fg: var(--ui-info, #4fb0fe);
+    --ao-ok-bg: #00f04a1f;
+    --ao-ok-fg: var(--ui-green, #5fc88a);
+    --ao-wait-bg: #fb6a0025;
+    --ao-wait-fg: var(--ui-warning, #ffb35c);
+    --ao-err-bg: #ff35232b;
+    --ao-err-fg: var(--ui-danger, #ff8a7a);
+    --ao-agent-bg: rgba(255, 255, 255, 0.07);
+    --ao-agent-edge: rgba(255, 255, 255, 0.14);
+    --ao-agent-mark: rgba(255, 255, 255, 0.4);
+    --ao-llm-bg: color-mix(in srgb, var(--ui-purple, #b98af0) 16%, transparent);
+    --ao-llm-edge: color-mix(in srgb, var(--ui-purple, #b98af0) 38%, transparent);
+    --ao-llm-mark: color-mix(in srgb, var(--ui-purple, #b98af0) 80%, transparent);
+    --ao-tool-bg: color-mix(in srgb, var(--ui-cyan, #5cc6ee) 13%, transparent);
+    --ao-tool-edge: color-mix(in srgb, var(--ui-cyan, #5cc6ee) 34%, transparent);
+    --ao-tool-mark: color-mix(in srgb, var(--ui-cyan, #5cc6ee) 75%, transparent);
+    --ao-error-bg: #ff35232b;
+    --ao-error-edge: color-mix(in srgb, var(--ui-red, #ff6b5f) 40%, transparent);
+    --ao-error-mark: color-mix(in srgb, var(--ui-red, #ff6b5f) 75%, transparent);
+    --ao-tip: #2c2c30;
+    --ao-tip-ink: rgba(255, 255, 255, 0.9);
+    --ao-float: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 4px 16px -4px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ---------- Top: the path on the left, the run's controls on the right ---------- */
+.ui-ao-top > * {
+  pointer-events: auto;
+}
+/* With the agent's panel open, the controls step left of it */
+.ui-ao__area[data-panel] .ui-ao-top {
+  right: calc(var(--ao-panel-w) + 20px);
+}
+/* The path and the run controls: a gray fill like the run panel's tabs – laid over the panel color, so the canvas never shows through */
+.ui-ao-path > i {
+  flex: none;
+  padding: 0 2px;
+  font-style: normal;
+  color: var(--ui-shell-faint);
+}
+.ui-ao-path > .ui-as-anchor {
+  display: flex;
+  min-width: 0;
+}
+.ui-ao-path .ui-as-menu {
+  min-width: 240px;
+}
+.ui-ao-crumb:hover,
+.ui-ao-crumb[aria-expanded="true"] {
+  background: var(--ui-shell-hover);
+}
+.ui-ao-crumb > svg {
+  flex: none;
+  color: var(--ui-shell-faint);
+}
+.ui-ao-env {
+  flex: none;
+  padding: 0 5px;
+  border-radius: calc(var(--ui-radius-sm, 5px) - 1px);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.ui-ao-env {
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-muted);
+}
+/* Short of room, long (translated) labels give way faster than the path: they end in '…', the full label stays in the tooltip */
+.ui-ao-controls .ui-ao-btn {
+  flex: 0 1 auto;
+  min-width: 28px;
+}
+.ui-ao-controls .ui-ao-btn span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Buttons: white with the card's hairline; the blue primary only where the run waits for you */
+.ui-ao-btn:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+.ui-ao-btn > svg {
+  flex: none;
+  color: var(--ui-shell-muted);
+}
+.ui-ao-btn--primary {
+  background: var(--ui-shell-accent);
+  box-shadow: none;
+  color: #fff;
+}
+.ui-ao-btn--primary > svg {
+  color: inherit;
+}
+.ui-ao-btn--primary:hover {
+  box-shadow: none;
+  filter: brightness(1.07);
+}
+/* Run controls: each its own button; starting again is the dark one */
+.ui-ao-controls .ui-ao-btn {
+  height: 28px;
+  padding: 0 8px;
+  border-radius: calc(var(--ui-radius, 7px) - 1px);
+  background: var(--ao-solid-chip);
+  box-shadow: none;
+}
+.ui-ao-controls .ui-ao-btn:not(.ui-ao-btn--start):hover {
+  background: linear-gradient(var(--ui-shell-hover), var(--ui-shell-hover)), var(--ao-solid-chip);
+  box-shadow: none;
+}
+.ui-ao-btn--start,
+.ui-ao-controls .ui-ao-btn--start {
+  background: var(--ui-primary, var(--ui-shell-ink));
+  color: var(--ui-on-primary, var(--ui-shell-card));
+}
+.ui-ao-btn--start > svg {
+  color: inherit;
+}
+.ui-ao-controls .ui-ao-btn--start:hover,
+.ui-ao-empty .ui-ao-btn--start:hover {
+  background: var(--ui-primary, var(--ui-shell-ink));
+  filter: brightness(1.15);
+}
+.ui-ao[data-narrow] .ui-ao-controls .ui-ao-btn {
+  width: 28px;
+  padding: 0;
+  gap: 0;
+}
+.ui-ao[data-narrow] .ui-ao-controls .ui-ao-btn span {
+  display: none;
+}
+/* Little room beside the open panel: the controls turn into icons too, so the path keeps its words */
+@container ao-top (max-width: 560px) {
+  .ui-ao-controls .ui-ao-btn {
+    width: 28px;
+    padding: 0;
+    gap: 0;
+  }
+  .ui-ao-controls .ui-ao-btn span {
+    display: none;
+  }
+}
+
+/* ---------- Canvas ---------- */
+.ui-ao-vp[data-panning],
+.ui-ao-vp[data-panning] .ui-ao-card {
+  cursor: grabbing;
+}
+.ui-ao-vp[data-follow] .ui-ao-world {
+  transition: transform 600ms var(--ao-out);
+}
+.ui-ao-vp[data-follow] {
+  transition: background-position 600ms var(--ao-out);
+}
+
+/* Connectors: thin blue lines, a hollow dot where they leave the parent; gray toward agents that haven't started */
+.ui-ao-links [data-muted] .ui-ao-link {
+  stroke: var(--ao-link-muted);
+}
+.ui-ao-links [data-faded] {
+  opacity: 0.35;
+  transition: opacity 240ms ease;
+}
+.ui-ao-links--dots {
+  z-index: 3;
+}
+.ui-ao-dot[data-muted] {
+  stroke: var(--ao-link-muted);
+}
+.ui-ao-dot[data-faded] {
+  opacity: 0.35;
+}
+/* The flow toward a running agent – a gradient stretch of the line in the accent, drawn by FlowTrail */
+
+/* Agent card: a role tag above, then a white card – header (mark, name, status chip), the task, and the gray well */
+.ui-ao-card:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+.ui-ao-card:focus {
+  outline: none;
+}
+.ui-ao-card:focus-visible {
+  outline: 2px solid var(--ui-ao-focus);
+  outline-offset: 2px;
+}
+.ui-ao-card[data-status="queued"],
+.ui-ao-card[data-status="stopped"] {
+  opacity: 0.6;
+}
+/* One agent opened: it and the ones it started stay, the rest fade back – no ring */
+.ui-ao-card[data-faded] {
+  opacity: 0.38;
+}
+.ui-ao-card[data-faded][data-status="queued"] {
+  opacity: 0.28;
+}
+.ui-ao-card[data-selected] {
+  box-shadow: var(--card-shadow-hover);
+}
+.ui-ao-card__head > b {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--strong);
+}
+/* The well: tools as tiles, the model, and the cost · time on the right */
+
+/* The model's mark: a small white tile with the card's hairline */
+.ui-ao-mark > svg {
+  width: 14px;
+  height: 14px;
+}
+.ui-ao-mark--small {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+}
+.ui-ao-mark--small > svg {
+  width: 12px;
+  height: 12px;
+}
+.ui-ao-mark--big {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+.ui-ao-mark--big > svg {
+  width: 16px;
+  height: 16px;
+}
+/* Tools: small white tiles, each slightly over the one before */
+.ui-ao-tool + .ui-ao-tool {
+  margin-left: -5px;
+}
+.ui-ao-tool--more {
+  width: auto;
+  min-width: 20px;
+  padding: 0 4px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ui-shell-muted);
+  font-variant-numeric: tabular-nums;
+}
+.ui-ao-tool--row {
+  width: 22px;
+  height: 22px;
+}
+
+/* Status chips: the only colour – blue running, amber needs you, green done, red failed, gray queued and stopped */
+.ui-ao-chip > svg {
+  flex: none;
+}
+.ui-ao-chip[data-status="running"] {
+  background: var(--ao-run-bg);
+  color: var(--ao-run-fg);
+}
+.ui-ao-chip[data-status="waiting"] {
+  background: var(--ao-wait-bg);
+  color: var(--ao-wait-fg);
+}
+.ui-ao-chip[data-status="done"] {
+  background: var(--ao-ok-bg);
+  color: var(--ao-ok-fg);
+}
+.ui-ao-chip[data-status="failed"] {
+  background: var(--ao-err-bg);
+  color: var(--ao-err-fg);
+}
+.ui-ao-chip .ui-ao-spin {
+  width: 11px;
+  height: 11px;
+}
+.ui-ao[data-paused] .ui-ao-spin {
+  animation-play-state: paused;
+}
+
+/* ---------- Toolbar ---------- */
+.ui-ao__area[data-panel] .ui-ao-tb {
+  left: calc(50% - var(--ao-panel-w) / 2 - 10px);
+}
+.ui-ao-tb__btn:hover {
+  background: var(--ui-shell-hover);
+  color: var(--ui-shell-ink);
+}
+.ui-ao-tb__zoom:hover {
+  background: var(--ui-shell-hover);
+  color: var(--ui-shell-ink);
+}
+.ui-ao-tb [data-tip]:is(:hover, :focus-visible)::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--ao-tip);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: pre;
+  color: var(--ao-tip-ink);
+  pointer-events: none;
+  animation: fade-in 140ms ease both;
+}
+.ui-ao-tb [data-tip]:first-child:is(:hover, :focus-visible)::after {
+  left: 0;
+  translate: 0 0;
+}
+.ui-ao__area > .ui-as-toast {
+  bottom: 64px;
+}
+
+/* ---------- Run panel ---------- */
+.ui-ao-run {
+  flex: none;
+  flex-direction: column;
+}
+.ui-ao[data-resizing] :is(.ui-ao-run, .ui-ao-panel) {
+  transition: none;
+}
+.ui-ao[data-resizing] {
+  cursor: row-resize;
+  user-select: none;
+}
+.ui-ao-run__grip::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: transparent;
+  transition: background-color 140ms ease;
+}
+.ui-ao-run__grip:hover::after,
+.ui-ao[data-resizing] .ui-ao-run__grip::after {
+  background: var(--ui-shell-edge-active);
+}
+.ui-ao-run__grip:focus-visible {
+  outline-offset: -2px;
+}
+.ui-ao-run[data-folded] .ui-ao-run__head {
+  box-shadow: none;
+}
+.ui-ao-run__fold > svg {
+  transition: rotate 240ms var(--ui-shell-ease);
+}
+.ui-ao-run[data-folded] .ui-ao-run__fold > svg {
+  rotate: 180deg;
+}
+.ui-ao-tabs::-webkit-scrollbar {
+  display: none;
+}
+.ui-ao-tabs button {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: calc(var(--ui-radius, 7px) - 1px);
+  font-size: 13px;
+  color: var(--ui-shell-muted);
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+.ui-ao-tabs button:hover {
+  color: var(--ui-shell-ink);
+}
+.ui-ao-tabs button[aria-selected="true"] {
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-ink);
+}
+.ui-ao-tabs button:focus-visible {
+  outline-offset: -2px;
+}
+/* The run in numbers: quiet gray, one fixed width per figure so nothing shifts as they tick */
+.ui-ao-sum > div {
+  flex: none;
+}
+.ui-ao-sum dd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+.ui-ao-sum dd > svg {
+  flex: none;
+  color: var(--ui-shell-faint);
+}
+.ui-ao-sum .ui-ao-progress {
+  color: var(--ui-shell-muted);
+}
+.ui-ao-sum__time .ui-ao-num {
+  min-width: 38px;
+}
+.ui-ao-sum__tokens .ui-ao-num {
+  min-width: 40px;
+}
+/* Focus never lands under the sticky axis or table head, and its ring keeps clear of the edges */
+.ui-ao-run__body .ui-as-empty[data-bare] {
+  padding: 20px 16px;
+}
+[data-faded] {
+  transition: opacity 200ms ease;
+}
+.ui-ao-run__body [data-faded] {
+  opacity: 0.4;
+}
+
+/* Trace: names on the left, bars on one time axis, durations on the right */
+.ui-ao-trace {
+  --name: 260px;
+  --len: 64px;
+  --pad: 10px;
+  --gap: 14px;
+  --row: 28px;
+}
+.ui-ao-trace__axis,
+.ui-ao-trace__row {
+  display: grid;
+  grid-template-columns: var(--name) minmax(0, 1fr) var(--len);
+  column-gap: var(--gap);
+  align-items: center;
+  padding: 0 var(--pad);
+}
+.ui-ao-trace__axis > span:first-child {
+  padding-left: 6px;
+}
+.ui-ao-trace__ticks > span {
+  position: absolute;
+  top: 6px;
+  left: calc(var(--v) * 100% / var(--range));
+  padding-left: 5px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ui-ao-trace__ticks > span:last-child:not(:first-child) {
+  translate: -100% 0;
+  padding: 0 5px 0 0;
+}
+.ui-ao-trace__grid > i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--v) * 100% / var(--range));
+  width: 0.5px;
+  background: var(--ao-grid);
+}
+.ui-ao[data-paused] .ui-ao-trace__now {
+  transition: none;
+}
+.ui-ao-trace__row:hover {
+  background: var(--ui-shell-hover);
+}
+.ui-ao-trace__row[data-open] {
+  background: var(--ao-picked);
+}
+.ui-ao-trace__row:focus-visible {
+  outline: 2px solid var(--ui-ao-focus);
+  outline-offset: -2px;
+}
+.ui-ao-trace__row:not([data-span]) .ui-ao-trace__title {
+  font-weight: 500;
+  color: var(--strong);
+}
+.ui-ao-trace__row[data-span] .ui-ao-trace__name {
+  padding-left: calc(var(--level) * 14px + 2px);
+}
+button.ui-ao-trace__chev:hover {
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-ink);
+}
+.ui-ao-trace__chev > svg {
+  transition: rotate 200ms var(--ui-shell-ease);
+}
+.ui-ao-trace__chev[data-open] > svg {
+  rotate: 90deg;
+}
+.ui-ao-trace__state[data-status="running"] {
+  color: var(--ao-run-fg);
+}
+.ui-ao-trace__state[data-status="waiting"] {
+  color: var(--ao-wait-fg);
+}
+.ui-ao-trace__state[data-status="failed"] {
+  color: var(--ao-err-fg);
+}
+.ui-ao-trace__state .ui-ao-spin {
+  width: 12px;
+  height: 12px;
+}
+/* Bars by kind: a light tint and a hairline edge; errors red */
+.ui-ao [data-kind] {
+  --k-bg: var(--ao-agent-bg);
+  --k-edge: var(--ao-agent-edge);
+  --k-mark: var(--ao-agent-mark);
+}
+.ui-ao [data-kind="llm"] {
+  --k-bg: var(--ao-llm-bg);
+  --k-edge: var(--ao-llm-edge);
+  --k-mark: var(--ao-llm-mark);
+}
+.ui-ao [data-kind="tool"] {
+  --k-bg: var(--ao-tool-bg);
+  --k-edge: var(--ao-tool-edge);
+  --k-mark: var(--ao-tool-mark);
+}
+.ui-ao [data-kind][data-status="failed"] {
+  --k-bg: var(--ao-error-bg);
+  --k-edge: var(--ao-error-edge);
+  --k-mark: var(--ao-error-mark);
+}
+.ui-ao-trace__row:is(:hover, [data-open]) .ui-ao-bar {
+  box-shadow: inset 0 0 0 1px var(--k-mark);
+}
+.ui-ao-bar[data-kind="agent"] {
+  height: 10px;
+  top: calc(50% - 5px);
+}
+.ui-ao-bar[data-status="waiting"] {
+  background: repeating-linear-gradient(-45deg, var(--k-bg) 0 4px, transparent 4px 7px);
+}
+/* Still running: a sheen sweeps along and the leading edge glows */
+.ui-ao-bar[data-status="running"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--ui-shell-card), transparent) -60px 0 / 60px
+    100% no-repeat;
+  opacity: 0.7;
+  animation: shimmer-glint 1500ms linear infinite;
+}
+.ui-ao-bar[data-status="running"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(28px, 100%);
+  background: linear-gradient(90deg, transparent, var(--k-edge));
+  animation: fade-half 1100ms ease-in-out infinite alternate;
+}
+.ui-ao[data-paused] .ui-ao-bar {
+  transition: left 720ms var(--ui-shell-ease);
+}
+.ui-ao[data-paused] .ui-ao-bar::before,
+.ui-ao[data-paused] .ui-ao-bar::after {
+  animation-play-state: paused;
+}
+
+/* Tokens & cost: one row per agent in the tree's order, figures in fixed columns, the run's total at the foot */
+.ui-ao-cost th,
+.ui-ao-cost td {
+  height: 30px;
+  padding: 0 10px;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ui-ao-cost thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 28px;
+  background: var(--ui-shell-panel);
+  box-shadow: inset 0 -0.5px 0 var(--ui-shell-line);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--ui-shell-muted);
+}
+.ui-ao-cost thead th:first-child {
+  width: 34%;
+  padding-left: 16px;
+}
+.ui-ao-cost .ui-ao-cost__model {
+  width: 15%;
+  color: var(--ui-shell-muted);
+}
+.ui-ao-cost [data-num] {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-shell-text);
+}
+.ui-ao-cost [data-strong] {
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+}
+.ui-ao-cost .ui-ao-cost__share {
+  width: 13%;
+  padding: 0 4px 0 8px;
+}
+.ui-ao-cost .ui-ao-cost__branch {
+  width: 10%;
+  color: var(--ui-shell-muted);
+}
+.ui-ao-cost tbody tr {
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color 120ms ease,
+    opacity 200ms ease;
+}
+.ui-ao-cost tbody tr:hover {
+  background: var(--ui-shell-hover);
+}
+.ui-ao-cost tbody tr:focus-visible {
+  outline: 2px solid var(--ui-ao-focus);
+  outline-offset: -2px;
+}
+.ui-ao-cost tbody th {
+  padding-left: 10px;
+}
+.ui-ao-cost__bar > i {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 3px;
+  background: var(--ui-shell-faint);
+  transition: width 1000ms linear;
+}
+.ui-ao-cost tfoot th,
+.ui-ao-cost tfoot td {
+  box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+}
+.ui-ao-cost tfoot th {
+  padding-left: 16px;
+}
+
+/* Events: newest first, one fixed height each; colour only in the tag of an error or an approval */
+.ui-ao-events li {
+  --tw-enter-opacity: 0;
+  --tw-enter-translate-y: -4px;
+  animation: enter 320ms var(--ui-shell-ease) both;
+}
+.ui-ao-event:hover {
+  background: var(--ui-shell-hover);
+}
+.ui-ao-event:focus-visible {
+  outline-offset: -2px;
+}
+.ui-ao-event > svg {
+  color: var(--ui-shell-muted);
+}
+.ui-ao-tag[data-type="error"] {
+  background: var(--ao-err-bg);
+  color: var(--ao-err-fg);
+}
+.ui-ao-tag[data-type="approval"] {
+  background: var(--ao-wait-bg);
+  color: var(--ao-wait-fg);
+}
+
+/* ---------- Agent panel ---------- */
+.ui-ao-panel__head .ui-ao-chip {
+  margin-right: 2px;
+}
+.ui-ao-panel__title b {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--strong);
+}
+.ui-ao-panel__title small {
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ui-shell-muted);
+}
+.ui-ao-panel__tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: calc(var(--ui-radius, 7px) - 1px);
+  font-size: 13px;
+  color: var(--ui-shell-muted);
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+.ui-ao-panel__tabs button:hover {
+  color: var(--ui-shell-ink);
+}
+.ui-ao-panel__tabs button[aria-selected="true"] {
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-ink);
+}
+.ui-ao-panel__tabs button:focus-visible {
+  outline-offset: -2px;
+}
+.ui-ao-panel__body {
+  flex: 1;
+  flex-direction: column;
+}
+.ui-ao-panel__body[data-tab="Context"] {
+  padding: 12px;
+}
+.ui-ao-panel__body:focus-visible {
+  outline-offset: -2px;
+  border-radius: 0 0 calc(var(--ui-radius-lg, 10px) + 2px) calc(var(--ui-radius-lg, 10px) + 2px);
+}
+/* A note: what the agent waits for, with its answer – or what went wrong; gray, the words carry it */
+.ui-ao-note__text > svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--ui-shell-muted);
+}
+.ui-ao-link-btn:hover {
+  background: var(--ui-shell-hover);
+  color: var(--ui-shell-ink);
+}
+.ui-ao-link-btn > svg {
+  color: var(--ui-shell-faint);
+}
+.ui-ao-stats > div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 10px 12px;
+}
+.ui-ao-stats > div:nth-child(even) {
+  box-shadow: inset 0.5px 0 0 var(--ui-shell-line);
+}
+.ui-ao-stats > div:nth-child(n + 3) {
+  box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+}
+.ui-ao-stats > div:nth-child(4) {
+  box-shadow: inset 0.5px 0.5px 0 var(--ui-shell-line);
+}
+.ui-ao-stats dt {
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--ui-shell-muted);
+}
+.ui-ao-stats dd {
+  margin: 0;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ui-shell-ink);
+}
+.ui-ao-label .ui-ao-num {
+  color: var(--ui-shell-faint);
+}
+/* Tasks: a checked-off list */
+.ui-ao-todo__item:first-child {
+  padding-top: 2px;
+}
+.ui-ao-todo__item:last-child {
+  box-shadow: none;
+}
+.ui-ao-todo__item[data-status="running"] .ui-ao-todo__check {
+  background: none;
+  color: var(--ui-shell-muted);
+}
+.ui-ao-todo__item[data-status="running"] .ui-ao-spin {
+  width: 16px;
+  height: 16px;
+}
+.ui-ao-todo__item[data-status="failed"] .ui-ao-todo__check {
+  background: var(--ao-err-fg);
+}
+.ui-ao-todo__meta > svg {
+  flex: none;
+}
+.ui-ao-todo__meta > i {
+  font-style: normal;
+  color: var(--ui-shell-faint);
+}
+.ui-ao-todo__item[data-status="failed"] .ui-ao-todo__result {
+  color: var(--ao-err-fg);
+}
+.ui-ao-todo__nums > span + span {
+  line-height: 16px;
+  margin-top: 2px;
+  color: var(--ui-shell-faint);
+}
+button.ui-ao-row:hover {
+  background: var(--ui-shell-hover);
+}
+button.ui-ao-row:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Phones: the agent's panel becomes a sheet from the bottom over a soft scrim; the run panel keeps the figures that matter */
+@variant dark {
+  .ui-ao-scrim {
+    background: rgba(0, 0, 0, 0.45);
+  }
+}
+.ui-ao-panel[data-sheet] {
+  top: auto;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  width: auto;
+  height: min(78%, 600px);
+  animation: ui-ao-in-up 300ms var(--ui-shell-ease) both;
+}
+.ui-ao[data-narrow] .ui-ao-tb {
+  bottom: 10px;
+}
+.ui-ao[data-narrow] .ui-ao-tb__zoom {
+  display: none;
+}
+.ui-ao[data-narrow] .ui-ao-tabs button span:not(.ui-ao-tabs__count) {
+  display: none;
+}
+.ui-ao[data-narrow] .ui-ao-sum {
+  gap: 10px;
+}
+.ui-ao[data-narrow] :is(.ui-ao-sum__tokens, .ui-ao-sum__time dd > svg) {
+  display: none;
+}
+.ui-ao[data-narrow] .ui-ao-trace {
+  --name: 132px;
+  --len: 44px;
+  --gap: 8px;
+  --pad: 6px;
+}
+.ui-ao[data-narrow] .ui-ao-trace__detail {
+  display: none;
+}
+.ui-ao[data-narrow] .ui-ao-trace__name {
+  padding-left: calc(min(var(--level), 2) * 8px);
+}
+/* Phones: the names need the room more than the marks */
+.ui-ao[data-narrow] .ui-ao-trace__name > .ui-ao-mark {
+  display: none;
+}
+.ui-ao[data-narrow]
+  :is(.ui-ao-cost__model, .ui-ao-cost__cached, .ui-ao-cost__share, .ui-ao-cost__branch) {
+  display: none;
+}
+.ui-ao[data-narrow] .ui-ao-cost thead th:first-child {
+  width: 40%;
+}
+/* Phones: figures are never cut – the columns give up padding, not digits */
+.ui-ao[data-narrow] .ui-ao-cost :is(th, td)[data-num] {
+  padding: 0 6px;
+  text-overflow: clip;
+}
+.ui-ao[data-narrow] .ui-ao-cost__agent {
+  padding-left: calc(min(var(--level), 2) * 8px);
+}
+.ui-ao[data-narrow] .ui-ao-event {
+  grid-template-columns: 40px 14px minmax(0, 1fr);
+}
+.ui-ao[data-narrow] .ui-ao-event :is(.ui-ao-event__who, .ui-ao-tag) {
+  display: none;
+}
+/* Narrow: the App Shell's sidebar button sits in the top left corner – the path bar starts after it */
+@container ui-as (max-width: 900px) {
+  .ui-ao-top {
+    left: 52px;
+  }
+}
+@container ui-as (max-width: 720px) {
+  .ui-ao-env {
+    display: none;
+  }
+}
+@container ui-as (max-width: 480px) {
+  /* A narrow axis keeps every other label – the last one leans left and would run into its neighbour */
+  .ui-ao-trace__ticks > span:nth-child(even) {
+    visibility: hidden;
+  }
+  .ui-ao-path > i,
+  .ui-ao-path > .ui-as-anchor:first-child {
+    display: none;
+  }
+}
+
+@keyframes ui-ao-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+}
+@keyframes ui-ao-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* Reduced motion: no flow along the lines – the line into a running agent turns accent instead; nothing sweeps or slides */
+@media (prefers-reduced-motion: reduce) {
+  .ui-ao-flow {
+    display: none;
+  }
+  .ui-ao-bar,
+  .ui-ao-bar::before,
+  .ui-ao-bar::after,
+  .ui-ao-events li,
+  .ui-ao-panel {
+    animation: none !important;
+  }
+  .ui-ao-bar,
+  .ui-ao-trace__now,
+  .ui-ao-run,
+  .ui-ao-top,
+  .ui-ao-tb {
+    transition: none;
+  }
+}
+
+/* Loading: the same cards, rows and cells, gray bars where the data goes – centred in the real line heights */
+.ui-ao [data-skel] {
+  pointer-events: none;
+}
+.ui-ao-card[data-skel] {
+  cursor: default;
+}
+.ui-ao-card__head > .ui-ao-skel-line {
+  height: 20px;
+}
+.ui-ao-skel-dd > svg {
+  flex: none;
+  color: var(--ui-shell-faint);
+}
+.ui-ao-skel-cell[data-num] {
+  justify-content: flex-end;
+}
+.ui-ao-event[data-skel] {
+  cursor: default;
+}
+.ui-ao[data-narrow]
+  :is(
+    .ui-ao-trace__name > .ui-ao-skel-mark,
+    .ui-ao-sum__time .ui-ao-skel-dd > svg,
+    .ui-ao-event .ui-ao-skel-who,
+    .ui-ao-event .ui-ao-skel-tag
+  ) {
+  display: none;
+}
+
+/* Touch: every control at least 36px */
+@media (pointer: coarse) {
+  .ui-ao-tb__btn,
+  .ui-ao-panel__head .ui-as-icon-btn,
+  .ui-ao-run__head .ui-as-icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .ui-ao-btn,
+  .ui-ao-crumb,
+  .ui-ao-tabs button,
+  .ui-ao-panel__tabs button {
+    min-height: 36px;
+  }
+  .ui-ao[data-narrow] .ui-ao-controls .ui-ao-btn {
+    width: 36px;
+  }
+  @container ao-top (max-width: 560px) {
+    .ui-ao-controls .ui-ao-btn {
+      width: 36px;
+    }
+  }
+  .ui-ao-trace {
+    --row: 36px;
+  }
+  .ui-ao-event,
+  .ui-ao-row {
+    height: 40px;
+  }
+  .ui-ao-cost th,
+  .ui-ao-cost td {
+    height: 36px;
+  }
+  .ui-ao-run__grip {
+    height: 14px;
+  }
+}

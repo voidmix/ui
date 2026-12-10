@@ -1,0 +1,33 @@
+---
+title: "Agent Conflict Map"
+description: "Find agents working on the same files or tasks and decide which overlaps need intervention."
+---
+
+<ComponentPreview id="components/agent-conflict-map">
+  <include cwd lang="tsx" meta='title="examples/agent-conflict-map.tsx"'>
+    src/examples/agent-conflict-map.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AgentConflictMap } from "@voidmix/ui/components/agent-conflict-map";
+```
+
+## Props
+
+| Prop                    | Type                             | Default            | Description                                                                              |
+| ----------------------- | -------------------------------- | ------------------ | ---------------------------------------------------------------------------------------- |
+| `people`\*              | `OverlapPerson[]`                | —                  | —                                                                                        |
+| `conflicts`\*           | `OverlapConflict[]`              | —                  | —                                                                                        |
+| `harnesses`             | `Record<string, OverlapHarness>` | —                  | A logo per harness key – the model company's mark next to the agent's name               |
+| `selectedPersonId`      | `string \| null`                 | —                  | Controlled selection – leave out to let the map keep its own; null clears it             |
+| `selectedConflictId`    | `string \| null`                 | —                  | —                                                                                        |
+| `highlightedConflictId` | `string \| null`                 | —                  | —                                                                                        |
+| `onSelectPerson`        | `(id: string \| null) => void`   | —                  | —                                                                                        |
+| `onSelectConflict`      | `(id: string \| null) => void`   | —                  | —                                                                                        |
+| `onHighlightConflict`   | `(id: string \| null) => void`   | —                  | —                                                                                        |
+| `height`                | `number`                         | `0`                | Smallest height of the map area in px – it grows with the number of agents and conflicts |
+| `title`                 | `string`                         | `"Agent overlaps"` | —                                                                                        |
+| `className`             | `string`                         | —                  | —                                                                                        |

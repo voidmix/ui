@@ -1,0 +1,33 @@
+---
+title: "Run Review Queue"
+description: "Switch between board and list views to triage requests from your agents."
+---
+
+<ComponentPreview id="components/run-review-queue">
+  <include cwd lang="tsx" meta='title="examples/run-review-queue.tsx"'>
+    src/examples/run-review-queue.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { RunReviewQueue } from "@voidmix/ui/components/run-review-queue";
+```
+
+## Props
+
+| Prop           | Type                                 | Default         | Description |
+| -------------- | ------------------------------------ | --------------- | ----------- |
+| `tasks`\*      | `AgentTask[]`                        | —               | —           |
+| `lanes`        | `readonly Lane[]`                    | —               | —           |
+| `highlight`    | `string \| null`                     | —               | —           |
+| `onApprove`    | `(task: AgentTask) => void`          | —               | —           |
+| `onReject`     | `(task: AgentTask) => void`          | —               | —           |
+| `onRetry`      | `(task: AgentTask) => void`          | —               | —           |
+| `onOpen`       | `(task: AgentTask) => void`          | —               | —           |
+| `title`        | `string`                             | `"Agent inbox"` | —           |
+| `view`         | `RunReviewQueueView`                 | —               | —           |
+| `defaultView`  | `RunReviewQueueView`                 | `"board"`       | —           |
+| `onViewChange` | `(view: RunReviewQueueView) => void` | —               | —           |
+| `className`    | `string`                             | —               | —           |

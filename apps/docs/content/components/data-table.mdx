@@ -1,0 +1,30 @@
+---
+title: "Data Table"
+description: "Sort archived reels by format or readiness, select rows, and edit cells in place."
+---
+
+<ComponentPreview id="components/data-table">
+  <include cwd lang="tsx" meta='title="examples/data-table.tsx"'>
+    src/examples/data-table.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { DataTable } from "@voidmix/ui/components/data-table";
+```
+
+## Props
+
+| Prop                | Type                        | Default    | Description |
+| ------------------- | --------------------------- | ---------- | ----------- |
+| `title`\*           | `string`                    | —          | —           |
+| `icon`              | `ReactNode`                 | —          | —           |
+| `columns`\*         | `DataColumn[]`              | —          | —           |
+| `rows`\*            | `DataRow[]`                 | —          | —           |
+| `tagTones`          | `Record<string, TagTone>`   | `NO_TONES` | —           |
+| `editable`          | `boolean`                   | `true`     | —           |
+| `onRowsChange`      | `(rows: DataRow[]) => void` | —          | —           |
+| `onSelectionChange` | `(ids: string[]) => void`   | —          | —           |
+| `className`         | `string`                    | —          | —           |

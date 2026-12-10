@@ -1,0 +1,682 @@
+"use client";
+
+import { cva } from "class-variance-authority";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { getActiveElement } from "../lib/dom";
+import { useIsomorphicLayoutEffect as useLayoutEffect } from "../lib/use-isomorphic-layout-effect";
+import { cn } from "../lib/utils";
+
+export type ApprovalStatus = "pending" | "approved" | "denied";
+export type ApprovalRisk = "low" | "medium" | "high";
+export type ApprovalDetail = { label: string; value: ReactNode };
+export type DenyReason = "user" | "timeout";
+
+export type ApprovalCardProps = {
+  title: string;
+  description?: ReactNode;
+  risk?: ApprovalRisk;
+  icon?: ReactNode;
+  details?: ApprovalDetail[];
+  preview?: ReactNode;
+  children?: ReactNode;
+  status?: ApprovalStatus;
+  defaultStatus?: ApprovalStatus;
+  onApprove?: (decision: { always: boolean }) => void | Promise<unknown>;
+  onDeny?: (decision: { reason: DenyReason }) => void;
+  onEdit?: () => void;
+  expiresIn?: number;
+  onExpire?: () => void;
+  allowAlways?: boolean;
+  alwaysLabel?: string;
+  approveLabel?: string;
+  denyLabel?: string;
+  editLabel?: string;
+  shortcuts?: boolean;
+  label?: ReactNode;
+  actions?: "tray" | "card";
+  className?: string;
+};
+
+const RISK_LABEL: Record<ApprovalRisk, string> = { low: "Low", medium: "Medium", high: "High" };
+
+const riskBadgeVariants = cva(
+  "mt-px inline-flex h-[22px] items-center gap-1.5 rounded-sm px-[7px] text-xs leading-none font-medium whitespace-nowrap forced-colors:border forced-colors:border-[CanvasText]",
+  {
+    variants: {
+      risk: {
+        low: "bg-muted text-muted-foreground",
+        medium: "bg-warning-soft text-warning",
+        high: "bg-destructive-soft text-destructive",
+      },
+    },
+    defaultVariants: {
+      risk: "low",
+    },
+  },
+);
+
+const actionButtonVariants = cva(
+  "inline-flex h-[34px] cursor-pointer items-center justify-center gap-2 rounded-lg border-0 px-3 font-[inherit] text-[13px] leading-none font-medium whitespace-nowrap [-webkit-tap-highlight-color:transparent] transition-[background-color,box-shadow,transform,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none @max-[400px]:flex-[1_1_0] @max-[400px]:px-2.5 [@media(pointer:coarse)]:min-h-[38px] forced-colors:border forced-colors:border-[ButtonText]",
+  {
+    variants: {
+      variant: {
+        primary: "bg-primary pe-2 text-primary-foreground shadow-xs hover:bg-primary/90",
+        quiet:
+          "bg-transparent pe-2 text-foreground hover:bg-foreground/8 dark:hover:bg-foreground/10",
+        ghost:
+          "bg-transparent text-muted-foreground hover:bg-foreground/8 hover:text-foreground dark:hover:bg-foreground/10",
+      },
+    },
+    defaultVariants: {
+      variant: "quiet",
+    },
+  },
+);
+
+export function ApprovalCard({
+  title,
+  description,
+  risk,
+  icon,
+  details,
+  preview,
+  children,
+  status: statusProp,
+  defaultStatus = "pending",
+  onApprove,
+  onDeny,
+  onEdit,
+  expiresIn,
+  onExpire,
+  allowAlways = true,
+  alwaysLabel = "Always allow this action",
+  approveLabel = "Approve",
+  denyLabel = "Deny",
+  editLabel = "Edit",
+  shortcuts = true,
+  label,
+  actions = "card",
+  className,
+}: ApprovalCardProps) {
+  const id = useId();
+  const [inner, setInner] = useState<ApprovalStatus>(defaultStatus);
+  const status = statusProp ?? inner;
+  const resolved = status !== "pending";
+
+  const [always, setAlways] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [reason, setReason] = useState<DenyReason>("user");
+  const [decidedAt, setDecidedAt] = useState<number | null>(() => (resolved ? Date.now() : null));
+  const [announce, setAnnounce] = useState("");
+  const [hover, setHover] = useState(false);
+  const [focusIn, setFocusIn] = useState(false);
+  const [mod, setMod] = useState("⌘");
+
+  const [prev, setPrev] = useState(status);
+  const [leaving, setLeaving] = useState(false);
+  const [entering, setEntering] = useState(false);
+  if (prev !== status) {
+    setPrev(status);
+    if (status === "pending") {
+      setLeaving(false);
+      setEntering(true);
+      setAlways(false);
+      setBusy(false);
+      setReason("user");
+      setDecidedAt(null);
+      setAnnounce("");
+    } else {
+      setLeaving(prev === "pending");
+      setEntering(false);
+      setDecidedAt(Date.now());
+      setAnnounce(
+        `${status === "approved" ? "Approved" : reason === "timeout" ? "Expired" : "Denied"}: ${title}`,
+      );
+    }
+  }
+
+  const root = useRef<HTMLDivElement>(null);
+  const row = useRef<HTMLDivElement>(null);
+  const approveBtn = useRef<HTMLButtonElement>(null);
+  const rowFocused = useRef(false);
+
+  useEffect(() => {
+    const p =
+      (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData
+        ?.platform ??
+      navigator.platform ??
+      "";
+    if (!/mac|iphone|ipad|ipod/i.test(p || navigator.userAgent)) setMod("Ctrl");
+  }, []);
+
+  const approve = async () => {
+    if (resolved || busy) return;
+    const result = onApprove?.({ always });
+    if (result && typeof (result as Promise<unknown>).then === "function") {
+      setBusy(true);
+      try {
+        await result;
+      } catch {
+        setBusy(false);
+        return;
+      }
+      setBusy(false);
+    }
+    if (statusProp === undefined) setInner("approved");
+  };
+
+  const deny = (why: DenyReason = "user") => {
+    if (resolved || (busy && why === "user")) return;
+    setReason(why);
+    if (why === "timeout") onExpire?.();
+    onDeny?.({ reason: why });
+    if (statusProp === undefined) setInner("denied");
+  };
+
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (resolved || busy || e.defaultPrevented) return;
+    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault();
+      void approve();
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      deny("user");
+    }
+  };
+
+  const total =
+    typeof expiresIn === "number" && Number.isFinite(expiresIn) && expiresIn > 0
+      ? expiresIn * 1000
+      : 0;
+  const left = useRef(total);
+  const [secondsLeft, setSecondsLeft] = useState(Math.ceil(total / 1000));
+  const expire = useRef(() => {});
+  useLayoutEffect(() => {
+    expire.current = () => deny("timeout");
+  });
+
+  useEffect(() => {
+    if (status !== "pending") return;
+    left.current = total;
+    setSecondsLeft(Math.ceil(total / 1000));
+  }, [status, total]);
+
+  const paused = hover || focusIn || busy;
+  useEffect(() => {
+    if (!total || resolved || paused) return;
+    let last = performance.now();
+    let raf = 0;
+    const tick = (now: number) => {
+      left.current -= now - last;
+      last = now;
+      setSecondsLeft(Math.max(0, Math.ceil(left.current / 1000)));
+      if (left.current <= 0) {
+        expire.current();
+        return;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [total, resolved, paused]);
+
+  const lastH = useRef(0);
+  const animating = useRef(false);
+  const mounted = useRef(false);
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => {
+      if (!animating.current) lastH.current = el.offsetHeight;
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  useLayoutEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    if (!mounted.current) {
+      mounted.current = true;
+      lastH.current = el.offsetHeight;
+      return;
+    }
+
+    const active = getActiveElement();
+    if (resolved && active && el.contains(active)) row.current?.focus({ preventScroll: true });
+    if (!resolved && rowFocused.current) approveBtn.current?.focus({ preventScroll: true });
+    rowFocused.current = false;
+
+    const from = lastH.current;
+    el.style.height = "";
+    const to = el.offsetHeight;
+    if (!from || from === to) return;
+    animating.current = true;
+    el.style.height = `${from}px`;
+    void el.offsetHeight;
+    el.style.height = `${to}px`;
+    const t = window.setTimeout(() => {
+      el.style.height = "";
+      animating.current = false;
+      lastH.current = el.offsetHeight;
+    }, 560);
+    return () => {
+      window.clearTimeout(t);
+      el.style.height = "";
+      animating.current = false;
+    };
+  }, [resolved]);
+
+  const [, setNow] = useState(0);
+  useEffect(() => {
+    if (!resolved) return;
+    const t = window.setInterval(() => setNow((n) => n + 1), 30000);
+    return () => window.clearInterval(t);
+  }, [resolved]);
+
+  const titleId = `${id}-title`;
+  const rowTitleId = `${id}-row`;
+  const descId = `${id}-desc`;
+  const timerId = `${id}-timer`;
+  const body = preview ?? children;
+  const resolvedLabel =
+    status === "approved" ? "Approved" : reason === "timeout" ? "Expired" : "Denied";
+  const describedBy = [description ? descId : null, total && !resolved ? timerId : null]
+    .filter(Boolean)
+    .join(" ");
+  const isCardMode = actions === "card";
+
+  const alwaysBox = allowAlways && (
+    <label
+      data-slot="approval-card-always"
+      className={cn(
+        "flex w-fit max-w-full min-w-0 cursor-pointer items-start gap-2 select-none transition-opacity duration-150 motion-reduce:transition-none",
+        isCardMode ? "mt-0" : "mt-3.5",
+        busy && "opacity-50",
+      )}
+    >
+      <span className="relative mt-[1.5px] grid size-4 flex-none">
+        <input
+          type="checkbox"
+          checked={always}
+          disabled={busy}
+          onChange={(e) => setAlways(e.target.checked)}
+          className="peer m-0 size-4 cursor-pointer appearance-none rounded-[5px] bg-card ring-1 ring-inset ring-input transition-[background-color,box-shadow] duration-150 ease-out hover:ring-foreground/40 checked:bg-primary checked:ring-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none forced-colors:appearance-auto"
+        />
+        <svg
+          viewBox="0 0 16 16"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 size-4 scale-60 fill-none stroke-primary-foreground opacity-0 [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:1.8] transition-[opacity,transform] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] peer-checked:scale-100 peer-checked:opacity-100 motion-reduce:transition-none forced-colors:hidden"
+        >
+          <path d="M4 8.3 6.8 11 12 5.2" />
+        </svg>
+      </span>
+      <span className="min-w-0 text-muted-foreground [overflow-wrap:anywhere]">{alwaysLabel}</span>
+    </label>
+  );
+
+  const foot = (
+    <div
+      data-slot="approval-card-foot"
+      className={cn(
+        "flex flex-wrap items-center gap-x-3 gap-y-1.5",
+        isCardMode
+          ? "mt-4 min-h-0 border-t border-border px-0 pt-3.5 pb-0"
+          : "min-h-11 pt-1.5 pe-0.5 pb-0.5 ps-2.5 @max-[400px]:ps-0.5",
+      )}
+    >
+      {isCardMode && alwaysBox}
+      {total > 0 && (
+        <span
+          data-slot="approval-card-expires"
+          data-paused={paused || undefined}
+          data-low={secondsLeft <= 10 || undefined}
+          aria-hidden="true"
+          className={cn(
+            "inline-flex min-w-0 items-center gap-1.5 text-[12.5px] whitespace-nowrap tabular-nums transition-colors duration-300 motion-reduce:transition-none @max-[400px]:ps-2 [&_svg]:size-3.5 [&_svg]:flex-none [&_svg]:fill-none [&_svg]:stroke-current [&_svg]:[stroke-linecap:round] [&_svg]:[stroke-linejoin:round] [&_svg]:[stroke-width:1.5]",
+            secondsLeft <= 10 ? "text-warning" : "text-muted-foreground",
+          )}
+        >
+          <svg viewBox="0 0 16 16">
+            <circle cx="8" cy="8" r="6" />
+            <path d="M8 5v3.2l2 1.3" />
+          </svg>
+          Expires in {clock(secondsLeft)}
+        </span>
+      )}
+      <div
+        data-slot="approval-card-actions"
+        className="ms-auto flex min-w-0 flex-[0_1_auto] flex-wrap justify-end gap-1 @max-[400px]:ms-0 @max-[400px]:flex-[1_1_100%]"
+      >
+        {onEdit && (
+          <button
+            type="button"
+            data-slot="approval-card-edit"
+            className={cn(actionButtonVariants({ variant: "ghost" }), busy && "opacity-50")}
+            aria-disabled={busy || undefined}
+            onClick={() => !busy && onEdit()}
+          >
+            {editLabel}
+          </button>
+        )}
+        <button
+          type="button"
+          data-slot="approval-card-deny"
+          className={cn(actionButtonVariants({ variant: "quiet" }), busy && "opacity-50")}
+          aria-keyshortcuts="Escape"
+          aria-disabled={busy || undefined}
+          onClick={() => deny("user")}
+        >
+          {denyLabel}
+          {shortcuts && (
+            <kbd
+              className="inline-grid h-5 min-w-5 place-items-center rounded-sm bg-foreground/[0.06] px-[5px] font-[inherit] text-[11px] leading-none font-medium text-muted-foreground dark:bg-foreground/10 @max-[400px]:hidden [@media(hover:none)]:hidden"
+              aria-hidden="true"
+            >
+              Esc
+            </kbd>
+          )}
+        </button>
+        <button
+          ref={approveBtn}
+          type="button"
+          data-slot="approval-card-approve"
+          className={cn(actionButtonVariants({ variant: "primary" }), busy && "cursor-progress")}
+          aria-keyshortcuts="Meta+Enter Control+Enter"
+          aria-disabled={busy || undefined}
+          onClick={() => void approve()}
+        >
+          {approveLabel}
+          {busy ? (
+            <svg
+              className="h-3.5 w-5 origin-center animate-spin fill-none stroke-current [stroke-dasharray:26_38] [stroke-linecap:round] [stroke-width:1.8] animation-duration-[800ms] motion-reduce:animation-duration-[1600ms]"
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+            >
+              <circle cx="8" cy="8" r="6" />
+            </svg>
+          ) : (
+            shortcuts && (
+              <kbd
+                className="inline-grid h-5 min-w-5 place-items-center rounded-sm bg-primary-foreground/15 px-[5px] font-[inherit] text-[11px] leading-none font-medium text-primary-foreground/75 @max-[400px]:hidden [@media(hover:none)]:hidden"
+                aria-hidden="true"
+              >
+                {mod === "⌘" ? "⌘↵" : "Ctrl ↵"}
+              </kbd>
+            )
+          )}
+        </button>
+      </div>
+    </div>
+  );
+
+  return (
+    <div
+      ref={root}
+      data-slot="approval-card"
+      className={cn(
+        "@container relative box-border w-full min-w-0 overflow-hidden font-sans text-[13px] leading-[1.45] tracking-[-0.006em] text-start text-muted-foreground antialiased transition-[height] duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+        isCardMode ? "rounded-2xl bg-transparent p-0" : "rounded-[20px] bg-muted p-1",
+        className,
+      )}
+      role="group"
+      aria-labelledby={resolved ? rowTitleId : titleId}
+      aria-describedby={describedBy || undefined}
+      aria-busy={busy || undefined}
+      data-status={status}
+      data-busy={busy || undefined}
+      data-label={label ? "" : undefined}
+      data-actions={actions}
+      onKeyDown={onKeyDown}
+      onPointerEnter={() => setHover(true)}
+      onPointerLeave={() => setHover(false)}
+      onFocus={() => setFocusIn(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocusIn(false);
+      }}
+    >
+      {label && (
+        <div
+          data-slot="approval-card-label"
+          className={cn(
+            "truncate px-2 pt-1.5 pb-1 text-[12.5px] leading-4 text-muted-foreground",
+            isCardMode && "ps-0.5",
+          )}
+          title={typeof label === "string" ? label : undefined}
+        >
+          {label}
+        </div>
+      )}
+
+      {(!resolved || leaving) && (
+        <div
+          data-slot="approval-card-pending"
+          data-leaving={leaving || undefined}
+          data-entering={entering || undefined}
+          inert={leaving}
+          aria-hidden={leaving || undefined}
+          className={cn(
+            busy && "pointer-events-none",
+            leaving &&
+              cn(
+                "pointer-events-none absolute animate-out fade-out-0 slide-out-to-top-1 zoom-out-95 blur-out-2 animation-duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] fill-mode-both motion-reduce:animation-duration-[1ms]",
+                isCardMode
+                  ? label
+                    ? "inset-x-0 top-[26px]"
+                    : "inset-x-0 top-0"
+                  : label
+                    ? "inset-x-1 top-[30px]"
+                    : "inset-x-1 top-1",
+              ),
+            entering &&
+              "animate-in fade-in-0 slide-in-from-bottom-1 blur-in-2 animation-duration-[420ms] delay-[80ms] ease-[cubic-bezier(0.22,1,0.36,1)] fill-mode-both motion-reduce:animation-duration-[1ms] motion-reduce:delay-0",
+          )}
+          onAnimationEnd={(e) => {
+            if (e.target !== e.currentTarget) return;
+            if (leaving) setLeaving(false);
+            if (entering) setEntering(false);
+          }}
+        >
+          <div
+            data-slot="approval-card-surface"
+            className={cn(
+              "relative rounded-2xl bg-card p-4 text-foreground @max-[340px]:p-3.5 forced-colors:border forced-colors:border-[CanvasText]",
+              isCardMode ? "ring-1 ring-inset ring-border" : "ring-1 ring-border shadow-xs",
+            )}
+          >
+            <div
+              data-slot="approval-card-head"
+              className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3 @max-[340px]:gap-2.5"
+            >
+              <span
+                data-slot="approval-card-icon"
+                className="grid size-8 place-items-center rounded-[9px] bg-transparent text-foreground ring-1 ring-inset ring-border [&_svg]:size-4 [&_svg]:fill-none [&_svg]:stroke-current [&_svg]:[stroke-linecap:round] [&_svg]:[stroke-linejoin:round] [&_svg]:[stroke-width:1.7]"
+                aria-hidden="true"
+              >
+                {icon ?? (
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 3 5 5.8v5.4c0 4.3 2.9 8.2 7 9.8 4.1-1.6 7-5.5 7-9.8V5.8L12 3Z" />
+                    <path d="m9.2 12.2 2 2 3.8-4" />
+                  </svg>
+                )}
+              </span>
+              <div className="min-w-0 pt-px">
+                <h3
+                  data-slot="approval-card-title"
+                  className="m-0 wrap-anywhere text-start text-sm leading-5 font-[550] tracking-[-0.011em] text-foreground"
+                  dir="auto"
+                  title={title}
+                  id={leaving ? undefined : titleId}
+                >
+                  {title}
+                </h3>
+                {description && (
+                  <p
+                    data-slot="approval-card-description"
+                    className="mt-px mb-0 wrap-anywhere text-start text-[13px] leading-[18px] text-muted-foreground"
+                    dir="auto"
+                    title={typeof description === "string" ? description : undefined}
+                    id={leaving ? undefined : descId}
+                  >
+                    {description}
+                  </p>
+                )}
+              </div>
+              {risk && (
+                <span
+                  data-slot="approval-card-risk"
+                  className={riskBadgeVariants({ risk })}
+                  data-risk={risk}
+                >
+                  <span className="hidden" aria-hidden="true" />
+                  {RISK_LABEL[risk]}
+                  <span className="whitespace-pre @max-[340px]:hidden"> risk</span>
+                </span>
+              )}
+            </div>
+
+            {(body || details?.length) && (
+              <div
+                data-slot="approval-card-preview"
+                className="mt-3.5 grid max-h-[360px] gap-3 overflow-y-auto overscroll-contain border-t border-border pt-3.5"
+              >
+                {body && <div className="min-w-0">{body}</div>}
+                {details?.length ? (
+                  <dl
+                    data-slot="approval-card-details"
+                    className={cn(
+                      "m-0 grid grid-cols-[fit-content(min(40%,180px))_minmax(0,1fr)] gap-x-4 gap-y-1.5 @max-[340px]:gap-x-3",
+                      body && "pt-0.5",
+                    )}
+                  >
+                    {details.map((d, i) => (
+                      <div className="contents" key={d.label + i}>
+                        <dt
+                          dir="auto"
+                          title={d.label}
+                          className="min-w-0 overflow-hidden text-ellipsis text-muted-foreground [overflow-wrap:normal]"
+                        >
+                          {d.label}
+                        </dt>
+                        <dd
+                          dir="auto"
+                          className="m-0 min-w-0 overflow-x-auto text-start text-foreground [overflow-wrap:anywhere]"
+                        >
+                          {d.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : null}
+              </div>
+            )}
+
+            {!isCardMode && alwaysBox}
+            {isCardMode && foot}
+          </div>
+
+          {!isCardMode && foot}
+
+          {total > 0 && (
+            <span className="sr-only" id={leaving ? undefined : timerId}>
+              {`Expires in ${spoken(secondsLeft)} unless approved. The timer pauses while the card is hovered or focused.`}
+            </span>
+          )}
+        </div>
+      )}
+
+      {resolved && (
+        <div
+          ref={row}
+          data-slot="approval-card-resolved"
+          className={cn(
+            "relative flex min-h-12 items-center gap-2.5 rounded-2xl bg-card px-3.5 py-3 text-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:blur-in-2 motion-safe:animation-duration-[420ms] motion-safe:delay-[120ms] motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:fill-mode-both forced-colors:border forced-colors:border-[CanvasText]",
+            isCardMode ? "ring-1 ring-inset ring-border" : "ring-1 ring-border shadow-xs",
+          )}
+          tabIndex={-1}
+          data-status={status}
+          onFocus={() => (rowFocused.current = true)}
+          onBlur={(e) => {
+            if (e.relatedTarget || e.currentTarget.isConnected) rowFocused.current = false;
+          }}
+        >
+          <span
+            data-slot="approval-card-mark"
+            className={cn(
+              "grid size-[22px] flex-none place-items-center rounded-full motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-50 motion-safe:animation-duration-[460ms] motion-safe:delay-[140ms] motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:fill-mode-both",
+              status === "approved"
+                ? "bg-success-soft text-success"
+                : "bg-muted text-muted-foreground",
+            )}
+            aria-hidden="true"
+          >
+            <svg
+              viewBox="0 0 16 16"
+              className="size-3.5 fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:1.9]"
+            >
+              {status === "approved" ? (
+                <path
+                  d="M4.2 8.4 6.9 11 11.8 5.6"
+                  pathLength={1}
+                  className="motion-safe:[stroke-dasharray:1] motion-safe:[stroke-dashoffset:1] motion-safe:animate-[stroke-to-zero_420ms_cubic-bezier(0.22,1,0.36,1)_300ms_forwards] motion-reduce:[stroke-dashoffset:0]"
+                />
+              ) : (
+                <path
+                  d="M5.2 5.2 10.8 10.8M10.8 5.2 5.2 10.8"
+                  pathLength={1}
+                  className="motion-safe:[stroke-dasharray:1] motion-safe:[stroke-dashoffset:1] motion-safe:animate-[stroke-to-zero_420ms_cubic-bezier(0.22,1,0.36,1)_300ms_forwards] motion-reduce:[stroke-dashoffset:0]"
+                />
+              )}
+            </svg>
+          </span>
+          <span
+            data-slot="approval-card-resolved-title"
+            className="min-w-0 flex-1 wrap-anywhere text-[13.5px] font-medium text-foreground"
+            dir="auto"
+            title={title}
+            id={rowTitleId}
+          >
+            {title}
+          </span>
+          <span
+            data-slot="approval-card-resolved-status"
+            className="flex-none whitespace-nowrap text-muted-foreground"
+          >
+            {resolvedLabel}
+            {status === "approved" && always && <span> · Always</span>}
+            {decidedAt !== null && <span className="@max-[340px]:hidden"> · {ago(decidedAt)}</span>}
+          </span>
+        </div>
+      )}
+
+      <span className="sr-only" role="status" aria-live="polite">
+        {announce}
+      </span>
+    </div>
+  );
+}
+
+function clock(s: number) {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  if (s < 3600) return `${Math.floor(s / 60)}:${pad(s % 60)}`;
+  return `${Math.floor(s / 3600)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
+}
+
+function spoken(s: number) {
+  const [n, unit] =
+    s < 120
+      ? [s, "second"]
+      : s < 7200
+        ? [Math.round(s / 60), "minute"]
+        : [Math.round(s / 3600), "hour"];
+  return `${n} ${unit}${n === 1 ? "" : "s"}`;
+}
+
+function ago(t: number) {
+  const s = Math.floor((Date.now() - t) / 1000);
+  if (s < 60) return "just now";
+  if (s < 3600) return `${Math.floor(s / 60)} min ago`;
+  if (s < 86400) return `${Math.floor(s / 3600)} h ago`;
+  return `${Math.floor(s / 86400)} d ago`;
+}

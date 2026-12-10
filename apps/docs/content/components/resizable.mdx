@@ -1,0 +1,24 @@
+---
+title: "Resizable"
+description: "Drag the divider to give the run list or its output more room."
+---
+
+<ComponentPreview id="components/resizable">
+  <include cwd lang="tsx" meta='title="examples/resizable.tsx"'>
+    src/examples/resizable.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { Resizable } from "@voidmix/ui/components/resizable";
+```
+
+## Props
+
+| Prop           | Type                         | Default        | Description |
+| -------------- | ---------------------------- | -------------- | ----------- |
+| `direction`    | `"horizontal" \| "vertical"` | `"horizontal"` | —           |
+| `onLayout`     | `(sizes: number[]) => void`  | —              | —           |
+| `keyboardStep` | `number`                     | `5`            | —           |

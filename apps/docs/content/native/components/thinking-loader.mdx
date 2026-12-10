@@ -1,0 +1,34 @@
+---
+title: "Thinking Loader"
+description: "Animated agent reasoning phase indicator with elapsed duration summary."
+---
+
+<NativePreview id="thinking-loader" />
+
+## Usage
+
+```tsx title="native/thinking-loader.tsx"
+import { ThinkingLoader } from "@voidmix/ui-native/components/thinking-loader";
+
+export function ReasoningStatus({ finished }: { finished: boolean }) {
+  return (
+    <ThinkingLoader
+      done={finished}
+      phases={["Reading repository", "Running checks", "Drafting summary"]}
+    />
+  );
+}
+```
+
+## Props
+
+| Prop        | Type                                      | Default  | Description                                               |
+| ----------- | ----------------------------------------- | -------- | --------------------------------------------------------- |
+| `phases`    | `string[]`                                | —        | Ordered status messages cycled while active (4 defaults). |
+| `interval`  | `number`                                  | `2200`   | Milliseconds between phase transitions.                   |
+| `phase`     | `number`                                  | —        | Explicit controlled phase index (disables auto-cycling).  |
+| `loop`      | `boolean`                                 | `true`   | Loops back to the first phase after reaching the end.     |
+| `done`      | `boolean`                                 | `false`  | Stops the dot animation and shows `doneLabel`.            |
+| `doneLabel` | `string \| ((seconds: number) => string)` | —        | Defaults to `Thought for <duration>`.                     |
+| `size`      | `"sm" \| "md"`                            | `"md"`   | Compact or standard pill sizing.                          |
+| `variant`   | `"pill" \| "plain"`                       | `"pill"` | Bordered card pill or inline text indicator.              |

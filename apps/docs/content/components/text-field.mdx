@@ -1,0 +1,33 @@
+---
+title: "Text Field"
+description: "Try clearing a field, correcting an email address, revealing a password or copying a read-only value."
+---
+
+<ComponentPreview id="components/text-field">
+  <include cwd lang="tsx" meta='title="examples/text-field.tsx"'>
+    src/examples/text-field.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { TextField } from "@voidmix/ui/components/text-field";
+```
+
+## Props
+
+| Prop             | Type                   | Default | Description |
+| ---------------- | ---------------------- | ------- | ----------- |
+| `label`          | `ReactNode`            | —       | —           |
+| `hint`           | `ReactNode`            | —       | —           |
+| `error`          | `ReactNode`            | —       | —           |
+| `prefix`         | `ReactNode`            | —       | —           |
+| `suffix`         | `ReactNode`            | —       | —           |
+| `size`           | `"sm" \| "md" \| "lg"` | `"md"`  | —           |
+| `optional`       | `boolean`              | `false` | —           |
+| `clearable`      | `boolean`              | `false` | —           |
+| `copyable`       | `boolean`              | `false` | —           |
+| `counter`        | `boolean`              | `false` | —           |
+| `onClear`        | `() => void`           | —       | —           |
+| `inputClassName` | `string`               | —       | —           |

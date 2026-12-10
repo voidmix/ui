@@ -1,0 +1,78 @@
+---
+title: "Animated Icons"
+description: "Curated Hugeicons with restrained spring and stroke-draw motion powered by @animate-ui/react/icons."
+---
+
+<IconsGallery />
+
+## Usage
+
+Import icons from the dedicated `@voidmix/ui/icons` subpath (or per-icon subpath such as `@voidmix/ui/icons/notification-01`) so unused icons never enter your bundle.
+
+```tsx
+import { AnimateIcon, Notification01, Refresh } from "@voidmix/ui/icons";
+import { Button } from "@voidmix/ui/components/button";
+
+export function ToolbarActions() {
+  return (
+    <div className="flex items-center gap-2">
+      <Notification01 animateOnHover size={18} />
+      <AnimateIcon animateOnHover animateOnTap asChild>
+        <Button size="sm" variant="secondary" icon={<Refresh size={15} />}>
+          Sync
+        </Button>
+      </AnimateIcon>
+    </div>
+  );
+}
+```
+
+## Static icons
+
+Import toolbar and navigation icons from `@voidmix/ui/icons` and render them with `StaticIcon`. Use `Search01IconData` and `Tick02IconData` for the static search and check marks.
+
+```tsx title="usage/static-icon.tsx"
+import { FolderOpenIcon, StaticIcon } from "@voidmix/ui/icons";
+
+export function FolderLabel() {
+  return (
+    <span className="inline-flex items-center gap-1.5">
+      <StaticIcon icon={FolderOpenIcon} size={16} aria-hidden />
+      Projects
+    </span>
+  );
+}
+```
+
+## Motion Root & Global Tempo
+
+Wrap your app (or a subtree) with `MotionRoot` to adjust playback tempo, checkbox/menu check indicator style (`draw` or `pop`), and reduced-motion behavior across all animated primitives and icons.
+
+```tsx
+import { MotionRoot } from "@voidmix/ui";
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  return (
+    <MotionRoot tempo={1} checkAnimation="draw" reducedMotion="user">
+      {children}
+    </MotionRoot>
+  );
+}
+```
+
+## Available Icons
+
+| Export           | Hugeicons Alias      | Subpath                              |
+| ---------------- | -------------------- | ------------------------------------ |
+| `Notification01` | `Notification01Icon` | `@voidmix/ui/icons/notification-01`  |
+| `Check`          | `Tick02Icon`         | `@voidmix/ui/icons/check`            |
+| `Copy01`         | `Copy01Icon`         | `@voidmix/ui/icons/copy-01`          |
+| `Refresh`        | `RefreshIcon`        | `@voidmix/ui/icons/refresh`          |
+| `Sparkles`       | `SparklesIcon`       | `@voidmix/ui/icons/sparkles`         |
+| `PanelLeftClose` | `PanelLeftCloseIcon` | `@voidmix/ui/icons/panel-left-close` |
+| `PanelLeftOpen`  | `PanelLeftOpenIcon`  | `@voidmix/ui/icons/panel-left-open`  |
+| `Search01`       | `Search01Icon`       | `@voidmix/ui/icons/search-01`        |
+| `Settings02`     | `Settings02Icon`     | `@voidmix/ui/icons/settings-02`      |
+| `Sun03`          | `Sun03Icon`          | `@voidmix/ui/icons/sun-03`           |
+| `Moon02`         | `Moon02Icon`         | `@voidmix/ui/icons/moon-02`          |
+| `Delete02`       | `Delete02Icon`       | `@voidmix/ui/icons/delete-02`        |

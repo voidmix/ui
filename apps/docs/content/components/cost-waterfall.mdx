@@ -1,0 +1,37 @@
+---
+title: "Cost Waterfall"
+description: "Trace a run’s total cost back to the individual steps that contributed to it."
+---
+
+<ComponentPreview id="components/cost-waterfall">
+  <include cwd lang="tsx" meta='title="examples/cost-waterfall.tsx"'>
+    src/examples/cost-waterfall.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { CostWaterfall } from "@voidmix/ui/components/cost-waterfall";
+```
+
+## Props
+
+| Prop                | Type                                            | Default      | Description |
+| ------------------- | ----------------------------------------------- | ------------ | ----------- |
+| `steps`\*           | `CostStep[]`                                    | —            | —           |
+| `task`              | `string`                                        | —            | —           |
+| `status`            | `CostStepStatus`                                | —            | —           |
+| `mode`              | `CostMode`                                      | —            | —           |
+| `defaultMode`       | `CostMode`                                      | `"cost"`     | —           |
+| `onModeChange`      | `(mode: CostMode) => void`                      | —            | —           |
+| `collapsed`         | `string[]`                                      | —            | —           |
+| `defaultCollapsed`  | `string[]`                                      | `[]`         | —           |
+| `onCollapsedChange` | `(collapsed: string[]) => void`                 | —            | —           |
+| `openId`            | `string \| null`                                | —            | —           |
+| `defaultOpenId`     | `string \| null`                                | `null`       | —           |
+| `onOpenChange`      | `(id: string \| null, step?: CostStep) => void` | —            | —           |
+| `formatCost`        | `(amount: number) => string`                    | `dollars`    | —           |
+| `maxHeight`         | `number`                                        | —            | —           |
+| `title`             | `string`                                        | `"Run cost"` | —           |
+| `className`         | `string`                                        | —            | —           |

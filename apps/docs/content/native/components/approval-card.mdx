@@ -1,0 +1,58 @@
+---
+title: "Approval Card"
+description: "Touch-first human-in-the-loop approval card with risk badges, key-value details, auto-deny countdown, and haptics."
+---
+
+<NativePreview id="approval-card" />
+
+`ApprovalCard` adapts Voidmix's signature agent approval workflow for React Native: full-width touch buttons, semantic risk styling from `AGENT_RISK_TOKENS`, async approval loading states, optional "Always allow" rules, and automatic timeout countdowns.
+
+## Usage
+
+```tsx title="native/approval-card.tsx"
+import { ApprovalCard } from "@voidmix/ui-native/components/approval-card";
+
+export function DeployApproval({ onApprove }: { onApprove: (always: boolean) => Promise<void> }) {
+  return (
+    <ApprovalCard
+      label="Production action"
+      title="Merge pull request #418"
+      description="All 24 checks passed on main."
+      risk="high"
+      expiresIn={60}
+      details={[
+        { label: "Repository", value: "voidmix/kipivo" },
+        { label: "Strategy", value: "squash" },
+      ]}
+      onApprove={({ always }) => onApprove(always)}
+      onDeny={({ reason }) => {
+        void reason;
+      }}
+    />
+  );
+}
+```
+
+## Props
+
+| Prop            | Type                                                          | Default                      | Description                                                         |
+| --------------- | ------------------------------------------------------------- | ---------------------------- | ------------------------------------------------------------------- |
+| `title`\*       | `string`                                                      | —                            | Primary action heading shown in the card header.                    |
+| `description`   | `ReactNode`                                                   | —                            | Supporting context rendered beneath the title.                      |
+| `label`         | `ReactNode`                                                   | —                            | Optional uppercase eyebrow above the title.                         |
+| `risk`          | `ApprovalRisk`                                                | —                            | Risk badge and border emphasis (`"low" \| "medium" \| "high"`).     |
+| `icon`          | `ReactNode`                                                   | —                            | Leading icon slot inside a muted badge frame.                       |
+| `details`       | `ApprovalDetail[]`                                            | —                            | Key-value summary rendered inside a sunken tray.                    |
+| `preview`       | `ReactNode`                                                   | —                            | Optional preview body hidden once resolved.                         |
+| `status`        | `ApprovalStatus`                                              | —                            | Controlled approval status (`"pending" \| "approved" \| "denied"`). |
+| `defaultStatus` | `ApprovalStatus`                                              | `"pending"`                  | Initial uncontrolled approval status.                               |
+| `onApprove`     | `(decision: { always: boolean }) => void \| Promise<unknown>` | —                            | Returning a Promise activates the primary button spinner.           |
+| `onDeny`        | `(decision: { reason: DenyReason }) => void`                  | —                            | Called on manual denial or countdown expiry.                        |
+| `onEdit`        | `() => void`                                                  | —                            | Renders a ghost edit button beside Deny and Approve.                |
+| `expiresIn`     | `number`                                                      | —                            | Seconds before auto-denying with a live progress bar.               |
+| `onExpire`      | `() => void`                                                  | —                            | Invoked when the countdown reaches zero.                            |
+| `allowAlways`   | `boolean`                                                     | `true`                       | Shows the always-allow checkbox before approving.                   |
+| `alwaysLabel`   | `string`                                                      | `"Always allow this action"` | —                                                                   |
+| `approveLabel`  | `string`                                                      | `"Approve"`                  | —                                                                   |
+| `denyLabel`     | `string`                                                      | `"Deny"`                     | —                                                                   |
+| `editLabel`     | `string`                                                      | `"Edit"`                     | —                                                                   |

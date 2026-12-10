@@ -1,0 +1,38 @@
+---
+title: "Number Input"
+description: "Adjust token limits, budgets and other numeric settings with custom steps and bounds."
+---
+
+<ComponentPreview id="components/number-input">
+  <include cwd lang="tsx" meta='title="examples/number-input.tsx"'>
+    src/examples/number-input.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { NumberInput } from "@voidmix/ui/components/number-input";
+```
+
+## Props
+
+| Prop             | Type                              | Default | Description |
+| ---------------- | --------------------------------- | ------- | ----------- |
+| `value`          | `number \| null`                  | —       | —           |
+| `defaultValue`   | `number \| null`                  | `null`  | —           |
+| `onValueChange`  | `(value: number \| null) => void` | —       | —           |
+| `min`            | `number`                          | —       | —           |
+| `max`            | `number`                          | —       | —           |
+| `step`           | `number`                          | `1`     | —           |
+| `largeStep`      | `number`                          | —       | —           |
+| `unit`           | `ReactNode`                       | —       | —           |
+| `prefix`         | `ReactNode`                       | —       | —           |
+| `locale`         | `string`                          | —       | —           |
+| `formatOptions`  | `Intl.NumberFormatOptions`        | —       | —           |
+| `label`          | `ReactNode`                       | —       | —           |
+| `hint`           | `ReactNode`                       | —       | —           |
+| `error`          | `ReactNode`                       | —       | —           |
+| `optional`       | `boolean`                         | `false` | —           |
+| `size`           | `"sm" \| "md" \| "lg"`            | `"md"`  | —           |
+| `inputClassName` | `string`                          | —       | —           |

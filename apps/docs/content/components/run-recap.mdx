@@ -1,0 +1,34 @@
+---
+title: "Run Recap"
+description: "Catch up on completed work and find the decisions waiting for you since your last visit."
+---
+
+<ComponentPreview id="components/run-recap">
+  <include cwd lang="tsx" meta='title="examples/run-recap.tsx"'>
+    src/examples/run-recap.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { RunRecap } from "@voidmix/ui/components/run-recap";
+```
+
+## Props
+
+| Prop        | Type                                                                             | Default                 | Description |
+| ----------- | -------------------------------------------------------------------------------- | ----------------------- | ----------- |
+| `events`\*  | `RecapEvent[]`                                                                   | —                       | —           |
+| `since`\*   | `Date \| string \| number`                                                       | —                       | —           |
+| `until`     | `Date \| string \| number`                                                       | —                       | —           |
+| `title`     | `string`                                                                         | `"While you were away"` | —           |
+| `onAction`  | `(event: RecapEvent, action: "primary" \| "review") => void \| Promise<unknown>` | —                       | —           |
+| `onUndo`    | `(event: RecapEvent) => void`                                                    | —                       | —           |
+| `onRedo`    | `(event: RecapEvent) => void`                                                    | —                       | —           |
+| `limit`     | `number`                                                                         | `3`                     | —           |
+| `board`     | `boolean`                                                                        | `true`                  | —           |
+| `replay`    | `number`                                                                         | `1800`                  | —           |
+| `locale`    | `string`                                                                         | —                       | —           |
+| `onHover`   | `(event: RecapEvent \| null) => void`                                            | —                       | —           |
+| `className` | `string`                                                                         | —                       | —           |

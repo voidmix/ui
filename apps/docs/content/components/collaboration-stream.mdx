@@ -1,0 +1,35 @@
+---
+title: "Collaboration Stream"
+description: "Follow updates from teammates and agents, then filter the stream by participant."
+---
+
+<ComponentPreview id="components/collaboration-stream">
+  <include cwd lang="tsx" meta='title="examples/collaboration-stream.tsx"'>
+    src/examples/collaboration-stream.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { CollaborationStream } from "@voidmix/ui/components/collaboration-stream";
+```
+
+## Props
+
+| Prop                 | Type                                                                  | Default        | Description |
+| -------------------- | --------------------------------------------------------------------- | -------------- | ----------- |
+| `agents`\*           | `StreamAgent[]`                                                       | —              | —           |
+| `messages`\*         | `StreamMessage[]`                                                     | —              | —           |
+| `task`               | `string`                                                              | —              | —           |
+| `live`               | `boolean`                                                             | `false`        | —           |
+| `selected`           | `string \| null`                                                      | —              | —           |
+| `onSelectedChange`   | `(id: string \| null) => void`                                        | —              | —           |
+| `focusAgent`         | `string \| null`                                                      | —              | —           |
+| `onFocusAgentChange` | `(id: string \| null) => void`                                        | —              | —           |
+| `maxHeight`          | `number`                                                              | `520`          | —           |
+| `onSend`             | `(message: { text: string; to: string[]; replyTo?: string }) => void` | —              | —           |
+| `placeholder`        | `string`                                                              | —              | —           |
+| `logos`              | `Record<string, ReactNode>`                                           | —              | —           |
+| `title`              | `string`                                                              | `"Agent chat"` | —           |
+| `className`          | `string`                                                              | —              | —           |

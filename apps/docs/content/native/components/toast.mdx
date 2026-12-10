@@ -1,0 +1,34 @@
+---
+title: "Toast"
+description: "Floating notification banner with semantic accent strip, description, inline action, and dismiss button."
+---
+
+<NativePreview id="toast" />
+
+## Usage
+
+```tsx title="native/toast.tsx"
+import { Toast } from "@voidmix/ui-native/components/toast";
+
+export function MergeSuccessToast({ onDismiss }: { onDismiss: () => void }) {
+  return (
+    <Toast
+      tone="success"
+      title="Pull request merged"
+      description="Worktree cleaned up on macbook-pro-local."
+      onDismiss={onDismiss}
+    />
+  );
+}
+```
+
+## Props
+
+| Prop          | Type         | Default     | Description                                                  |
+| ------------- | ------------ | ----------- | ------------------------------------------------------------ |
+| `title`\*     | `ReactNode`  | —           | Primary notification message.                                |
+| `tone`        | `ToastTone`  | `"neutral"` | `"neutral" \| "info" \| "success" \| "warning" \| "danger"`. |
+| `description` | `ReactNode`  | —           | Optional secondary detail line.                              |
+| `icon`        | `ReactNode`  | —           | Replaces the default status dot with a custom leading icon.  |
+| `action`      | `ReactNode`  | —           | Optional trailing action button.                             |
+| `onDismiss`   | `() => void` | —           | Renders a dismiss `×` button with tap haptics.               |

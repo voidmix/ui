@@ -1,0 +1,35 @@
+---
+title: "Text"
+description: "Semantic typography scale with theme tones, platform monospace font, and tabular numerals."
+---
+
+<NativePreview id="text" />
+
+## Usage
+
+```tsx title="native/text.tsx"
+import { View } from "react-native";
+import { Text } from "@voidmix/ui-native/components/text";
+
+export function RunHeader() {
+  return (
+    <View className="gap-1">
+      <Text variant="title">Release pipeline</Text>
+      <Text variant="body" tone="muted">
+        3 checks passed · ready for review
+      </Text>
+      <Text variant="mono" tone="accent" tabular>
+        commit 8f4c1a2 · 00:42
+      </Text>
+    </View>
+  );
+}
+```
+
+## Props
+
+| Prop      | Type                | Default     | Description                                                                                 |
+| --------- | ------------------- | ----------- | ------------------------------------------------------------------------------------------- |
+| `variant` | `TypographyVariant` | `"body"`    | `"display" \| "title" \| "heading" \| "body" \| "label" \| "caption" \| "micro" \| "mono"`. |
+| `tone`    | `TextTone`          | `"default"` | Semantic text color class from the Voidmix palette.                                         |
+| `tabular` | `boolean`           | `false`     | Enables `fontVariant: ["tabular-nums"]` for counters and timers.                            |

@@ -1,0 +1,38 @@
+@layer components {
+  .run-replay-row {
+    grid-template:
+      "label label toggle" auto
+      "time kind status" auto / max-content minmax(0, 1fr) max-content;
+    align-items: center;
+  }
+
+  .run-replay-time {
+    grid-area: time;
+  }
+
+  .run-replay-label {
+    grid-area: label;
+  }
+
+  .run-replay-kind {
+    grid-area: kind;
+  }
+
+  .run-replay-status {
+    grid-area: status;
+  }
+
+  .run-replay-toggle {
+    grid-area: toggle;
+    justify-self: end;
+  }
+
+  @container (min-width: 38rem) {
+    .run-replay-row {
+      grid-template: "time label kind status toggle" auto / 3.6rem minmax(0, 1fr) minmax(
+          6.5rem,
+          0.35fr
+        ) 4.5rem 1rem;
+    }
+  }
+}

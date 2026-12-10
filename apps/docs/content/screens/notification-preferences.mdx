@@ -1,0 +1,31 @@
+---
+title: "Notification Preferences"
+description: "Choose which workspace events send alerts and where those alerts arrive."
+full: true
+---
+
+<ComponentPreview id="screens/notification-preferences">
+
+```tsx title="examples/notification-preferences.tsx"
+import { NotificationPreferencesScreen } from "@/screens/notification-preferences";
+
+export default function Example() {
+  return <NotificationPreferencesScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { NotificationPreferencesScreen } from "@/screens/notification-preferences";
+```
+
+## Props
+
+| Prop            | Type                                          | Default  | Description |
+| --------------- | --------------------------------------------- | -------- | ----------- |
+| `notifications` | `NotificationValues`                          | `sample` | —           |
+| `onSave`        | `(notifications: NotificationValues) => void` | —        | —           |
+| `loading`       | `boolean`                                     | —        | —           |

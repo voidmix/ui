@@ -1,0 +1,34 @@
+---
+title: "Away Summary"
+description: "Catch up on changes since you left and jump to the items that need a decision."
+---
+
+<ComponentPreview id="components/away-summary">
+  <include cwd lang="tsx" meta='title="examples/away-summary.tsx"'>
+    src/examples/away-summary.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AwaySummary } from "@voidmix/ui/components/away-summary";
+```
+
+## Props
+
+| Prop                | Type                                                       | Default      | Description |
+| ------------------- | ---------------------------------------------------------- | ------------ | ----------- |
+| `since`\*           | `Date \| number \| string`                                 | —            | —           |
+| `items`\*           | `AwayItem[]`                                               | —            | —           |
+| `onAction`          | `(id: string, item: AwayItem) => void \| Promise<unknown>` | —            | —           |
+| `onDismiss`         | `() => void`                                               | —            | —           |
+| `defaultCollapsed`  | `boolean`                                                  | `false`      | —           |
+| `collapsed`         | `boolean`                                                  | —            | —           |
+| `onCollapsedChange` | `(collapsed: boolean) => void`                             | —            | —           |
+| `limit`             | `number`                                                   | `5`          | —           |
+| `timeStyle`         | `"duration" \| "clock"`                                    | `"duration"` | —           |
+| `now`               | `Date \| number`                                           | —            | —           |
+| `locale`            | `string`                                                   | —            | —           |
+| `labels`            | `Partial<AwaySummaryLabels>`                               | —            | —           |
+| `className`         | `string`                                                   | —            | —           |

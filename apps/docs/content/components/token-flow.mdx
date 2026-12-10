@@ -1,0 +1,33 @@
+---
+title: "Token Flow"
+description: "Trace how a request distributes tokens across the stages of an agent run."
+---
+
+<ComponentPreview id="components/token-flow">
+  <include cwd lang="tsx" meta='title="examples/token-flow.tsx"'>
+    src/examples/token-flow.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { TokenFlow } from "@voidmix/ui/components/token-flow";
+```
+
+## Props
+
+| Prop           | Type                                  | Default        | Description                                                                               |
+| -------------- | ------------------------------------- | -------------- | ----------------------------------------------------------------------------------------- |
+| `sources`\*    | `TokenSource[]`                       | —              | —                                                                                         |
+| `models`\*     | `TokenModel[]`                        | —              | —                                                                                         |
+| `outcomes`\*   | `TokenOutcome[]`                      | —              | —                                                                                         |
+| `links`\*      | `TokenLink[]`                         | —              | —                                                                                         |
+| `previous`     | `{ tokens?: number; cost?: number; }` | —              | The last run's totals – the head shows how this one compares (once it's done)             |
+| `unit`         | `TokenFlowUnit`                       | —              | Tokens or $ – controlled; leave it out and the switch keeps its own                       |
+| `defaultUnit`  | `TokenFlowUnit`                       | `"tokens"`     | —                                                                                         |
+| `onUnitChange` | `(unit: TokenFlowUnit) => void`       | —              | —                                                                                         |
+| `streaming`    | `boolean`                             | `false`        | The run is still going – more light runs along the bands and the pixel mark twinkles      |
+| `title`        | `string`                              | `"Token flow"` | —                                                                                         |
+| `height`       | `number`                              | `400`          | The diagram's height in px – it grows when a column has more cards than fit (default 400) |
+| `className`    | `string`                              | —              | —                                                                                         |

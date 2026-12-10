@@ -1,0 +1,125 @@
+/* The palette tokens inherit from the nearest theme container. */
+:root,
+.light:not([data-theme="dark"]),
+[data-theme="light"] {
+  --ui-apricot-paper: #fff8f1;
+  --ui-apricot-light: #ffe2c4;
+  --ui-apricot-mid: #ffb47c;
+  --ui-apricot-deep: #ec6a3a;
+  --ui-apricot-accent: #ffd46a;
+  --ui-iris-paper: #f8f7ff;
+  --ui-iris-light: #ddd7ff;
+  --ui-iris-mid: #ac9df6;
+  --ui-iris-deep: #6a50df;
+  --ui-iris-accent: #f3b6e3;
+  --ui-lagoon-paper: #f5fafa;
+  --ui-lagoon-light: #b5e6e0;
+  --ui-lagoon-mid: #5cc6bb;
+  --ui-lagoon-deep: #1a8aa0;
+  --ui-lagoon-accent: #8fbff5;
+}
+
+.dark:not([data-theme="light"]),
+[data-theme="dark"] {
+  --ui-apricot-paper: #111113;
+  --ui-apricot-light: #221512;
+  --ui-apricot-mid: #d2602f;
+  --ui-apricot-deep: #ffae72;
+  --ui-apricot-accent: #c4466c;
+  --ui-iris-paper: #111113;
+  --ui-iris-light: #1f1a3d;
+  --ui-iris-mid: #6a52d6;
+  --ui-iris-deep: #b3a4ff;
+  --ui-iris-accent: #c1509f;
+  --ui-lagoon-paper: #111113;
+  --ui-lagoon-light: #133234;
+  --ui-lagoon-mid: #2a9a93;
+  --ui-lagoon-deep: #5be0d3;
+  --ui-lagoon-accent: #3470b8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light):not([data-theme="light"]) {
+    --ui-apricot-paper: #111113;
+    --ui-apricot-light: #221512;
+    --ui-apricot-mid: #d2602f;
+    --ui-apricot-deep: #ffae72;
+    --ui-apricot-accent: #c4466c;
+    --ui-iris-paper: #111113;
+    --ui-iris-light: #1f1a3d;
+    --ui-iris-mid: #6a52d6;
+    --ui-iris-deep: #b3a4ff;
+    --ui-iris-accent: #c1509f;
+    --ui-lagoon-paper: #111113;
+    --ui-lagoon-light: #133234;
+    --ui-lagoon-mid: #2a9a93;
+    --ui-lagoon-deep: #5be0d3;
+    --ui-lagoon-accent: #3470b8;
+  }
+}
+
+[data-gradient="apricot"] {
+  --gradient-paper: var(--ui-apricot-paper);
+  --gradient-light: var(--ui-apricot-light);
+  --gradient-mid: var(--ui-apricot-mid);
+  --gradient-deep: var(--ui-apricot-deep);
+  --gradient-accent: var(--ui-apricot-accent);
+}
+
+[data-gradient="iris"] {
+  --gradient-paper: var(--ui-iris-paper);
+  --gradient-light: var(--ui-iris-light);
+  --gradient-mid: var(--ui-iris-mid);
+  --gradient-deep: var(--ui-iris-deep);
+  --gradient-accent: var(--ui-iris-accent);
+}
+
+[data-gradient="lagoon"] {
+  --gradient-paper: var(--ui-lagoon-paper);
+  --gradient-light: var(--ui-lagoon-light);
+  --gradient-mid: var(--ui-lagoon-mid);
+  --gradient-deep: var(--ui-lagoon-deep);
+  --gradient-accent: var(--ui-lagoon-accent);
+}
+
+/* Stands in until the first frame, and stays when WebGL is missing */
+.ui-warped-gradient-fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      72% 80% at 14% 100%,
+      color-mix(in srgb, var(--gradient-mid) 70%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      60% 72% at 86% 100%,
+      color-mix(in srgb, var(--gradient-accent) 55%, transparent),
+      transparent 74%
+    ),
+    radial-gradient(
+      40% 50% at 50% 100%,
+      color-mix(in srgb, var(--gradient-deep) 35%, transparent),
+      transparent 70%
+    );
+}
+/* Bigger than the box, so the blur leaves no soft edge; the blur grows with the width */
+.ui-warped-gradient-canvas {
+  position: absolute;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  display: block;
+  filter: blur(clamp(5px, 1.7cqw, 22px));
+  opacity: 0;
+  transition: opacity 0.4s ease-out;
+}
+[data-gradient][data-ready] .ui-warped-gradient-canvas {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-warped-gradient-canvas {
+    transition: none;
+  }
+}

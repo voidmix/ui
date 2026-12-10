@@ -1,0 +1,997 @@
+/* Onboarding frame and preview */
+.ui-obw {
+  color-scheme: var(--obw-scheme, light dark);
+  --ui-obw-focus: var(--ring, light-dark(#0060e2, #4d8dff));
+  --obw-bg: var(--background, light-dark(#fff, #0f0f10));
+  --obw-ink: var(--foreground, light-dark(#1f1f1f, #eee));
+  --obw-muted: var(--muted-foreground, light-dark(#636363, #aaa));
+  --obw-faint: color-mix(in srgb, var(--obw-ink) 60%, transparent);
+  --obw-line: var(--border, light-dark(#ededed, #303030));
+  --obw-card: var(--card, light-dark(#fff, #18181a));
+  --obw-shadow: 0 0 0 0.5px var(--obw-line), 0 1px 2px light-dark(#0001, #0005);
+  --obw-shadow-firm: 0 0 0 0.5px var(--obw-line), 0 2px 6px light-dark(#0002, #0006);
+  --obw-sk: color-mix(in srgb, var(--obw-ink) 6%, transparent);
+  --obw-side: color-mix(in srgb, var(--obw-ink) 2%, transparent);
+  --obw-page: var(--muted, light-dark(#f8f8f8, #0e0e10));
+  --obw-dark: var(--primary, var(--obw-ink));
+  --obw-on-dark: var(--primary-foreground, light-dark(#fcfcfc, #111));
+  --obw-blue: var(--ui-blue, light-dark(#0190fe, #4fb0fe));
+  --obw-purple: var(--ui-purple, light-dark(#a651f0, #b98af0));
+  --obw-pink: var(--ui-pink, light-dark(#ee3e9e, #f06db5));
+  --obw-red: var(--destructive, light-dark(#d93a2b, #ff8a7a));
+  --obw-out: cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  container: ui-obw / inline-size;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--obw-bg);
+  color: var(--obw-ink);
+  font: 400 13px/20px var(--font-sans, "Inter", ui-sans-serif, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+:where(.dark, [data-theme="dark"]) {
+  --obw-scheme: dark;
+}
+:where(.light:not([data-theme]), [data-theme="light"]) {
+  --obw-scheme: light;
+}
+.ui-obw :focus-visible {
+  outline: 2px solid var(--ui-obw-focus);
+  outline-offset: 2px;
+}
+:where(.ui-obw) button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+:where(.ui-obw) button:disabled {
+  cursor: default;
+}
+
+/* ---------- Top bar & footer ---------- */
+.ui-obw-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 20px 0 24px;
+}
+.ui-obw-logo {
+  display: grid;
+  place-items: center;
+  margin-right: 4px;
+  color: var(--obw-dark);
+}
+.ui-obw-account {
+  margin-left: auto;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--obw-faint);
+}
+.ui-obw-account b {
+  font-weight: 400;
+  color: var(--obw-muted);
+}
+.ui-obw-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--obw-card);
+  box-shadow: var(--obw-shadow);
+  font-weight: 500;
+  color: var(--obw-ink);
+  transition: box-shadow 160ms ease;
+}
+.ui-obw-chip-btn svg {
+  color: var(--obw-faint);
+}
+.ui-obw-chip-btn:hover {
+  box-shadow: var(--obw-shadow-firm);
+}
+.ui-obw-foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 48px;
+  padding: 0 24px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--obw-faint);
+}
+.ui-obw-foot a {
+  color: inherit;
+  text-decoration: none;
+}
+.ui-obw-foot a:hover {
+  color: var(--obw-muted);
+}
+
+/* ---------- Layout: the step centered in the left half, the dashboard from the middle off the right edge ---------- */
+.ui-obw-main {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  width: 50%;
+  min-height: 0;
+  padding: 24px 40px;
+}
+/* Every step's content sits centered in the left half – a field or a form, its middle is the half's middle */
+.ui-obw-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  width: 100%;
+  min-width: 0;
+  max-width: 440px;
+  text-align: center;
+}
+.ui-obw-preview {
+  position: absolute;
+  z-index: 0;
+  top: 56px;
+  bottom: 0;
+  left: 50%;
+  width: max(1088px, 70%);
+  /* The mask cuts everything outside this box – the padding keeps the window's own stroke and shadow inside it */
+  padding: 24px 0 0 8px;
+  box-sizing: border-box;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 20px,
+    #000 64%,
+    transparent 96%
+  );
+  mask-image: linear-gradient(to bottom, transparent 0, #000 20px, #000 64%, transparent 96%);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---------- The step ---------- */
+.ui-obw-steps {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+.ui-obw-steps i {
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--obw-line);
+}
+.ui-obw-steps i[data-on] {
+  background: var(--obw-dark);
+}
+.ui-obw-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: -0.24px;
+  color: var(--obw-ink);
+  text-wrap: balance;
+}
+.ui-obw-sub {
+  margin: 6px 0 0;
+  color: var(--obw-muted);
+  text-wrap: balance;
+}
+.ui-obw-form {
+  width: 100%;
+  margin-top: 28px;
+}
+.ui-obw-field {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  text-align: left;
+}
+.ui-obw-boxwrap {
+  position: relative;
+}
+.ui-obw-glow {
+  position: absolute;
+  z-index: 0;
+  inset: -14px -24px;
+  border-radius: 40px;
+  filter: blur(28px);
+  opacity: 0.32;
+  background:
+    radial-gradient(40% 70% at 18% 60%, var(--obw-blue), transparent 70%),
+    radial-gradient(40% 70% at 52% 50%, var(--obw-purple), transparent 70%),
+    radial-gradient(40% 70% at 86% 45%, var(--obw-pink), transparent 70%);
+  animation: ui-obw-drift 9s ease-in-out infinite alternate;
+}
+
+/* Chips: centered under the field, one row of room so the step stays centered; no overflow, so no stroke is cut */
+.ui-obw-chips {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  justify-content: center;
+  gap: 6px;
+  min-height: 26px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* The hint hangs under the chips, outside the layout – it never pushes the step off center */
+.ui-obw-field > .ui-obw-hint {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+}
+.ui-obw-chip__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ui-obw-chip {
+  max-width: 100%;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 4px 0 6px;
+  border-radius: 7px;
+  background: var(--obw-card);
+  box-shadow: var(--obw-shadow);
+  font-weight: 500;
+  white-space: nowrap;
+  animation: ui-obw-chip-in 360ms var(--obw-out) both;
+}
+/* Without a mark (names), the text keeps the same distance to the edge as the × on the other side */
+.ui-obw-chip:not(:has(.ui-obw-mono)) {
+  padding-left: 9px;
+}
+.ui-obw-chip__x {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-left: -2px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--obw-faint);
+}
+.ui-obw-chip__x:hover {
+  background: var(--obw-line);
+  color: var(--obw-ink);
+}
+.ui-obw-chip__x:focus-visible {
+  outline-offset: -2px;
+}
+.ui-obw-mono {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  border-radius: 4px;
+  background: var(--obw-dark);
+  color: var(--obw-on-dark);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.ui-obw-box {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 8px 0 14px;
+  border-radius: 12px;
+  background: var(--obw-card);
+  box-shadow: var(--obw-shadow);
+  transition: box-shadow 160ms ease;
+}
+.ui-obw-box:focus-within {
+  box-shadow: var(--obw-shadow-firm);
+}
+.ui-obw-input:focus-visible {
+  outline: none;
+  outline-offset: 0;
+}
+.ui-obw-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  color: var(--obw-ink);
+}
+.ui-obw-input::placeholder {
+  color: var(--obw-faint);
+  opacity: 0.7;
+}
+.ui-obw-input[aria-invalid] {
+  color: var(--obw-red);
+}
+.ui-obw-btn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--obw-card);
+  box-shadow: var(--obw-shadow);
+  color: var(--obw-ink);
+  transition:
+    opacity 160ms ease,
+    transform 160ms var(--obw-out),
+    box-shadow 160ms ease;
+}
+.ui-obw-btn:hover:not(:disabled) {
+  box-shadow: var(--obw-shadow-firm);
+}
+.ui-obw-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+.ui-obw-btn:disabled {
+  opacity: 0.45;
+}
+.ui-obw-btn--go {
+  background: var(--obw-dark);
+  color: var(--obw-on-dark);
+  box-shadow: none;
+}
+.ui-obw-btn--go:hover:not(:disabled) {
+  box-shadow: none;
+  opacity: 0.88;
+}
+.ui-obw-hint {
+  min-height: 16px;
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--obw-faint);
+  text-align: center;
+}
+.ui-obw-hint[data-error] {
+  color: var(--obw-red);
+}
+
+/* ---------- The dashboard in placeholders ---------- */
+/* Taller than the view: the camera moves it so the part a step fills sits in view */
+.ui-obw-win {
+  position: relative;
+  display: flex;
+  min-height: 100%;
+  overflow: hidden;
+  border-radius: 12px 0 0 0;
+  background: var(--obw-page);
+  box-shadow: var(--obw-shadow);
+  transition: transform 1100ms cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+/* One slow light sweeping over it – it's loading, your answers fill it */
+.ui-obw-win::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in srgb, var(--obw-card) 70%, transparent) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  animation: ui-obw-sheen 3.2s ease-in-out 1.2s infinite;
+}
+.ui-obw-sk {
+  display: block;
+  flex: none;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--obw-sk);
+}
+.ui-obw-sk--sq {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.ui-obw-side {
+  display: grid;
+  align-content: start;
+  gap: 22px;
+  width: 232px;
+  flex: none;
+  padding: 10px 12px;
+}
+.ui-obw-ws {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  margin: 0 -4px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-weight: 500;
+  color: var(--obw-ink);
+}
+.ui-obw-ws[data-on] > .ui-obw-mono {
+  animation: ui-obw-land 600ms var(--obw-out) both;
+}
+.ui-obw-ws {
+  min-width: 0;
+}
+.ui-obw-ws__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  animation: ui-obw-chip-in 420ms var(--obw-out) both;
+}
+.ui-obw-ws__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--obw-faint);
+  opacity: 0.6;
+}
+.ui-obw-nav {
+  display: grid;
+  gap: 12px;
+  padding: 0 4px;
+}
+.ui-obw-nav__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* Inset (default): the sidebar sits on the gray page, the main area is a rounded panel beside it */
+.ui-obw-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  margin: 8px 0 8px 0;
+  border-radius: 10px 0 0 10px;
+  background: var(--obw-card);
+  box-shadow: var(--obw-shadow);
+}
+/* Flat: edge to edge – the sidebar tinted, a hairline between it and the main area */
+:is(.ui-obw[data-layout="flat"], [data-shell="flat"] .ui-obw:not([data-layout="inset"]))
+  .ui-obw-win {
+  background: var(--obw-card);
+}
+:is(.ui-obw[data-layout="flat"], [data-shell="flat"] .ui-obw:not([data-layout="inset"]))
+  .ui-obw-side {
+  background: var(--obw-side);
+  box-shadow: inset -0.5px 0 0 var(--obw-line);
+}
+:is(.ui-obw[data-layout="flat"], [data-shell="flat"] .ui-obw:not([data-layout="inset"]))
+  .ui-obw-body {
+  margin: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.ui-obw-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  flex: none;
+  padding: 0 16px;
+  box-shadow: inset 0 -0.5px 0 var(--obw-line);
+  color: var(--obw-faint);
+}
+.ui-obw-bar__tools {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+.ui-obw-tool {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--obw-side);
+  box-shadow: 0 0 0 0.5px var(--obw-line);
+}
+.ui-obw-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  box-shadow: inset 0 -0.5px 0 var(--obw-line);
+}
+.ui-obw-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 12px 0 10px;
+  border-radius: 7px;
+  box-shadow: 0 0 0 0.5px var(--obw-line);
+}
+.ui-obw-content {
+  display: grid;
+  gap: 28px;
+  padding: 20px 16px 40px;
+}
+.ui-obw-section {
+  display: grid;
+  gap: 14px;
+}
+.ui-obw-head {
+  display: grid;
+  gap: 8px;
+  min-height: 28px;
+  align-content: start;
+}
+.ui-obw-text {
+  font-weight: 500;
+  color: var(--obw-ink);
+  white-space: nowrap;
+  animation: ui-obw-chip-in 420ms var(--obw-out) both;
+}
+.ui-obw-head__title {
+  font-size: 14px;
+  line-height: 12px;
+}
+.ui-obw-bar__title {
+  font-size: 13px;
+  color: var(--obw-muted);
+}
+.ui-obw-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.ui-obw-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.ui-obw-kpi {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  height: 82px;
+  padding: 16px;
+}
+/* Live: the numbers land one card after another */
+.ui-obw-kpi__label {
+  height: 8px;
+  font-size: 12px;
+  line-height: 8px;
+  color: var(--obw-muted);
+  animation: ui-obw-chip-in 420ms var(--obw-out) both;
+}
+.ui-obw-kpi__value {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 16px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--obw-ink);
+  font-variant-numeric: tabular-nums;
+  animation: ui-obw-chip-in 520ms var(--obw-out) both;
+}
+.ui-obw-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ui-green, #5fc88a);
+  animation: pulse-soft 1.6s ease-in-out infinite;
+}
+.ui-obw-tab__label {
+  font-size: 12px;
+  color: var(--obw-muted);
+}
+.ui-obw-tab[data-on] {
+  background: var(--obw-side);
+}
+.ui-obw-tab[data-on] .ui-obw-tab__label {
+  color: var(--obw-ink);
+}
+/* Live: done loading – the sheen stops */
+.ui-obw-win[data-live]::after {
+  animation: none;
+  opacity: 0;
+}
+.ui-obw-card {
+  border-radius: 10px;
+  box-shadow: 0 0 0 0.5px var(--obw-line);
+  overflow: hidden;
+}
+.ui-obw-chart__label {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  height: 36px;
+  padding: 0 14px;
+  box-shadow: inset 0 -0.5px 0 var(--obw-line);
+}
+.ui-obw-chart__plot {
+  display: flex;
+  gap: 14px;
+  height: 210px;
+  padding: 14px 14px 12px;
+}
+.ui-obw-chart__axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0 0 4px;
+}
+/* Bars: quiet gray, growing in one after another – big surfaces stay neutral, color is for small tags only */
+.ui-obw-bars {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  gap: 6px;
+  min-width: 0;
+  padding-bottom: 4px;
+  background: repeating-linear-gradient(to bottom, var(--obw-line) 0 1px, transparent 1px 25%);
+}
+.ui-obw-bars i {
+  flex: 1;
+  min-width: 0;
+  border-radius: 3px 3px 1px 1px;
+  background: var(--obw-sk);
+  transform-origin: bottom;
+  animation: ui-obw-bar 800ms var(--obw-out) both;
+  transition: background-color 600ms ease;
+}
+/* The assistant's card: who it is, how it greets, what else it answers to – a fixed height, so nothing moves as it fills */
+.ui-obw-agent {
+  display: grid;
+  gap: 14px;
+  height: 168px;
+  align-content: start;
+  padding: 16px;
+}
+.ui-obw-agent__who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 28px;
+  min-width: 0;
+  max-width: 420px;
+}
+/* A long name ends in an ellipsis – the tag after it always stays */
+.ui-obw-agent__who > .ui-obw-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ui-obw-agent__aka .ui-obw-tag {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* The agent mark: a 3×3 pixel pattern in the agent's color (blue unless told otherwise); a person is a full square in ink */
+.ui-obw-agent-mark {
+  --obw-mark: light-dark(rgba(0, 96, 226, 0.78), rgba(77, 141, 255, 0.85));
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(3, 3px);
+  grid-auto-rows: 3px;
+  gap: 1.5px;
+  place-content: center;
+  width: 16px;
+  height: 16px;
+}
+.ui-obw-agent-mark i {
+  border-radius: 0.75px;
+  background: var(--obw-mark);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+.ui-obw-agent-mark i[data-on] {
+  opacity: 1;
+}
+.ui-obw-agent-mark[data-full] i {
+  background: var(--obw-ink);
+}
+.ui-obw-agent-mark[data-busy] i {
+  animation: blink 1.2s ease-in-out infinite both;
+}
+.ui-obw-agent-mark[data-busy] i:not([data-on]) {
+  opacity: 0.16;
+}
+.ui-obw-bubble {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 420px;
+  min-height: 52px;
+  padding: 10px 14px;
+  border-radius: 4px 12px 12px 12px;
+  background: var(--obw-side);
+  box-shadow: 0 0 0 0.5px var(--obw-line);
+}
+.ui-obw-bubble .ui-obw-sk {
+  width: 320px;
+}
+.ui-obw-say {
+  color: var(--obw-ink);
+  animation: ui-obw-chip-in 520ms var(--obw-out) both;
+}
+/* The greeting keeps to two lines, so the card keeps its height with a long name */
+.ui-obw-agent .ui-obw-say {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+/* The test chat: a customer's question on the right, the reply in the chosen tone, and who it hands over to */
+/* The chat keeps to a column, so the customer's message on the right stays in view where the window runs off the edge */
+.ui-obw-chat {
+  display: grid;
+  grid-template-columns: minmax(0, 400px);
+  gap: 12px;
+  height: 252px;
+  align-content: start;
+  padding: 16px;
+}
+.ui-obw-chat__reply {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.ui-obw-chat__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-left: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--obw-muted);
+}
+/* Both messages from the left, each after its sender's mark – so nothing hides where the window runs off the edge */
+.ui-obw-chat__msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.ui-obw-chat__msg .ui-obw-agent-mark {
+  margin-top: 10px;
+}
+/* The reply has its name over it – its mark lines up with the bubble, not the name */
+.ui-obw-chat__msg:has(.ui-obw-chat__reply) .ui-obw-agent-mark {
+  margin-top: 30px;
+}
+.ui-obw-chat__msg .ui-obw-bubble {
+  min-height: 0;
+}
+.ui-obw-bubble--q {
+  background: var(--obw-card);
+  box-shadow: var(--obw-shadow);
+  color: var(--obw-ink);
+}
+.ui-obw-chat__hand {
+  display: flex;
+  align-items: center;
+  height: 20px;
+  padding-left: 26px;
+  font-size: 12px;
+  color: var(--obw-faint);
+}
+.ui-obw-chat__hand .ui-obw-tag {
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.ui-obw-agent__aka {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+}
+.ui-obw-agent__label {
+  margin-right: 2px;
+  font-size: 12px;
+  color: var(--obw-faint);
+}
+.ui-obw-tag {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--obw-line);
+  color: var(--obw-muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  animation: ui-obw-chip-in 420ms var(--obw-out) both;
+}
+.ui-obw-agent__who .ui-obw-tag {
+  margin-left: 2px;
+}
+.ui-obw-tag--green {
+  background: color-mix(in srgb, var(--ui-green, #5fc88a) 14%, transparent);
+  color: var(--success, light-dark(#1e8a4f, #7dcf9f));
+}
+.ui-obw-tag--blue {
+  background: color-mix(in srgb, var(--obw-blue) 10%, transparent);
+  color: var(--obw-blue);
+}
+.ui-obw-tag__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse-soft 1.4s ease-in-out infinite;
+}
+.ui-obw-tr {
+  display: grid;
+  grid-template-columns: 44px 200px 120px 1fr;
+  height: 34px;
+  box-shadow: inset 0 -0.5px 0 var(--obw-line);
+}
+.ui-obw-tr[data-head] {
+  height: 36px;
+  background: var(--obw-side);
+}
+.ui-obw-td {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  box-shadow: inset -0.5px 0 0 var(--obw-line);
+}
+.ui-obw-td:last-child {
+  box-shadow: none;
+}
+.ui-obw-td--dot {
+  justify-content: center;
+  padding: 0;
+}
+.ui-obw-tr[data-filled] .ui-obw-td {
+  animation: ui-obw-chip-in 420ms var(--obw-out) both;
+}
+.ui-obw-tr[data-faint] .ui-obw-td {
+  opacity: 0.45;
+}
+
+/* Medium: less of the dashboard shows – its sidebar becomes a rail of icons, so the main area's content stays in view */
+@container ui-obw (max-width: 1280px) {
+  .ui-obw-side {
+    width: 52px;
+    padding: 10px 8px;
+  }
+  .ui-obw-ws {
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+  }
+  .ui-obw-ws > :not(:first-child),
+  .ui-obw-nav > .ui-obw-sk,
+  .ui-obw-nav__row > .ui-obw-sk:not(.ui-obw-sk--sq) {
+    display: none;
+  }
+  .ui-obw-nav {
+    justify-items: center;
+    padding: 0;
+  }
+}
+
+/* Narrow: the dashboard steps back behind the step and the step takes the width */
+@container ui-obw (max-width: 900px) {
+  /* Narrow (tablet and phone): no room beside the step – the dashboard steps aside, the step takes the width */
+  .ui-obw-main {
+    width: 100%;
+    padding: 24px 20px;
+  }
+  .ui-obw-preview {
+    display: none;
+  }
+  .ui-obw-account {
+    display: none;
+  }
+  .ui-obw-top {
+    padding: 0 16px;
+  }
+  .ui-obw-top > .ui-obw-chip-btn:last-child {
+    margin-left: auto;
+  }
+  .ui-obw-foot {
+    padding: 0 20px;
+  }
+}
+/* Touch: 16px text in fields so iOS doesn't zoom in, and bigger targets for the small buttons */
+@media (pointer: coarse) {
+  .ui-obw input {
+    font-size: 16px;
+  }
+  .ui-obw-box {
+    height: 52px;
+  }
+  .ui-obw-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+  .ui-obw-chip {
+    height: 32px;
+  }
+  .ui-obw-chip__x {
+    width: 26px;
+    height: 26px;
+  }
+  .ui-obw-chip-btn {
+    height: 34px;
+  }
+}
+
+@keyframes ui-obw-chip-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
+    filter: blur(2px);
+  }
+}
+@keyframes ui-obw-land {
+  0% {
+    transform: scale(0.97);
+  }
+  45% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes ui-obw-sheen {
+  0% {
+    transform: translateX(-100%);
+  }
+  60%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+@keyframes ui-obw-bar {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes ui-obw-drift {
+  to {
+    transform: translateX(12px) scale(1.04);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-obw *,
+  .ui-obw *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

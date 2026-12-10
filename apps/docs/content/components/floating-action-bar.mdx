@@ -1,0 +1,32 @@
+---
+title: "Floating Action Bar"
+description: "Select multiple rows to trigger a floating bulk-action toolbar with keyboard shortcuts."
+---
+
+<ComponentPreview id="components/floating-action-bar">
+
+```tsx title="examples/floating-action-bar.tsx"
+import { FloatingActionBar } from "@voidmix/ui/components/floating-action-bar";
+
+export default function Example() {
+  return <FloatingActionBar />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { FloatingActionBar } from "@voidmix/ui/components/floating-action-bar";
+```
+
+## Props
+
+| Prop        | Type                   | Default      | Description |
+| ----------- | ---------------------- | ------------ | ----------- |
+| `count`     | `number`               | —            | —           |
+| `label`     | `string`               | `"selected"` | —           |
+| `actions`   | `FloatingActionItem[]` | —            | —           |
+| `onClear`   | `() => void`           | —            | —           |
+| `className` | `string`               | —            | —           |

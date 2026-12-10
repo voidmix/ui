@@ -1,0 +1,36 @@
+---
+title: "Chat Composer"
+description: "Write a message, attach context and choose how much permission to give the agent."
+---
+
+<ComponentPreview id="components/chat-composer">
+  <include cwd lang="tsx" meta='title="examples/chat-composer.tsx"'>
+    src/examples/chat-composer.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ChatComposer } from "@voidmix/ui/components/chat-composer";
+```
+
+## Props
+
+| Prop                | Type                                                       | Default                | Description                                     |
+| ------------------- | ---------------------------------------------------------- | ---------------------- | ----------------------------------------------- |
+| `value`             | `string`                                                   | —                      | Current draft when controlled.                  |
+| `onValueChange`     | `(value: string) => void`                                  | —                      | Receives draft edits.                           |
+| `allowEmpty`        | `boolean`                                                  | `false`                | Allow sending attachments without message text. |
+| `sendDisabled`      | `boolean`                                                  | `false`                | Disable submission while allowing draft edits.  |
+| `placeholder`       | `string`                                                   | `"Start by typing..."` | —                                               |
+| `tray`              | `boolean`                                                  | `true`                 | —                                               |
+| `models`            | `ChatModel[]`                                              | `defaultModels`        | —                                               |
+| `loadMs`            | `number`                                                   | `1300`                 | —                                               |
+| `dictation`         | `string`                                                   | —                      | —                                               |
+| `onSend`            | `(message: string, details: { model: string }) => unknown` | —                      | Return `false` to keep the draft.               |
+| `onModelChange`     | `(model: ChatModel) => void`                               | —                      | —                                               |
+| `onAttach`          | `() => void`                                               | —                      | —                                               |
+| `onConnectApps`     | `() => void`                                               | —                      | —                                               |
+| `onRequestApproval` | `() => void`                                               | —                      | —                                               |
+| `onSelectProject`   | `() => void`                                               | —                      | —                                               |

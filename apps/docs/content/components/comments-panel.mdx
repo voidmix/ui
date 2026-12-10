@@ -1,0 +1,28 @@
+---
+title: "Comments Panel"
+description: "Filter discussions by type and find questions that still need a response."
+---
+
+<ComponentPreview id="components/comments-panel">
+  <include cwd lang="tsx" meta='title="examples/comments-panel.tsx"'>
+    src/examples/comments-panel.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { CommentsPanel } from "@voidmix/ui/components/comments-panel";
+```
+
+## Props
+
+| Prop            | Type                                               | Default      | Description |
+| --------------- | -------------------------------------------------- | ------------ | ----------- |
+| `comments`\*    | `PanelComment[]`                                   | —            | —           |
+| `currentUser`\* | `CommentAuthor`                                    | —            | —           |
+| `title`         | `string`                                           | `"Comments"` | —           |
+| `onRunEdit`     | `(comment: PanelComment) => Promise<void> \| void` | —            | —           |
+| `onAdd`         | `(comment: PanelComment) => void`                  | —            | —           |
+| `onClose`       | `() => void`                                       | —            | —           |
+| `className`     | `string`                                           | —            | —           |

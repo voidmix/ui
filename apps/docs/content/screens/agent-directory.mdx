@@ -1,0 +1,37 @@
+---
+title: "Agent Directory"
+description: "Find the agents in a workspace and inspect their current workload."
+full: true
+---
+
+<ComponentPreview id="screens/agent-directory">
+
+```tsx title="examples/agent-directory.tsx"
+import { AgentDirectoryScreen } from "@/screens/agent-directory";
+
+export default function Example() {
+  return <AgentDirectoryScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AgentDirectoryScreen } from "@/screens/agent-directory";
+```
+
+## Props
+
+| Prop          | Type                                          | Default        | Description |
+| ------------- | --------------------------------------------- | -------------- | ----------- |
+| `workspace`   | `string`                                      | `"Harborline"` | —           |
+| `agents`      | `TeamAgent[]`                                 | —              | —           |
+| `defaultView` | `View`                                        | `"grid"`       | —           |
+| `defaultOpen` | `string \| null`                              | `"builder"`    | —           |
+| `onPause`     | `(agent: TeamAgent, paused: boolean) => void` | —              | —           |
+| `onMessage`   | `(agent: TeamAgent) => void`                  | —              | —           |
+| `onCreate`    | `(agent: TeamAgent) => void`                  | —              | —           |
+| `loading`     | `boolean`                                     | —              | —           |
+| `empty`       | `boolean`                                     | —              | —           |

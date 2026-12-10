@@ -1,0 +1,28 @@
+---
+title: "Dropzone"
+description: "Drop files into the upload area or browse for files on your device."
+---
+
+<ComponentPreview id="components/dropzone">
+  <include cwd lang="tsx" meta='title="examples/dropzone.tsx"'>
+    src/examples/dropzone.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { Dropzone } from "@voidmix/ui/components/dropzone";
+```
+
+## Props
+
+| Prop        | Type                                                                    | Default   | Description |
+| ----------- | ----------------------------------------------------------------------- | --------- | ----------- |
+| `accept`    | `string[]`                                                              | —         | —           |
+| `maxSize`   | `number`                                                                | `25 * MB` | —           |
+| `onUpload`  | `(file: File, onProgress: (progress: number) => void) => Promise<void>` | —         | —           |
+| `onChange`  | `(items: UploadItem[]) => void`                                         | —         | —           |
+| `hint`      | `string`                                                                | —         | —           |
+| `autoplay`  | `boolean`                                                               | `false`   | —           |
+| `className` | `string`                                                                | —         | —           |

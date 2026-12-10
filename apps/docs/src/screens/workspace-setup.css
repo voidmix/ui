@@ -1,0 +1,688 @@
+@layer components {
+  .ui-ob-head {
+    grid-area: head;
+  }
+  .ui-ob-kicker {
+    color: var(--ui-shell-muted);
+  }
+  .ui-ob-title {
+    margin: 8px 0 0;
+    letter-spacing: -0.025em;
+    color: var(--ui-shell-ink);
+  }
+  .ui-ob-sub {
+    margin: 6px 0 0;
+    color: var(--ui-shell-muted);
+  }
+  .ui-ob-steps {
+    margin: 22px 0 24px;
+  }
+  .ui-ob-steps__item {
+    color: var(--ui-shell-muted);
+  }
+  .ui-ob-steps__mark {
+    box-shadow: inset 0 0 0 1px var(--ui-shell-line);
+    color: var(--ui-shell-faint);
+    transition:
+      background-color 320ms ease,
+      box-shadow 320ms ease,
+      color 320ms ease;
+  }
+  .ui-ob-sr {
+    clip: rect(0 0 0 0);
+  }
+  .ui-ob-step {
+    padding: 26px 28px 26px;
+    animation: ui-ob-in-next 380ms var(--ui-shell-ease) both;
+  }
+  .ui-ob-step__title {
+    letter-spacing: -0.01em;
+    color: var(--ui-shell-ink);
+  }
+  .ui-ob-step__text {
+    margin: 4px 0 0;
+    color: var(--ui-shell-muted);
+  }
+  .ui-ob-field {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ui-ob-label {
+    color: var(--ui-shell-ink);
+  }
+  .ui-ob-error {
+    color: #dc2626;
+  }
+  .ui-ob-prefix {
+    padding: 0 1px 0 12px;
+    color: var(--ui-shell-muted);
+  }
+  .ui-ob-tools {
+    margin: -6px -10px 0;
+  }
+  .ui-ob-tool {
+    padding: 0 10px;
+    transition: background-color 140ms ease;
+  }
+  .ui-ob-logo {
+    background: var(--ui-shell-logo-bg);
+    box-shadow:
+      0 0 0 1px var(--ui-shell-line),
+      var(--ui-shell-shadow);
+    color: var(--ui-shell-ink);
+  }
+  .ui-ob-tool__name {
+    color: var(--ui-shell-ink);
+  }
+  .ui-ob-tool__state {
+    padding: 1px 7px;
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-muted);
+    animation: fade-in 240ms ease both;
+  }
+  .ui-ob-tool__desc {
+    color: var(--ui-shell-muted);
+  }
+  .ui-ob-spinner {
+    animation: spin 700ms linear infinite;
+  }
+  .ui-ob-template {
+    padding: 14px 14px 13px;
+    background: var(--ui-shell-card);
+    box-shadow:
+      0 0 0 1px var(--ui-shell-line),
+      var(--ui-shell-shadow);
+    transition:
+      box-shadow 160ms ease,
+      background-color 160ms ease;
+  }
+  .ui-ob-template__icon {
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-ink);
+  }
+  .ui-ob-template__check {
+    box-shadow: inset 0 0 0 1.5px var(--ui-shell-line-strong);
+    transition:
+      background-color 160ms ease,
+      box-shadow 160ms ease,
+      color 160ms ease;
+  }
+  .ui-ob-template__name {
+    color: var(--ui-shell-ink);
+  }
+  .ui-ob-template__text {
+    color: var(--ui-shell-muted);
+  }
+  .ui-ob-template__meta {
+    color: var(--ui-shell-faint);
+  }
+  .ui-ob-foot {
+    padding: 6px 6px 2px 16px;
+  }
+  .ui-ob-skip {
+    color: var(--ui-shell-muted);
+    text-underline-offset: 3px;
+    transition:
+      color 140ms ease,
+      text-decoration-color 140ms ease;
+  }
+  .ui-ob-aside {
+    grid-area: aside;
+  }
+  .ui-ob-check {
+    padding: 16px 8px 8px;
+    background: var(--ui-shell-subtle);
+    box-shadow: inset 0 0 0 1px var(--ui-shell-line-soft);
+  }
+  .ui-ob-check__head {
+    padding: 0 8px;
+  }
+  .ui-ob-check__count {
+    color: var(--ui-shell-muted);
+  }
+  .ui-ob-check__bar {
+    margin: 12px 8px 8px;
+    background: var(--ui-shell-chip-hover);
+  }
+  .ui-ob-check__item {
+    transition: background-color 140ms ease;
+  }
+  .ui-ob-check__mark {
+    box-shadow: inset 0 0 0 1.5px var(--ui-shell-line-strong);
+    color: var(--ui-shell-on-ink);
+    transition:
+      background-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+  .ui-ob-dash {
+    background: var(--ui-shell-faint);
+  }
+  .ui-ob-check__label {
+    color: var(--ui-shell-ink);
+  }
+  .ui-ob-check__sub {
+    color: var(--ui-shell-muted);
+  }
+  .ui-ob-help {
+    padding: 10px 12px;
+    transition: background-color 140ms ease;
+  }
+  .ui-ob-help__icon {
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-text);
+  }
+  .ui-ob-chips {
+    padding: 4px 4px 4px 6px;
+  }
+  .ui-ob-chip__avatar {
+    background: var(--ui-shell-card);
+    box-shadow: 0 0 0 1px var(--ui-shell-line);
+    color: var(--ui-shell-text);
+  }
+  .ui-ob-chip__remove {
+    color: var(--ui-shell-faint);
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+  .ui-ob-link {
+    padding: 12px 12px 12px 14px;
+    background: var(--ui-shell-subtle);
+    box-shadow: inset 0 0 0 1px var(--ui-shell-line-soft);
+  }
+  .ui-ob-link__icon {
+    background: var(--ui-shell-card);
+    box-shadow: 0 0 0 1px var(--ui-shell-line);
+    color: var(--ui-shell-text);
+  }
+  .ui-ob-success {
+    animation: ui-ob-in-next 420ms var(--ui-shell-ease) both;
+  }
+  .ui-ob-success__body {
+    padding: 30px 0 22px;
+  }
+  .ui-ob-success__badge {
+    margin: 0 28px 16px;
+    background: var(--ui-shell-ink);
+    animation: ui-as-pop 360ms var(--ui-shell-ease) both;
+  }
+  .ui-ob-next {
+    margin: 20px 18px 0;
+  }
+  .ui-ob-next__item {
+    padding: 8px 10px;
+    transition: background-color 140ms ease;
+  }
+  .ui-ob-next__icon {
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-ink);
+  }
+}
+
+/* screens/workspace-setup */
+/* Onboarding – greeting and progress on top, the step card in a centered column, the checklist beside it */
+
+.ui-ob {
+  display: grid;
+  grid-template-columns: minmax(0, 640px) 264px;
+  grid-template-areas: "head ." "card aside";
+  justify-content: center;
+  align-items: start;
+  column-gap: 40px;
+  padding: 52px 40px 64px;
+}
+.ui-ob-card {
+  grid-area: card;
+  min-width: 0;
+}
+
+/* Step row: marker + short label, joined by hairlines that darken once a step is done */
+.ui-ob-steps__item:not(:last-child) {
+  flex: 1;
+}
+.ui-ob-steps__item:not(:last-child)::after {
+  content: "";
+  flex: 1;
+  min-width: 12px;
+  height: 1px;
+  margin: 0 4px 0 6px;
+  background: var(--ui-shell-line);
+  transition: background-color 420ms var(--ui-shell-ease);
+}
+.ui-ob-steps__item[data-state="done"]::after {
+  background: var(--ui-shell-line-strong);
+}
+.ui-ob-steps__item[data-state="done"] .ui-ob-steps__mark {
+  background: var(--ui-shell-chip);
+  box-shadow: none;
+  color: var(--ui-shell-ink);
+}
+.ui-ob-steps__item[data-state="current"] {
+  color: var(--ui-shell-ink);
+  font-weight: 500;
+}
+.ui-ob-steps__item[data-state="current"] .ui-ob-steps__mark {
+  box-shadow: inset 0 0 0 1px var(--ui-shell-line-strong);
+  color: var(--ui-shell-ink);
+}
+
+/* The step card */
+/* Gray tray around a white card; the actions sit on the tray below it, like the library components */
+.ui-ob-card {
+  padding: 4px;
+  border-radius: 20px;
+  background: var(--ui-shell-tray);
+}
+.ui-ob-step,
+.ui-ob-success__body {
+  border-radius: 16px;
+  background: var(--ui-shell-card);
+  box-shadow:
+    0 0 0 1px var(--ui-shell-line),
+    0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.ui-ob-step[data-dir="back"] {
+  animation-name: ui-ob-in-back;
+}
+@keyframes ui-ob-in-next {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ui-ob-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ui-ob-skip {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+}
+.ui-ob-skip:hover {
+  color: var(--ui-shell-ink);
+  text-decoration-color: var(--ui-shell-line-strong);
+}
+
+/* Fields */
+/* One column that never grows past the card, even for a chip with a long address */
+.ui-ob-hint,
+.ui-ob-error {
+  font-size: 12.5px;
+  line-height: 17px;
+  color: var(--ui-shell-muted);
+}
+.ui-ob-hint b {
+  font-weight: 500;
+  color: var(--ui-shell-text);
+}
+.ui-ob-input,
+.ui-ob-chips {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  border-radius: 10px;
+  background: var(--ui-shell-card);
+  box-shadow:
+    0 0 0 1px var(--ui-shell-line-strong),
+    var(--ui-shell-shadow);
+  transition: box-shadow 140ms ease;
+}
+.ui-ob-input:hover,
+.ui-ob-chips:hover {
+  box-shadow:
+    0 0 0 1px var(--ui-shell-faint),
+    var(--ui-shell-shadow);
+}
+.ui-ob-input:focus-within,
+.ui-ob-chips:focus-within {
+  box-shadow:
+    0 0 0 1px var(--ui-shell-ink),
+    0 0 0 4px var(--ui-shell-select);
+}
+.ui-ob-input[aria-invalid],
+.ui-ob-chips[data-invalid] {
+  box-shadow:
+    0 0 0 1px #dc2626,
+    0 0 0 4px rgba(220, 38, 38, 0.1);
+}
+input.ui-ob-input {
+  width: 100%;
+  padding: 0 12px;
+}
+.ui-ob-input,
+.ui-ob-input input,
+.ui-ob-chips input {
+  border: 0;
+  outline: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ui-shell-ink);
+}
+.ui-ob-input input,
+.ui-ob-chips input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 12px 0 0;
+  background: none;
+}
+.ui-ob-input::placeholder,
+.ui-ob-input input::placeholder,
+.ui-ob-chips input::placeholder {
+  color: var(--ui-shell-placeholder);
+}
+
+/* Tools: a list of rows, each with a switch */
+.ui-ob-tool {
+  animation: ui-ob-rise 380ms var(--ui-shell-ease) both;
+  animation-delay: calc(var(--i, 0) * 30ms);
+}
+.ui-ob-tool:hover {
+  background: var(--ui-shell-subtle);
+}
+@keyframes ui-ob-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ui-ob-logo svg {
+  width: 17px;
+  height: 17px;
+}
+.ui-ob-spinner {
+  border: 2px solid var(--ui-shell-line);
+  border-top-color: var(--ui-shell-ink);
+  border-radius: 50%;
+}
+
+/* Invites: chips in a field, the role next to it, a link below */
+.ui-ob-chips {
+  flex: 1;
+  flex-wrap: wrap;
+}
+.ui-ob-chips input {
+  min-width: 120px;
+  height: 28px;
+  padding-left: 4px;
+}
+.ui-ob-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 4px 0 4px;
+  border-radius: 8px;
+  background: var(--ui-shell-chip);
+  font-size: 13px;
+  color: var(--ui-shell-ink);
+  animation: ui-as-pop 220ms var(--ui-shell-ease);
+}
+/* A long address ends in an ellipsis instead of wrapping out of the chip */
+.ui-ob-chip {
+  max-width: 100%;
+  min-width: 0;
+}
+.ui-ob-chip__avatar,
+.ui-ob-chip__remove {
+  flex: none;
+}
+.ui-ob-chip__remove:hover {
+  background: var(--ui-shell-chip-hover);
+  color: var(--ui-shell-ink);
+}
+.ui-ob-role > svg {
+  color: var(--ui-shell-faint);
+}
+.ui-ob-link__text b {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+}
+.ui-ob-link__text span {
+  overflow: hidden;
+  font-size: 12.5px;
+  color: var(--ui-shell-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Templates: three cards to pick from */
+.ui-ob-template {
+  animation: ui-ob-rise 380ms var(--ui-shell-ease) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+.ui-ob-template:hover {
+  box-shadow:
+    0 0 0 1px var(--ui-shell-line-strong),
+    var(--ui-shell-shadow);
+}
+.ui-ob-template[aria-checked="true"] {
+  background: var(--ui-shell-subtle);
+  box-shadow:
+    0 0 0 1.5px var(--ui-shell-ink),
+    var(--ui-shell-shadow);
+}
+.ui-ob-template[aria-checked="true"] .ui-ob-template__check {
+  background: var(--ui-shell-ink);
+  box-shadow: none;
+  color: var(--ui-shell-on-ink);
+}
+
+/* Finished */
+.ui-ob-success__body > .ui-ob-step__title,
+.ui-ob-success__body > .ui-ob-step__text {
+  padding: 0 28px;
+}
+.ui-ob-success__badge svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--ui-shell-on-ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ui-ob-success__badge path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: stroke-to-zero 420ms var(--ui-shell-ease) 220ms forwards;
+}
+.ui-ob-next li {
+  animation: ui-ob-rise 380ms var(--ui-shell-ease) both;
+  animation-delay: calc(200ms + var(--i, 0) * 50ms);
+}
+.ui-ob-next__item:hover {
+  background: var(--ui-shell-subtle);
+}
+.ui-ob-next__item > svg {
+  color: var(--ui-shell-faint);
+  transition:
+    translate 200ms var(--ui-shell-ease),
+    color 140ms ease;
+}
+.ui-ob-next__item:hover > svg {
+  color: var(--ui-shell-ink);
+  translate: 2px 0;
+}
+.ui-ob-next__text b {
+  font-size: 14px;
+  line-height: 19px;
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+}
+.ui-ob-next__text span {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ui-shell-muted);
+}
+
+/* Checklist beside the card */
+.ui-ob-check__head b {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ui-shell-ink);
+}
+.ui-ob-check__count span {
+  display: inline-block;
+  color: var(--ui-shell-ink);
+  animation: ui-ob-rise 360ms var(--ui-shell-ease);
+}
+.ui-ob-check__bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ui-shell-ink);
+  transform-origin: left;
+  transition: transform 620ms var(--ui-shell-ease);
+}
+.ui-ob-check__item:hover {
+  background: var(--ui-shell-hover);
+}
+.ui-ob-check__item[aria-current] {
+  background: var(--ui-shell-card);
+  box-shadow:
+    0 0 0 1px var(--ui-shell-line),
+    var(--ui-shell-shadow);
+}
+.ui-ob-check__mark svg {
+  animation: ui-as-pop 260ms var(--ui-shell-ease);
+}
+.ui-ob-check__item[data-state="current"] .ui-ob-check__mark {
+  box-shadow: inset 0 0 0 1.5px var(--ui-shell-ink);
+}
+.ui-ob-check__item[data-state="done"] .ui-ob-check__mark {
+  background: var(--ui-shell-ink);
+  box-shadow: none;
+}
+.ui-ob-check__item[data-state="skipped"] .ui-ob-check__mark {
+  box-shadow: inset 0 0 0 1.5px var(--ui-shell-line-strong);
+}
+.ui-ob-check__item[data-state="todo"] .ui-ob-check__label {
+  color: var(--ui-shell-text);
+  font-weight: 400;
+}
+.ui-ob-check__item[data-state="done"] .ui-ob-check__label {
+  color: var(--ui-shell-muted);
+}
+.ui-ob-check__item[data-state="todo"] .ui-ob-check__sub {
+  color: var(--ui-shell-faint);
+}
+.ui-ob-help:hover {
+  background: var(--ui-shell-hover);
+}
+.ui-ob-help > span:last-child {
+  display: grid;
+  gap: 1px;
+}
+.ui-ob-help b {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+}
+.ui-ob-help > span:last-child > span {
+  font-size: 12px;
+  color: var(--ui-shell-muted);
+}
+
+/* Narrower panels: one column, the checklist moves below the card */
+@container ui-as-main (max-width: 1000px) {
+  .ui-ob {
+    grid-template-columns: minmax(0, 640px);
+    grid-template-areas: "head" "card" "aside";
+    row-gap: 16px;
+    padding: 44px 32px 56px;
+  }
+  .ui-ob-head .ui-ob-steps {
+    margin-bottom: 8px;
+  }
+  .ui-ob-aside {
+    position: static;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container ui-as-main (max-width: 620px) {
+  .ui-ob-templates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ui-ob-template__meta {
+    padding-top: 6px;
+  }
+  .ui-ob-invite-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ui-ob-role {
+    width: 100%;
+  }
+  .ui-ob-tool__desc {
+    white-space: normal;
+  }
+  .ui-ob-tool {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}
+@container ui-as (max-width: 600px) {
+  .ui-ob {
+    padding: 56px 16px 40px;
+  }
+  .ui-ob-title {
+    font-size: 22px;
+    line-height: 28px;
+  }
+  .ui-ob-step {
+    padding: 22px 18px 22px;
+  }
+  .ui-ob-foot {
+    padding: 6px 4px 2px 12px;
+  }
+  .ui-ob-success__body > .ui-ob-step__title,
+  .ui-ob-success__body > .ui-ob-step__text {
+    padding: 0 18px;
+  }
+  /* Narrow: only the current step keeps its label */
+  .ui-ob-steps__item:not([data-state="current"]) .ui-ob-steps__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .ui-ob-success__badge {
+    margin-left: 18px;
+    margin-right: 18px;
+  }
+  .ui-ob-next {
+    margin: 16px 8px 0;
+  }
+  .ui-ob-link [data-slot="button"] {
+    flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-ob *,
+  .ui-ob *::before,
+  .ui-ob *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+  .ui-ob-success__badge path {
+    stroke-dashoffset: 0;
+  }
+}

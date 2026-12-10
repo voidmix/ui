@@ -1,0 +1,52 @@
+---
+title: "Chart Primitives"
+description: "Compose any Recharts v3 chart inside ChartContainer with scoped Voidmix CSS variables, tooltips, and legends."
+---
+
+<ChartPreview id="primitives" />
+
+## Usage
+
+```tsx twoslash
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  ChartLegend,
+  ChartLegendContent,
+  type ChartConfig,
+} from "@voidmix/charts";
+import { Bar, CartesianGrid, ComposedChart, Line, XAxis, YAxis } from "@voidmix/charts/recharts";
+
+const config = {
+  automated: { label: "Automated runs", color: "var(--chart-1)" },
+  reviewed: { label: "Reviewed runs", color: "var(--chart-2)" },
+} satisfies ChartConfig;
+
+export function CustomComposedChart({ data }: { data: Array<Record<string, unknown>> }) {
+  return (
+    <ChartContainer config={config} height={280}>
+      <ComposedChart data={data}>
+        <CartesianGrid vertical={false} strokeDasharray="3 3" />
+        <XAxis dataKey="month" tickLine={false} axisLine={false} />
+        <YAxis tickLine={false} axisLine={false} />
+        <ChartTooltip content={<ChartTooltipContent indicator="dashed" />} />
+        <ChartLegend content={<ChartLegendContent />} />
+        <Bar dataKey="automated" fill="var(--color-automated)" radius={[4, 4, 0, 0]} />
+        <Line dataKey="reviewed" stroke="var(--color-reviewed)" strokeWidth={2} />
+      </ComposedChart>
+    </ChartContainer>
+  );
+}
+```
+
+## Primitives
+
+| Export                | Purpose                                                                                                                |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `ChartContainer`      | Responsive Recharts container that injects scoped `--color-<key>` variables and styles axes/grids with Voidmix tokens. |
+| `ChartTooltip`        | Re-export of Recharts `Tooltip` wired for custom Voidmix tooltip content.                                              |
+| `ChartTooltipContent` | Popover-styled tooltip card supporting `dot`, `line`, and `dashed` indicators plus `valueFormatter`.                   |
+| `ChartLegend`         | Re-export of Recharts `Legend`.                                                                                        |
+| `ChartLegendContent`  | Inline legend reading labels, colors, and icons from `ChartConfig`.                                                    |
+| `ChartCard`           | Voidmix surface wrapper with title, description, optional action slot, and footer.                                     |

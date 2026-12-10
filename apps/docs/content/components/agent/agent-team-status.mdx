@@ -1,0 +1,31 @@
+---
+title: "Agent Team Status"
+description: "Track what each teammate is working on and send a handoff when another agent needs to take over."
+---
+
+<ComponentPreview id="components/agent-team-status">
+  <include cwd lang="tsx" meta='title="examples/agent-team-status.tsx"'>
+    src/examples/agent-team-status.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AgentTeamStatus } from "@voidmix/ui/components/agent-team-status";
+```
+
+## Props
+
+| Prop              | Type                                                              | Default    | Description |
+| ----------------- | ----------------------------------------------------------------- | ---------- | ----------- |
+| `root`\*          | `CrewAgent`                                                       | —          | —           |
+| `handoffs`        | `CrewHandoff[]`                                                   | `[]`       | —           |
+| `title`           | `string`                                                          | `"Agents"` | —           |
+| `projects`        | `CrewProject[]`                                                   | —          | —           |
+| `project`         | `string`                                                          | —          | —           |
+| `onProjectChange` | `(id: string) => void`                                            | —          | —           |
+| `onSteer`         | `(agent: CrewAgent, action: CrewSteer, message?: string) => void` | —          | —           |
+| `onSelect`        | `(agent: CrewAgent) => void`                                      | —          | —           |
+| `formatCost`      | `(amount: number) => string`                                      | `dollars`  | —           |
+| `className`       | `string`                                                          | —          | —           |

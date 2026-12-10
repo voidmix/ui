@@ -1,0 +1,63 @@
+@reference "../styles/dark-variant.css";
+
+@layer components {
+  .ui-mw {
+    touch-action: none;
+    font-family: inherit;
+  }
+  .ui-mw-fill {
+    width: var(--ui-mw-fill-w, 140px);
+    translate: -50% -50%;
+    background: var(--ui-mw-fill);
+    transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ui-mw-drum {
+    perspective: 560px;
+    transform-style: preserve-3d;
+    mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+  }
+  .ui-mw-row {
+    backface-visibility: hidden;
+    font-weight: 450;
+    letter-spacing: -0.01em;
+    color: var(--ui-mw-muted);
+    will-change: transform, opacity;
+  }
+}
+
+/* illustrations/model-selection-wheel */
+.ui-mw {
+  --ui-mw-ink: #171717;
+  --ui-mw-muted: #8f8f8f;
+  --ui-mw-fill: rgba(0, 0, 0, 0.05);
+  --ui-mw-mark: #171717;
+  -webkit-font-smoothing: antialiased;
+}
+/* The selected model sits on a soft gray fill that follows the length of its name */
+.ui-mw-drum {
+  /* Rows fade out softly at both ends of the drum */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+}
+.ui-mw[data-dragging] {
+  cursor: grabbing;
+}
+.ui-mw-row svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--ui-mw-mark);
+}
+.ui-mw-row[data-active] {
+  font-weight: 500;
+  color: var(--ui-mw-ink);
+}
+
+/* Dark palette */
+@variant dark {
+  .ui-mw {
+    --ui-mw-ink: var(--ui-ink, #ededed);
+    --ui-mw-muted: #8a8a8f;
+    --ui-mw-fill: rgba(255, 255, 255, 0.07);
+    --ui-mw-mark: #ededed;
+  }
+}

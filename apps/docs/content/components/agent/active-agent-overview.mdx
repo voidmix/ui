@@ -1,0 +1,32 @@
+---
+title: "Active Agent Overview"
+description: "Scan running agents and their subtasks to see which ones need attention."
+---
+
+<ComponentPreview id="components/active-agent-overview">
+  <include cwd lang="tsx" meta='title="examples/active-agent-overview.tsx"'>
+    src/examples/active-agent-overview.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ActiveAgentOverview } from "@voidmix/ui/components/active-agent-overview";
+```
+
+## Props
+
+| Prop           | Type                                               | Default    | Description |
+| -------------- | -------------------------------------------------- | ---------- | ----------- |
+| `agents`\*     | `FleetAgent[]`                                     | —          | —           |
+| `open`         | `string \| null`                                   | —          | —           |
+| `defaultOpen`  | `string \| null`                                   | —          | —           |
+| `onOpenChange` | `(id: string \| null) => void`                     | —          | —           |
+| `onSelect`     | `(agent: FleetAgent) => void`                      | —          | —           |
+| `onResolve`    | `(agent: FleetAgent, action: FleetAction) => void` | —          | —           |
+| `now`          | `number`                                           | —          | —           |
+| `formatCost`   | `(amount: number) => string`                       | `dollars`  | —           |
+| `title`        | `string`                                           | `"Agents"` | —           |
+| `highlight`    | `string \| null`                                   | —          | —           |
+| `className`    | `string`                                           | —          | —           |

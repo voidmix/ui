@@ -1,0 +1,27 @@
+---
+title: "Target Countdown"
+description: "Track SLA deadlines and renewal windows with status-aware countdown badges and progress bars."
+---
+
+<ComponentPreview id="components/target-countdown">
+  <include cwd lang="tsx" meta='title="examples/target-countdown.tsx"'>
+    src/examples/target-countdown.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { TargetCountdown } from "@voidmix/ui/components/target-countdown";
+```
+
+## Props
+
+| Prop              | Type                    | Default      | Description |
+| ----------------- | ----------------------- | ------------ | ----------- |
+| `label`\*         | `string`                | —            | —           |
+| `remainingText`\* | `string`                | —            | —           |
+| `status`          | `TargetCountdownStatus` | `"on-track"` | —           |
+| `progress`        | `number`                | —            | —           |
+| `dueLabel`        | `string`                | —            | —           |
+| `compact`         | `boolean`               | `false`      | —           |

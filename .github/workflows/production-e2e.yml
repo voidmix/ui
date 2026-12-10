@@ -1,0 +1,36 @@
+name: Production E2E
+
+on:
+  pull_request:
+    branches: [canary]
+  push:
+    branches: [canary]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Install Chromium
+        run: bunx --no-install playwright install --with-deps chromium
+      - name: Check and build Cloudflare Workers
+        env:
+          VOIDMIX_GIT_COMMIT_SHA: ${{ github.sha }}
+        run: bun run check
+      - name: Test the production build
+        env:
+          VOIDMIX_GIT_COMMIT_SHA: ${{ github.sha }}
+        run: bun run test:e2e

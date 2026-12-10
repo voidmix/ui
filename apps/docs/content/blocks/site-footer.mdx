@@ -1,0 +1,34 @@
+---
+title: "Site Footer"
+description: "Multi-column SaaS footer with live system status badge, link columns, and inline newsletter subscription."
+---
+
+<ComponentPreview id="blocks/site-footer">
+
+```tsx title="examples/site-footer.tsx"
+import { SiteFooter } from "@voidmix/ui/blocks/site-footer";
+
+export default function Example() {
+  return <SiteFooter />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { SiteFooter } from "@voidmix/ui/blocks/site-footer";
+```
+
+## Props
+
+| Prop          | Type                      | Default                         | Description |
+| ------------- | ------------------------- | ------------------------------- | ----------- |
+| `brand`       | `string`                  | `"Voidmix"`                     | —           |
+| `tagline`     | `string`                  | —                               | —           |
+| `statusLabel` | `string`                  | `"All systems operational"`     | —           |
+| `columns`     | `FooterColumn[]`          | `defaultColumns`                | —           |
+| `copyright`   | `string`                  | `"© 2026 Voidmix. Apache 2.0."` | —           |
+| `onSubscribe` | `(email: string) => void` | —                               | —           |
+| `className`   | `string`                  | —                               | —           |

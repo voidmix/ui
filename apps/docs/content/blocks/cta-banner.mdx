@@ -1,0 +1,38 @@
+---
+title: "CTA Banner"
+description: "Architectural conversion banner with corner crosshairs, action buttons or inline waitlist capture, and a trust strip."
+---
+
+<ComponentPreview id="blocks/cta-banner">
+
+```tsx title="examples/cta-banner.tsx"
+import { CtaBanner } from "@voidmix/ui/blocks/cta-banner";
+
+export default function Example() {
+  return <CtaBanner />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { CtaBanner } from "@voidmix/ui/blocks/cta-banner";
+```
+
+## Props
+
+| Prop               | Type                      | Default                  | Description |
+| ------------------ | ------------------------- | ------------------------ | ----------- |
+| `eyebrow`          | `string`                  | `"Ready for production"` | —           |
+| `title`            | `string`                  | —                        | —           |
+| `description`      | `string`                  | —                        | —           |
+| `mode`             | `"actions" \| "waitlist"` | `"actions"`              | —           |
+| `primaryLabel`     | `string`                  | `"Get started free"`     | —           |
+| `secondaryLabel`   | `string`                  | `"Book a demo"`          | —           |
+| `highlights`       | `string[]`                | `defaultHighlights`      | —           |
+| `onPrimaryClick`   | `() => void`              | —                        | —           |
+| `onSecondaryClick` | `() => void`              | —                        | —           |
+| `onWaitlistSubmit` | `(email: string) => void` | —                        | —           |
+| `className`        | `string`                  | —                        | —           |

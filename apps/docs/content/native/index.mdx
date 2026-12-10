@@ -1,0 +1,28 @@
+---
+title: "React Native"
+description: "Native mobile UI components and AI agent workflows built with Uniwind and Tailwind CSS v4."
+---
+
+<NativePreview id="overview" />
+
+`@voidmix/ui-native` brings the Voidmix design language to React Native and Expo apps using **Uniwind** (build-time Tailwind CSS v4 for React Native).
+
+Instead of wrapping Web views or forcing desktop patterns onto mobile, `@voidmix/ui-native` shares Voidmix's **tokens, prop contracts, and visual restraint** while rendering pure React Native primitives with touch-sized targets, hairline dark-mode elevation, and semantic haptics.
+
+## Guides
+
+- [Installation](/docs/native/installation) — Configure Uniwind, Metro (`withUniwindConfig`), and `@voidmix/ui-native/styles.css`.
+- [Theming & Haptics](/docs/native/theming) — Light/dark/system themes, Lagoon and Iris palettes, density modes, and `expo-haptics` integration.
+- [Tokens](/docs/native/tokens) — Explore the 6-dimension Voidmix token architecture (`colors`, `geometry`, `elevation`, `interaction`, `motion`, and `agent` recipes).
+- [Components](/docs/native/components) — Browse all React Native primitives and agent workflow components.
+
+## Web and Native parity
+
+| Layer            | `@voidmix/ui` (Web)                                          | `@voidmix/ui-native` (React Native)                         |
+| ---------------- | ------------------------------------------------------------ | ----------------------------------------------------------- |
+| Styling engine   | Tailwind CSS v4                                              | Uniwind (build-time Tailwind CSS v4)                        |
+| Semantic palette | `theme.css` + `palettes.css`                                 | Exact hex parity enforced by `check-native-tokens.mjs`      |
+| Control density  | Compact desktop (`24/28/32px`) + coarse touch (`32/34/36px`) | Touch (`sm 32 / md 36 / lg 40`) + `compact` (`24/28/32px`)  |
+| Elevation        | Hairline border + layered `box-shadow`                       | Structured iOS shadow + Android elevation + hairline border |
+| Micro-feedback   | `active:scale-[.98]`, hover states, focus ring               | Press scale (`0.97`), pressed opacity, semantic haptics     |
+| Agent workflows  | `ApprovalCard` with keyboard shortcuts                       | `ApprovalCard` with touch actions, countdown, and haptics   |

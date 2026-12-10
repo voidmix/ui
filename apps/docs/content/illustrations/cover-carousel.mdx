@@ -1,0 +1,37 @@
+---
+title: "Cover Carousel"
+description: "Tilted covers move through a focused position in a compact carousel."
+---
+
+<ComponentPreview id="illustrations/cover-carousel">
+  <include cwd lang="tsx" meta='title="examples/cover-carousel.tsx"'>
+    src/examples/cover-carousel.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { CoverCarousel } from "@voidmix/ui/illustrations/cover-carousel";
+```
+
+## Props
+
+| Prop            | Type                                                    | Default | Description |
+| --------------- | ------------------------------------------------------- | ------- | ----------- |
+| `items`\*       | `CoverCarouselItem[]`                                   | —       | —           |
+| `index`         | `number`                                                | —       | —           |
+| `defaultIndex`  | `number`                                                | —       | —           |
+| `onIndexChange` | `(index: number) => void`                               | —       | —           |
+| `onSelect`      | `(item: CoverCarouselItem, index: number) => void`      | —       | —           |
+| `itemWidth`     | `number`                                                | `280`   | —           |
+| `itemHeight`    | `number`                                                | `280`   | —           |
+| `angle`         | `number`                                                | `50`    | —           |
+| `reflection`    | `boolean`                                               | `true`  | —           |
+| `caption`       | `boolean`                                               | `true`  | —           |
+| `renderCaption` | `(item: CoverCarouselItem, index: number) => ReactNode` | —       | —           |
+| `controls`      | `boolean`                                               | `true`  | —           |
+| `ticks`         | `boolean`                                               | `true`  | —           |
+| `sound`         | `boolean`                                               | `false` | —           |
+| `aria-label`    | `string`                                                | —       | —           |
+| `className`     | `string`                                                | —       | —           |

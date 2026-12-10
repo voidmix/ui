@@ -1,0 +1,28 @@
+---
+title: "Step Evidence"
+description: "Inspect the input, output, and event history of a selected workflow step."
+full: true
+---
+
+<ComponentPreview id="screens/step-evidence">
+  <include cwd lang="tsx" meta='title="examples/step-evidence.tsx"'>
+    src/examples/step-evidence.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { StepEvidenceScreen } from "@/screens/step-evidence";
+```
+
+## Props
+
+| Prop          | Type                                                          | Default                   | Description                                                                                        |
+| ------------- | ------------------------------------------------------------- | ------------------------- | -------------------------------------------------------------------------------------------------- |
+| `workspace`   | `string`                                                      | `"Tideglass Observatory"` | The workspace in the sidebar                                                                       |
+| `defaultStep` | `string`                                                      | `AGENT_STEP`              | The step open when the screen starts                                                               |
+| `onRerun`     | `(step: string, item: string \| null, note?: string) => void` | —                         | Called when a step or one of its items runs again – `note` is what the agent should do differently |
+| `onAsk`       | `(step: string, item: string, question: string) => void`      | —                         | Called when a question is asked about an item                                                      |
+| `loading`     | `boolean`                                                     | `false`                   | Gray lines in the list and the detail                                                              |
+| `empty`       | `boolean`                                                     | `false`                   | The run hasn't happened yet – Run step plays it                                                    |

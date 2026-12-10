@@ -1,0 +1,31 @@
+---
+title: "Account Profile"
+description: "Edit your display name, profile details, and account identity."
+full: true
+---
+
+<ComponentPreview id="screens/account-profile">
+
+```tsx title="examples/account-profile.tsx"
+import { AccountProfileScreen } from "@/screens/account-profile";
+
+export default function Example() {
+  return <AccountProfileScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AccountProfileScreen } from "@/screens/account-profile";
+```
+
+## Props
+
+| Prop      | Type                               | Default  | Description |
+| --------- | ---------------------------------- | -------- | ----------- |
+| `profile` | `ProfileValues`                    | `sample` | —           |
+| `onSave`  | `(profile: ProfileValues) => void` | —        | —           |
+| `loading` | `boolean`                          | —        | —           |

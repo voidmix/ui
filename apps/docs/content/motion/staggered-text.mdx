@@ -1,0 +1,29 @@
+---
+title: "Staggered Text"
+description: "Bring lines of text into view a word or character at a time."
+---
+
+<ComponentPreview id="motion/staggered-text">
+  <include cwd lang="tsx" meta='title="examples/staggered-text.tsx"'>
+    src/examples/staggered-text.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { StaggeredText } from "@voidmix/ui/motion/staggered-text";
+```
+
+## Props
+
+| Prop        | Type                                    | Default  | Description |
+| ----------- | --------------------------------------- | -------- | ----------- |
+| `text`\*    | `string`                                | —        | —           |
+| `by`        | `"word" \| "char"`                      | `"word"` | —           |
+| `stagger`   | `number`                                | `40`     | —           |
+| `delay`     | `number`                                | `0`      | —           |
+| `duration`  | `number`                                | `700`    | —           |
+| `as`        | `"p" \| "h1" \| "h2" \| "h3" \| "span"` | `"p"`    | —           |
+| `once`      | `boolean`                               | `true`   | —           |
+| `className` | `string`                                | —        | —           |

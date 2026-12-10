@@ -1,0 +1,46 @@
+/* Agent Mode */
+.ui-agmd {
+  --ui-agmd-base: color-mix(in srgb, var(--info-soft) 82%, var(--background));
+  --ui-agmd-composer: color-mix(in srgb, var(--card) 94%, var(--info-soft));
+  --ui-agmd-off: var(--muted-foreground);
+  --ui-agmd-on: var(--info);
+  --ui-agmd-on-bg: var(--info-soft);
+  --ui-agmd-pill-edge: var(--border);
+  --ui-agmd-shadow:
+    var(--shadow-card), 0 36px 70px -24px color-mix(in srgb, var(--info) 36%, transparent);
+}
+
+.ui-agmd__bg {
+  --ui-prompt-glow-inset: -30% -40% -10%;
+}
+
+.ui-agmd__composer {
+  --ui-agmd-start: max(0.75rem, calc(50cqi - 11.875rem));
+  --ui-agmd-padding: clamp(0.75rem, 5cqi, 2.375rem);
+  --ui-agmd-visible: max(
+    0px,
+    calc(100cqi - var(--ui-agmd-start) - var(--ui-agmd-padding) - 0.625rem)
+  );
+}
+
+.ui-agmd__icon {
+  display: grid;
+  width: clamp(1.125rem, 4.5cqi, 2.125rem);
+  height: clamp(1.125rem, 4.5cqi, 2.125rem);
+  flex-shrink: 0;
+  place-items: center;
+  color: var(--muted-foreground);
+}
+.ui-agmd__icon > svg {
+  display: block;
+  width: 90%;
+  height: 90%;
+}
+
+.ui-agmd__cursor path {
+  fill: var(--foreground);
+  stroke: var(--background);
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}

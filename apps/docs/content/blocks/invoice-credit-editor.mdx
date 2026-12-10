@@ -1,0 +1,38 @@
+---
+title: "Invoice Credit Editor"
+description: "Enter a credit against an invoice and review the resulting amount."
+---
+
+<ComponentPreview id="blocks/invoice-credit-editor">
+
+```tsx title="examples/invoice-credit-editor.tsx"
+import { InvoiceCreditEditor } from "@voidmix/ui/blocks/invoice-credit-editor";
+
+export default function Example() {
+  return <InvoiceCreditEditor />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { InvoiceCreditEditor } from "@voidmix/ui/blocks/invoice-credit-editor";
+```
+
+## Props
+
+| Prop          | Type                                                       | Default                 | Description |
+| ------------- | ---------------------------------------------------------- | ----------------------- | ----------- |
+| `seller`      | `DocParty`                                                 | —                       | —           |
+| `buyer`       | `DocParty`                                                 | —                       | —           |
+| `invoiceNo`   | `string`                                                   | `"INV-2041"`            | —           |
+| `creditNo`    | `string`                                                   | `"CN-0117"`             | —           |
+| `invoiceDate` | `string`                                                   | `"1 Oct 2026"`          | —           |
+| `dueDate`     | `string`                                                   | `"31 Oct 2026"`         | —           |
+| `period`      | `string`                                                   | `"1 Sep – 30 Sep 2026"` | —           |
+| `lines`       | `InvoiceLine[]`                                            | `defaultLines`          | —           |
+| `currency`    | `string`                                                   | `"$"`                   | —           |
+| `onIssue`     | `(credits: Record<string, number>, total: number) => void` | —                       | —           |
+| `className`   | `string`                                                   | —                       | —           |

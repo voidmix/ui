@@ -1,0 +1,61 @@
+---
+title: "Folder Contents"
+description: "Open one workspace folder to browse its files and act on the selected item."
+full: true
+---
+
+<ComponentPreview id="screens/folder-contents">
+
+```tsx title="examples/folder-contents-workspace.tsx"
+"use client";
+
+import { useState } from "react";
+import { FileLibraryScreen, type Folder } from "./file-library";
+import { FolderContentsScreen } from "./folder-contents";
+
+const folder: Folder = {
+  name: "Q3 Campaign",
+  access: "Shared",
+  files: [{ name: "Launch-Plan", type: "PDF", edited: "Yesterday" }],
+};
+const folders = [folder];
+
+export default function Example() {
+  const [showFolder, setShowFolder] = useState(true);
+
+  return showFolder ? (
+    <FolderContentsScreen
+      folder={folder.name}
+      folders={folders}
+      onNavigate={(label) => {
+        if (label === "Folders") setShowFolder(false);
+      }}
+    />
+  ) : (
+    <FileLibraryScreen
+      folders={folders}
+      onNavigate={(label) => {
+        if (label === folder.name) setShowFolder(true);
+      }}
+    />
+  );
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+Copy **folder-contents.tsx** and **workspace-shell.tsx** from **Code** into the same directory. To connect the detail screen back to a file list, copy **file-library.tsx** from the [Files screen](/docs/screens/file-library) into that directory. Keep one copy of **workspace-shell.tsx** for both screens.
+
+The **Example** tab opens a specific folder and handles `onNavigate("Folders")` from the back button or breadcrumb to return to the file list.
+
+Use React 19 and the [Tailwind setup](/docs/installation#choose-a-stylesheet). Include the copied files and the UI package in Tailwind's source scan.
+
+## Props
+
+| Prop         | Type                                    | Default   | Description                           |
+| ------------ | --------------------------------------- | --------- | ------------------------------------- |
+| `folder`     | `string`                                | —         | Name of the folder to open.           |
+| `folders`    | `{ name: string; files: FileItem[] }[]` | `folders` | —                                     |
+| `onNavigate` | `(label: string) => void`               | —         | Receives `"Folders"` when going back. |

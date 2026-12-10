@@ -1,0 +1,44 @@
+---
+title: "Approval Card"
+description: "Review a proposed action and decide whether the agent should proceed."
+---
+
+<ComponentPreview id="components/approval-card">
+  <include cwd lang="tsx" meta='title="examples/approval-card.tsx"'>
+    src/examples/approval-card.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ApprovalCard } from "@voidmix/ui/components/approval-card";
+```
+
+## Props
+
+| Prop            | Type                                                          | Default                      | Description |
+| --------------- | ------------------------------------------------------------- | ---------------------------- | ----------- |
+| `title`\*       | `string`                                                      | —                            | —           |
+| `description`   | `ReactNode`                                                   | —                            | —           |
+| `risk`          | `ApprovalRisk`                                                | —                            | —           |
+| `icon`          | `ReactNode`                                                   | —                            | —           |
+| `details`       | `ApprovalDetail[]`                                            | —                            | —           |
+| `preview`       | `ReactNode`                                                   | —                            | —           |
+| `children`      | `ReactNode`                                                   | —                            | —           |
+| `status`        | `ApprovalStatus`                                              | —                            | —           |
+| `defaultStatus` | `ApprovalStatus`                                              | `"pending"`                  | —           |
+| `onApprove`     | `(decision: { always: boolean }) => void \| Promise<unknown>` | —                            | —           |
+| `onDeny`        | `(decision: { reason: DenyReason }) => void`                  | —                            | —           |
+| `onEdit`        | `() => void`                                                  | —                            | —           |
+| `expiresIn`     | `number`                                                      | —                            | —           |
+| `onExpire`      | `() => void`                                                  | —                            | —           |
+| `allowAlways`   | `boolean`                                                     | `true`                       | —           |
+| `alwaysLabel`   | `string`                                                      | `"Always allow this action"` | —           |
+| `approveLabel`  | `string`                                                      | `"Approve"`                  | —           |
+| `denyLabel`     | `string`                                                      | `"Deny"`                     | —           |
+| `editLabel`     | `string`                                                      | `"Edit"`                     | —           |
+| `shortcuts`     | `boolean`                                                     | `true`                       | —           |
+| `label`         | `ReactNode`                                                   | —                            | —           |
+| `actions`       | `"tray" \| "card"`                                            | `"card"`                     | —           |
+| `className`     | `string`                                                      | —                            | —           |

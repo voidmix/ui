@@ -1,0 +1,42 @@
+---
+title: "Button"
+description: "Touch-sized action buttons with Voidmix variants, press scale feedback, loading spinner, and semantic haptics."
+---
+
+<NativePreview id="button" />
+
+## Usage
+
+```tsx title="native/button.tsx"
+import { View } from "react-native";
+import { Button } from "@voidmix/ui-native/components/button";
+
+export function ActionRow({ saving, onSave }: { saving: boolean; onSave: () => void }) {
+  return (
+    <View className="flex-row gap-2">
+      <Button variant="secondary" size="md" onPress={() => {}}>
+        Cancel
+      </Button>
+      <Button variant="primary" size="md" loading={saving} onPress={onSave}>
+        {saving ? "Saving…" : "Save changes"}
+      </Button>
+    </View>
+  );
+}
+```
+
+Heights align with `@voidmix/ui`'s proportions (`touch`: 32, 36, and 40 px with `hitSlop` for comfortable tapping; `compact`: 24, 28, and 32 px matching Web desktop). Passing only `icon` renders a square icon-only button.
+
+## Props
+
+| Prop             | Type                    | Default     | Description                                              |
+| ---------------- | ----------------------- | ----------- | -------------------------------------------------------- |
+| `variant`        | `ButtonVariant`         | `"primary"` | `"primary" \| "secondary" \| "ghost" \| "destructive"`.  |
+| `size`           | `ControlSize`           | `"md"`      | `"sm" \| "md" \| "lg"` from the active density scale.    |
+| `loading`        | `boolean`               | `false`     | Disables presses and displays a tone-matched `Spinner`.  |
+| `disabled`       | `boolean`               | `false`     | —                                                        |
+| `icon`           | `ReactNode`             | —           | Leading icon slot.                                       |
+| `iconRight`      | `ReactNode`             | —           | Trailing icon slot.                                      |
+| `fullWidth`      | `boolean`               | `false`     | Stretches the button to fill its container width.        |
+| `haptic`         | `HapticIntent \| false` | —           | Overrides the variant default haptic or disables it.     |
+| `labelClassName` | `string`                | —           | Extra Uniwind classes applied to the inner label `Text`. |

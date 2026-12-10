@@ -1,0 +1,141 @@
+@reference "../styles/dark-variant.css";
+
+@layer components {
+  .ui-mmn__gemini {
+    background: conic-gradient(
+      from 200deg,
+      #3186ff,
+      #fc413d 25%,
+      #ffd500 50%,
+      #00b95c 75%,
+      #3186ff
+    );
+  }
+  .ui-mmn__mistral {
+    background: linear-gradient(
+      180deg,
+      #ffd800 0 20%,
+      #ffaf00 20% 40%,
+      #ff8205 40% 60%,
+      #fa500f 60% 80%,
+      #e10500 80%
+    );
+  }
+  .ui-mmn {
+    padding: 40px 0 0 44px;
+    color: var(--ui-mmn-ink);
+    mask-image:
+      linear-gradient(90deg, #000 calc(100% - 44px), transparent 100%),
+      linear-gradient(180deg, #000 55%, transparent 94%);
+    mask-composite: intersect;
+  }
+  .ui-mmn__card {
+    padding: 12px 0 64px;
+    background: var(--ui-mmn-card);
+    box-shadow: var(--ui-mmn-shadow);
+  }
+  .ui-mmn__title {
+    padding: 0 14px 4px;
+    color: var(--ui-mmn-muted);
+  }
+  .ui-mmn__band {
+    border-block: 1px solid var(--ui-mmn-pick-line);
+    background: linear-gradient(
+      90deg,
+      var(--ui-mmn-pick),
+      var(--ui-mmn-pick-end) 60%,
+      transparent 85%
+    );
+    color: var(--ui-mmn-strong);
+    transform: translateY(calc(var(--ui-mmn-at, 0) * 32px));
+    transition: transform 520ms var(--ui-mmn-ease);
+  }
+  .ui-mmn__row {
+    padding: 0 116px 0 14px;
+  }
+  .ui-mmn__name {
+    font-weight: 450;
+    color: var(--ui-mmn-ink);
+  }
+}
+
+/* illustrations/model-menu-scene */
+/* Colors and motion as variables – override them on .ui-mmn */
+.ui-mmn {
+  --ui-mmn-card: #ffffff;
+  --ui-mmn-strong: #000000;
+  --ui-mmn-ink: rgba(0, 0, 0, 0.88);
+  --ui-mmn-muted: rgba(0, 0, 0, 0.45);
+  --ui-mmn-faint: rgba(0, 0, 0, 0.36);
+  --ui-mmn-line: rgba(0, 0, 0, 0.07);
+  --ui-mmn-pick: rgba(221, 6, 116, 0.11);
+  --ui-mmn-pick-end: rgba(221, 6, 116, 0.03);
+  --ui-mmn-pick-line: rgba(221, 6, 116, 0.16);
+  --ui-mmn-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 1px 1px -1px rgba(0, 0, 0, 0.1),
+    0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 12px 28px -8px rgba(0, 0, 0, 0.12),
+    0 28px 48px -20px rgba(0, 0, 0, 0.1);
+  --ui-mmn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Room for the card's shadow above and left of it; on the right it runs on past the fade */
+  font-family:
+    "Inter", "InterVariable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  /* Fades out to the right – just after the check – and the bottom */
+  -webkit-mask-image:
+    linear-gradient(90deg, #000 calc(100% - 44px), transparent 100%),
+    linear-gradient(180deg, #000 55%, transparent 94%);
+  -webkit-mask-composite: source-in;
+}
+.ui-mmn *,
+.ui-mmn *::before,
+.ui-mmn *::after {
+  box-sizing: border-box;
+}
+.ui-mmn svg {
+  display: block;
+  flex: none;
+}
+
+/* The card: wider and taller than what shows, so its right edge and foot sit in the fade */
+/* The name stops before the check */
+.ui-mmn__logo > svg {
+  width: 16px;
+  height: 16px;
+}
+/* The last row, already on its way out */
+.ui-mmn__row[data-last] .ui-mmn__name {
+  color: var(--ui-mmn-faint);
+}
+.ui-mmn__row[data-last] .ui-mmn__logo {
+  opacity: 0.6;
+}
+
+/* The picked row: a pink band across the card with a hairline above and below, the check where the fade begins */
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-mmn *,
+  .ui-mmn *::before,
+  .ui-mmn *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Dark */
+@variant dark {
+  .ui-mmn {
+    --ui-mmn-card: #141414;
+    --ui-mmn-strong: var(--ui-ink, #ffffff);
+    --ui-mmn-ink: var(--ui-ink, rgba(255, 255, 255, 0.92));
+    --ui-mmn-muted: var(--ui-muted, rgba(255, 255, 255, 0.45));
+    --ui-mmn-faint: rgba(255, 255, 255, 0.4);
+    --ui-mmn-line: rgba(255, 255, 255, 0.09);
+    --ui-mmn-pick: rgba(244, 114, 182, 0.16);
+    --ui-mmn-pick-end: rgba(244, 114, 182, 0.04);
+    --ui-mmn-pick-line: rgba(244, 114, 182, 0.24);
+    --ui-mmn-shadow:
+      0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 1px 2px rgba(0, 0, 0, 0.4),
+      0 12px 28px -8px rgba(0, 0, 0, 0.5);
+  }
+}

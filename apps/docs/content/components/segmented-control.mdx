@@ -1,0 +1,33 @@
+---
+title: "Segmented Control"
+description: "Switch between views or billing periods and see how counts and badges fit alongside labels."
+---
+
+<ComponentPreview id="components/segmented-control">
+  <include cwd lang="tsx" meta='title="examples/segmented-control.tsx"'>
+    src/examples/segmented-control.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { SegmentedControl } from "@voidmix/ui/components/segmented-control";
+```
+
+## Props
+
+| Prop              | Type                    | Default   | Description |
+| ----------------- | ----------------------- | --------- | ----------- |
+| `options`\*       | `SegmentOption<T>[]`    | —         | —           |
+| `value`           | `T`                     | —         | —           |
+| `defaultValue`    | `T`                     | —         | —           |
+| `onChange`        | `(value: T) => void`    | —         | —           |
+| `size`            | `Size`                  | `"md"`    | —           |
+| `variant`         | `"tray" \| "underline"` | `"tray"`  | —           |
+| `fullWidth`       | `boolean`               | `false`   | —           |
+| `kind`            | `"radio" \| "tabs"`     | `"radio"` | —           |
+| `disabled`        | `boolean`               | `false`   | —           |
+| `aria-label`      | `string`                | —         | —           |
+| `aria-labelledby` | `string`                | —         | —           |
+| `className`       | `string`                | —         | —           |

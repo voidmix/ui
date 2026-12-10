@@ -1,0 +1,27 @@
+---
+title: "Rating"
+description: "Give a response a thumbs-up or a star rating and clear your choice to start over."
+---
+
+<ComponentPreview id="components/rating">
+  <include cwd lang="tsx" meta='title="examples/rating.tsx"'>
+    src/examples/rating.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { Rating } from "@voidmix/ui/components/rating";
+```
+
+## Props
+
+| Prop            | Type                                     | Default | Description |
+| --------------- | ---------------------------------------- | ------- | ----------- |
+| `variant`       | `"stars"`                                | —       | —           |
+| `value`         | `number \| null`                         | —       | —           |
+| `defaultValue`  | `number \| null`                         | —       | —           |
+| `onValueChange` | `(value: number \| null) => void`        | —       | —           |
+| `max`           | `number`                                 | —       | —           |
+| `getValueLabel` | `(value: number, max: number) => string` | —       | —           |

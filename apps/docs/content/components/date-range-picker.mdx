@@ -1,0 +1,33 @@
+---
+title: "Date Range Picker"
+description: "Pick a reporting period and compare it with the preceding date range."
+---
+
+<ComponentPreview id="components/date-range-picker">
+  <include cwd lang="tsx" meta='title="examples/date-range-picker.tsx"'>
+    src/examples/date-range-picker.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { DateRangePicker } from "@voidmix/ui/components/date-range-picker";
+```
+
+## Props
+
+| Prop             | Type                                                                        | Default          | Description |
+| ---------------- | --------------------------------------------------------------------------- | ---------------- | ----------- |
+| `value`          | `DateRange`                                                                 | —                | —           |
+| `defaultValue`   | `DateRange`                                                                 | —                | —           |
+| `onChange`       | `(range: DateRange, compare: DateRange \| null, mode: CompareMode) => void` | —                | —           |
+| `presets`        | `RangePreset[]`                                                             | `defaultPresets` | —           |
+| `compare`        | `boolean`                                                                   | `true`           | —           |
+| `defaultCompare` | `CompareMode`                                                               | `"previous"`     | —           |
+| `weekStartsOn`   | `0 \| 1`                                                                    | `1`              | —           |
+| `max`            | `Date`                                                                      | —                | —           |
+| `min`            | `Date`                                                                      | —                | —           |
+| `defaultOpen`    | `boolean`                                                                   | `false`          | —           |
+| `today`          | `Date`                                                                      | —                | —           |
+| `className`      | `string`                                                                    | —                | —           |

@@ -1,0 +1,28 @@
+---
+title: "Rewind Branches"
+description: "Return to an earlier step and compare a new attempt with the original path."
+---
+
+<ComponentPreview id="components/rewind-branches">
+  <include cwd lang="tsx" meta='title="examples/rewind-branches.tsx"'>
+    src/examples/rewind-branches.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { RewindBranches } from "@voidmix/ui/components/rewind-branches";
+```
+
+## Props
+
+| Prop           | Type             | Default   | Description                                                                                              |
+| -------------- | ---------------- | --------- | -------------------------------------------------------------------------------------------------------- |
+| `title`\*      | `string`         | —         | The run's name, in the bar                                                                               |
+| `branches`\*   | `RewindBranch[]` | —         | The attempts in the order they ran – each one after the first is a rewind                                |
+| `agentId`      | `string`         | `"agent"` | The agent that runs them – its pixel mark is drawn from it                                               |
+| `autoPlay`     | `boolean`        | `true`    | Plays the run, the rewinds and the retries again and again – on by default; reduced motion shows the end |
+| `speed`        | `number`         | `5`       | How much faster than real time it plays – 5 by default                                                   |
+| `contextLimit` | `number`         | `200000`  | The agent's context window, in tokens – 200k by default                                                  |
+| `className`    | `string`         | —         | —                                                                                                        |

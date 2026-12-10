@@ -1,0 +1,35 @@
+---
+title: "Trace Waterfall"
+description: "Inspect nested calls on a timeline to find slow steps and review their inputs and outputs."
+---
+
+<ComponentPreview id="components/trace-waterfall">
+  <include cwd lang="tsx" meta='title="examples/trace-waterfall.tsx"'>
+    src/examples/trace-waterfall.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { TraceWaterfall } from "@voidmix/ui/components/trace-waterfall";
+```
+
+## Props
+
+| Prop                | Type                                             | Default    | Description |
+| ------------------- | ------------------------------------------------ | ---------- | ----------- |
+| `root`\*            | `TraceSpan`                                      | —          | —           |
+| `now`               | `number`                                         | —          | —           |
+| `startedAt`         | `number`                                         | —          | —           |
+| `collapsed`         | `string[]`                                       | —          | —           |
+| `defaultCollapsed`  | `string[]`                                       | `[]`       | —           |
+| `onCollapsedChange` | `(collapsed: string[]) => void`                  | —          | —           |
+| `openId`            | `string \| null`                                 | —          | —           |
+| `defaultOpenId`     | `string \| null`                                 | `null`     | —           |
+| `onOpenChange`      | `(id: string \| null, span?: TraceSpan) => void` | —          | —           |
+| `markSlowest`       | `boolean`                                        | `true`     | —           |
+| `minRange`          | `number`                                         | `10 * SEC` | —           |
+| `formatCost`        | `(amount: number) => string`                     | `dollars`  | —           |
+| `title`             | `string`                                         | `"Trace"`  | —           |
+| `className`         | `string`                                         | —          | —           |

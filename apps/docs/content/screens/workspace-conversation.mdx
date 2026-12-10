@@ -1,0 +1,56 @@
+---
+title: "Workspace Conversation"
+description: "Send a prompt and follow an assistant’s response with its activity in the conversation."
+full: true
+---
+
+<ComponentPreview id="screens/workspace-conversation">
+
+```tsx title="examples/workspace-conversation.tsx"
+import { WorkspaceConversationScreen } from "@/screens/workspace-conversation";
+
+export default function Example() {
+  return <WorkspaceConversationScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { WorkspaceConversationScreen } from "@/screens/workspace-conversation";
+```
+
+## Props
+
+| Prop            | Type                                                                                | Default           | Description |
+| --------------- | ----------------------------------------------------------------------------------- | ----------------- | ----------- |
+| `workspace`     | `string`                                                                            | `"Fieldwork"`     | —           |
+| `messages`      | `ThreadMessage[]`                                                                   | —                 | —           |
+| `onSend`        | `(text: string, attachments: ThreadAttachment[]) => void`                           | —                 | —           |
+| `onStop`        | `() => void`                                                                        | —                 | —           |
+| `onRetry`       | `(messageId: string) => void`                                                       | —                 | —           |
+| `connection`    | `ThreadConnection`                                                                  | —                 | —           |
+| `onReconnect`   | `() => void`                                                                        | —                 | —           |
+| `lastSeen`      | `number`                                                                            | —                 | —           |
+| `awayAfter`     | `number`                                                                            | `5`               | —           |
+| `onMarkRead`    | `() => void`                                                                        | —                 | —           |
+| `running`       | `{ running: number; needs: number }`                                                | —                 | —           |
+| `decisions`     | `ThreadDecision[]`                                                                  | —                 | —           |
+| `onDecide`      | `(id: string, answer: ThreadAnswer) => void`                                        | —                 | —           |
+| `onLater`       | `(id: string) => void`                                                              | —                 | —           |
+| `tasks`         | `Record<string, ThreadTaskDetail>`                                                  | —                 | —           |
+| `onOpenTask`    | `(taskId: string) => void`                                                          | —                 | —           |
+| `onShowTask`    | `(taskId: string) => void`                                                          | —                 | —           |
+| `onOpenInbox`   | `(itemId?: string) => void`                                                         | —                 | —           |
+| `artifacts`     | `Record<string, ShellArtifact>`                                                     | `sampleArtifacts` | —           |
+| `openArtifacts` | `string[]`                                                                          | `[]`              | —           |
+| `models`        | `ChatModel[]`                                                                       | `[]`              | —           |
+| `suggested`     | `WorkspaceSource[]`                                                                 | —                 | —           |
+| `upload`        | `(file: File, progress: (p: number) => void, signal: AbortSignal) => Promise<void>` | —                 | —           |
+| `transcribe`    | `(clip: ThreadAttachment) => Promise<string>`                                       | —                 | —           |
+| `simulate`      | `ThreadSimulation`                                                                  | —                 | —           |
+| `loading`       | `boolean`                                                                           | `false`           | —           |
+| `empty`         | `boolean`                                                                           | `false`           | —           |
+| `labels`        | `ThreadLabels`                                                                      | —                 | —           |

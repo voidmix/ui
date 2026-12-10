@@ -1,0 +1,103 @@
+---
+title: "Command Menu"
+description: "Search and run grouped commands inline or in a Base UI dialog, using base-cmdk primitives."
+---
+
+<ComponentPreview id="components/command-menu">
+  <include cwd lang="tsx" meta='title="examples/command-menu.tsx"'>
+    src/examples/command-menu.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx title="usage/workspace-commands.tsx"
+import { useState } from "react";
+import { Button } from "@voidmix/ui/components/button";
+import { CommandMenuDialog, type CommandGroup } from "@voidmix/ui/components/command-menu";
+
+const groups: CommandGroup[] = [
+  {
+    id: "workspace",
+    label: "Workspace",
+    commands: [{ id: "settings", label: "Open settings", keywords: "preferences" }],
+  },
+];
+
+export function WorkspaceCommands({ openSettings }: { openSettings: () => void }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="secondary" onClick={() => setOpen(true)}>
+        Search commands
+      </Button>
+      <CommandMenuDialog
+        label="Workspace commands"
+        open={open}
+        onOpenChange={setOpen}
+        groups={groups}
+        askAssistant={false}
+        onRun={(id) => {
+          if (id === "settings") openSettings();
+        }}
+      />
+    </>
+  );
+}
+```
+
+Use `CommandMenu` inline or `CommandMenuDialog` for a modal palette. The dialog takes `open` and `onOpenChange` and closes when a command runs. The default shortcut focuses the inline input or opens the dialog. Enable it on one palette per page. This preview leaves the site shortcut available for documentation search.
+
+Search matches labels, hints, and keywords regardless of case or accents. By default, a nonempty query also offers an assistant action that calls `onRun("ask", query)`.
+
+## Compose a command menu
+
+Use the unstyled command menu primitives directly from [`base-cmdk`](https://www.npmjs.com/package/base-cmdk) to build a menu with custom markup. The root filters and ranks items by their values and optional keywords.
+
+```tsx title="usage/project-commands.tsx"
+import { Command } from "base-cmdk";
+
+export function ProjectCommands({ openSettings }: { openSettings: () => void }) {
+  return (
+    <Command label="Project commands">
+      <Command.Input placeholder="Find a command…" />
+      <Command.List>
+        <Command.Empty>No matching commands.</Command.Empty>
+        <Command.Group heading="Project">
+          <Command.Item value="Settings" keywords={["preferences"]} onSelect={openSettings}>
+            Settings
+          </Command.Item>
+        </Command.Group>
+      </Command.List>
+    </Command>
+  );
+}
+```
+
+## Keyboard
+
+| Keys             | Action                                                                                 |
+| ---------------- | -------------------------------------------------------------------------------------- |
+| ⌘K or Ctrl+K     | Focus the palette or open its dialog.                                                  |
+| ↑ / ↓            | Move through results.                                                                  |
+| Tab / Shift+Tab  | Cycle through groups in the dialog. Inline menus preserve normal Tab navigation.       |
+| Alt+↑ / Alt+↓    | Move between groups.                                                                   |
+| Home / End       | Select the first or last result.                                                       |
+| Enter            | Run the active command.                                                                |
+| ⌘1–5 or Ctrl+1–5 | Run the corresponding visible suggestion.                                              |
+| Escape           | Clear the query. With an empty query, dismiss the dialog or call the inline `onClose`. |
+
+## Props
+
+| Prop                   | Description                                                               |
+| ---------------------- | ------------------------------------------------------------------------- |
+| `groups`               | Command groups. Defaults to `defaultGroups`.                              |
+| `askAssistant`         | Set to `false` to show matching commands only.                            |
+| `placeholder`          | Input placeholder. Defaults to `"Type a command or search…"`.             |
+| `onRun`                | Receives the command ID and, for a free-text assistant action, the query. |
+| `globalShortcut`       | Enables ⌘K / Ctrl+K. Defaults to `true`.                                  |
+| `autoFocus`            | Focuses the input when the menu mounts.                                   |
+| `className`            | Additional classes for the command root.                                  |
+| `onClose`              | Inline callback for Escape with an empty query.                           |
+| `open`, `onOpenChange` | Required controlled open state and change callback for the dialog.        |
+| `label`                | Accessible name for the dialog. Defaults to `"Command menu"`.             |

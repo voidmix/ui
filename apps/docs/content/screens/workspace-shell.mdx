@@ -1,0 +1,79 @@
+---
+title: "Workspace Shell"
+description: "Try a responsive workspace frame with project navigation and a resizable work area."
+full: true
+---
+
+<ComponentPreview id="screens/workspace-shell">
+  <include cwd lang="tsx" meta='title="examples/workspace-shell.tsx"'>
+    src/examples/workspace-shell.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+Open **Code**, select **workspace-shell.tsx**, and copy it into your app. The file includes the shell, workspace search, details panel, and scoped styles. The default export renders the example at the top of the file. Use the named export to provide your own header, content, and navigation.
+
+Use React 19 and the [Tailwind setup](/docs/installation#choose-a-stylesheet). Include the copied file and the UI package in Tailwind's source scan. All icon imports in the file use `@voidmix/ui/icons`.
+
+```tsx
+import WorkspaceShellExample from "./workspace-shell";
+```
+
+## Workspace search
+
+Search includes sidebar destinations, projects, and chats. Selecting a result calls `onNavigate` with its label. The preview adds sample actions through `WorkspaceCommands`. To supply your own, wrap the shell with the provider and pass command groups and an `onRun` handler.
+
+```tsx title="usage/workspace-shell.tsx"
+import { WorkspaceCommands } from "@voidmix/ui";
+import { WorkspaceShellScreen } from "./workspace-shell";
+
+export function Workspace({
+  onRun,
+  onNavigate,
+}: {
+  onRun: (id: string) => void;
+  onNavigate: (label: string) => void;
+}) {
+  const groups = [
+    { id: "suggestions", label: "Suggestions", commands: [{ id: "draft", label: "New draft" }] },
+  ];
+  return (
+    <WorkspaceCommands value={{ groups, onRun, globalShortcut: true }}>
+      <WorkspaceShellScreen onNavigate={onNavigate}>Workspace content</WorkspaceShellScreen>
+    </WorkspaceCommands>
+  );
+}
+```
+
+Set `globalShortcut` on one shell to handle ⌘K or Ctrl+K anywhere in its document. Otherwise, the shortcut works while focus is inside the shell.
+
+## Props
+
+| Prop               | Type                                                                  | Default             | Description |
+| ------------------ | --------------------------------------------------------------------- | ------------------- | ----------- |
+| `sideCards`        | `boolean`                                                             | `true`              | —           |
+| `rail`             | `{ items: ShellNavItem[]; bottom?: ShellNavItem[]; active?: string }` | —                   | —           |
+| `chats`            | `ShellChat[]`                                                         | —                   | —           |
+| `chatsLoading`     | `boolean`                                                             | —                   | —           |
+| `back`             | `{ title: string; onClick?: () => void }`                             | —                   | —           |
+| `workArea`         | `WorkArea`                                                            | —                   | —           |
+| `defaultPanelOpen` | `boolean`                                                             | `true`              | —           |
+| `defaultCollapsed` | `boolean`                                                             | `false`             | —           |
+| `children`\*       | `ReactNode`                                                           | —                   | —           |
+| `active`           | `string`                                                              | —                   | —           |
+| `onNavigate`       | `(label: string) => void`                                             | —                   | —           |
+| `workspace`        | `string`                                                              | `"Acme"`            | —           |
+| `workspaceMeta`    | `string`                                                              | `"Pro · 8 members"` | —           |
+| `user`             | `{ name: string; avatar?: string }`                                   | —                   | —           |
+| `nav`              | `ShellNavItem[]`                                                      | `defaultNav`        | —           |
+| `projects`         | `string[]`                                                            | `defaultProjects`   | —           |
+| `groups`           | `ShellGroup[]`                                                        | —                   | —           |
+| `setup`            | `SetupGroup[]`                                                        | `defaultSetup`      | —           |
+| `sidebarWidth`     | `{ default?: number; min?: number; max?: number }`                    | —                   | —           |
+| `panel`            | `ReactNode`                                                           | —                   | —           |
+| `header`           | `{ title: ReactNode; actions?: ReactNode } \| false`                  | —                   | —           |
+| `panelTitle`       | `string`                                                              | `"Workspace"`       | —           |
+| `panelWidth`       | `{ default?: number; min?: number; max?: number }`                    | —                   | —           |
+| `layout`           | `"inset" \| "flat"`                                                   | —                   | —           |
+| `className`        | `string`                                                              | —                   | —           |

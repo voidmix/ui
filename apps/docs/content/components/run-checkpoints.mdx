@@ -1,0 +1,29 @@
+---
+title: "Run Checkpoints"
+description: "Follow a pricing page build, pause at a checkpoint, or rewind to try a different approach."
+---
+
+<ComponentPreview id="components/run-checkpoints">
+  <include cwd lang="tsx" meta='title="examples/run-checkpoints.tsx"'>
+    src/examples/run-checkpoints.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { RunCheckpoints } from "@voidmix/ui/components/run-checkpoints";
+```
+
+## Props
+
+| Prop            | Type                               | Default         | Description |
+| --------------- | ---------------------------------- | --------------- | ----------- |
+| `checkpoints`\* | `Checkpoint[]`                     | —               | —           |
+| `head`          | `string`                           | —               | —           |
+| `onRewind`      | `(checkpoint: Checkpoint) => void` | —               | —           |
+| `task`          | `string`                           | —               | —           |
+| `formatTime`    | `(ms: number) => string`           | `clock`         | —           |
+| `formatCost`    | `(amount: number) => string`       | `dollars`       | —           |
+| `title`         | `string`                           | `"Checkpoints"` | —           |
+| `className`     | `string`                           | —               | —           |

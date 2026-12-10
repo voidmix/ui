@@ -1,0 +1,29 @@
+---
+title: "Diff Timeline"
+description: "Watch edits accumulate across files and inspect the lines added or removed at each point."
+---
+
+<ComponentPreview id="components/diff-timeline">
+  <include cwd lang="tsx" meta='title="examples/diff-timeline.tsx"'>
+    src/examples/diff-timeline.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { DiffTimeline } from "@voidmix/ui/components/diff-timeline";
+```
+
+## Props
+
+| Prop        | Type                           | Default | Description |
+| ----------- | ------------------------------ | ------- | ----------- |
+| `agent`\*   | `{ id: string; name: string }` | —       | —           |
+| `context`   | `string`                       | —       | —           |
+| `edits`\*   | `DiffEdit[]`                   | —       | —           |
+| `elapsed`   | `number`                       | —       | —           |
+| `live`      | `boolean`                      | `false` | —           |
+| `duration`  | `number`                       | —       | —           |
+| `maxRows`   | `number`                       | `7`     | —           |
+| `className` | `string`                       | —       | —           |

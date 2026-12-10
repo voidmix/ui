@@ -1,0 +1,27 @@
+---
+title: "Smart Recommendation"
+description: "Review an agent’s recommendation and the evidence behind it before acting."
+---
+
+<ComponentPreview id="components/smart-recommendation">
+  <include cwd lang="tsx" meta='title="examples/smart-recommendation.tsx"'>
+    src/examples/smart-recommendation.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { SmartRecommendation } from "@voidmix/ui/components/smart-recommendation";
+```
+
+## Props
+
+| Prop          | Type                               | Default                  | Description |
+| ------------- | ---------------------------------- | ------------------------ | ----------- |
+| `title`       | `string`                           | `"Smart recommendation"` | —           |
+| `options`\*   | `Recommendation[]`                 | —                        | —           |
+| `onAccept`    | `(option: Recommendation) => void` | —                        | —           |
+| `onUndo`      | `(option: Recommendation) => void` | —                        | —           |
+| `defaultOpen` | `boolean`                          | `true`                   | —           |
+| `className`   | `string`                           | —                        | —           |

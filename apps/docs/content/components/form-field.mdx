@@ -1,0 +1,31 @@
+---
+title: "Form Field"
+description: "Pair labels and hints with required fields, validation feedback and character limits."
+---
+
+<ComponentPreview id="components/form-field">
+  <include cwd lang="tsx" meta='title="examples/form-field.tsx"'>
+    src/examples/form-field.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { FormField } from "@voidmix/ui/components/form-field";
+```
+
+## Props
+
+| Prop            | Type                                                              | Default      | Description |
+| --------------- | ----------------------------------------------------------------- | ------------ | ----------- |
+| `label`         | `ReactNode`                                                       | —            | —           |
+| `hint`          | `ReactNode`                                                       | —            | —           |
+| `error`         | `ReactNode`                                                       | —            | —           |
+| `required`      | `boolean`                                                         | `false`      | —           |
+| `optional`      | `boolean`                                                         | `false`      | —           |
+| `optionalLabel` | `ReactNode`                                                       | `"Optional"` | —           |
+| `counter`       | `ReactNode`                                                       | —            | —           |
+| `disabled`      | `boolean`                                                         | `false`      | —           |
+| `htmlFor`       | `string`                                                          | —            | —           |
+| `children`\*    | `ReactElement \| ((control: FormFieldControlProps) => ReactNode)` | —            | —           |

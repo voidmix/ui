@@ -1,0 +1,27 @@
+---
+title: "Profile Menu"
+description: "Open the account menu to find profile settings and workspace actions."
+---
+
+<ComponentPreview id="components/profile-menu">
+  <include cwd lang="tsx" meta='title="examples/profile-menu.tsx"'>
+    src/examples/profile-menu.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ProfileMenu } from "@voidmix/ui/components/profile-menu";
+```
+
+## Props
+
+| Prop        | Type                | Default        | Description |
+| ----------- | ------------------- | -------------- | ----------- |
+| `name`\*    | `string`            | —              | —           |
+| `email`\*   | `string`            | —              | —           |
+| `avatar`    | `ReactNode`         | —              | —           |
+| `items`     | `ProfileMenuItem[]` | `defaultItems` | —           |
+| `setup`     | `ProfileSetup`      | —              | —           |
+| `className` | `string`            | —              | —           |

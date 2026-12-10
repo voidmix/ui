@@ -1,0 +1,33 @@
+---
+title: "Evaluation Results"
+description: "Compare evaluation outcomes and inspect the responses that changed between runs."
+full: true
+---
+
+<ComponentPreview id="screens/evaluation-results">
+
+```tsx title="examples/evaluation-results.tsx"
+import { EvaluationResultsScreen } from "@/screens/evaluation-results";
+
+export default function Example() {
+  return <EvaluationResultsScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { EvaluationResultsScreen } from "@/screens/evaluation-results";
+```
+
+## Props
+
+| Prop       | Type                                                               | Default                  | Description |
+| ---------- | ------------------------------------------------------------------ | ------------------------ | ----------- |
+| `title`    | `string`                                                           | `"Support reply prompt"` | —           |
+| `model`    | `string`                                                           | `MODEL`                  | —           |
+| `versions` | `EvalVersion[]`                                                    | `defaultVersions`        | —           |
+| `cases`    | `EvalCase[]`                                                       | `defaultCases`           | —           |
+| `change`   | `{ original: string; suggested: string; editor?: string } \| null` | —                        | —           |

@@ -1,0 +1,35 @@
+---
+title: "Task Progress Scene"
+description: "A compact status surface shows the current task and its progress."
+---
+
+<ComponentPreview id="illustrations/task-progress-scene">
+
+```tsx title="examples/task-progress-scene.tsx"
+import { TaskProgressScene } from "@voidmix/ui/illustrations/task-progress-scene";
+
+export default function Example() {
+  return <TaskProgressScene />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { TaskProgressScene } from "@voidmix/ui/illustrations/task-progress-scene";
+```
+
+## Props
+
+| Prop        | Type       | Default               | Description |
+| ----------- | ---------- | --------------------- | ----------- |
+| `title`     | `string`   | `"Q3 revenue report"` | —           |
+| `name`      | `string`   | `"Analyst"`           | —           |
+| `steps`     | `string[]` | `STEPS`               | —           |
+| `agent`     | `string`   | `"analyst"`           | —           |
+| `playing`   | `boolean`  | `true`                | —           |
+| `step`      | `number`   | `1`                   | —           |
+| `hold`      | `number`   | `2600`                | —           |
+| `className` | `string`   | —                     | —           |

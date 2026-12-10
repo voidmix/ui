@@ -1,0 +1,40 @@
+---
+title: "Tag Input"
+description: "Enter several email addresses and remove individual recipients before sending an invitation."
+---
+
+<ComponentPreview id="components/tag-input">
+  <include cwd lang="tsx" meta='title="examples/tag-input.tsx"'>
+    src/examples/tag-input.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { TagInput } from "@voidmix/ui/components/tag-input";
+```
+
+## Props
+
+| Prop           | Type                              | Default  | Description |
+| -------------- | --------------------------------- | -------- | ----------- |
+| `value`        | `string[]`                        | —        | —           |
+| `defaultValue` | `string[]`                        | `[]`     | —           |
+| `onChange`     | `(tags: string[]) => void`        | —        | —           |
+| `label`        | `ReactNode`                       | —        | —           |
+| `hint`         | `ReactNode`                       | —        | —           |
+| `error`        | `ReactNode`                       | —        | —           |
+| `optional`     | `boolean`                         | `false`  | —           |
+| `placeholder`  | `string`                          | `"Add…"` | —           |
+| `validate`     | `(tag: string) => true \| string` | —        | —           |
+| `normalize`    | `(tag: string) => string`         | —        | —           |
+| `splitOnSpace` | `boolean`                         | `false`  | —           |
+| `max`          | `number`                          | —        | —           |
+| `avatar`       | `boolean`                         | `false`  | —           |
+| `disabled`     | `boolean`                         | `false`  | —           |
+| `name`         | `string`                          | —        | —           |
+| `id`           | `string`                          | —        | —           |
+| `className`    | `string`                          | —        | —           |
+| `aria-label`   | `string`                          | —        | —           |
+| `ref`          | `Ref<HTMLInputElement>`           | —        | —           |

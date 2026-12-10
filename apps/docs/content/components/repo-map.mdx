@@ -1,0 +1,27 @@
+---
+title: "Repo Map"
+description: "Explore a repository’s structure and locate files changed on the current branch."
+---
+
+<ComponentPreview id="components/repo-map">
+  <include cwd lang="tsx" meta='title="examples/repo-map.tsx"'>
+    src/examples/repo-map.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { RepoMap } from "@voidmix/ui/components/repo-map";
+```
+
+## Props
+
+| Prop        | Type          | Default        | Description |
+| ----------- | ------------- | -------------- | ----------- |
+| `files`\*   | `RepoFile[]`  | —              | —           |
+| `agents`    | `RepoAgent[]` | —              | —           |
+| `title`     | `string`      | `"Repository"` | —           |
+| `branch`    | `string`      | —              | —           |
+| `depth`     | `number`      | `2`            | —           |
+| `className` | `string`      | —              | —           |

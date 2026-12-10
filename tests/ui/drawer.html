@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Drawer regression</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      import { createElement } from "react";
+      import { createRoot } from "react-dom/client";
+      import "../../packages/ui/src/styles/foundation.css";
+      import DrawerExample from "../../apps/docs/src/examples/drawer.tsx";
+
+      createRoot(document.getElementById("root")).render(createElement(DrawerExample));
+    </script>
+  </body>
+</html>

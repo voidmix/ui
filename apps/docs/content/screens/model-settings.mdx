@@ -1,0 +1,35 @@
+---
+title: "Model Settings"
+description: "Configure the models available to the workspace and choose defaults."
+full: true
+---
+
+<ComponentPreview id="screens/model-settings">
+
+```tsx title="examples/model-settings.tsx"
+import { ModelSettingsScreen } from "@/screens/model-settings";
+
+export default function Example() {
+  return <ModelSettingsScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ModelSettingsScreen } from "@/screens/model-settings";
+```
+
+## Props
+
+| Prop           | Type                                                                                         | Default          | Description |
+| -------------- | -------------------------------------------------------------------------------------------- | ---------------- | ----------- |
+| `providers`    | `Provider[]`                                                                                 | `providerSample` | —           |
+| `defaultChat`  | `string`                                                                                     | `"auto"`         | —           |
+| `defaultImage` | `string`                                                                                     | `"gpt-image"`    | —           |
+| `keys`         | `ApiKey[]`                                                                                   | `[]`             | —           |
+| `onSave`       | `(state: { providers: Provider[]; defaultChat: string; defaultImage: string; keys: ApiKe...` | —                | —           |
+| `loading`      | `boolean`                                                                                    | —                | —           |
+| `empty`        | `boolean`                                                                                    | —                | —           |

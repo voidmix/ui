@@ -1,0 +1,57 @@
+---
+title: "Drawer"
+description: "A swipeable Base UI drawer with four placements and snap points for bottom sheets."
+---
+
+<ComponentPreview id="components/drawer">
+  <include cwd lang="tsx" meta='title="examples/drawer.tsx"'>
+    src/examples/drawer.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx title="usage/run-details.tsx"
+import { useState } from "react";
+import { Button } from "@voidmix/ui/components/button";
+import { Drawer } from "@voidmix/ui/components/drawer";
+
+export function RunDetails() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <Drawer
+      side="right"
+      title="Run details"
+      trigger={<Button>View run</Button>}
+      open={open}
+      onOpenChange={setOpen}
+      footer={<Button onClick={() => setOpen(false)}>Done</Button>}
+    >
+      <p>All release checks passed.</p>
+    </Drawer>
+  );
+}
+```
+
+Use `open` and `onOpenChange` to let a footer action close the drawer. For a drawer that only opens from its trigger, omit both props to let it manage its own state. The body scrolls independently of the footer. The close button and Escape also dismiss the drawer and return focus to the trigger.
+
+## Bottom sheet heights
+
+Pass `snapPoints` in ascending order. Fractions from 0 to 1 use the viewport height, numbers above 1 use pixels, and strings accept `px` or `rem`. The sheet opens at the first point by default. Use `snapPoint` and `onSnapPointChange` to connect a keyboard-accessible resize button, as in the preview.
+
+## Props
+
+| Prop                                  | Description                                                       |
+| ------------------------------------- | ----------------------------------------------------------------- |
+| `side`                                | `"bottom"` (default), `"top"`, `"left"`, or `"right"`.            |
+| `title`, `description`                | The required accessible name and an optional description.         |
+| `trigger`                             | A button element that opens the drawer.                           |
+| `children`, `footer`                  | Scrollable body content and optional persistent actions.          |
+| `open`, `defaultOpen`, `onOpenChange` | Controlled or initial open state and the Base UI change callback. |
+| `snapPoints`, `defaultSnapPoint`      | Available heights and the initial height of a bottom sheet.       |
+| `snapPoint`, `onSnapPointChange`      | Controlled height and its change callback.                        |
+| `snapToSequentialPoints`              | Uses drag distance to choose a height, ignoring swipe velocity.   |
+| `closeLabel`                          | Accessible name for the close button. Defaults to `"Close"`.      |
+| `initialFocus`, `finalFocus`          | Base UI focus targets for opening and closing.                    |
+| `className`                           | Additional classes for the panel.                                 |

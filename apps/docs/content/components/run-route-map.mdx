@@ -1,0 +1,28 @@
+---
+title: "Run Route Map"
+description: "Follow a release through each station and approve the waiting production step."
+---
+
+<ComponentPreview id="components/run-route-map">
+  <include cwd lang="tsx" meta='title="examples/run-route-map.tsx"'>
+    src/examples/run-route-map.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { RunRouteMap } from "@voidmix/ui/components/run-route-map";
+```
+
+## Props
+
+| Prop         | Type                                                                               | Default       | Description                                                                                    |
+| ------------ | ---------------------------------------------------------------------------------- | ------------- | ---------------------------------------------------------------------------------------------- |
+| `lines`\*    | `MetroLine[]`                                                                      | —             | —                                                                                              |
+| `stations`\* | `MetroStation[]`                                                                   | —             | —                                                                                              |
+| `title`      | `string`                                                                           | `"Metro map"` | —                                                                                              |
+| `onApprove`  | `(station: MetroStation) => void`                                                  | —             | Show Approve and Reject in the card of a station that's waiting – the card closes after either |
+| `onReject`   | `(station: MetroStation) => void`                                                  | —             | —                                                                                              |
+| `onSelect`   | `( item: \| { station: MetroStation; } \| { line: MetroLine; } \| null, ) => void` | —             | A click on a station or a line – its card opens; null when it closes                           |
+| `className`  | `string`                                                                           | —             | —                                                                                              |

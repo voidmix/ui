@@ -1,0 +1,32 @@
+---
+title: "Layered Workspace"
+description: "Select a workspace layer and see it lift out of the stack."
+---
+
+<ComponentPreview id="illustrations/layered-workspace">
+
+```tsx title="examples/layered-workspace.tsx"
+import { LayeredWorkspace } from "@voidmix/ui/illustrations/layered-workspace";
+
+export default function Example() {
+  return <LayeredWorkspace />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { LayeredWorkspace } from "@voidmix/ui/illustrations/layered-workspace";
+```
+
+## Props
+
+| Prop           | Type                      | Default        | Description |
+| -------------- | ------------------------- | -------------- | ----------- |
+| `items`        | `LayeredWorkspaceItem[]`  | `defaultItems` | —           |
+| `defaultIndex` | `number`                  | `0`            | —           |
+| `interval`     | `number`                  | `2600`         | —           |
+| `onChange`     | `(index: number) => void` | —              | —           |
+| `className`    | `string`                  | —              | —           |

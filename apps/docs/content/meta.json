@@ -1,0 +1,19 @@
+{
+  "title": "Voidmix UI",
+  "pages": [
+    "index",
+    "installation",
+    "design-system",
+    "theming",
+    "icons",
+    "mcp",
+    "---Library---",
+    "components",
+    "blocks",
+    "screens",
+    "illustrations",
+    "motion",
+    "charts",
+    "native"
+  ]
+}

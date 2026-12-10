@@ -1,0 +1,29 @@
+---
+title: "Inline Diff"
+description: "Compare a suggested rewrite with the original text before accepting or rejecting it."
+---
+
+<ComponentPreview id="components/inline-diff">
+  <include cwd lang="tsx" meta='title="examples/inline-diff.tsx"'>
+    src/examples/inline-diff.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { InlineDiff } from "@voidmix/ui/components/inline-diff";
+```
+
+## Props
+
+| Prop        | Type                     | Default | Description |
+| ----------- | ------------------------ | ------- | ----------- |
+| `original`  | `string`                 | `""`    | —           |
+| `suggested` | `string`                 | `""`    | —           |
+| `changes`   | `DiffSegment[]`          | —       | —           |
+| `onChange`  | `(text: string) => void` | —       | —           |
+| `onDone`    | `(text: string) => void` | —       | —           |
+| `label`     | `string`                 | —       | —           |
+| `ref`       | `Ref<InlineDiffHandle>`  | —       | —           |
+| `className` | `string`                 | —       | —           |

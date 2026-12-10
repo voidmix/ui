@@ -1,0 +1,39 @@
+---
+title: "Integration Directory"
+description: "Search and filter an integration catalog and connect a matching service."
+---
+
+<ComponentPreview id="blocks/integration-directory">
+
+```tsx title="examples/integration-directory.tsx"
+import { IntegrationDirectory } from "@voidmix/ui/blocks/integration-directory";
+
+export default function Example() {
+  return <IntegrationDirectory />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { IntegrationDirectory } from "@voidmix/ui/blocks/integration-directory";
+```
+
+## Props
+
+| Prop         | Type                                     | Default             | Description |
+| ------------ | ---------------------------------------- | ------------------- | ----------- |
+| `title`      | `string`                                 | `"Integrations"`    | —           |
+| `subtitle`   | `string`                                 | —                   | —           |
+| `apps`       | `App[]`                                  | `defaultApps`       | —           |
+| `categories` | `AppCategory[]`                          | `defaultCategories` | —           |
+| `onToggle`   | `(app: App, connected: boolean) => void` | —                   | —           |
+| `className`  | `string`                                 | —                   | —           |
+
+## Related blocks
+
+- [Integration Showcase](/docs/blocks/integration-showcase) groups tools by the work they support.
+- [Integration Recipes](/docs/blocks/integration-recipes) shows how multiple tools contribute to a task.
+- [Connection Monitor](/docs/blocks/connection-monitor) shows sync health and retries for connected tools.

@@ -1,0 +1,36 @@
+---
+title: "FAQ Section"
+description: "Two-column FAQ block with category filters, accessible Base UI accordion disclosure, and a support contact card."
+---
+
+<ComponentPreview id="blocks/faq-section">
+
+```tsx title="examples/faq-section.tsx"
+import { FaqSection } from "@voidmix/ui/blocks/faq-section";
+
+export default function Example() {
+  return <FaqSection />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { FaqSection } from "@voidmix/ui/blocks/faq-section";
+```
+
+## Props
+
+| Prop                 | Type         | Default                        | Description |
+| -------------------- | ------------ | ------------------------------ | ----------- |
+| `eyebrow`            | `string`     | `"FAQ"`                        | —           |
+| `title`              | `string`     | `"Frequently asked questions"` | —           |
+| `subtitle`           | `string`     | —                              | —           |
+| `items`              | `FaqItem[]`  | `defaultItems`                 | —           |
+| `supportTitle`       | `string`     | `"Still have questions?"`      | —           |
+| `supportDescription` | `string`     | —                              | —           |
+| `supportLabel`       | `string`     | `"Contact support"`            | —           |
+| `onSupportClick`     | `() => void` | —                              | —           |
+| `className`          | `string`     | —                              | —           |

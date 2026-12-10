@@ -1,0 +1,31 @@
+---
+title: "Run Branch Timeline"
+description: "Follow parallel mastering, caption, and rights checks as they report back to the lead agent."
+---
+
+<ComponentPreview id="components/run-branch-timeline">
+  <include cwd lang="tsx" meta='title="examples/run-branch-timeline.tsx"'>
+    src/examples/run-branch-timeline.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { RunBranchTimeline } from "@voidmix/ui/components/run-branch-timeline";
+```
+
+## Props
+
+| Prop           | Type            | Default  | Description                                                                                                        |
+| -------------- | --------------- | -------- | ------------------------------------------------------------------------------------------------------------------ |
+| `title`\*      | `string`        | —        | The run's name, in the bar                                                                                         |
+| `agents`\*     | `BranchAgent[]` | —        | —                                                                                                                  |
+| `tasks`\*      | `BranchTask[]`  | —        | —                                                                                                                  |
+| `duration`     | `number`        | —        | The run's length in seconds – the end of the last task when left out                                               |
+| `startAt`      | `number`        | —        | Seconds into the run it opens at – halfway into the first fork when left out, so the lanes are full from the start |
+| `window`       | `number`        | —        | How many seconds the card shows, "now" on its right edge – three quarters of the run by default                    |
+| `autoPlay`     | `boolean`       | `true`   | Plays the run again and again, the window sliding with the clock – on by default; reduced motion keeps it still    |
+| `contextLimit` | `number`        | `200000` | Every agent's context window, in tokens – 200k by default                                                          |
+| `speed`        | `number`        | `4`      | How much faster than real time it plays – 4 by default                                                             |
+| `className`    | `string`        | —        | —                                                                                                                  |

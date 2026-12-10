@@ -1,0 +1,42 @@
+---
+title: "Assistant Setup · Brand"
+description: "Review the proposed brand identity and edit the information the assistant will use."
+full: true
+---
+
+<ComponentPreview id="screens/assistant-setup-brand">
+
+```tsx title="examples/assistant-setup-brand.tsx"
+import { AssistantSetupBrandScreen } from "@/screens/assistant-setup-brand";
+
+export default function Example() {
+  return <AssistantSetupBrandScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AssistantSetupBrandScreen } from "@/screens/assistant-setup-brand";
+```
+
+## Props
+
+| Prop           | Type                        | Default                | Description |
+| -------------- | --------------------------- | ---------------------- | ----------- |
+| `domain`       | `string`                    | `"northwind.com"`      | —           |
+| `defaultNames` | `string[]`                  | —                      | —           |
+| `autoType`     | `string`                    | —                      | —           |
+| `onContinue`   | `(names: string[]) => void` | —                      | —           |
+| `onBack`       | `() => void`                | —                      | —           |
+| `onLogout`     | `() => void`                | —                      | —           |
+| `email`        | `string`                    | `"alex@northwind.com"` | —           |
+| `product`      | `string`                    | `"Lumen"`              | —           |
+| `logo`         | `ReactNode`                 | —                      | —           |
+| `autoFocus`    | `boolean`                   | —                      | —           |
+| `layout`       | `"inset" \| "flat"`         | —                      | —           |
+| `step`         | `number`                    | `2`                    | —           |
+| `steps`        | `number`                    | `4`                    | —           |
+| `className`    | `string`                    | —                      | —           |

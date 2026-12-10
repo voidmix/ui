@@ -1,0 +1,35 @@
+---
+title: "Dropdown Menu"
+description: "Change the sort order or open a run’s menu to view details and take action."
+---
+
+<ComponentPreview id="components/dropdown-menu">
+  <include cwd lang="tsx" meta='title="examples/dropdown-menu.tsx"'>
+    src/examples/dropdown-menu.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { DropdownMenu } from "@voidmix/ui/components/dropdown-menu";
+```
+
+## Props
+
+| Prop            | Type                                                                                         | Default              | Description |
+| --------------- | -------------------------------------------------------------------------------------------- | -------------------- | ----------- |
+| `trigger`\*     | `(props: { open: boolean; toggle: (event?: TriggerEvent) => void; triggerProps: Dropdown...` | —                    | —           |
+| `items`\*       | `DropdownMenuItem[]`                                                                         | —                    | —           |
+| `align`         | `"start" \| "end"`                                                                           | `"start"`            | —           |
+| `side`          | `"bottom" \| "top"`                                                                          | `"bottom"`           | —           |
+| `title`         | `string`                                                                                     | —                    | —           |
+| `header`        | `ReactNode`                                                                                  | —                    | —           |
+| `open`          | `boolean`                                                                                    | —                    | —           |
+| `defaultOpen`   | `boolean`                                                                                    | `false`              | —           |
+| `onOpenChange`  | `(open: boolean) => void`                                                                    | —                    | —           |
+| `menuClassName` | `string`                                                                                     | —                    | —           |
+| `width`         | `number \| string`                                                                           | —                    | —           |
+| `empty`         | `ReactNode`                                                                                  | `"Nothing here yet"` | —           |
+| `className`     | `string`                                                                                     | —                    | —           |
+| `aria-label`    | `string`                                                                                     | —                    | —           |

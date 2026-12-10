@@ -1,0 +1,32 @@
+---
+title: "Execution Loop"
+description: "Advance a build through review and send it back for another pass when a check fails."
+---
+
+<ComponentPreview id="components/execution-loop">
+  <include cwd lang="tsx" meta='title="examples/execution-loop.tsx"'>
+    src/examples/execution-loop.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ExecutionLoop } from "@voidmix/ui/components/execution-loop";
+```
+
+## Props
+
+| Prop         | Type                                                                                             | Default        | Description                                                      |
+| ------------ | ------------------------------------------------------------------------------------------------ | -------------- | ---------------------------------------------------------------- |
+| `steps`\*    | `LoopStep[]`                                                                                     | —              | —                                                                |
+| `loops`      | `LoopBack[]`                                                                                     | `[]`           | —                                                                |
+| `artifacts`  | `LoopArtifact[]`                                                                                 | `[]`           | —                                                                |
+| `title`      | `string`                                                                                         | `"Agent loop"` | —                                                                |
+| `subtitle`   | `string`                                                                                         | —              | Next to the title – the repo, the branch                         |
+| `logo`       | `ReactNode`                                                                                      | —              | Before the subtitle – e.g. the GitHub logo for a repo            |
+| `iteration`  | `number`                                                                                         | —              | By default 1 + every time the run went back                      |
+| `onSelect`   | `( item: \| { step: LoopStep; } \| { loop: LoopBack; } \| { artifact: LoopArtifact; } \| nul...` | —              | A step, a loop or an artifact opened – null when its card closes |
+| `children`   | `ReactNode`                                                                                      | —              | Anything else under the artifacts – open issues, actions         |
+| `formatTime` | `(ms: number) => string`                                                                         | `took`         | Formats a time – 12s, 2m 05s by default                          |
+| `className`  | `string`                                                                                         | —              | —                                                                |

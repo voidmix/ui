@@ -1,0 +1,42 @@
+---
+title: "Time Picker"
+description: "Choose a daily start time and optionally set the latest time a run may begin."
+---
+
+<ComponentPreview id="components/time-picker">
+  <include cwd lang="tsx" meta='title="examples/time-picker.tsx"'>
+    src/examples/time-picker.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { TimePicker } from "@voidmix/ui/components/time-picker";
+```
+
+## Props
+
+| Prop           | Type                              | Default | Description |
+| -------------- | --------------------------------- | ------- | ----------- |
+| `value`        | `string \| null`                  | —       | —           |
+| `defaultValue` | `string \| null`                  | `null`  | —           |
+| `onChange`     | `(value: string \| null) => void` | —       | —           |
+| `step`         | `number`                          | `15`    | —           |
+| `min`          | `string`                          | —       | —           |
+| `max`          | `string`                          | —       | —           |
+| `hourCycle`    | `12 \| 24`                        | —       | —           |
+| `locale`       | `string`                          | —       | —           |
+| `placeholder`  | `string`                          | —       | —           |
+| `label`        | `ReactNode`                       | —       | —           |
+| `hint`         | `ReactNode`                       | —       | —           |
+| `error`        | `ReactNode`                       | —       | —           |
+| `optional`     | `boolean`                         | `false` | —           |
+| `size`         | `"sm" \| "md" \| "lg"`            | `"md"`  | —           |
+| `disabled`     | `boolean`                         | `false` | —           |
+| `name`         | `string`                          | —       | —           |
+| `required`     | `boolean`                         | —       | —           |
+| `id`           | `string`                          | —       | —           |
+| `className`    | `string`                          | —       | —           |
+| `aria-label`   | `string`                          | —       | —           |
+| `ref`          | `Ref<HTMLInputElement>`           | —       | —           |

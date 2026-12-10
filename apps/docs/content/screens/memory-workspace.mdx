@@ -1,0 +1,44 @@
+---
+title: "Memory Workspace"
+description: "Search retained facts, inspect their sources, and decide what the agent should forget."
+full: true
+---
+
+<ComponentPreview id="screens/memory-workspace">
+
+```tsx title="examples/memory-workspace.tsx"
+import { MemoryWorkspaceScreen } from "@/screens/memory-workspace";
+
+export default function Example() {
+  return <MemoryWorkspaceScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { MemoryWorkspaceScreen } from "@/screens/memory-workspace";
+```
+
+## Props
+
+| Prop              | Type                                           | Default          | Description |
+| ----------------- | ---------------------------------------------- | ---------------- | ----------- |
+| `workspace`       | `string`                                       | `"Harborline"`   | —           |
+| `memories`        | `AgentMemory[]`                                | `sampleMemories` | —           |
+| `projects`        | `string[]`                                     | —                | —           |
+| `defaultTab`      | `MemoryTab`                                    | `"saved"`        | —           |
+| `defaultSelected` | `string \| null`                               | `"friday"`       | —           |
+| `inboxCount`      | `number`                                       | `5`              | —           |
+| `onSelect`        | `(id: string) => void`                         | —                | —           |
+| `onCreate`        | `(memory: AgentMemory) => void`                | —                | —           |
+| `onChange`        | `(memory: AgentMemory) => void`                | —                | —           |
+| `onForget`        | `(id: string) => void`                         | —                | —           |
+| `onRestore`       | `(memory: AgentMemory, index: number) => void` | —                | —           |
+| `onKeep`          | `(id: string) => void`                         | —                | —           |
+| `onOpenSource`    | `(memory: AgentMemory) => void`                | —                | —           |
+| `labels`          | `MemoryLabels`                                 | `NO_LABELS`      | —           |
+| `loading`         | `boolean`                                      | —                | —           |
+| `empty`           | `boolean`                                      | `false`          | —           |

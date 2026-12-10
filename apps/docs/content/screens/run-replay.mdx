@@ -1,0 +1,36 @@
+---
+title: "Run Replay"
+description: "Open a run’s event history, isolate failures, and inspect the evidence for each step."
+full: true
+---
+
+<ComponentPreview id="screens/run-replay">
+
+```tsx title="examples/run-replay.tsx"
+import { RunReplayScreen } from "@/screens/run-replay";
+
+export default function Example() {
+  return <RunReplayScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { RunReplayScreen } from "@/screens/run-replay";
+```
+
+## Props
+
+| Prop          | Type             | Default        | Description |
+| ------------- | ---------------- | -------------- | ----------- |
+| `workspace`   | `string`         | `"Harborline"` | —           |
+| `run`         | `AgentRun`       | —              | —           |
+| `elapsed`     | `number`         | —              | —           |
+| `defaultOpen` | `string \| null` | `"write"`      | —           |
+| `onRerun`     | `() => void`     | —              | —           |
+| `onStop`      | `() => void`     | —              | —           |
+| `loading`     | `boolean`        | —              | —           |
+| `empty`       | `boolean`        | —              | —           |

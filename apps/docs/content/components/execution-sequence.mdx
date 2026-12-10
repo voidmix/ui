@@ -1,0 +1,29 @@
+---
+title: "Execution Sequence"
+description: "Follow messages between agents and tools, or step through a failed call and its retry."
+---
+
+<ComponentPreview id="components/execution-sequence">
+  <include cwd lang="tsx" meta='title="examples/execution-sequence.tsx"'>
+    src/examples/execution-sequence.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ExecutionSequence } from "@voidmix/ui/components/execution-sequence";
+```
+
+## Props
+
+| Prop             | Type                                    | Default | Description |
+| ---------------- | --------------------------------------- | ------- | ----------- |
+| `participants`\* | `SeqParticipant[]`                      | —       | —           |
+| `messages`\*     | `SeqMessage[]`                          | —       | —           |
+| `title`          | `string`                                | —       | —           |
+| `running`        | `boolean`                               | `true`  | —           |
+| `onSelect`       | `(message: SeqMessage \| null) => void` | —       | —           |
+| `times`          | `boolean`                               | —       | —           |
+| `formatTime`     | `(ms: number) => string`                | `clock` | —           |
+| `className`      | `string`                                | —       | —           |

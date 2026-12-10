@@ -1,0 +1,456 @@
+{
+  "components": {
+    "run-branch-timeline": {
+      "title": "Run Branch Timeline"
+    },
+    "run-checkpoints": {
+      "title": "Run Checkpoints"
+    },
+    "agent-team-status": {
+      "title": "Agent Team Status"
+    },
+    "run-artifact-browser": {
+      "title": "Run Artifact Browser"
+    },
+    "parallel-findings": {
+      "title": "Parallel Findings"
+    },
+    "execution-flame-graph": {
+      "title": "Execution Flame Graph"
+    },
+    "active-agent-overview": {
+      "title": "Active Agent Overview"
+    },
+    "agent-dependency-graph": {
+      "title": "Agent Dependency Graph"
+    },
+    "run-review-queue": {
+      "title": "Run Review Queue"
+    },
+    "execution-swimlanes": {
+      "title": "Execution Swimlanes"
+    },
+    "action-audit-log": {
+      "title": "Action Audit Log"
+    },
+    "execution-loop": {
+      "title": "Execution Loop"
+    },
+    "run-route-map": {
+      "title": "Run Route Map"
+    },
+    "live-run-summary": {
+      "title": "Live Run Summary"
+    },
+    "agent-ownership-chart": {
+      "title": "Agent Ownership Chart"
+    },
+    "agent-conflict-map": {
+      "title": "Agent Conflict Map"
+    },
+    "run-plan-editor": {
+      "title": "Run Plan Editor"
+    },
+    "run-recap": {
+      "title": "Run Recap"
+    },
+    "request-routing": {
+      "title": "Request Routing"
+    },
+    "execution-sequence": {
+      "title": "Execution Sequence"
+    },
+    "execution-state-machine": {
+      "title": "Execution State Machine"
+    },
+    "run-intervention": {
+      "title": "Run Intervention"
+    },
+    "execution-time-breakdown": {
+      "title": "Execution Time Breakdown"
+    },
+    "execution-timing-chart": {
+      "title": "Execution Timing Chart"
+    },
+    "run-step-trail": {
+      "title": "Run Step Trail"
+    },
+    "execution-tree": {
+      "title": "Execution Tree"
+    },
+    "agent-work-context": {
+      "title": "Agent Work Context"
+    },
+    "approval-review-stack": {
+      "title": "Approval Review Stack"
+    },
+    "case-plan": {
+      "title": "Case Plan"
+    },
+    "decision-queue": {
+      "title": "Decision Queue"
+    },
+    "parallel-work-grid": {
+      "title": "Parallel Work Grid"
+    },
+    "handoff-sequence": {
+      "title": "Handoff Sequence"
+    },
+    "planned-actual-timeline": {
+      "title": "Planned vs. Actual Timeline"
+    },
+    "tool-call-network": {
+      "title": "Tool Call Network"
+    }
+  },
+  "blocks": {
+    "agent-directory-block": {
+      "title": "Agent Directory Block"
+    },
+    "agent-usage-summary": {
+      "title": "Agent Usage Summary"
+    },
+    "integration-directory": {
+      "title": "Integration Directory"
+    },
+    "client-context-panel": {
+      "title": "Client Context Panel"
+    },
+    "invoice-credit-editor": {
+      "title": "Invoice Credit Editor"
+    },
+    "kpi-summary-board": {
+      "title": "KPI Summary Board"
+    },
+    "live-session-panel": {
+      "title": "Live Session Panel"
+    },
+    "partner-logo-strip": {
+      "title": "Partner Logo Strip"
+    },
+    "metric-dashboard-block": {
+      "title": "Metric Dashboard"
+    },
+    "run-operations-panel": {
+      "title": "Run Operations Panel"
+    },
+    "run-activity-timeline": {
+      "title": "Run Activity Timeline"
+    },
+    "plan-comparison": {
+      "title": "Plan Comparison"
+    },
+    "revenue-conversation-panel": {
+      "title": "Revenue Conversation Panel"
+    },
+    "execution-inspector": {
+      "title": "Execution Inspector"
+    },
+    "task-board-block": {
+      "title": "Task Board Block"
+    },
+    "customer-quotes": {
+      "title": "Customer Quotes"
+    }
+  },
+  "screens": {
+    "action-history": {
+      "title": "Action History"
+    },
+    "model-usage-analytics": {
+      "title": "Model Usage Analytics"
+    },
+    "conversation-run-status": {
+      "title": "Conversation with Run Status"
+    },
+    "conversation-library": {
+      "title": "Conversation Library"
+    },
+    "campaign-brief-review": {
+      "title": "Campaign Brief Review"
+    },
+    "execution-timeline": {
+      "title": "Execution Timeline"
+    },
+    "policy-monitor": {
+      "title": "Policy Monitor"
+    },
+    "handoff-explorer": {
+      "title": "Handoff Explorer"
+    },
+    "triage-board": {
+      "title": "Triage Board"
+    },
+    "memory-workspace": {
+      "title": "Memory Workspace"
+    },
+    "orchestration-canvas": {
+      "title": "Orchestration Canvas"
+    },
+    "tool-permissions": {
+      "title": "Tool Permissions"
+    },
+    "release-rollout": {
+      "title": "Release Rollout"
+    },
+    "run-replay": {
+      "title": "Run Replay"
+    },
+    "run-review": {
+      "title": "Run Review"
+    },
+    "automation-schedules": {
+      "title": "Automation Schedules"
+    },
+    "skill-library": {
+      "title": "Skill Library"
+    },
+    "step-evidence": {
+      "title": "Step Evidence"
+    },
+    "workspace-tasks": {
+      "title": "Workspace Tasks"
+    },
+    "workspace-conversation": {
+      "title": "Workspace Conversation"
+    },
+    "tool-call-explorer": {
+      "title": "Tool Call Explorer"
+    },
+    "workspace-usage-costs": {
+      "title": "Workspace Usage & Costs"
+    },
+    "agent-directory": {
+      "title": "Agent Directory"
+    },
+    "parallel-run-conversation": {
+      "title": "Parallel Run Conversation"
+    },
+    "revenue-investigation": {
+      "title": "Revenue Investigation"
+    },
+    "spend-investigation": {
+      "title": "Spend Investigation"
+    },
+    "conversation-to-workflow": {
+      "title": "Conversation to Workflow"
+    },
+    "commerce-analytics": {
+      "title": "Commerce Analytics"
+    },
+    "workspace-shell-flat": {
+      "title": "Workspace Shell · Flat"
+    },
+    "workspace-shell": {
+      "title": "Workspace Shell"
+    },
+    "new-conversation": {
+      "title": "New Conversation"
+    },
+    "assistant-activity-home": {
+      "title": "Assistant Activity Home"
+    },
+    "regional-search-visibility": {
+      "title": "Regional Search Visibility"
+    },
+    "company-pipeline": {
+      "title": "Company Pipeline"
+    },
+    "evaluation-results": {
+      "title": "Evaluation Results"
+    },
+    "file-library": {
+      "title": "File Library"
+    },
+    "folder-contents": {
+      "title": "Folder Contents"
+    },
+    "request-inbox": {
+      "title": "Request Inbox"
+    },
+    "workspace-connections": {
+      "title": "Workspace Connections"
+    },
+    "project-board": {
+      "title": "Project Board"
+    },
+    "assistant-setup-brand": {
+      "title": "Assistant Setup · Brand"
+    },
+    "assistant-setup-review": {
+      "title": "Assistant Setup · Review"
+    },
+    "assistant-setup-behavior": {
+      "title": "Assistant Setup · Behavior"
+    },
+    "assistant-setup-domains": {
+      "title": "Assistant Setup · Domains"
+    },
+    "workspace-setup": {
+      "title": "Workspace Setup"
+    },
+    "search-prompt-research": {
+      "title": "Search Prompt Research"
+    },
+    "workspace-settings": {
+      "title": "Workspace Settings"
+    },
+    "member-management": {
+      "title": "Member Management"
+    },
+    "model-settings": {
+      "title": "Model Settings"
+    },
+    "notification-preferences": {
+      "title": "Notification Preferences"
+    },
+    "personal-preferences": {
+      "title": "Personal Preferences"
+    },
+    "workspace-privacy": {
+      "title": "Workspace Privacy"
+    },
+    "account-profile": {
+      "title": "Account Profile"
+    },
+    "account-security": {
+      "title": "Account Security"
+    },
+    "workspace-billing": {
+      "title": "Workspace Billing"
+    },
+    "workflow-editor": {
+      "title": "Workflow Editor"
+    }
+  },
+  "illustrations": {
+    "composer-agent-mode": {
+      "title": "Composer Agent Mode"
+    },
+    "agent-team-scene": {
+      "title": "Agent Team Scene"
+    },
+    "cover-carousel": {
+      "title": "Cover Carousel"
+    },
+    "calendar-empty-scene": {
+      "title": "Calendar Empty Scene"
+    },
+    "data-enrichment-orbit": {
+      "title": "Data Enrichment Orbit"
+    },
+    "frosted-cloud": {
+      "title": "Frosted Cloud"
+    },
+    "conversation-layers": {
+      "title": "Conversation Layers"
+    },
+    "translucent-folder": {
+      "title": "Translucent Folder"
+    },
+    "illuminated-cloud": {
+      "title": "Illuminated Cloud"
+    },
+    "illuminated-keyboard": {
+      "title": "Illuminated Keyboard"
+    },
+    "agent-card-anatomy": {
+      "title": "Agent Card Anatomy"
+    },
+    "composer-anatomy": {
+      "title": "Composer Anatomy"
+    },
+    "connector-paths": {
+      "title": "Connector Paths"
+    },
+    "connector-flow": {
+      "title": "Connector Flow"
+    },
+    "connector-mosaic": {
+      "title": "Connector Mosaic"
+    },
+    "layered-workspace": {
+      "title": "Layered Workspace"
+    },
+    "lead-source-paths": {
+      "title": "Lead Source Paths"
+    },
+    "partner-cluster": {
+      "title": "Partner Cluster"
+    },
+    "model-menu-scene": {
+      "title": "Model Menu Scene"
+    },
+    "model-ecosystem": {
+      "title": "Model Ecosystem"
+    },
+    "model-selection-wheel": {
+      "title": "Model Selection Wheel"
+    },
+    "outreach-paths": {
+      "title": "Outreach Paths"
+    },
+    "task-progress-scene": {
+      "title": "Task Progress Scene"
+    },
+    "project-breakdown-scene": {
+      "title": "Project Breakdown Scene"
+    },
+    "dach-region-map": {
+      "title": "DACH Region Map"
+    },
+    "document-pocket": {
+      "title": "Document Pocket"
+    },
+    "layered-browser-tabs": {
+      "title": "Layered Browser Tabs"
+    },
+    "team-invitation-scene": {
+      "title": "Team Invitation Scene"
+    },
+    "dictation-scene": {
+      "title": "Dictation Scene"
+    },
+    "voice-assistant-scene": {
+      "title": "Voice Assistant Scene"
+    },
+    "continent-map": {
+      "title": "Continent Map"
+    }
+  },
+  "motion": {
+    "apricot-surface": {
+      "title": "Apricot Surface"
+    },
+    "soft-content-swap": {
+      "title": "Soft Content Swap"
+    },
+    "rising-color-wash": {
+      "title": "Rising Color Wash"
+    },
+    "moving-text-fill": {
+      "title": "Moving Text Fill"
+    },
+    "drifting-grid": {
+      "title": "Drifting Grid"
+    },
+    "iris-surface": {
+      "title": "Iris Surface"
+    },
+    "lagoon-surface": {
+      "title": "Lagoon Surface"
+    },
+    "count-up": {
+      "title": "Count Up"
+    },
+    "shimmer-loading": {
+      "title": "Shimmer Loading"
+    },
+    "staggered-text": {
+      "title": "Staggered Text"
+    },
+    "pointer-tilt": {
+      "title": "Pointer Tilt"
+    }
+  }
+}

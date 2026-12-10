@@ -1,0 +1,29 @@
+---
+title: "Soft Content Swap"
+description: "Crossfade replaced content and ease the container to its new dimensions."
+---
+
+<ComponentPreview id="motion/soft-content-swap">
+  <include cwd lang="tsx" meta='title="examples/soft-content-swap.tsx"'>
+    src/examples/soft-content-swap.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { SoftContentSwap } from "@voidmix/ui/motion/soft-content-swap";
+```
+
+## Props
+
+| Prop        | Type                           | Default    | Description |
+| ----------- | ------------------------------ | ---------- | ----------- |
+| `id`\*      | `string \| number`             | —          | —           |
+| `children`  | `ReactNode`                    | —          | —           |
+| `duration`  | `number`                       | `420`      | —           |
+| `blur`      | `number`                       | `10`       | —           |
+| `morph`     | `"height" \| "both" \| "none"` | `"height"` | —           |
+| `as`        | `"div" \| "span"`              | `"div"`    | —           |
+| `className` | `string`                       | —          | —           |
+| `style`     | `CSSProperties`                | —          | —           |

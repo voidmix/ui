@@ -1,0 +1,41 @@
+---
+title: "Checkbox"
+description: "Plain or card-framed checkbox supporting indeterminate state, validation copy, and selection haptics."
+---
+
+<NativePreview id="checkbox" />
+
+## Usage
+
+```tsx title="native/checkbox.tsx"
+import { useState } from "react";
+import { Checkbox } from "@voidmix/ui-native/components/checkbox";
+
+export function PolicyCheckbox() {
+  const [checked, setChecked] = useState(true);
+
+  return (
+    <Checkbox
+      variant="card"
+      label="Require approval before pushing tags"
+      description="Applies to all release runners in this workspace."
+      checked={checked}
+      onCheckedChange={setChecked}
+    />
+  );
+}
+```
+
+## Props
+
+| Prop              | Type                         | Default   | Description                                                                  |
+| ----------------- | ---------------------------- | --------- | ---------------------------------------------------------------------------- |
+| `checked`         | `boolean`                    | —         | Controlled checked state.                                                    |
+| `defaultChecked`  | `boolean`                    | `false`   | Initial uncontrolled checked state.                                          |
+| `indeterminate`   | `boolean`                    | `false`   | Displays a mixed dash state and sets `accessibilityState.checked = "mixed"`. |
+| `onCheckedChange` | `(checked: boolean) => void` | —         | Called on toggle.                                                            |
+| `label`           | `ReactNode`                  | —         | Checkbox label.                                                              |
+| `description`     | `ReactNode`                  | —         | Supporting text rendered beneath the label.                                  |
+| `error`           | `ReactNode`                  | —         | Validation error copy and destructive border accent.                         |
+| `variant`         | `"plain" \| "card"`          | `"plain"` | Inline control or bordered card surface.                                     |
+| `disabled`        | `boolean`                    | `false`   | Disables interaction and dims the control.                                   |

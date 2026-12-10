@@ -1,0 +1,30 @@
+---
+title: "Writing Assistant"
+description: "Review writing suggestions alongside a draft and decide which edits to keep."
+---
+
+<ComponentPreview id="components/writing-assistant">
+  <include cwd lang="tsx" meta='title="examples/writing-assistant.tsx"'>
+    src/examples/writing-assistant.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { WritingAssistant } from "@voidmix/ui/components/writing-assistant";
+```
+
+## Props
+
+| Prop          | Type                                             | Default                     | Description |
+| ------------- | ------------------------------------------------ | --------------------------- | ----------- |
+| `name`        | `string`                                         | `"Quill"`                   | —           |
+| `tagline`     | `string`                                         | `"Your writing companion."` | —           |
+| `greeting`    | `string`                                         | `"What should we write?"`   | —           |
+| `suggestions` | `string[]`                                       | —                           | —           |
+| `placeholder` | `string`                                         | `"Ask anything…"`           | —           |
+| `respond`     | `(message: string) => string \| Promise<string>` | `sampleReply`               | —           |
+| `speech`      | `"auto" \| "simulate"`                           | `"auto"`                    | —           |
+| `dictation`   | `string`                                         | —                           | —           |
+| `className`   | `string`                                         | —                           | —           |

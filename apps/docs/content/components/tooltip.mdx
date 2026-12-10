@@ -1,0 +1,32 @@
+---
+title: "Tooltip"
+description: "Reveal a truncated title or focus an action to see its explanation."
+---
+
+<ComponentPreview id="components/tooltip">
+  <include cwd lang="tsx" meta='title="examples/tooltip.tsx"'>
+    src/examples/tooltip.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { Tooltip } from "@voidmix/ui/components/tooltip";
+```
+
+## Props
+
+| Prop           | Type                                     | Default    | Description |
+| -------------- | ---------------------------------------- | ---------- | ----------- |
+| `content`\*    | `ReactNode`                              | —          | —           |
+| `shortcut`     | `string`                                 | —          | —           |
+| `children`\*   | `ReactElement`                           | —          | —           |
+| `side`         | `"top" \| "bottom" \| "left" \| "right"` | `"top"`    | —           |
+| `align`        | `"start" \| "center" \| "end"`           | `"center"` | —           |
+| `offset`       | `number`                                 | `6`        | —           |
+| `delay`        | `number`                                 | `500`      | —           |
+| `disabled`     | `boolean`                                | —          | —           |
+| `open`         | `boolean`                                | —          | —           |
+| `onOpenChange` | `(open: boolean) => void`                | —          | —           |
+| `className`    | `string`                                 | —          | —           |

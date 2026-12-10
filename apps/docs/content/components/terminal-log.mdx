@@ -1,0 +1,33 @@
+---
+title: "Terminal Log"
+description: "Stream runner logs with level filters, keyword search, timestamps, and follow lock."
+---
+
+<ComponentPreview id="components/terminal-log">
+
+```tsx title="examples/terminal-log.tsx"
+import { TerminalLog } from "@voidmix/ui/components/terminal-log";
+
+export default function Example() {
+  return <TerminalLog />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { TerminalLog } from "@voidmix/ui/components/terminal-log";
+```
+
+## Props
+
+| Prop             | Type                                          | Default                       | Description |
+| ---------------- | --------------------------------------------- | ----------------------------- | ----------- |
+| `title`          | `string`                                      | `"agent-runner · sandbox-04"` | —           |
+| `status`         | `"running" \| "passed" \| "failed" \| "idle"` | `"running"`                   | —           |
+| `lines`          | `TerminalLogLine[]`                           | `defaultLines`                | —           |
+| `showTimestamps` | `boolean`                                     | `true`                        | —           |
+| `maxHeight`      | `number`                                      | `320`                         | —           |
+| `className`      | `string`                                      | —                             | —           |

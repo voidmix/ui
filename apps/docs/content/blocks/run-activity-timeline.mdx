@@ -1,0 +1,35 @@
+---
+title: "Run Activity Timeline"
+description: "Read a chronological feed of events from a run."
+---
+
+<ComponentPreview id="blocks/run-activity-timeline">
+  <include cwd lang="tsx" meta='title="examples/run-activity-timeline.tsx"'>
+    src/examples/run-activity-timeline.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { RunActivityTimeline } from "@voidmix/ui/blocks/run-activity-timeline";
+```
+
+## Props
+
+| Prop             | Type                              | Default              | Description |
+| ---------------- | --------------------------------- | -------------------- | ----------- |
+| `agents`\*       | `MissionAgent[]`                  | —                    | —           |
+| `events`         | `MissionEvent[]`                  | `[]`                 | —           |
+| `since`\*        | `number`                          | —                    | —           |
+| `now`            | `number`                          | —                    | —           |
+| `span`           | `number`                          | —                    | —           |
+| `filter`         | `MissionFilter`                   | —                    | —           |
+| `defaultFilter`  | `MissionFilter`                   | `"all"`              | —           |
+| `onFilterChange` | `(filter: MissionFilter) => void` | —                    | —           |
+| `onApprove`      | `(agent: MissionAgent) => void`   | —                    | —           |
+| `onReject`       | `(agent: MissionAgent) => void`   | —                    | —           |
+| `onRetry`        | `(agent: MissionAgent) => void`   | —                    | —           |
+| `onDismiss`      | `(agent: MissionAgent) => void`   | —                    | —           |
+| `title`          | `string`                          | `"Mission timeline"` | —           |
+| `className`      | `string`                          | —                    | —           |

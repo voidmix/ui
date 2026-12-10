@@ -1,0 +1,38 @@
+---
+title: "Automation Schedules"
+description: "Browse recurring work, check when it will run, and pause individual schedules."
+full: true
+---
+
+<ComponentPreview id="screens/automation-schedules">
+
+```tsx title="examples/automation-schedules.tsx"
+import { AutomationSchedulesScreen } from "@/screens/automation-schedules";
+
+export default function Example() {
+  return <AutomationSchedulesScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AutomationSchedulesScreen } from "@/screens/automation-schedules";
+```
+
+## Props
+
+| Prop              | Type                                                 | Default           | Description |
+| ----------------- | ---------------------------------------------------- | ----------------- | ----------- |
+| `workspace`       | `string`                                             | `"Fieldwork"`     | —           |
+| `schedules`       | `Schedule[]`                                         | `sampleSchedules` | —           |
+| `defaultSelected` | `string \| null`                                     | `"scan"`          | —           |
+| `onPause`         | `(id: string, paused: boolean) => void`              | —                 | —           |
+| `onRunNow`        | `(id: string) => void`                               | —                 | —           |
+| `onSkip`          | `(id: string, at: number, skipped: boolean) => void` | —                 | —           |
+| `onSelect`        | `(id: string) => void`                               | —                 | —           |
+| `labels`          | `ScheduleLabels`                                     | `NO_LABELS`       | —           |
+| `loading`         | `boolean`                                            | —                 | —           |
+| `empty`           | `boolean`                                            | `false`           | —           |

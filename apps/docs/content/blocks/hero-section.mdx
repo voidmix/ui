@@ -1,0 +1,36 @@
+---
+title: "Hero Section"
+description: "Editorial SaaS hero block with release badge, copyable CLI bar, and interactive product preview stage."
+---
+
+<ComponentPreview id="blocks/hero-section">
+
+```tsx title="examples/hero-section.tsx"
+import { HeroSection } from "@voidmix/ui/blocks/hero-section";
+
+export default function Example() {
+  return <HeroSection />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { HeroSection } from "@voidmix/ui/blocks/hero-section";
+```
+
+## Props
+
+| Prop               | Type         | Default                          | Description |
+| ------------------ | ------------ | -------------------------------- | ----------- |
+| `badge`            | `string`     | —                                | —           |
+| `title`            | `string`     | —                                | —           |
+| `description`      | `string`     | —                                | —           |
+| `installCommand`   | `string`     | `"bunx shadcn@latest add https:` | —           |
+| `primaryLabel`     | `string`     | `"Get started"`                  | —           |
+| `secondaryLabel`   | `string`     | `"Browse catalog"`               | —           |
+| `onPrimaryClick`   | `() => void` | —                                | —           |
+| `onSecondaryClick` | `() => void` | —                                | —           |
+| `className`        | `string`     | —                                | —           |

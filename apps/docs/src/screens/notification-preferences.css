@@ -1,0 +1,77 @@
+@layer components {
+  .ui-as-page-title {
+    letter-spacing: -0.02em;
+    color: var(--ui-shell-ink);
+  }
+  .ui-as-page-sub {
+    margin: 6px 0 0;
+    color: var(--ui-shell-muted);
+  }
+  .ui-sg-card {
+    border-radius: calc(var(--ui-radius-lg, 10px) + 2px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+  }
+  .ui-sn-thead {
+    padding: 0 12px 0 16px;
+    color: var(--ui-shell-muted);
+  }
+  .ui-sn-all {
+    padding: 0 6px;
+    border-radius: calc(var(--ui-radius-sm, 5px) + 1px);
+    color: var(--ui-shell-muted);
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+  .ui-sn-dash {
+    color: var(--ui-shell-faint);
+  }
+}
+
+/* screens/notification-preferences */
+/* The table's head: small gray labels; "Notify on" sets every row at once */
+.ui-sn-all {
+  font: inherit;
+  font-size: 12px;
+}
+.ui-sn-all:hover,
+.ui-sn-all[aria-expanded="true"] {
+  background: var(--ui-shell-hover);
+  color: var(--ui-shell-ink);
+}
+.ui-sn-all:focus-visible {
+  outline: 2px solid var(--ui-as-focus);
+  outline-offset: 2px;
+  color: var(--ui-shell-ink);
+}
+.ui-sn-thead + .ui-sg-row {
+  box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+}
+
+/* The channel per row: its icon, its name – inbox only reads quieter */
+/* Channel and time: the library's Select at a fixed width */
+.ui-sn .ui-sg-row .ui-as-menu {
+  min-width: 190px;
+}
+
+@container ui-as-main (max-width: 600px) {
+  .ui-sn-thead__label {
+    display: none;
+  }
+  .ui-sn-thead {
+    justify-content: flex-end;
+    padding: 0 14px;
+  }
+  .ui-sn-all {
+    width: auto;
+    margin-right: -6px;
+  }
+  .ui-sn-select {
+    width: 100%;
+  }
+  .ui-sn-time {
+    flex: 1;
+    width: auto;
+  }
+}

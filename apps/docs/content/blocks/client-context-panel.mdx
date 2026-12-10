@@ -1,0 +1,32 @@
+---
+title: "Client Context Panel"
+description: "Gather the account details and working context needed for a client task."
+---
+
+<ComponentPreview id="blocks/client-context-panel">
+
+```tsx title="examples/client-context-panel.tsx"
+import { ClientContextPanel } from "@voidmix/ui/blocks/client-context-panel";
+
+export default function Example() {
+  return <ClientContextPanel />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ClientContextPanel } from "@voidmix/ui/blocks/client-context-panel";
+```
+
+## Props
+
+| Prop             | Type                                                             | Default          | Description |
+| ---------------- | ---------------------------------------------------------------- | ---------------- | ----------- |
+| `clients`        | `ContextClient[]`                                                | `defaultClients` | —           |
+| `me`             | `ContextPerson`                                                  | —                | —           |
+| `onAddContext`   | `(clientId: string, text: string, files: ContextFile[]) => void` | —                | —           |
+| `onCreateClient` | `(name: string) => void`                                         | —                | —           |
+| `className`      | `string`                                                         | —                | —           |

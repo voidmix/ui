@@ -1,0 +1,31 @@
+---
+title: "Pagination"
+description: "Move between pages of run history and choose how many rows to show at once."
+---
+
+<ComponentPreview id="components/pagination">
+  <include cwd lang="tsx" meta='title="examples/pagination.tsx"'>
+    src/examples/pagination.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { Pagination } from "@voidmix/ui/components/pagination";
+```
+
+## Props
+
+| Prop               | Type                         | Default | Description |
+| ------------------ | ---------------------------- | ------- | ----------- |
+| `page`\*           | `number`                     | —       | —           |
+| `onPageChange`\*   | `(page: number) => void`     | —       | —           |
+| `total`            | `number`                     | —       | —           |
+| `pageSize`         | `number`                     | `20`    | —           |
+| `pageCount`        | `number`                     | —       | —           |
+| `pageSizes`        | `number[]`                   | —       | —           |
+| `onPageSizeChange` | `(pageSize: number) => void` | —       | —           |
+| `siblings`         | `number`                     | `1`     | —           |
+| `compact`          | `boolean`                    | `false` | —           |
+| `disabled`         | `boolean`                    | `false` | —           |

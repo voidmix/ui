@@ -1,0 +1,37 @@
+---
+title: "Metric Dashboard"
+description: "Combine metrics and trends into a section for reviewing results."
+---
+
+<ComponentPreview id="blocks/metric-dashboard-block">
+
+```tsx title="examples/metric-dashboard-block.tsx"
+import { MetricDashboardBlock } from "@voidmix/ui/blocks/metric-dashboard-block";
+
+export default function Example() {
+  return <MetricDashboardBlock />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { MetricDashboardBlock } from "@voidmix/ui/blocks/metric-dashboard-block";
+```
+
+## Props
+
+| Prop            | Type                                           | Default             | Description |
+| --------------- | ---------------------------------------------- | ------------------- | ----------- |
+| `title`         | `string`                                       | `"Sales"`           | —           |
+| `site`          | `string`                                       | `"Northwind Store"` | —           |
+| `defaultRange`  | `RangeKey`                                     | `"30d"`             | —           |
+| `defaultMetric` | `MetricKey`                                    | `"revenue"`         | —           |
+| `onExport`      | `(range: RangeKey, metric: MetricKey) => void` | —                   | —           |
+| `data`          | `MetricsDay[]`                                 | —                   | —           |
+| `products`      | `MetricsShare[]`                               | `PRODUCTS`          | —           |
+| `channels`      | `MetricsShare[]`                               | `CHANNELS`          | —           |
+| `currency`      | `string`                                       | `"USD"`             | —           |
+| `className`     | `string`                                       | —                   | —           |

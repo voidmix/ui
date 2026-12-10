@@ -1,0 +1,31 @@
+---
+title: "Mention Composer"
+description: "Type @ to attach files or agents and / to insert slash commands as inline chips."
+---
+
+<ComponentPreview id="components/mention-composer">
+
+```tsx title="examples/mention-composer.tsx"
+import { MentionComposer } from "@voidmix/ui/components/mention-composer";
+
+export default function Example() {
+  return <MentionComposer />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { MentionComposer } from "@voidmix/ui/components/mention-composer";
+```
+
+## Props
+
+| Prop          | Type                                                           | Default        | Description |
+| ------------- | -------------------------------------------------------------- | -------------- | ----------- |
+| `items`       | `MentionItem[]`                                                | `defaultItems` | —           |
+| `placeholder` | `string`                                                       | —              | —           |
+| `onSubmit`    | `(payload: { text: string; mentions: MentionItem[] }) => void` | —              | —           |
+| `className`   | `string`                                                       | —              | —           |

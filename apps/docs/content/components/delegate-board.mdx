@@ -1,0 +1,32 @@
+---
+title: "Delegate Board"
+description: "Drag a task onto an agent to assign it and compare workloads across the team."
+---
+
+<ComponentPreview id="components/delegate-board">
+  <include cwd lang="tsx" meta='title="examples/delegate-board.tsx"'>
+    src/examples/delegate-board.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { DelegateBoard } from "@voidmix/ui/components/delegate-board";
+```
+
+## Props
+
+| Prop           | Type                                                | Default      | Description |
+| -------------- | --------------------------------------------------- | ------------ | ----------- |
+| `agents`\*     | `DelegateAgent[]`                                   | —            | —           |
+| `tasks`\*      | `DelegateTask[]`                                    | —            | —           |
+| `onAssign`     | `(taskId: string, agentId: string \| null) => void` | —            | —           |
+| `now`          | `number`                                            | —            | —           |
+| `mode`         | `DelegateMode`                                      | —            | —           |
+| `defaultMode`  | `DelegateMode`                                      | `"manual"`   | —           |
+| `onModeChange` | `(mode: DelegateMode) => void`                      | —            | —           |
+| `suggestion`   | `{ taskId: string; agentId: string } \| null`       | —            | —           |
+| `formatCost`   | `(amount: number) => string`                        | `dollars`    | —           |
+| `title`        | `string`                                            | `"Delegate"` | —           |
+| `className`    | `string`                                            | —            | —           |

@@ -1,0 +1,32 @@
+---
+title: "Agent Starter"
+description: "Launchpad for switching agents, submitting prompts, and resuming recent conversations."
+---
+
+<ComponentPreview id="components/agent-starter">
+  <include cwd lang="tsx" meta='title="examples/agent-starter.tsx"'>
+    src/examples/agent-starter.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AgentStarter } from "@voidmix/ui/components/agent-starter";
+```
+
+## Props
+
+| Prop             | Type                                        | Default          | Description |
+| ---------------- | ------------------------------------------- | ---------------- | ----------- |
+| `greeting`       | `string`                                    | `"Good morning"` | —           |
+| `subtitle`       | `string`                                    | —                | —           |
+| `agents`\*       | `StarterAgent[]`                            | —                | —           |
+| `activeAgentId`  | `string`                                    | —                | —           |
+| `defaultAgentId` | `string`                                    | —                | —           |
+| `onAgentChange`  | `(id: string) => void`                      | —                | —           |
+| `actions`        | `StarterAction[]`                           | `[]`             | —           |
+| `recentChats`    | `StarterRecentChat[]`                       | `[]`             | —           |
+| `onSubmitPrompt` | `(prompt: string, agentId: string) => void` | —                | —           |
+| `onSelectRecent` | `(chat: StarterRecentChat) => void`         | —                | —           |
+| `placeholder`    | `string`                                    | —                | —           |

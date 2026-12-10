@@ -1,0 +1,49 @@
+---
+title: "Area Chart"
+description: "Stacked or overlaid area charts with smooth gradient fills and interactive tooltips."
+---
+
+<ChartPreview id="area-chart" />
+
+## Usage
+
+```tsx twoslash
+import { AreaChart, ChartCard } from "@voidmix/charts";
+
+const data = [
+  { month: "Jan", automated: 320, reviewed: 140 },
+  { month: "Feb", automated: 410, reviewed: 165 },
+  { month: "Mar", automated: 485, reviewed: 180 },
+];
+
+export function ExecutionsArea() {
+  return (
+    <ChartCard title="Workflow executions" description="Automated vs reviewed runs">
+      <AreaChart
+        data={data}
+        index="month"
+        series={["automated", "reviewed"]}
+        config={{
+          automated: { label: "Automated" },
+          reviewed: { label: "Reviewed" },
+        }}
+        stacked
+        showYAxis
+      />
+    </ChartCard>
+  );
+}
+```
+
+## Props
+
+| Prop       | Type                                            | Default     | Description                                                               |
+| ---------- | ----------------------------------------------- | ----------- | ------------------------------------------------------------------------- |
+| `data`     | `Record<string, unknown>[]`                     | —           | Row array to plot.                                                        |
+| `index`    | `string`                                        | —           | Key used for the X axis category.                                         |
+| `series`   | `string[]`                                      | —           | Ordered keys rendered as areas.                                           |
+| `config`   | `ChartConfig`                                   | `{}`        | Optional labels, icons, and explicit colors (defaults to `--chart-1..5`). |
+| `stacked`  | `boolean`                                       | `false`     | Stacks all series into a shared baseline.                                 |
+| `gradient` | `boolean`                                       | `true`      | Renders vertical SVG gradients under each series.                         |
+| `curve`    | `"monotone" \| "natural" \| "linear" \| "step"` | `"natural"` | Interpolation curve.                                                      |
+| `height`   | `number`                                        | `280`       | Container height in pixels.                                               |

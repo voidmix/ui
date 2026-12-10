@@ -1,0 +1,31 @@
+---
+title: "Execution Inspector"
+description: "Inspect the state and output of a single execution."
+---
+
+<ComponentPreview id="blocks/execution-inspector">
+  <include cwd lang="tsx" meta='title="examples/execution-inspector.tsx"'>
+    src/examples/execution-inspector.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ExecutionInspector } from "@voidmix/ui/blocks/execution-inspector";
+```
+
+## Props
+
+| Prop               | Type                           | Default   | Description |
+| ------------------ | ------------------------------ | --------- | ----------- |
+| `run`\*            | `RunSpan`                      | —         | —           |
+| `supervisor`       | `RunSpan`                      | —         | —           |
+| `now`              | `number`                       | —         | —           |
+| `startedAt`        | `number`                       | —         | —           |
+| `selected`         | `string \| null`               | —         | —           |
+| `onSelectedChange` | `(id: string \| null) => void` | —         | —           |
+| `call`             | `string \| null`               | —         | —           |
+| `onCallChange`     | `(id: string \| null) => void` | —         | —           |
+| `formatCost`       | `(amount: number) => string`   | `dollars` | —           |
+| `className`        | `string`                       | —         | —           |

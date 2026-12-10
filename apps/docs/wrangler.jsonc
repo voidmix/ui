@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "voidmix-ui",
+  "compatibility_date": "2026-12-09",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "routes": [{ "pattern": "ui.voidmix.com", "custom_domain": true }],
+  "kv_namespaces": [
+    {
+      "binding": "THEMES_KV",
+      "id": "66cb7279713f42269355c797ce7ae6ce"
+    }
+  ],
+  "assets": {
+    "html_handling": "drop-trailing-slash"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}

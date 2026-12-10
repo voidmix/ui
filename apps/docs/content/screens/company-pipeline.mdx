@@ -1,0 +1,30 @@
+---
+title: "Company Pipeline"
+description: "Organize companies in a CRM table or board and inspect the history of a selected deal."
+full: true
+---
+
+<ComponentPreview id="screens/company-pipeline">
+
+```tsx title="examples/company-pipeline.tsx"
+import { CompanyPipelineScreen } from "@/screens/company-pipeline";
+
+export default function Example() {
+  return <CompanyPipelineScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { CompanyPipelineScreen } from "@/screens/company-pipeline";
+```
+
+## Props
+
+| Prop        | Type           | Default     | Description |
+| ----------- | -------------- | ----------- | ----------- |
+| `companies` | `CrmCompany[]` | `companies` | —           |
+| `docs`      | `CrmDoc[]`     | `docs`      | —           |

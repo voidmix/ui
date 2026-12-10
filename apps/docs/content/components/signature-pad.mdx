@@ -1,0 +1,26 @@
+---
+title: "Signature Pad"
+description: "Capture electronic signatures by drawing on a high-DPI canvas or typing in signature styles."
+---
+
+<ComponentPreview id="components/signature-pad">
+  <include cwd lang="tsx" meta='title="examples/signature-pad.tsx"'>
+    src/examples/signature-pad.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { SignaturePad } from "@voidmix/ui/components/signature-pad";
+```
+
+## Props
+
+| Prop          | Type                              | Default                       | Description |
+| ------------- | --------------------------------- | ----------------------------- | ----------- |
+| `label`       | `string`                          | `"Signature"`                 | —           |
+| `defaultMode` | `SignatureMode`                   | `"draw"`                      | —           |
+| `height`      | `number`                          | `160`                         | —           |
+| `placeholder` | `string`                          | `"Type your full legal name"` | —           |
+| `onChange`    | `(value: SignatureValue) => void` | —                             | —           |

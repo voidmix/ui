@@ -1,0 +1,45 @@
+---
+title: "Workspace Usage & Costs"
+description: "See how spend is distributed by project or model and drill into the tasks behind it."
+full: true
+---
+
+<ComponentPreview id="screens/workspace-usage-costs">
+
+```tsx title="examples/workspace-usage-costs.tsx"
+import { WorkspaceUsageCostsScreen } from "@/screens/workspace-usage-costs";
+
+export default function Example() {
+  return <WorkspaceUsageCostsScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { WorkspaceUsageCostsScreen } from "@/screens/workspace-usage-costs";
+```
+
+## Props
+
+| Prop              | Type                                                 | Default                   | Description |
+| ----------------- | ---------------------------------------------------- | ------------------------- | ----------- |
+| `workspace`       | `string`                                             | `"Tideglass Observatory"` | —           |
+| `days`            | `number[]`                                           | `sampleDays`              | —           |
+| `daysInMonth`     | `number`                                             | `30`                      | —           |
+| `budget`          | `number \| null`                                     | `200`                     | —           |
+| `currency`        | `string`                                             | `"EUR"`                   | —           |
+| `projects`        | `UsageGroup[]`                                       | `sampleProjects`          | —           |
+| `models`          | `UsageGroup[]`                                       | `sampleModels`            | —           |
+| `notes`           | `UsageNote[]`                                        | `sampleNotes`             | —           |
+| `stats`           | `{ tasks?: number; runs?: number; tokens?: number }` | —                         | —           |
+| `latest`          | `UsageRun \| null`                                   | `null`                    | —           |
+| `defaultView`     | `UsageView`                                          | `"projects"`              | —           |
+| `defaultSelected` | `string \| null`                                     | `"telemetry-recovery"`    | —           |
+| `onOpenNote`      | `(note: UsageNote) => void`                          | —                         | —           |
+| `onSelect`        | `(view: UsageView, id: string) => void`              | —                         | —           |
+| `labels`          | `UsageLabels`                                        | `NO_LABELS`               | —           |
+| `loading`         | `boolean`                                            | —                         | —           |
+| `empty`           | `boolean`                                            | `false`                   | —           |

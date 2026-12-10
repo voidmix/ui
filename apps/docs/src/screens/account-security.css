@@ -1,0 +1,153 @@
+@reference "@voidmix/ui/theme.css";
+
+@layer components {
+  .ui-as-empty {
+    padding: 48px 24px 52px;
+  }
+  .ui-as-empty__title {
+    color: var(--ui-shell-ink);
+  }
+  .ui-as-empty__text {
+    margin: 6px 0 0;
+    color: var(--ui-shell-muted);
+  }
+  .ui-as-page-title {
+    letter-spacing: -0.02em;
+    color: var(--ui-shell-ink);
+  }
+  .ui-as-page-sub {
+    margin: 6px 0 0;
+    color: var(--ui-shell-muted);
+  }
+  .ui-ss-dns {
+    padding: 10px 16px 12px;
+    box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+    color: var(--ui-shell-muted);
+  }
+  .ui-ss-tile {
+    background: var(--ui-shell-logo-bg, #fff);
+    box-shadow:
+      inset 0 0 0 0.5px var(--ui-shell-line-strong),
+      0 1px 2px rgba(0, 0, 0, 0.05);
+    color: var(--ui-shell-muted);
+  }
+  .ui-ss-badge {
+    padding: 1px 7px;
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-muted);
+  }
+  .ui-ss-range {
+    font-family: var(--ui-font-mono, var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace));
+    color: var(--strong);
+  }
+}
+
+/* screens/account-security */
+/* Section heads with their action on the right */
+.ui-ss-head > button {
+  flex: none;
+}
+.ui-sg-head + .ui-sg-card + .ui-sg-card {
+  margin-top: 8px;
+}
+
+/* Domains and ranges: a white tile, the name, a quiet badge – a × on hover */
+.ui-ss-domain__name b {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--strong);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-ss-badge[data-tone="ok"] {
+  background: color-mix(in srgb, var(--ui-green, #5fc88a) 10%, transparent);
+  color: var(--ui-success, #1e8a4f);
+}
+@variant dark {
+  .ui-ss-badge[data-tone="ok"] {
+    background: color-mix(in srgb, var(--ui-green, #7dcf9f) 12%, transparent);
+    color: var(--ui-green, #5fc88a);
+  }
+}
+.ui-ss-domain:hover .ui-ss-remove,
+.ui-ss-remove:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .ui-ss-remove {
+    opacity: 1;
+  }
+}
+/* Empty lists: the App Shell's empty state in the card's place, at the card's distance */
+.ui-ss .ui-as-empty {
+  margin-top: 12px;
+}
+.ui-ss .ui-as-empty + .ui-sg-card {
+  margin-top: 8px;
+}
+.ui-ss-dns svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--ui-shell-faint);
+}
+.ui-ss-dns code {
+  padding: 1px 5px;
+  border-radius: var(--ui-radius-sm, 5px);
+  background: var(--ui-shell-chip);
+  font-family: var(--ui-font-mono, var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace));
+  font-size: 11.5px;
+  color: var(--ui-shell-ink);
+  white-space: nowrap;
+}
+.ui-ss-add .ui-sg-field {
+  flex: 1;
+  width: auto;
+  max-width: 320px;
+}
+.ui-sg-row + .ui-ss-add,
+.ui-ss-domain + .ui-ss-add {
+  box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+}
+
+/* Switches – the Onboarding's; a row whose switch is off-limits fades */
+/* A 44 × 32 target around the 32 × 20 track */
+.ui-sg-row[data-disabled] {
+  opacity: 0.5;
+}
+
+/* Select and read-only fields */
+/* Session length: the library's Select at a fixed width */
+.ui-ss .ui-sg-row .ui-as-menu {
+  min-width: 180px;
+}
+
+@container ui-as-main (max-width: 600px) {
+  .ui-ss-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .ui-ss-domain {
+    flex-direction: row;
+    align-items: center;
+  }
+  .ui-ss-select,
+  .ui-ss-readonly {
+    width: 100%;
+  }
+  .ui-ss-add .ui-sg-field {
+    max-width: none;
+  }
+  /* Read-only values take the room their Copy button leaves */
+  .ui-sg-control > .ui-ss-readonly {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-ss-rise {
+    animation-duration: 1ms;
+  }
+}

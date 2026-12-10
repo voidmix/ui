@@ -1,0 +1,45 @@
+---
+title: "Run Controls"
+description: "Pause, resume or stop an agent while following its current task."
+---
+
+<ComponentPreview id="components/run-controls">
+  <include cwd lang="tsx" meta='title="examples/run-controls.tsx"'>
+    src/examples/run-controls.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { RunControls } from "@voidmix/ui/components/run-controls";
+```
+
+## Props
+
+| Prop                 | Type                                  | Default  | Description |
+| -------------------- | ------------------------------------- | -------- | ----------- |
+| `agent`              | `{ id: string; name: string }`        | —        | —           |
+| `prompt`             | `string`                              | —        | —           |
+| `answer`             | `string`                              | `""`     | —           |
+| `status`             | `RunStatus`                           | `"idle"` | —           |
+| `steers`             | `RunSteer[]`                          | `[]`     | —           |
+| `queue`              | `RunQueued[]`                         | `[]`     | —           |
+| `mode`               | `RunMode`                             | —        | —           |
+| `defaultMode`        | `RunMode`                             | `"act"`  | —           |
+| `onModeChange`       | `(mode: RunMode) => void`             | —        | —           |
+| `permission`         | `RunPermission`                       | —        | —           |
+| `defaultPermission`  | `RunPermission`                       | `"ask"`  | —           |
+| `onPermissionChange` | `(permission: RunPermission) => void` | —        | —           |
+| `context`            | `number`                              | —        | —           |
+| `took`               | `number`                              | —        | —           |
+| `onSend`             | `(text: string) => void`              | —        | —           |
+| `onSteer`            | `(text: string) => void`              | —        | —           |
+| `onQueue`            | `(text: string) => void`              | —        | —           |
+| `onUnqueue`          | `(id: string) => void`                | —        | —           |
+| `onStop`             | `() => void`                          | —        | —           |
+| `onResume`           | `() => void`                          | —        | —           |
+| `onRetry`            | `() => void`                          | —        | —           |
+| `onDismiss`          | `() => void`                          | —        | —           |
+| `placeholder`        | `string`                              | —        | —           |
+| `className`          | `string`                              | —        | —           |

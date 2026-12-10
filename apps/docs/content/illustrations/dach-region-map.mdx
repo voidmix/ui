@@ -1,0 +1,33 @@
+---
+title: "DACH Region Map"
+description: "A regional map highlights the DACH market."
+---
+
+<ComponentPreview id="illustrations/dach-region-map">
+
+```tsx title="examples/dach-region-map.tsx"
+import { DachRegionMap } from "@voidmix/ui/illustrations/dach-region-map";
+
+export default function Example() {
+  return <DachRegionMap />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { DachRegionMap } from "@voidmix/ui/illustrations/dach-region-map";
+```
+
+## Props
+
+| Prop             | Type                                     | Default  | Description |
+| ---------------- | ---------------------------------------- | -------- | ----------- |
+| `region`         | `Region`                                 | —        | —           |
+| `defaultRegion`  | `Region`                                 | `"dach"` | —           |
+| `onRegionChange` | `(region: Region) => void`               | —        | —           |
+| `showSwitcher`   | `boolean`                                | `true`   | —           |
+| `className`      | `string`                                 | —        | —           |
+| `label`          | `string \| ((region: Region) => string)` | —        | —           |

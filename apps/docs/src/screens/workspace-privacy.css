@@ -1,0 +1,107 @@
+@layer components {
+  .ui-as-page-title {
+    letter-spacing: -0.02em;
+    color: var(--ui-shell-ink);
+  }
+  .ui-as-page-sub {
+    margin: 6px 0 0;
+    color: var(--ui-shell-muted);
+  }
+  .ui-sg-card {
+    border-radius: calc(var(--ui-radius-lg, 10px) + 2px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+  }
+  .ui-spv-link {
+    color: var(--ui-shell-ink);
+    text-underline-offset: 2px;
+  }
+  .ui-ss-badge {
+    padding: 1px 7px;
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-muted);
+  }
+  .ui-spv-always {
+    color: var(--ui-shell-faint);
+  }
+}
+
+/* screens/workspace-privacy */
+.ui-spv-link {
+  text-decoration: underline;
+  text-decoration-color: var(--ui-shell-line-strong);
+}
+.ui-spv-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* This browser's cookies: a gray panel inside the card */
+.ui-spv-cookie + .ui-spv-cookie {
+  box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+}
+
+/* Sessions and shared chats: a tile, two lines, an action */
+.ui-spv-session,
+.ui-spv-chat {
+  min-height: 60px;
+}
+.ui-spv-session .ui-sg-label b,
+.ui-spv-chat .ui-sg-label b {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
+  min-width: 0;
+}
+.ui-spv-session .ui-ss-domain__name,
+.ui-spv-chat .ui-ss-domain__name {
+  flex: 1;
+}
+/* A device's name wraps – the badge follows it onto the next line */
+.ui-spv-session .ui-sg-label b {
+  overflow: visible;
+  white-space: normal;
+}
+.ui-spv-chat .ui-sg-label b {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-spv-session .ui-ss-badge {
+  font-size: 11px;
+  line-height: 16px;
+}
+.ui-spv-chat small {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 4px;
+}
+.ui-spv-chat small svg {
+  color: var(--ui-shell-faint);
+}
+.ui-spv-tabs + .ui-sg-card,
+.ui-spv .ui-spv-tabs + .ui-as-empty {
+  margin-top: 8px;
+}
+
+@container ui-as-main (max-width: 600px) {
+  .ui-spv-cookies {
+    margin: 0 14px 12px;
+  }
+  .ui-spv-session,
+  .ui-spv-chat {
+    flex-direction: row;
+    align-items: center;
+  }
+  /* Copy link shrinks to its icon so the title keeps its room */
+  .ui-spv .ui-sg-control > .ui-spv-copy {
+    width: var(--spacing-control-sm);
+    padding: 0;
+    justify-content: center;
+  }
+  .ui-spv-copy [data-slot="button-label"] {
+    display: none;
+  }
+}

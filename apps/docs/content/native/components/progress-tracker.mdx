@@ -1,0 +1,35 @@
+---
+title: "Progress Tracker"
+description: "Interactive checklist card with completion counter and progress bar for multi-step workflows."
+---
+
+<NativePreview id="progress-tracker" />
+
+## Usage
+
+```tsx title="native/progress-tracker.tsx"
+import { ProgressTracker } from "@voidmix/ui-native/components/progress-tracker";
+
+export function OnboardingSteps() {
+  return (
+    <ProgressTracker
+      title="Setup runner"
+      steps={[
+        { id: "bind", label: "Bind local repository", done: true },
+        { id: "checks", label: "Verify .kipivo.toml checks" },
+        { id: "run", label: "Dispatch first task" },
+      ]}
+    />
+  );
+}
+```
+
+## Props
+
+| Prop       | Type                              | Default          | Description                                                       |
+| ---------- | --------------------------------- | ---------------- | ----------------------------------------------------------------- |
+| `steps`\*  | `ProgressStep[]`                  | —                | Ordered checklist items.                                          |
+| `title`    | `string`                          | `"Run progress"` | Card heading displayed beside the completion count.               |
+| `autoPlay` | `boolean`                         | `false`          | Automatically steps through pending items until user interaction. |
+| `interval` | `number`                          | `2200`           | Auto-play cadence in milliseconds.                                |
+| `onChange` | `(steps: ProgressStep[]) => void` | —                | Called whenever a step is toggled.                                |

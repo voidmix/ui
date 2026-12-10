@@ -1,0 +1,72 @@
+---
+title: "Tokens"
+description: "Six-dimension UI tokens covering colors, geometry, density, elevation, interaction, motion, and agent workflows."
+---
+
+`@voidmix/ui-native` ships its own complete token system rather than a bare hex palette. Every color token is audited against `@voidmix/ui/theme.css` on CI (`scripts/check-native-tokens.mjs`) so light, dark, Lagoon, and Iris palettes stay in exact hex parity.
+
+## Six token dimensions
+
+1. **Colors, Surfaces & Tones** — 47 semantic light/dark color tokens, layered surfaces (`canvas → sunken → card → overlay`), and four-part semantic tones (`solid`, `foreground`, `soft`, `border`).
+2. **Geometry & Density** — Concentric radii (`badge 5 < control 8 < panel 14 < sheet 20`) and platform-aware density scales (`touch` vs `compact`).
+3. **Elevation** — Cross-platform `flat`, `xs`, `card`, and `float` styles combining iOS shadows, Android elevation, and dark-mode hairline borders.
+4. **Interaction** — Consistent press scale (`0.97` controls, `0.985` cards), disabled/loading opacities, hit slop, and semantic haptic intents.
+5. **Motion** — Voidmix easing curves (`[0.22, 1, 0.36, 1]` and `[0.2, 0.65, 0.3, 1]`), timing durations (80, 120, 180, and 280 ms), and Reanimated-ready spring configs (`snappy`, `pop`, `gentle`, `sheet`).
+6. **Agent Recipes** — Pre-mapped domain contracts for `AGENT_RISK_TOKENS` (`low`, `medium`, `high`) and `AGENT_RUN_STATUS_TOKENS` (`queued`, `running`, `waitingApproval`, `succeeded`, `failed`, `cancelled`).
+
+## Density & geometry reference
+
+| Token                      | `touch` (default) | `compact`        |
+| -------------------------- | ----------------- | ---------------- |
+| `controlHeight.sm`         | `32px`            | `24px`           |
+| `controlHeight.md`         | `36px`            | `28px`           |
+| `controlHeight.lg`         | `40px`            | `32px`           |
+| `fieldHeight.sm / md / lg` | `34 / 38 / 40px`  | `28 / 32 / 36px` |
+| `cardPadding`              | `16px`            | `12px`           |
+| `rowMinHeight`             | `44px`            | `38px`           |
+
+| Radius token     | Value  | Typical usage                         |
+| ---------------- | ------ | ------------------------------------- |
+| `radius.badge`   | `5px`  | Small status pills and counters       |
+| `radius.control` | `8px`  | Buttons, inputs, inner detail trays   |
+| `radius.panel`   | `14px` | Cards, grouped lists, approval panels |
+| `radius.sheet`   | `20px` | Bottom sheets and modal trays         |
+
+## Motion physics reference
+
+| Spring   | `stiffness` | `damping` | `mass` | Usage                                       |
+| -------- | ----------- | --------- | ------ | ------------------------------------------- |
+| `snappy` | `420`       | `32`      | `0.8`  | Switches, approval cards, micro-transitions |
+| `pop`    | `520`       | `28`      | `0.7`  | Badges, count changes, quick confirmations  |
+| `gentle` | `260`       | `26`      | `1`    | Content reveals and card layout shifts      |
+| `sheet`  | `320`       | `34`      | `1`    | Bottom sheets and drawers                   |
+
+## Consuming tokens in custom components
+
+Use Uniwind utility classes (`bg-card`, `text-foreground`, `rounded-panel`) for static styles, and `useVoidmixTheme()` when you need resolved colors, elevation objects, or motion parameters in JS:
+
+```tsx title="native/token-usage.tsx"
+import { View } from "react-native";
+import { Text, useVoidmixTheme } from "@voidmix/ui-native";
+
+export function StatusBanner({ title }: { title: string }) {
+  const theme = useVoidmixTheme();
+
+  return (
+    <View
+      className="rounded-panel bg-card p-4"
+      style={[
+        theme.elevation.card,
+        { borderLeftWidth: 3, borderLeftColor: theme.tones.accent.solid },
+      ]}
+    >
+      <Text variant="label">{title}</Text>
+      <Text variant="caption" tone="muted">
+        Active Uniwind theme: {theme.uniwindTheme}
+      </Text>
+    </View>
+  );
+}
+```
+
+Outside React components, call `resolveUiTheme({ mode, palette, density })` from `@voidmix/ui-native/tokens` to read the complete theme object synchronously.

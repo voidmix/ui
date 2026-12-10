@@ -1,0 +1,34 @@
+---
+title: "Workspace Privacy"
+description: "Review the workspace’s data controls and change sharing or retention settings."
+full: true
+---
+
+<ComponentPreview id="screens/workspace-privacy">
+
+```tsx title="examples/workspace-privacy.tsx"
+import { WorkspacePrivacyScreen } from "@/screens/workspace-privacy";
+
+export default function Example() {
+  return <WorkspacePrivacyScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { WorkspacePrivacyScreen } from "@/screens/workspace-privacy";
+```
+
+## Props
+
+| Prop            | Type                               | Default  | Description |
+| --------------- | ---------------------------------- | -------- | ----------- |
+| `privacy`       | `PrivacyValues`                    | `sample` | —           |
+| `onSave`        | `(privacy: PrivacyValues) => void` | —        | —           |
+| `onExport`      | `() => void`                       | —        | —           |
+| `onDeleteChats` | `() => void`                       | —        | —           |
+| `loading`       | `boolean`                          | —        | —           |
+| `empty`         | `boolean`                          | —        | —           |

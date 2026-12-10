@@ -1,0 +1,34 @@
+---
+title: "Model Menu Scene"
+description: "A moving selection shows the structure of a model picker."
+---
+
+<ComponentPreview id="illustrations/model-menu-scene">
+
+```tsx title="examples/model-menu-scene.tsx"
+import { ModelMenuScene } from "@voidmix/ui/illustrations/model-menu-scene";
+
+export default function Example() {
+  return <ModelMenuScene />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ModelMenuScene } from "@voidmix/ui/illustrations/model-menu-scene";
+```
+
+## Props
+
+| Prop        | Type             | Default         | Description |
+| ----------- | ---------------- | --------------- | ----------- |
+| `models`    | `MenuModel[]`    | `MODELS`        | —           |
+| `title`     | `string \| null` | `"Best models"` | —           |
+| `selected`  | `number`         | `1`             | —           |
+| `playing`   | `boolean`        | `true`          | —           |
+| `hold`      | `number`         | `2200`          | —           |
+| `walk`      | `number`         | —               | —           |
+| `className` | `string`         | —               | —           |

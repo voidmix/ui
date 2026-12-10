@@ -1,0 +1,40 @@
+---
+title: "Switch"
+description: "Animated boolean toggle with optional label, description, start/end placement, and haptic feedback."
+---
+
+<NativePreview id="switch" />
+
+## Usage
+
+```tsx title="native/switch.tsx"
+import { useState } from "react";
+import { Switch } from "@voidmix/ui-native/components/switch";
+
+export function AutoApproveToggle() {
+  const [enabled, setEnabled] = useState(false);
+
+  return (
+    <Switch
+      placement="end"
+      label="Auto-approve low-risk checks"
+      description="Skip manual prompts for read-only repository checks."
+      checked={enabled}
+      onCheckedChange={setEnabled}
+    />
+  );
+}
+```
+
+## Props
+
+| Prop              | Type                         | Default   | Description                                                                      |
+| ----------------- | ---------------------------- | --------- | -------------------------------------------------------------------------------- |
+| `checked`         | `boolean`                    | —         | Controlled checked state.                                                        |
+| `defaultChecked`  | `boolean`                    | `false`   | Initial uncontrolled checked state.                                              |
+| `onCheckedChange` | `(checked: boolean) => void` | —         | Called when toggled.                                                             |
+| `label`           | `ReactNode`                  | —         | Primary toggle label.                                                            |
+| `description`     | `ReactNode`                  | —         | Secondary muted description below the label.                                     |
+| `placement`       | `"start" \| "end"`           | `"start"` | Places the switch before the label or trailing on the opposite edge.             |
+| `size`            | `"sm" \| "md"`               | `"md"`    | Compact (`32×18`) or standard (`40×22`) track dimensions matching `@voidmix/ui`. |
+| `disabled`        | `boolean`                    | `false`   | Prevents toggling and dims the control.                                          |

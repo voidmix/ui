@@ -1,0 +1,39 @@
+---
+title: "OTP Input"
+description: "Enter or paste a one-time code across a row of linked fields."
+---
+
+<ComponentPreview id="components/otp-input">
+  <include cwd lang="tsx" meta='title="examples/otp-input.tsx"'>
+    src/examples/otp-input.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { OtpInput } from "@voidmix/ui/components/otp-input";
+```
+
+## Props
+
+| Prop           | Type                     | Default               | Description |
+| -------------- | ------------------------ | --------------------- | ----------- |
+| `length`       | `number`                 | `6`                   | —           |
+| `separator`    | `boolean \| number`      | `false`               | —           |
+| `numeric`      | `boolean`                | `true`                | —           |
+| `value`        | `string`                 | —                     | —           |
+| `defaultValue` | `string`                 | `""`                  | —           |
+| `onChange`     | `(code: string) => void` | —                     | —           |
+| `onComplete`   | `(code: string) => void` | —                     | —           |
+| `status`       | `OtpStatus`              | `"idle"`              | —           |
+| `errorMessage` | `ReactNode`              | —                     | —           |
+| `clearOnError` | `boolean`                | `true`                | —           |
+| `successLabel` | `string`                 | `"Verified"`          | —           |
+| `onResend`     | `() => void`             | —                     | —           |
+| `resendIn`     | `number`                 | `30`                  | —           |
+| `align`        | `"start" \| "center"`    | `"start"`             | —           |
+| `disabled`     | `boolean`                | `false`               | —           |
+| `autoFocus`    | `boolean`                | `false`               | —           |
+| `label`        | `string`                 | `"Verification code"` | —           |
+| `className`    | `string`                 | —                     | —           |

@@ -1,0 +1,36 @@
+---
+title: "Button"
+description: "Compare action styles, sizes and states for saving, deleting and other common tasks."
+---
+
+<ComponentPreview id="components/button">
+  <include cwd lang="tsx" meta='title="examples/button.tsx"'>
+    src/examples/button.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx title="usage/save-button.tsx"
+import { Button } from "@voidmix/ui/components/button";
+
+export function SaveButton({ saving }: { saving: boolean }) {
+  return (
+    <Button type="submit" loading={saving}>
+      {saving ? "Saving…" : "Save changes"}
+    </Button>
+  );
+}
+```
+
+Place the button in a form and manage the pending state in the form's submit handler. Use `variant="destructive"` for actions such as deleting a project. For an icon-only action, use [Icon Button](/docs/components/icon-button) with an accessible label.
+
+## Props
+
+| Prop        | Type                                                   | Default     | Description                                                                                 |
+| ----------- | ------------------------------------------------------ | ----------- | ------------------------------------------------------------------------------------------- |
+| `variant`   | `"primary" \| "secondary" \| "ghost" \| "destructive"` | `"primary"` | —                                                                                           |
+| `size`      | `Size`                                                 | `"md"`      | `sm`, `md`, and `lg` are 24, 28, and 32 px tall, or 32, 34, and 36 px with a touch pointer. |
+| `loading`   | `boolean`                                              | `false`     | —                                                                                           |
+| `icon`      | `ReactNode`                                            | —           | —                                                                                           |
+| `iconRight` | `ReactNode`                                            | —           | —                                                                                           |

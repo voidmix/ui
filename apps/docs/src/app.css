@@ -1,0 +1,160 @@
+@import "tailwindcss" source(none);
+@import "@fumadocs/base-ui/css/neutral.css";
+@import "@fumadocs/base-ui/css/lib/base.css";
+@import "@fumadocs/base-ui/css/lib/shiki.css";
+@import "fumadocs-twoslash/twoslash.css";
+@plugin "../node_modules/@fumadocs/base-ui/dist/tailwind/typography.js";
+@import "@fumadocs/base-ui/css/generated/spacious.css";
+@import "@fumadocs/base-ui/css/generated/shared.css";
+@import "@voidmix/ui/theme.css";
+@import "@voidmix/ui/palettes.css";
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+}
+
+/* Compile only the docs shell, homepage, and routes; previews load Shadow DOM or screen CSS. */
+@source "./docs";
+@source "./routes";
+@source "../../../packages/ui/src/components/approval-card.tsx";
+@source "../../../packages/ui/src/components/badge.tsx";
+@source "../../../packages/ui/src/components/button.tsx";
+@source "../../../packages/ui/src/components/code-block.tsx";
+@source "../../../packages/ui/src/components/dialog.tsx";
+@source "../../../packages/ui/src/components/popover.tsx";
+@source "../../../packages/ui/src/components/segmented-control.tsx";
+@source "../../../packages/ui/src/components/switch.tsx";
+@source "../../../packages/ui/src/components/text-field.tsx";
+
+:root,
+.light,
+.dark,
+[data-theme="light"],
+[data-theme="dark"] {
+  --color-fd-background: var(--background);
+  --color-fd-foreground: var(--foreground);
+  --color-fd-muted: var(--muted);
+  --color-fd-muted-foreground: var(--muted-foreground);
+  --color-fd-popover: var(--popover);
+  --color-fd-popover-foreground: var(--popover-foreground);
+  --color-fd-card: var(--card);
+  --color-fd-card-foreground: var(--card-foreground);
+  --color-fd-border: var(--border);
+  --color-fd-primary: var(--sidebar-primary);
+  --color-fd-primary-foreground: var(--sidebar-primary-foreground);
+  --color-fd-secondary: var(--secondary);
+  --color-fd-secondary-foreground: var(--secondary-foreground);
+  --color-fd-accent: var(--accent);
+  --color-fd-accent-foreground: var(--accent-foreground);
+  --color-fd-ring: var(--ring);
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile),
+.dark #nd-sidebar {
+  --color-fd-background: var(--sidebar);
+  --color-fd-card: var(--sidebar);
+  --color-fd-muted: var(--sidebar-accent);
+  --color-fd-muted-foreground: var(--muted-foreground);
+  --color-fd-secondary: var(--sidebar-accent);
+  --color-fd-border: var(--sidebar-border);
+  --color-fd-ring: var(--sidebar-ring);
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) a[data-active="true"] {
+  @apply rounded-control bg-accent font-medium text-accent-foreground;
+
+  > span.bg-fd-primary {
+    display: none;
+  }
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) a:focus-visible {
+  @apply outline-2 -outline-offset-2 outline-sidebar-ring;
+}
+
+#fd-spacious-layout {
+  --color-fd-card: var(--sidebar);
+}
+
+#nd-page {
+  --color-fd-card: var(--card);
+}
+
+.prose :not(pre) > code {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.prose table td code {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--muted-foreground);
+}
+
+.prose table td:first-child code {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.ide-code-explorer [data-slot="code-block"] {
+  height: 100%;
+  background: var(--card);
+}
+
+.ide-code-explorer [data-slot="code-block"] > figcaption {
+  height: 2.375rem;
+  border-bottom-color: var(--border);
+  background: var(--card);
+}
+
+.ide-code-explorer [data-slot="code-block"] > div {
+  flex: 1 1 0%;
+  min-height: 0;
+  max-height: none !important;
+}
+
+.ide-code-explorer figure.shiki {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 0;
+  background: var(--card);
+}
+
+.ide-code-explorer figure.shiki > div:last-child {
+  flex: 1 1 0%;
+  min-height: 0;
+  max-height: none;
+}
+
+.ide-code-explorer figure.shiki pre {
+  max-height: none;
+}
+
+[data-wrap="true"] figure.shiki pre {
+  width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

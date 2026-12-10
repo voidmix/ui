@@ -1,0 +1,28 @@
+---
+title: "Agent Issue Stack"
+description: "Browse a stack of assigned issues and inspect the work behind each one."
+---
+
+<ComponentPreview id="components/agent-issue-stack">
+  <include cwd lang="tsx" meta='title="examples/agent-issue-stack.tsx"'>
+    src/examples/agent-issue-stack.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AgentIssueStack } from "@voidmix/ui/components/agent-issue-stack";
+```
+
+## Props
+
+| Prop        | Type                                         | Default    | Description                                                                                 |
+| ----------- | -------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------- |
+| `issues`\*  | `AgentIssue[]`                               | —          | —                                                                                           |
+| `variant`   | `"stack" \| "cycle"`                         | `"stack"`  | "stack" – toasts on top of each other; "cycle" – strips above and below the open card       |
+| `autoPlay`  | `boolean`                                    | `true`     | Go on to the next issue by itself – on by default; hover, focus and reduced motion pause it |
+| `interval`  | `number`                                     | `3200`     | How long each issue stays in front, in ms – 3200 by default                                 |
+| `label`     | `string`                                     | `"Issues"` | The heading for screen readers – "Issues" by default                                        |
+| `onChange`  | `(issue: AgentIssue, index: number) => void` | —          | The issue in front changed                                                                  |
+| `className` | `string`                                     | —          | —                                                                                           |

@@ -1,0 +1,163 @@
+---
+title: "Installation"
+description: "Add @voidmix/charts to a React 19 and Tailwind CSS v4 project for composable Recharts v3 visualizations."
+---
+
+## Prerequisites
+
+`@voidmix/charts` targets **React 19** (`react` and `react-dom` `^19.0.0`) and **Tailwind CSS v4** (`^4.0.0`).
+
+`recharts` (v3) and `react-is` are bundled as direct dependencies of `@voidmix/charts`—you do not need to install `recharts` separately. Any raw Recharts primitive can be imported from `@voidmix/charts/recharts`.
+
+## 1. Install the package
+
+```bash
+bun add @voidmix/charts
+# or
+npm install @voidmix/charts
+```
+
+`@voidmix/charts` ships precompiled ESM `.js` and `.d.ts` files, so Vite and Next.js work out of the box without any custom `optimizeDeps` or transpilation rules.
+
+## 2. Configure Tailwind CSS v4 and tokens
+
+`@voidmix/charts` reads `--chart-1` through `--chart-5` alongside semantic surface, border, and muted tokens so charts automatically adapt to Light/Dark mode, Voidmix palettes (`Default`, `Lagoon`, `Iris`), and custom themes exported from [Theme Studio](/create).
+
+### With `@voidmix/ui` (recommended)
+
+Import `@voidmix/ui/theme.css` (and optionally `@voidmix/ui/palettes.css`) along with `@voidmix/charts/source.css` so Tailwind CSS v4 scans the utility classes used by `ChartCard`, tooltips, and legends without any `node_modules` relative paths:
+
+```css title="src/app.css"
+@import "tailwindcss";
+@import "@voidmix/ui/theme.css";
+@import "@voidmix/ui/palettes.css";
+@import "@voidmix/charts/source.css";
+```
+
+### Standalone (without `@voidmix/ui`)
+
+`@voidmix/charts` has zero runtime dependency on `@voidmix/ui`. If you use it with Tailwind CSS v4 or an existing shadcn/ui setup, import `@voidmix/charts/source.css` and ensure the chart and surface CSS variables are defined:
+
+```css title="src/app.css"
+@import "tailwindcss";
+@import "@voidmix/charts/source.css";
+
+:root {
+  --card: #ffffff;
+  --card-foreground: #18181b;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --border: #e4e4e7;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --chart-1: #ea580c;
+  --chart-2: #2563eb;
+  --chart-3: #16a34a;
+  --chart-4: #d97706;
+  --chart-5: #7c3aed;
+}
+
+.dark {
+  --card: #1d1d21;
+  --card-foreground: #f5f5f6;
+  --popover: #26262c;
+  --popover-foreground: #f5f5f6;
+  --border: #2f2f37;
+  --muted: #24242a;
+  --muted-foreground: #a1a1aa;
+  --chart-1: #fb923c;
+  --chart-2: #60a5fa;
+  --chart-3: #4ade80;
+  --chart-4: #fbbf24;
+  --chart-5: #c084fc;
+}
+```
+
+> If your stylesheet uses `@import "tailwindcss" source(none);` (like this docs site), importing `@voidmix/charts/source.css` ensures tooltip popovers, legends, and `ChartCard` borders/radii receive their utilities.
+
+## 3. Render your first chart
+
+Import ready-to-use chart components directly from `@voidmix/charts` (or per-component subpaths like `@voidmix/charts/components/area-chart`). Series colors bind to `--chart-1` through `--chart-5` automatically unless overridden in `config`.
+
+```tsx title="usage/first-chart.tsx" twoslash
+import { AreaChart, ChartCard, type ChartConfig } from "@voidmix/charts";
+
+const throughput = [
+  { day: "Mon", automated: 312, reviewed: 84 },
+  { day: "Tue", automated: 388, reviewed: 96 },
+  { day: "Wed", automated: 425, reviewed: 112 },
+  { day: "Thu", automated: 490, reviewed: 108 },
+  { day: "Fri", automated: 540, reviewed: 124 },
+];
+
+const config = {
+  automated: { label: "Automated", color: "var(--chart-1)" },
+  reviewed: { label: "Human reviewed", color: "var(--chart-2)" },
+} satisfies ChartConfig;
+
+export function ThroughputChart() {
+  return (
+    <ChartCard
+      title="Agent throughput"
+      description="Completed runs across the last 5 weekdays"
+      footer="Updated every 5 minutes"
+    >
+      <AreaChart
+        data={throughput}
+        index="day"
+        series={["automated", "reviewed"]}
+        config={config}
+        height={240}
+        valueFormatter={(value) => `${value} runs`}
+      />
+    </ChartCard>
+  );
+}
+```
+
+## 4. Custom Recharts compositions
+
+When you need custom axes, reference lines, or `ComposedChart` layouts, wrap any Recharts v3 elements inside `<ChartContainer />` and import primitives from `@voidmix/charts/recharts`:
+
+```tsx title="usage/custom-chart-primitives.tsx" twoslash
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@voidmix/charts";
+import { Bar, BarChart, CartesianGrid, XAxis } from "@voidmix/charts/recharts";
+
+const config = {
+  passed: { label: "Passed checks", color: "var(--chart-3)" },
+} satisfies ChartConfig;
+
+export function CheckVolumeChart({ data }: { data: Array<{ day: string; passed: number }> }) {
+  return (
+    <ChartContainer config={config} height={220}>
+      <BarChart data={data}>
+        <CartesianGrid vertical={false} strokeDasharray="3 3" />
+        <XAxis dataKey="day" tickLine={false} axisLine={false} />
+        <ChartTooltip content={<ChartTooltipContent indicator="dot" />} />
+        <Bar dataKey="passed" fill="var(--color-passed)" radius={[4, 4, 0, 0]} />
+      </BarChart>
+    </ChartContainer>
+  );
+}
+```
+
+## Package entrypoints
+
+| Entrypoint                     | Contents                                                                                                                                                           |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `@voidmix/charts`              | Full barrel export: core primitives, all 9 chart components, `CHART_PALETTE`, and `paletteColor`.                                                                  |
+| `@voidmix/charts/chart`        | Low-level primitives only: `ChartContainer`, `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, etc.                                                            |
+| `@voidmix/charts/components/*` | Tree-shakable component subpaths (`area-chart`, `bar-chart`, `line-chart`, `pie-chart`, `radar-chart`, `radial-chart`, `funnel-chart`, `sparkline`, `chart-card`). |
+| `@voidmix/charts/recharts`     | Re-exported Recharts v3 primitives for custom compositions without adding a separate `recharts` install.                                                           |
+| `@voidmix/charts/source.css`   | Registers Tailwind CSS v4 `@source` scanning relative to `@voidmix/charts` (no `node_modules` path needed).                                                        |
+
+## Next steps
+
+- Learn how `<ChartContainer />`, tooltips, and legends work in [Chart Primitives](/docs/charts/primitives).
+- Browse pre-built visualizations starting with [Area Chart](/docs/charts/area-chart), [Bar Chart](/docs/charts/bar-chart), and [Funnel Chart](/docs/charts/funnel-chart).
+- Customize `--chart-1` through `--chart-5` visually in [Theme Studio](/create).

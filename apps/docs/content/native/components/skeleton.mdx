@@ -1,0 +1,32 @@
+---
+title: "Skeleton"
+description: "Animated loading placeholder blocks with customizable width, height, and corner radius."
+---
+
+<NativePreview id="skeleton" />
+
+## Usage
+
+```tsx title="native/skeleton.tsx"
+import { View } from "react-native";
+import { Skeleton } from "@voidmix/ui-native/components/skeleton";
+
+export function CardSkeleton() {
+  return (
+    <View className="gap-2.5">
+      <Skeleton width="60%" height={14} />
+      <Skeleton width="100%" height={12} />
+      <Skeleton width="80%" height={12} />
+    </View>
+  );
+}
+```
+
+## Props
+
+| Prop       | Type             | Default           | Description                                                        |
+| ---------- | ---------------- | ----------------- | ------------------------------------------------------------------ |
+| `width`    | `DimensionValue` | `"100%"`          | Number or percentage string width.                                 |
+| `height`   | `number`         | `12`              | Pixel height.                                                      |
+| `radius`   | `number`         | `theme.radius.sm` | Explicit border radius (set to `height / 2` for circular avatars). |
+| `animated` | `boolean`        | `true`            | Pulses opacity smoothly using `Animated.loop`.                     |

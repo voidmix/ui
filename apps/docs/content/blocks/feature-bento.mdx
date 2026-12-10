@@ -1,0 +1,32 @@
+---
+title: "Feature Bento"
+description: "Responsive 12-column architectural feature bento grid with interactive telemetry, approval, and audit visuals."
+---
+
+<ComponentPreview id="blocks/feature-bento">
+
+```tsx title="examples/feature-bento.tsx"
+import { FeatureBento } from "@voidmix/ui/blocks/feature-bento";
+
+export default function Example() {
+  return <FeatureBento />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { FeatureBento } from "@voidmix/ui/blocks/feature-bento";
+```
+
+## Props
+
+| Prop        | Type                 | Default                   | Description |
+| ----------- | -------------------- | ------------------------- | ----------- |
+| `eyebrow`   | `string`             | `"Platform architecture"` | —           |
+| `title`     | `string`             | —                         | —           |
+| `subtitle`  | `string`             | —                         | —           |
+| `items`     | `BentoFeatureItem[]` | `defaultItems`            | —           |
+| `className` | `string`             | —                         | —           |

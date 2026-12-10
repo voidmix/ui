@@ -1,0 +1,30 @@
+---
+title: "Tool Access Map"
+description: "Review which tools an agent can use and where access is restricted."
+---
+
+<ComponentPreview id="components/tool-access-map">
+  <include cwd lang="tsx" meta='title="examples/tool-access-map.tsx"'>
+    src/examples/tool-access-map.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ToolAccessMap } from "@voidmix/ui/components/tool-access-map";
+```
+
+## Props
+
+| Prop            | Type                                                                          | Default         | Description |
+| --------------- | ----------------------------------------------------------------------------- | --------------- | ----------- |
+| `agents`\*      | `MapAgent[]`                                                                  | —               | —           |
+| `tools`         | `AccessTool[]`                                                                | —               | —           |
+| `agent`         | `string`                                                                      | —               | —           |
+| `defaultAgent`  | `string`                                                                      | —               | —           |
+| `onAgentChange` | `(id: string) => void`                                                        | —               | —           |
+| `onReplay`      | `(call: ToolCall, input: unknown, tool: AccessTool, agent: MapAgent) => void` | —               | —           |
+| `formatTime`    | `(ms: number) => string`                                                      | `clock`         | —           |
+| `title`         | `string`                                                                      | `"Tool access"` | —           |
+| `className`     | `string`                                                                      | —               | —           |

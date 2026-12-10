@@ -1,0 +1,34 @@
+---
+title: "Run Operations Panel"
+description: "See active work and the items that require intervention in one place."
+---
+
+<ComponentPreview id="blocks/run-operations-panel">
+  <include cwd lang="tsx" meta='title="examples/run-operations-panel.tsx"'>
+    src/examples/run-operations-panel.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { RunOperationsPanel } from "@voidmix/ui/blocks/run-operations-panel";
+```
+
+## Props
+
+| Prop             | Type                              | Default             | Description |
+| ---------------- | --------------------------------- | ------------------- | ----------- |
+| `agents`\*       | `MissionAgent[]`                  | —                   | —           |
+| `events`         | `MissionEvent[]`                  | `[]`                | —           |
+| `since`\*        | `number`                          | —                   | —           |
+| `now`            | `number`                          | —                   | —           |
+| `filter`         | `MissionFilter`                   | —                   | —           |
+| `defaultFilter`  | `MissionFilter`                   | `"all"`             | —           |
+| `onFilterChange` | `(filter: MissionFilter) => void` | —                   | —           |
+| `onApprove`      | `(agent: MissionAgent) => void`   | —                   | —           |
+| `onReject`       | `(agent: MissionAgent) => void`   | —                   | —           |
+| `onRetry`        | `(agent: MissionAgent) => void`   | —                   | —           |
+| `onDismiss`      | `(agent: MissionAgent) => void`   | —                   | —           |
+| `title`          | `string`                          | `"Mission control"` | —           |
+| `className`      | `string`                          | —                   | —           |

@@ -1,0 +1,27 @@
+---
+title: "Integration Recipes"
+description: "Show how connected tools contribute to a task by letting users switch between step-by-step workflows."
+---
+
+<ComponentPreview id="blocks/integration-recipes">
+  <include cwd lang="tsx" meta='title="examples/integration-recipes.tsx"'>
+    src/examples/integration-recipes.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { IntegrationRecipes } from "@voidmix/ui/blocks/integration-recipes";
+```
+
+Use recipes to demonstrate how a task moves from source data through each tool to a result. Each recipe has a stable `id` and an ordered list of steps. The tabs change the displayed workflow.
+
+## Props
+
+| Prop          | Type                           | Default | Description |
+| ------------- | ------------------------------ | ------- | ----------- |
+| `title`\*     | `string`                       | —       | —           |
+| `description` | `string`                       | —       | —           |
+| `recipes`\*   | `readonly IntegrationRecipe[]` | —       | —           |
+| `className`   | `string`                       | —       | —           |

@@ -1,0 +1,156 @@
+@reference "../styles/dark-variant.css";
+
+@layer components {
+  .ui-vcp__voice {
+    color: var(--ui-vcp-bar);
+  }
+  .ui-vcp {
+    zoom: min(1, calc(100cqi / var(--illustration-width)));
+    padding: 32px 0 76px 32px;
+    color: var(--ui-vcp-ink);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 110px), transparent 100%);
+  }
+  .ui-vcp__stack {
+    width: fit-content;
+  }
+  .ui-vcp__under {
+    mask-image: linear-gradient(180deg, transparent, #000 35%);
+  }
+  .ui-vcp__glow {
+    inset: 16px 36px 44px;
+    filter: blur(28px);
+    animation: ui-vcp-drift 9s ease-in-out infinite alternate;
+  }
+  .ui-vcp__panel {
+    padding: 6px 6px 2px;
+    background: var(--ui-vcp-panel);
+    box-shadow: var(--ui-vcp-shadow);
+  }
+  .ui-vcp__well {
+    background: var(--ui-vcp-well);
+  }
+  .ui-vcp__foot {
+    padding: 0 10px;
+  }
+  .ui-vcp__rec {
+    color: var(--ui-vcp-ink);
+  }
+  .ui-vcp__dot {
+    background: var(--ui-vcp-rec);
+    animation: pulse-soft 1.6s ease-in-out infinite;
+  }
+  .ui-vcp__sep {
+    background: var(--ui-vcp-line);
+  }
+}
+
+/* illustrations/dictation-scene */
+/* Colors and motion as variables – override them on .ui-vcp */
+.ui-vcp {
+  --ui-vcp-panel: #ffffff;
+  --ui-vcp-well: rgba(0, 0, 0, 0.03);
+  --ui-vcp-ink: rgba(0, 0, 0, 0.82);
+  --ui-vcp-muted: rgba(0, 0, 0, 0.4);
+  --ui-vcp-bar: rgba(0, 0, 0, 0.72);
+  --ui-vcp-key: rgba(0, 0, 0, 0.045);
+  --ui-vcp-line: rgba(0, 0, 0, 0.08);
+  --ui-vcp-rec: #e5484d;
+  --ui-vcp-blue: #0190fe;
+  --ui-vcp-purple: #a651f0;
+  --ui-vcp-pink: #ee3e9e;
+  --ui-vcp-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04),
+    0 12px 32px -14px rgba(0, 0, 0, 0.12);
+  /* Room for the shadow and the glow below; on the right the panel runs on past the fade */
+  font-family:
+    "Inter", "InterVariable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  /* Fades out to the right */
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 110px), transparent 100%);
+}
+.ui-vcp *,
+.ui-vcp *::before,
+.ui-vcp *::after {
+  box-sizing: border-box;
+}
+
+/* The glow: the blurred blue, purple and pink from Onboarding / Website, under the panel – it starts behind the
+   panel's lower half and fades in from the top, so it only shows below the panel, never above it */
+.ui-vcp__under {
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 35%);
+}
+.ui-vcp__glow {
+  /* Well inside its box, so the blur fades out before the box's edges and is never cut */
+  background:
+    radial-gradient(40% 70% at 18% 50%, var(--ui-vcp-blue), transparent 70%),
+    radial-gradient(40% 70% at 52% 45%, var(--ui-vcp-purple), transparent 70%),
+    radial-gradient(40% 70% at 86% 40%, var(--ui-vcp-pink), transparent 70%);
+}
+
+/* The panel: longer than what shows */
+
+/* The well: a quiet tint, the voice standing in it */
+/* The voice: a canvas over the whole well, its bars in --ui-vcp-bar */
+
+/* The foot: the recording dot and time, the keys to finish or cancel */
+.ui-vcp__act--quiet {
+  color: var(--ui-vcp-muted);
+}
+.ui-vcp__act kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--ui-vcp-key);
+  font: inherit;
+  font-size: 10.5px;
+  color: var(--ui-vcp-muted);
+}
+.ui-vcp__act kbd:first-of-type {
+  margin-left: 2px;
+}
+
+/* Still: a frame of all of it */
+.ui-vcp[data-still] .ui-vcp__dot,
+.ui-vcp[data-still] .ui-vcp__glow {
+  animation: none;
+}
+
+@keyframes ui-vcp-drift {
+  to {
+    transform: translateX(12px) scale(1.04);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-vcp *,
+  .ui-vcp *::before,
+  .ui-vcp *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Dark */
+@variant dark {
+  .ui-vcp__glow {
+    opacity: 0.36;
+  }
+  .ui-vcp {
+    --ui-vcp-panel: #161618;
+    --ui-vcp-well: rgba(255, 255, 255, 0.035);
+    --ui-vcp-ink: rgba(255, 255, 255, 0.86);
+    --ui-vcp-muted: rgba(255, 255, 255, 0.4);
+    --ui-vcp-bar: rgba(255, 255, 255, 0.8);
+    --ui-vcp-key: rgba(255, 255, 255, 0.06);
+    --ui-vcp-line: var(--ui-border, rgba(255, 255, 255, 0.1));
+    --ui-vcp-blue: #4fb0fe;
+    --ui-vcp-purple: #b98af0;
+    --ui-vcp-pink: #f06db5;
+    --ui-vcp-shadow:
+      0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px rgba(0, 0, 0, 0.4),
+      0 12px 32px -14px rgba(0, 0, 0, 0.5);
+  }
+}

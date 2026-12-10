@@ -1,0 +1,26 @@
+---
+title: "Change Summary"
+description: "Scan changes in key metrics and compare the current period with the previous one."
+---
+
+<ComponentPreview id="components/change-summary">
+  <include cwd lang="tsx" meta='title="examples/change-summary.tsx"'>
+    src/examples/change-summary.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ChangeSummary } from "@voidmix/ui/components/change-summary";
+```
+
+## Props
+
+| Prop        | Type             | Default            | Description |
+| ----------- | ---------------- | ------------------ | ----------- |
+| `title`     | `string`         | `"What's changed"` | —           |
+| `period`    | `string`         | —                  | —           |
+| `icon`      | `ReactNode`      | —                  | —           |
+| `changes`\* | `MetricChange[]` | —                  | —           |
+| `className` | `string`         | —                  | —           |

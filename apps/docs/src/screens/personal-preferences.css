@@ -1,0 +1,137 @@
+@reference "@voidmix/ui/theme.css";
+
+@layer components {
+  .ui-as-page-title {
+    letter-spacing: -0.02em;
+    color: var(--ui-shell-ink);
+  }
+  .ui-as-page-sub {
+    margin: 6px 0 0;
+    color: var(--ui-shell-muted);
+  }
+  .ui-spf-nudge__mark {
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+    color: var(--strong);
+  }
+  .ui-spf-tool {
+    padding: 12px 14px 14px;
+    border-radius: calc(var(--ui-radius-lg, 10px) + 2px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+    color: var(--ui-shell-muted);
+    transition: box-shadow 160ms ease;
+  }
+  .ui-spf-check {
+    box-shadow: inset 0 0 0 1px var(--ui-shell-line-strong);
+    color: #fff;
+    transition:
+      background-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+  .ui-spf-fields {
+    padding: 12px 12px 14px 16px;
+    box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+    transition: opacity 200ms ease;
+  }
+  .ui-spf-note {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: var(--ui-radius-lg, 10px);
+    background: var(--frame);
+    color: var(--ui-shell-muted);
+  }
+}
+
+/* screens/personal-preferences */
+.ui-spf .ui-sg-label b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* The nudge back to Auto: a gray block inside the card */
+.ui-spf-nudge .ui-sg-label {
+  flex: 1;
+}
+.ui-spf-nudge + .ui-sg-row {
+  box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+}
+
+/* Chat tools: three tiles that check on and off */
+.ui-spf-tool:hover {
+  box-shadow: var(--card-shadow-hover, var(--card-shadow));
+}
+.ui-spf-tool:focus-visible {
+  outline: 2px solid var(--ui-as-focus);
+  outline-offset: 2px;
+  box-shadow: var(--card-shadow);
+}
+.ui-spf-tool b {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--strong);
+}
+.ui-spf-tool small {
+  font-size: 12px;
+  line-height: 16px;
+}
+.ui-spf-tool[aria-checked="true"] .ui-spf-check {
+  background: var(--ui-shell-switch-on);
+  box-shadow: none;
+}
+.ui-spf-tool[aria-checked="true"] .ui-spf-tool__top > svg {
+  color: var(--strong);
+}
+@variant dark {
+  .ui-spf-tool[aria-checked="true"] .ui-spf-check {
+    color: #fff;
+  }
+}
+
+/* Custom instructions: two writing fields under the switch; paused, they fade */
+.ui-spf-fields[data-off] {
+  opacity: 0.45;
+}
+/* About you and How it should answer: the library's Text Area */
+
+/* Memory */
+.ui-spf-note svg {
+  flex: none;
+  margin-top: 1.5px;
+  color: var(--ui-shell-faint);
+}
+.ui-spf-memory .ui-sg-label b {
+  display: block;
+  font-weight: 400;
+  color: var(--ui-shell-ink);
+}
+
+@container ui-as-main (max-width: 600px) {
+  .ui-spf-tools {
+    grid-template-columns: 1fr;
+  }
+  /* The nudge: mark and text side by side, the button on its own line under the text */
+  .ui-spf-nudge {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    margin: 0 14px 12px;
+  }
+  .ui-spf-nudge .ui-sg-label {
+    flex: 1 1 calc(100% - 46px);
+  }
+  .ui-spf-nudge > [data-slot="button"] {
+    margin-left: 46px;
+  }
+  .ui-spf-lang {
+    width: 100%;
+  }
+  .ui-spf-fields {
+    padding: 12px 14px 14px;
+  }
+  .ui-spf-memory {
+    flex-direction: row;
+    align-items: center;
+  }
+}

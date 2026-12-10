@@ -1,0 +1,28 @@
+---
+title: "Connection Monitor"
+description: "Show health and sync status for connected services and let users retry an interrupted sync."
+---
+
+<ComponentPreview id="blocks/connection-monitor">
+  <include cwd lang="tsx" meta='title="examples/connection-monitor.tsx"'>
+    src/examples/connection-monitor.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ConnectionMonitor } from "@voidmix/ui/blocks/connection-monitor";
+```
+
+Pass current status in `connections`. Set the selected item to `syncing` when `onSync` starts, then update it to `connected` or `failed` when the call finishes. The preview simulates this lifecycle locally.
+
+## Props
+
+| Prop            | Type                                      | Default         | Description |
+| --------------- | ----------------------------------------- | --------------- | ----------- |
+| `title`         | `string`                                  | `"Connections"` | —           |
+| `description`   | `string`                                  | —               | —           |
+| `connections`\* | `readonly MonitorConnection[]`            | —               | —           |
+| `onSync`        | `(connection: MonitorConnection) => void` | —               | —           |
+| `className`     | `string`                                  | —               | —           |

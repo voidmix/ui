@@ -1,0 +1,38 @@
+---
+title: "Run Intervention"
+description: "Queue guidance for the next step while the agent continues its current task."
+---
+
+<ComponentPreview id="components/run-intervention">
+  <include cwd lang="tsx" meta='title="examples/run-intervention.tsx"'>
+    src/examples/run-intervention.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { RunIntervention } from "@voidmix/ui/components/run-intervention";
+```
+
+## Props
+
+| Prop            | Type                                        | Default              | Description                                                                     |
+| --------------- | ------------------------------------------- | -------------------- | ------------------------------------------------------------------------------- |
+| `title`\*       | `string`                                    | —                    | —                                                                               |
+| `agent`         | `string`                                    | —                    | —                                                                               |
+| `steps`\*       | `SteerStep[]`                               | —                    | —                                                                               |
+| `queue`\*       | `SteerNote[]`                               | —                    | —                                                                               |
+| `compose`       | `boolean`                                   | `true`               | Set to false when another surface, such as a chat, collects steering notes.     |
+| `highlight`     | `readonly string[] \| null`                 | —                    | IDs to keep at full opacity. Null and undefined show all steps at full opacity. |
+| `status`        | `SteerRunStatus`                            | `"running"`          | —                                                                               |
+| `startedAt`     | `number \| Date`                            | —                    | —                                                                               |
+| `onQueue`       | `(text: string) => void`                    | —                    | —                                                                               |
+| `onInterrupt`   | `(text: string, queuedId?: string) => void` | —                    | —                                                                               |
+| `draft`         | `string`                                    | —                    | —                                                                               |
+| `onDraftChange` | `(text: string) => void`                    | —                    | —                                                                               |
+| `onRemove`      | `(id: string) => void`                      | —                    | —                                                                               |
+| `onPause`       | `() => void`                                | —                    | —                                                                               |
+| `onResume`      | `() => void`                                | —                    | —                                                                               |
+| `placeholder`   | `string`                                    | `"Steer the agent…"` | —                                                                               |
+| `className`     | `string`                                    | —                    | —                                                                               |

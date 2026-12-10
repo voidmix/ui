@@ -1,0 +1,41 @@
+---
+title: "Bar Chart"
+description: "Grouped, stacked, and horizontal bar charts with rounded caps and semantic palette tokens."
+---
+
+<ChartPreview id="bar-chart" />
+
+## Usage
+
+```tsx twoslash
+import { BarChart, ChartCard } from "@voidmix/charts";
+
+export function MonthlyBars({ data }: { data: Array<Record<string, unknown>> }) {
+  return (
+    <ChartCard title="Monthly run breakdown" description="Grouped comparison">
+      <BarChart
+        data={data}
+        index="month"
+        series={["automated", "reviewed"]}
+        config={{
+          automated: { label: "Automated" },
+          reviewed: { label: "Reviewed" },
+        }}
+        showYAxis
+      />
+    </ChartCard>
+  );
+}
+```
+
+## Props
+
+| Prop      | Type                         | Default        | Description                                        |
+| --------- | ---------------------------- | -------------- | -------------------------------------------------- |
+| `data`    | `Record<string, unknown>[]`  | —              | Row array to plot.                                 |
+| `index`   | `string`                     | —              | Category axis key.                                 |
+| `series`  | `string[]`                   | —              | Ordered keys rendered as bars.                     |
+| `stacked` | `boolean`                    | `false`        | Stacks bars on a shared stack ID.                  |
+| `layout`  | `"horizontal" \| "vertical"` | `"horizontal"` | Vertical renders horizontal bars along the Y axis. |
+| `radius`  | `number`                     | `4`            | Outer corner radius in pixels.                     |
+| `height`  | `number`                     | `280`          | Container height in pixels.                        |

@@ -1,0 +1,39 @@
+---
+title: "KPI Summary Board"
+description: "Read a collection of key measures and compare their changes at a glance."
+---
+
+<ComponentPreview id="blocks/kpi-summary-board">
+  <include cwd lang="tsx" meta='title="examples/kpi-summary-board.tsx"'>
+    src/examples/kpi-summary-board.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { KpiSummaryBoard } from "@voidmix/ui/blocks/kpi-summary-board";
+```
+
+## Props
+
+| Prop              | Type                                     | Default             | Description |
+| ----------------- | ---------------------------------------- | ------------------- | ----------- |
+| `data`\*          | `Record<string, KpiSummaryBoardData>`    | —                   | —           |
+| `ranges`\*        | `{ id: string; label: string }[]`        | —                   | —           |
+| `range`           | `string`                                 | —                   | —           |
+| `defaultRange`    | `string`                                 | —                   | —           |
+| `onRangeChange`   | `(id: string) => void`                   | —                   | —           |
+| `segments`        | `{ id: string; label: string }[]`        | —                   | —           |
+| `segment`         | `string`                                 | —                   | —           |
+| `defaultSegment`  | `string`                                 | —                   | —           |
+| `onSegmentChange` | `(id: string) => void`                   | —                   | —           |
+| `compareLabel`    | `string`                                 | `"vs. last period"` | —           |
+| `currentLabel`    | `string`                                 | `"This period"`     | —           |
+| `previousLabel`   | `string`                                 | `"Last period"`     | —           |
+| `formatMoney`     | `(value: number) => string`              | `money`             | —           |
+| `icon`            | `ReactNode`                              | —                   | —           |
+| `title`           | `string`                                 | —                   | —           |
+| `setup`           | `{ label: string; onClick: () => void }` | —                   | —           |
+| `action`          | `{ label: string; onClick: () => void }` | —                   | —           |
+| `className`       | `string`                                 | —                   | —           |

@@ -1,0 +1,46 @@
+---
+title: "Tool Call Explorer"
+description: "Trace connections between tools and inspect the calls made through them."
+full: true
+---
+
+<ComponentPreview id="screens/tool-call-explorer">
+
+```tsx title="examples/tool-call-explorer.tsx"
+import { ToolCallExplorerScreen } from "@/screens/tool-call-explorer";
+
+export default function Example() {
+  return <ToolCallExplorerScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ToolCallExplorerScreen } from "@/screens/tool-call-explorer";
+```
+
+## Props
+
+| Prop           | Type                                                     | Default                   | Description |
+| -------------- | -------------------------------------------------------- | ------------------------- | ----------- |
+| `workspace`    | `string`                                                 | `"Tideglass Observatory"` | —           |
+| `agent`        | `AtcAgent`                                               | `sampleAgent`             | —           |
+| `tools`        | `AtcTool[]`                                              | `sampleTools`             | —           |
+| `calls`        | `AtcCall[]`                                              | `sampleCalls`             | —           |
+| `now`          | `number`                                                 | `sampleNow`               | —           |
+| `live`         | `boolean`                                                | `true`                    | —           |
+| `defaultRange` | `AtcRange`                                               | `"today"`                 | —           |
+| `onSelect`     | `(selection: AtcSelection) => void`                      | —                         | —           |
+| `onResolve`    | `(call: AtcCall, answer: "approve" \| "reject") => void` | —                         | —           |
+| `onModeChange` | `(tool: AtcTool, mode: AtcMode) => void`                 | —                         | —           |
+| `catalog`      | `AtcTool[]`                                              | `sampleCatalog`           | —           |
+| `onConnect`    | `(tool: AtcTool) => void`                                | —                         | —           |
+| `onDisconnect` | `(tool: AtcTool) => void`                                | —                         | —           |
+| `onAddTool`    | `() => void`                                             | —                         | —           |
+| `onPause`      | `(paused: boolean) => void`                              | —                         | —           |
+| `loading`      | `boolean`                                                | `false`                   | —           |
+| `empty`        | `boolean`                                                | `false`                   | —           |
+| `layout`       | `"canvas" \| "compact" \| "org"`                         | `"org"`                   | —           |

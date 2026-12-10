@@ -1,0 +1,26 @@
+---
+title: "Rerank List"
+description: "Compare search results with the shorter list of sources selected for the prompt."
+---
+
+<ComponentPreview id="components/rerank-list">
+  <include cwd lang="tsx" meta='title="examples/rerank-list.tsx"'>
+    src/examples/rerank-list.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { RerankList } from "@voidmix/ui/components/rerank-list";
+```
+
+## Props
+
+| Prop        | Type                                               | Default | Description                                                                                        |
+| ----------- | -------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------- |
+| `queries`\* | `RerankQuery[]`                                    | —       | —                                                                                                  |
+| `model`\*   | `{ id: string; name: string; subtitle?: string; }` | —       | The reranker – its name and a line under it                                                        |
+| `topK`      | `number`                                           | `3`     | How many chunks go into the prompt – default 3                                                     |
+| `autoPlay`  | `boolean`                                          | `true`  | Ranks by itself and moves on to the next question – on by default; reduced motion shows the result |
+| `className` | `string`                                           | —       | —                                                                                                  |

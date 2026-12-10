@@ -1,0 +1,173 @@
+@reference "@voidmix/ui/theme.css";
+
+@layer components {
+  .ui-as-page-title {
+    letter-spacing: -0.02em;
+    color: var(--ui-shell-ink);
+  }
+  .ui-as-page-sub {
+    margin: 6px 0 0;
+    color: var(--ui-shell-muted);
+  }
+  .ui-sg-icon {
+    background: var(--ui-shell-logo-bg, #fff);
+    box-shadow:
+      inset 0 0 0 0.5px var(--ui-shell-line-strong),
+      0 1px 2px rgba(0, 0, 0, 0.06);
+    color: var(--ui-shell-ink);
+  }
+  .ui-sg-icon__remove {
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+    color: var(--ui-shell-muted);
+  }
+  .ui-sg-confirm {
+    padding: 12px 12px 14px 16px;
+    box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+    animation: ui-as-rise 260ms var(--ui-shell-ease) both;
+  }
+}
+
+/* screens/workspace-settings */
+/* Settings / General – rows in cards like Settings / Profile, the company context as a field of its own */
+.ui-sg {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.ui-sg-head h2 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--strong);
+}
+.ui-sg-head p {
+  max-width: 620px;
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ui-shell-muted);
+}
+.ui-as-page-sub + .ui-sg-card {
+  margin-top: 24px;
+}
+.ui-sg-row + .ui-sg-row {
+  box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+}
+.ui-sg-label b {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--strong);
+}
+.ui-sg-label small {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ui-shell-muted);
+}
+/* Long names, addresses and links wrap instead of pushing the control out */
+.ui-sg-label b,
+.ui-sg-label small {
+  overflow-wrap: anywhere;
+}
+/* Buttons never squeeze into an ellipsis next to a long label */
+.ui-sg-row > :is(button, .ui-as-anchor),
+.ui-sg-control > button {
+  flex: none;
+}
+
+/* Fields: the library's Text Field at a fixed width – 32px, a hairline that only firms up on focus (no ring) */
+
+/* The icon: the first letter until there is a picture; a small × to remove it */
+.ui-sg-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.ui-sg-icon__remove:hover {
+  color: var(--ui-shell-ink);
+}
+/* A 32px target around the small × */
+.ui-sg-icon__remove::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+}
+.ui-sg-icon__remove:focus-visible {
+  outline: 2px solid var(--ui-as-focus);
+  outline-offset: 2px;
+  box-shadow: var(--card-shadow);
+  color: var(--ui-shell-ink);
+}
+
+/* Company context: a calm writing field; a count and a button to give it more room */
+
+/* Danger zone: the same card, the action in red; confirming asks for the name */
+.ui-sg-danger:hover {
+  background: color-mix(in srgb, var(--ui-red, #f04438) 6%, transparent);
+}
+.ui-sg-danger:focus-visible {
+  outline: 2px solid var(--ui-as-focus);
+  outline-offset: 2px;
+  box-shadow: inset 0 0 0 0.5px rgba(220, 38, 38, 0.35);
+}
+.ui-sg-danger--solid {
+  padding: 0 12px;
+  background: var(--ui-red, #f04438);
+  box-shadow: none;
+  color: #fff;
+}
+.ui-sg-danger--solid:hover {
+  background: var(--ui-danger, #c4320a);
+}
+.ui-sg-danger:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.ui-sg-danger--solid:disabled:hover {
+  background: var(--ui-red, #f04438);
+}
+.ui-sg-confirm label {
+  display: grid;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--ui-shell-muted);
+}
+.ui-sg-confirm b {
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+}
+@variant dark {
+  .ui-sg-danger:not(.ui-sg-danger--solid) {
+    color: var(--ui-red, #ff6b5f);
+  }
+}
+
+/* A list that lost its last focusable row takes the focus itself – ringed like a field */
+.ui-sg-card[tabindex="-1"]:focus-visible {
+  outline: 2px solid var(--ui-as-focus);
+  outline-offset: 2px;
+  box-shadow: var(--card-shadow);
+}
+
+/* Narrow: each control goes under its label, full width */
+@container ui-as-main (max-width: 600px) {
+  .ui-sg-row,
+  .ui-sg-confirm {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+  .ui-sg-field {
+    width: 100%;
+  }
+  .ui-sg-danger {
+    justify-content: center;
+  }
+  .ui-sg-confirm .ui-sg-control > * {
+    flex: 1;
+    justify-content: center;
+  }
+}

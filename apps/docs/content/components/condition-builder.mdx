@@ -1,0 +1,28 @@
+---
+title: "Condition Builder"
+description: "Compose IF, AND, and OR workflow conditions across typed fields and operators."
+---
+
+<ComponentPreview id="components/condition-builder">
+  <include cwd lang="tsx" meta='title="examples/condition-builder.tsx"'>
+    src/examples/condition-builder.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ConditionBuilder } from "@voidmix/ui/components/condition-builder";
+```
+
+## Props
+
+| Prop           | Type                             | Default              | Description |
+| -------------- | -------------------------------- | -------------------- | ----------- |
+| `fields`\*     | `ConditionFieldOption[]`         | —                    | —           |
+| `value`        | `ConditionGroup`                 | —                    | —           |
+| `defaultValue` | `ConditionGroup`                 | —                    | —           |
+| `onChange`     | `(next: ConditionGroup) => void` | —                    | —           |
+| `title`        | `string`                         | `"Match conditions"` | —           |
+| `maxRules`     | `number`                         | `10`                 | —           |
+| `readOnly`     | `boolean`                        | `false`              | —           |

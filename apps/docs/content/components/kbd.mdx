@@ -1,0 +1,24 @@
+---
+title: "Kbd"
+description: "Show the keys for a shortcut alongside the action it triggers."
+---
+
+<ComponentPreview id="components/kbd">
+  <include cwd lang="tsx" meta='title="examples/kbd.tsx"'>
+    src/examples/kbd.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { Kbd } from "@voidmix/ui/components/kbd";
+```
+
+## Props
+
+| Prop       | Type                          | Default | Description |
+| ---------- | ----------------------------- | ------- | ----------- |
+| `keys`     | `string \| readonly string[]` | —       | —           |
+| `size`     | `"sm" \| "md"`                | —       | —           |
+| `platform` | `KbdPlatform`                 | —       | —           |

@@ -1,0 +1,43 @@
+---
+title: "Avatar"
+description: "Person and agent avatars with deterministic initials and hues, presence dots, and AvatarGroup stacking."
+---
+
+<NativePreview id="avatar" />
+
+## Usage
+
+```tsx title="native/avatar.tsx"
+import { Avatar, AvatarGroup } from "@voidmix/ui-native/components/avatar";
+
+export function Collaborators() {
+  return (
+    <AvatarGroup max={3} size={32}>
+      <Avatar name="Linnea Park" status="online" />
+      <Avatar name="Release Bot" kind="agent" />
+      <Avatar name="David Chen" />
+      <Avatar name="Mira Sato" />
+    </AvatarGroup>
+  );
+}
+```
+
+## Props
+
+### `Avatar`
+
+| Prop     | Type                   | Default    | Description                                                          |
+| -------- | ---------------------- | ---------- | -------------------------------------------------------------------- |
+| `name`   | `string`               | —          | Used for initials, deterministic color hue, and accessibility label. |
+| `src`    | `string`               | —          | Image URI; falls back cleanly to initials if loading fails.          |
+| `size`   | `AvatarSize`           | `32`       | Pixel size (`20 \| 24 \| 32 \| 40`) matching `@voidmix/ui`.          |
+| `shape`  | `"circle" \| "square"` | `"circle"` | Defaults to `"square"` when `kind="agent"`.                          |
+| `status` | `AvatarStatus`         | —          | Presence dot (`"online" \| "away" \| "busy"`).                       |
+| `kind`   | `"person" \| "agent"`  | `"person"` | Defaults agents to squircle geometry and `"AI"` fallback initials.   |
+
+### `AvatarGroup`
+
+| Prop   | Type         | Default | Description                                                     |
+| ------ | ------------ | ------- | --------------------------------------------------------------- |
+| `max`  | `number`     | `4`     | Maximum visible avatars before rendering a `+N` overflow badge. |
+| `size` | `AvatarSize` | `32`    | Controls overlap spacing and overflow badge size.               |

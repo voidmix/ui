@@ -1,0 +1,237 @@
+---
+title: MCP
+description: Set up your coding agent to find, inspect, and install Voidmix UI from the shadcn registry.
+---
+
+import { Tab, Tabs } from "@fumadocs/base-ui/components/tabs";
+
+Use the hosted **Voidmix UI Remote MCP server** at `https://ui.voidmix.com/mcp` for zero-install access to both `@voidmix/ui` (Web) and `@voidmix/ui-native` (React Native), or connect the local [shadcn MCP server](https://ui.shadcn.com/docs/mcp) to install directly into a `components.json` project. No API key is required.
+
+## Hosted remote MCP server (recommended)
+
+Point any MCP client supporting Streamable HTTP (`2025-03-26`) to `https://ui.voidmix.com/mcp`. No local `npx` process or `components.json` setup is required to search components, read documentation, generate install commands, or publish custom theme registries.
+
+<Tabs items={["Claude Code", "Cursor", "VS Code", "Codex"]}>
+  <Tab value="Claude Code">
+
+```bash
+claude mcp add --transport http voidmix-ui https://ui.voidmix.com/mcp
+```
+
+Or add to `.mcp.json`:
+
+```json title=".mcp.json"
+{
+  "mcpServers": {
+    "voidmix-ui": {
+      "type": "http",
+      "url": "https://ui.voidmix.com/mcp"
+    }
+  }
+}
+```
+
+  </Tab>
+  <Tab value="Cursor">
+
+```json title=".cursor/mcp.json"
+{
+  "mcpServers": {
+    "voidmix-ui": {
+      "url": "https://ui.voidmix.com/mcp"
+    }
+  }
+}
+```
+
+  </Tab>
+  <Tab value="VS Code">
+
+```json title=".vscode/mcp.json"
+{
+  "servers": {
+    "voidmix-ui": {
+      "type": "http",
+      "url": "https://ui.voidmix.com/mcp"
+    }
+  }
+}
+```
+
+  </Tab>
+  <Tab value="Codex">
+
+```toml title="config.toml"
+[mcp_servers.voidmix-ui]
+url = "https://ui.voidmix.com/mcp"
+```
+
+  </Tab>
+</Tabs>
+
+### Remote MCP tools
+
+| Tool                  | What it does                                                                                                                                         |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `list_catalog`        | Lists Web (`components`, `blocks`, `screens`, `illustrations`, `motion`, `theme`) and React Native (`@voidmix/ui-native`) catalog entries.           |
+| `search_components`   | Searches Web and React Native components, screens, and guides by keyword or alias (for example `"approval"`, `"command palette"`, `"bottom sheet"`). |
+| `get_component`       | Returns component documentation Markdown, dependencies, install commands, and optionally full registry source files.                                 |
+| `get_install_command` | Generates `bun` / `npx` / `pnpm` / `npm` commands for Web registry items (optionally bundled with a custom `themeId`) or `@voidmix/ui-native`.       |
+| `get_doc`             | Reads any documentation page in Markdown (such as `installation`, `theming`, `native/tokens`, or `native/components/approval-card`).                 |
+| `create_custom_theme` | Publishes a custom light/dark palette + radius + density theme to `/r/theme/<id>.json` and returns the install command and live preview link.        |
+
+---
+
+## Local shadcn MCP server (optional)
+
+### 1. Register the Voidmix registry
+
+Open your React 19 and Tailwind CSS v4 app in your coding client. If the app has no `components.json`, run `npx shadcn@latest init` from the app directory.
+
+Merge the `@voidmix` entry into `registries` in `components.json`. Keep any registries you've already configured.
+
+```json title="components.json"
+{
+  "registries": {
+    "@voidmix": "https://ui.voidmix.com/r/{name}.json"
+  }
+}
+```
+
+### 2. Connect the shadcn MCP server
+
+Select your client and run its setup command from the app directory. If you already have a working shadcn MCP server for this app, skip to [Verify the connection](#3-verify-the-connection).
+
+<Tabs items={["Claude Code", "Cursor", "VS Code", "Codex"]}>
+  <Tab value="Claude Code">
+
+```bash
+npx shadcn@latest mcp init --client claude
+```
+
+The command writes `.mcp.json`. Restart Claude Code, approve the project server if prompted, and run `/mcp` to check that `shadcn` is connected.
+
+  </Tab>
+  <Tab value="Cursor">
+
+```bash
+npx shadcn@latest mcp init --client cursor
+```
+
+The command writes `.cursor/mcp.json`. Open Cursor's MCP settings and enable `shadcn`. Check that its tools appear in the server list.
+
+  </Tab>
+  <Tab value="VS Code">
+
+```bash
+npx shadcn@latest mcp init --client vscode
+```
+
+Open the generated `.vscode/mcp.json` and select **Start** above the `shadcn` entry. Open Copilot Chat in Agent mode to use the tools.
+
+  </Tab>
+  <Tab value="Codex">
+
+```bash
+codex mcp add shadcn -- npx -y shadcn@latest mcp
+```
+
+For manual or project-specific setup, add this table to `~/.codex/config.toml` or a trusted project's `.codex/config.toml`.
+
+```toml title="config.toml"
+[mcp_servers.shadcn]
+command = "npx"
+args = ["-y", "shadcn@latest", "mcp"]
+```
+
+Start a new Codex session in the app directory. In the Codex terminal UI, run `/mcp` to see the active server.
+
+  </Tab>
+</Tabs>
+
+See the [shadcn MCP guide](https://ui.shadcn.com/docs/mcp#configuration) for manual configuration.
+
+### 3. Verify the connection
+
+Send this prompt in your coding agent.
+
+```text
+Use the shadcn MCP server to list this project's registries and search @voidmix for "approval". Show the matching item names and descriptions.
+```
+
+The result should include the `@voidmix` registry and [Approval Card](/docs/components/approval-card).
+
+## Tools
+
+| Tool                                | What it returns                                                                                                                                                           |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `get_project_registries`            | Registries available in the current project.                                                                                                                              |
+| `list_items_in_registries`          | Catalog entries from the selected registries.                                                                                                                             |
+| `search_items_in_registries`        | Catalog entries matching a search query.                                                                                                                                  |
+| `view_items_in_registries`          | Item descriptions, types, file counts, and dependencies.                                                                                                                  |
+| `get_add_command_for_items`         | A shadcn CLI command for adding selected items. The agent still needs to run the command.                                                                                 |
+| `get_item_examples_from_registries` | Demo items published in a registry. Find Voidmix usage examples in the [catalog](/docs), including the [Approval Card Markdown guide](/llms/components/approval-card.md). |
+| `get_audit_checklist`               | The shadcn checklist an agent can use after generating component code.                                                                                                    |
+
+## Example prompts
+
+### Inspect a component
+
+```text
+Use shadcn MCP to inspect @voidmix/tool-call-card. Then read the item manifest at https://ui.voidmix.com/r/tool-call-card.json to show its main props and the files it installs.
+```
+
+### Add an approval flow
+
+```text
+Use shadcn MCP to inspect and add @voidmix/theme and @voidmix/approval-card. Then render an approval card for a proposed action in this app and wire up the Approve and Deny handlers.
+```
+
+### Add a full-page screen
+
+```text
+Use shadcn MCP to inspect @voidmix/run-review. Add the screen and its dependencies, then mount it on a run review route using this app's router.
+```
+
+The registry puts library files under `components/voidmix/` and full-page screen files under `components/screens/`. The theme item also adds the semantic tokens and keyframes used by Voidmix UI to the stylesheet configured in `components.json`.
+
+## Troubleshooting
+
+| Symptom                                                 | What to check                                                                                                                                                                     |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The server is missing or won't start.                   | Confirm `shadcn` is enabled in your client and `npx` is available to it. Restart the client after changing the configuration.                                                     |
+| The server connects but can't find `@voidmix`.          | Check the `registries` entry in `components.json`. In a monorepo, open the app folder as your workspace or set the server's working directory to the folder containing that file. |
+| The agent answers without searching the registry.       | Enable the shadcn tools in your client and name both the server and `@voidmix` in your prompt.                                                                                    |
+| The catalog search works but installation fails.        | Run `npx shadcn@latest view @voidmix/approval-card` from the app directory to check that the item resolves, then run the add command there to see any file or dependency error.   |
+| Status colors or motion are missing after installation. | Add `@voidmix/theme` and check that the stylesheet in `components.json` is loaded by your app and processed by Tailwind CSS v4.                                                   |
+
+## Use the registry from the terminal
+
+The shadcn CLI uses the same `components.json` entry.
+
+```bash
+npx shadcn@latest search @voidmix -q approval
+npx shadcn@latest view @voidmix/approval-card
+npx shadcn@latest add @voidmix/theme @voidmix/approval-card
+```
+
+## Registry & LLM endpoints
+
+Use these endpoints from custom tooling, CI, or an agent without MCP configured.
+
+| Endpoint                               | Purpose                                                             |
+| -------------------------------------- | ------------------------------------------------------------------- |
+| [`/mcp`](/mcp)                         | Hosted Streamable HTTP MCP server (`GET` info, `POST` JSON-RPC).    |
+| [`/r/registry.json`](/r/registry.json) | Standard shadcn registry index (also available at `/r/index.json`). |
+| [`/r/theme.json`](/r/theme.json)       | Semantic status tokens, sizing, shadows, and keyframes.             |
+| `/r/theme/<id>.json`                   | Dynamic custom theme published from `/docs/theming` or MCP.         |
+| `/r/<slug>.json`                       | Item manifest with source files and dependencies.                   |
+| `/r/<section>/<slug>.json`             | Section-qualified item manifest.                                    |
+| [`/llms.txt`](/llms.txt)               | Plain-text catalog index for coding agents.                         |
+| `/llms/<section>/<slug>.md`            | Markdown documentation and usage examples for each entry.           |
+
+The companion Agent Skill is available through the skills CLI.
+
+```bash
+npx skills add voidmix/ui
+```

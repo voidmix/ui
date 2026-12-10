@@ -1,0 +1,27 @@
+---
+title: "Setup Guide"
+description: "Work through a workspace setup checklist and see which tasks remain."
+---
+
+<ComponentPreview id="components/setup-guide">
+  <include cwd lang="tsx" meta='title="examples/setup-guide.tsx"'>
+    src/examples/setup-guide.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { SetupGuide } from "@voidmix/ui/components/setup-guide";
+```
+
+## Props
+
+| Prop        | Type                       | Default         | Description |
+| ----------- | -------------------------- | --------------- | ----------- |
+| `title`     | `string`                   | `"Setup guide"` | —           |
+| `groups`\*  | `SetupGroup[]`             | —               | —           |
+| `onEdit`    | `() => void`               | —               | —           |
+| `onClose`   | `() => void`               | —               | —           |
+| `onChange`  | `(done: string[]) => void` | —               | —           |
+| `className` | `string`                   | —               | —           |

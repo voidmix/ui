@@ -1,0 +1,1201 @@
+@reference "@voidmix/ui/theme.css";
+
+@layer components {
+  .ui-th {
+    container: ui-th / inline-size;
+    background: var(--ui-shell-panel);
+    .ui-th-dock__rows {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ui-th-tile {
+      border-radius: var(--ui-radius-lg, 10px);
+      color: var(--ui-shell-ink);
+    }
+    .ui-th-opt {
+      padding: 4px 8px 4px 4px;
+      border-radius: calc(var(--ui-radius-sm, 5px) + 3px);
+      color: var(--ui-shell-ink);
+      transition: background-color 120ms ease;
+    }
+  }
+  .ui-th-head {
+    height: var(--as-head-h, 48px);
+    padding: 0 12px 0 20px;
+  }
+  .ui-th-sr {
+    clip-path: inset(50%);
+  }
+  .ui-th-summary {
+    border-radius: calc(var(--ui-radius-sm, 5px) + 3px);
+    background: var(--ui-shell-panel);
+  }
+  .ui-th-summary__item {
+    padding: 0 8px;
+    border-radius: calc(var(--ui-radius-sm, 5px) + 1px);
+    color: var(--ui-shell-muted);
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+  .ui-th-summary__ring {
+    box-shadow: inset 0 0 0 1.5px var(--th-c-teal);
+  }
+  .ui-th-summary__sep {
+    color: var(--ui-shell-faint);
+  }
+  .ui-th-summary__dot {
+    background: var(--th-c-amber);
+  }
+  .ui-th-scroll {
+    overscroll-behavior: contain;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 20px);
+  }
+  .ui-th-col {
+    max-width: calc(var(--th-col) + 48px);
+    margin: 0 auto;
+    padding: calc(var(--as-head-h, 48px) + 8px) 24px 32px;
+    color: var(--ui-shell-ink);
+  }
+  .ui-th-foot {
+    padding: 4px 24px 20px;
+  }
+  .ui-th-foot__col {
+    max-width: var(--th-col);
+    margin: 0 auto;
+  }
+  .ui-th-above {
+    padding: 0 2px;
+  }
+  .ui-th-uploads {
+    margin: -2px 0 0;
+  }
+  .ui-th-voice {
+    animation: fade-in 220ms ease both;
+  }
+  .ui-th-voice__dot {
+    background: var(--th-c-red);
+    animation: ui-th-live 1.4s ease-in-out infinite;
+  }
+  .ui-th-stop-pill {
+    padding: 0 12px 0 10px;
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+    color: var(--ui-shell-ink);
+    animation: fade-in 200ms ease both;
+    transition: background-color 140ms ease;
+  }
+  .ui-th-stop__square {
+    background: currentColor;
+  }
+  .ui-th-skel-line {
+    height: 1lh;
+  }
+  .ui-th-who {
+    color: var(--ui-shell-ink);
+  }
+  .ui-th-tools__head {
+    padding: 0 8px;
+    border-radius: calc(var(--ui-radius-sm, 5px) + 1px);
+    color: var(--ui-shell-muted);
+    transition:
+      color 140ms ease,
+      background-color 140ms ease;
+  }
+  .ui-th-tools__glyph {
+    color: var(--ui-shell-muted);
+  }
+  .ui-th-skel-open {
+    padding: 0 10px;
+  }
+  .ui-th-user {
+    animation: ui-th-in 420ms var(--th-out) both;
+  }
+  .ui-th-user__bubble {
+    padding: 8px 14px;
+    border-radius: calc(var(--ui-radius-lg, 10px) + 6px);
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-ink);
+    transition: opacity 200ms ease;
+  }
+  .ui-th-agent {
+    animation: ui-th-in 420ms var(--th-out) both;
+  }
+  .ui-th-tp {
+    padding: 2px 4px 16px;
+  }
+  .ui-th-tp__goal {
+    color: var(--ui-shell-text);
+  }
+  .ui-th-tp__label {
+    color: var(--ui-shell-muted);
+  }
+  .ui-th-tp__steps {
+    margin: 0 -10px;
+    padding: 6px 10px;
+    border-radius: var(--ui-radius-lg, 10px);
+    background: var(--th-tray);
+  }
+  .ui-th-tp__step {
+    color: var(--ui-shell-ink);
+  }
+  .ui-th-user__context {
+    color: var(--ui-shell-muted);
+  }
+  .ui-th-errmark {
+    color: var(--th-c-red);
+  }
+  .ui-th-avatar {
+    grid-template-columns: repeat(3, 3px);
+    grid-auto-rows: 3px;
+    place-content: center;
+  }
+  .ui-th-stopped {
+    color: var(--ui-shell-muted);
+  }
+  .ui-th-stopped__mark {
+    background: var(--ui-shell-faint);
+  }
+  .ui-th-tools__title {
+    animation: fade-in 320ms ease both;
+  }
+  .ui-th-tools__chev {
+    color: var(--ui-shell-faint);
+    transition:
+      opacity 140ms ease,
+      transform 240ms var(--th-out);
+  }
+  .ui-th-tools__wrap {
+    grid-template-rows: 1fr;
+    transition:
+      grid-template-rows 460ms var(--th-out),
+      opacity 300ms ease;
+  }
+  .ui-th-tools__list {
+    margin: 0 0 0 7px;
+    padding: 0 0 0 12px;
+    box-shadow: inset 1px 0 0 var(--ui-shell-line);
+  }
+  .ui-th-tool {
+    color: var(--ui-shell-text);
+    transition: transform 460ms var(--th-out);
+  }
+  .ui-th-tool__mark {
+    color: var(--ui-shell-muted);
+  }
+  .ui-th-tool__stop {
+    background: var(--ui-shell-faint);
+  }
+  .ui-th-tool__icon {
+    color: var(--ui-shell-faint);
+  }
+  .ui-th-tool__error {
+    color: var(--ui-shell-muted);
+  }
+  .ui-th-task__title {
+    color: var(--ui-shell-ink);
+  }
+  .ui-th-task__status {
+    color: var(--ui-shell-muted);
+  }
+  .ui-th-ask {
+    margin: -2px 0;
+    color: var(--ui-shell-muted);
+  }
+  .ui-th-ask__dot {
+    margin: 0 4px;
+    background: var(--th-c-amber);
+  }
+  .ui-th-ask__q {
+    color: var(--ui-shell-text);
+    transition: color 140ms ease;
+  }
+  .ui-th-ask__state {
+    color: var(--ui-shell-faint);
+  }
+  .ui-th-error {
+    color: var(--ui-shell-text);
+  }
+  .ui-th-away {
+    padding: 12px 8px 8px;
+    border-radius: calc(var(--ui-radius-lg, 10px) + 2px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+    animation: ui-th-in 420ms var(--th-out) both;
+  }
+  .ui-th-away__head {
+    padding: 0 6px 2px;
+  }
+  .ui-th-away__title {
+    color: var(--ui-shell-ink);
+  }
+  .ui-th-away__row {
+    padding: 0 6px;
+    border-radius: calc(var(--ui-radius-sm, 5px) + 1px);
+    color: var(--ui-shell-ink);
+    transition: background-color 140ms ease;
+  }
+  .ui-th-away__name {
+    flex: 0 1 auto;
+  }
+  .ui-th-away__note {
+    flex: 0 100 auto;
+    color: var(--ui-shell-muted);
+  }
+  .ui-th-away__links {
+    padding: 2px 0 0;
+  }
+  .ui-th-divider {
+    margin: -4px 0;
+  }
+  .ui-th-divider__line {
+    background: var(--ui-shell-line);
+  }
+  .ui-th-divider__label {
+    color: var(--ui-shell-muted);
+  }
+  .ui-th-banner {
+    padding: 0 4px 0 12px;
+    background: color-mix(in srgb, var(--ui-shell-ink) 5%, var(--ui-shell-panel));
+    color: var(--ui-shell-text);
+    animation: ui-th-drop 240ms var(--th-out) both;
+  }
+  .ui-th-banner__ok {
+    color: var(--th-c-green);
+  }
+  .ui-th-jump {
+    padding: 0 10px 0 12px;
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow-hover);
+    color: var(--ui-shell-ink);
+    transform: translateX(-50%);
+    animation: ui-th-rise 260ms var(--th-out) both;
+    transition: box-shadow 140ms ease;
+  }
+  .ui-th-jump__live {
+    background: var(--th-c-blue);
+    animation: ui-th-live 1.4s ease-in-out infinite;
+  }
+  .ui-th-file__mark {
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-muted);
+  }
+  .ui-th-upring {
+    color: var(--ui-shell-text);
+  }
+  .ui-th-dockwrap {
+    grid-template-rows: 1fr;
+    width: min(calc(100% + 16px), calc(var(--th-col) + 16px));
+    margin: -8px 0 0 max(-8px, calc((100% - var(--th-col) - 16px) / 2));
+    transition:
+      grid-template-rows 420ms var(--th-out),
+      opacity 260ms ease;
+  }
+  .ui-th-dockwrap__inner {
+    padding: 8px 8px 0;
+  }
+  .ui-th-dockmin {
+    padding: 0 8px 0 14px;
+    color: var(--ui-shell-muted);
+    animation: fade-in 220ms ease both;
+  }
+  .ui-th-dockmin__dot {
+    background: var(--th-c-amber);
+  }
+  .ui-th-dock {
+    padding: 10px 8px 6px;
+    animation: fade-in 260ms ease both;
+    transition: background-color 400ms ease;
+  }
+  .ui-th-dock__head {
+    padding: 0 4px;
+  }
+  .ui-th-dock__task {
+    color: var(--ui-shell-muted);
+  }
+  .ui-th-dock__pager {
+    color: var(--ui-shell-muted);
+  }
+  .ui-th-dock__page {
+    border-radius: calc(var(--ui-radius-sm, 5px) + 1px);
+    color: var(--ui-shell-muted);
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+  .ui-th-dock__q {
+    padding: 0 4px;
+    color: var(--ui-shell-ink);
+  }
+  .ui-th-dock__facts {
+    padding: 0 4px;
+  }
+  .ui-th-opt__summary {
+    color: var(--ui-shell-muted);
+  }
+  .ui-th-tag {
+    padding: 0 6px;
+    border-radius: calc(var(--ui-radius-sm, 5px) - 1px);
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-muted);
+  }
+  .ui-th-own {
+    padding: 2px 4px;
+    border-radius: calc(var(--ui-radius-sm, 5px) + 3px);
+    transition: background-color 120ms ease;
+  }
+  .ui-th-own__input {
+    color: var(--ui-shell-ink);
+    caret-color: var(--ui-shell-accent);
+  }
+  .ui-th-tp__needs {
+    margin: 0 -10px;
+    padding: 8px 8px 8px 10px;
+    border-radius: var(--ui-radius-lg, 10px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+  }
+  .ui-th-tp__needs-q {
+    color: var(--ui-shell-ink);
+  }
+  .ui-th-tp__mark {
+    box-shadow: inset 0 0 0 1.2px var(--ui-shell-line-strong, rgba(0, 0, 0, 0.16));
+    background: var(--th-tray);
+    color: var(--ui-shell-panel);
+  }
+  .ui-th-tp__decided {
+    margin: 0 -10px;
+    padding: 2px 10px;
+    border-radius: var(--ui-radius-lg, 10px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+  }
+  .ui-th-tp__decided-q {
+    color: var(--ui-shell-ink);
+  }
+  .ui-th-tp__decided-a {
+    color: var(--ui-shell-muted);
+  }
+  .ui-th-tp__link {
+    padding: 0 8px;
+    border-radius: calc(var(--ui-radius-sm, 5px) + 1px);
+    color: var(--ui-shell-faint);
+    transition:
+      color 140ms ease,
+      background-color 140ms ease;
+  }
+  .ui-th-file__x {
+    border-radius: calc(var(--ui-radius-sm, 5px) + 1px);
+    color: var(--ui-shell-muted);
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+  .ui-th-file__bar {
+    background: var(--ui-shell-line);
+  }
+}
+
+/* screens/workspace-conversation */
+/* Thread: one conversation in a reading column, the composer at the bottom; artifacts open in the shell's work area */
+/* The Task tab lives in the shell's work area, outside .ui-th – it shares the tints */
+.ui-th,
+.ui-th-tp {
+  --ui-th-focus: var(--ui-focus, rgba(0, 96, 226, 0.7));
+  --th-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --th-col: 680px;
+  --th-wait-bg: #ff9c0029;
+  --th-wait-fg: var(--ui-warning, #b25e00);
+  /* Accents – only ever small marks: rings, glyphs, badges, dots; text stays gray and black */
+  --th-c-purple: var(--ui-purple, #a651f0);
+  --th-c-green: var(--ui-green, #5fc88a);
+  --th-c-orange: var(--ui-orange, #f28a2e);
+  --th-c-blue: var(--ui-blue, #0190fe);
+  --th-c-amber: var(--ui-amber, #e8b000);
+  --th-c-teal: var(--ui-teal, #13b3a0);
+  --th-c-pink: var(--ui-pink, #ee3e9e);
+  --th-c-red: var(--ui-red, #f04438);
+}
+@variant dark {
+  :is(.ui-th, .ui-th-tp) {
+    --ui-th-focus: var(--ui-focus, rgba(77, 141, 255, 0.8));
+    --th-wait-bg: #fb6a0025;
+    --th-wait-fg: var(--ui-warning, #ffb35c);
+    --th-c-purple: var(--ui-purple, #b98af0);
+    --th-c-green: var(--ui-green, #7dcf9f);
+    --th-c-orange: var(--ui-orange, #f2a15c);
+    --th-c-blue: var(--ui-blue, #4fb0fe);
+    --th-c-amber: var(--ui-amber, #e6c24d);
+    --th-c-teal: var(--ui-teal, #4fc3b4);
+    --th-c-pink: var(--ui-pink, #f06db5);
+    --th-c-red: var(--ui-red, #ff6b5f);
+  }
+}
+/* Focus: one ring – 2px accent – for the keyboard only; a text field shows its caret, never a ring */
+.ui-th :focus-visible,
+.ui-th-tp :focus-visible {
+  outline: 2px solid var(--ui-th-focus);
+  outline-offset: 2px;
+}
+.ui-th :is(input, textarea):focus-visible {
+  outline: none;
+}
+.ui-th-scroll:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ---------- Head: the thread's name and a quiet summary – no fill, no line: the conversation runs up under it ---------- */
+.ui-th-head > * {
+  pointer-events: auto;
+}
+/* With the work area open the counts would sit over the text – they step aside */
+.ui-as-app[data-panel="open"] .ui-th-summary {
+  display: none;
+}
+.ui-th-summary__item:hover {
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-ink);
+}
+.ui-th-summary__item .ui-th-num {
+  margin-right: -2px;
+  color: var(--ui-shell-text);
+}
+
+/* ---------- Body: the conversation, the banner over its top, the Jump pill over its bottom ---------- */
+.ui-th-body {
+  flex: 1;
+  flex-direction: column;
+}
+/* The conversation runs up to the main area's top edge and only fades in its last few pixels */
+.ui-th-scroll {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20px);
+}
+/* No chat yet: the empty state sits in the middle of the column's height */
+.ui-th-col:has(> .ui-th-empty) {
+  box-sizing: border-box;
+  min-height: 100%;
+}
+
+/* Yours: a soft bubble on the right */
+.ui-th-user[data-status="queued"] .ui-th-user__bubble,
+.ui-th-user[data-status="sending"] .ui-th-user__bubble {
+  opacity: 0.55;
+}
+.ui-th-user__state > svg {
+  flex: none;
+}
+
+/* The orchestrator's: plain text on the page under a small mark */
+/* The orchestrator's mark: a 3 × 3 pixel square like the agents in Collaboration Stream – it ripples while it writes */
+.ui-th-avatar i {
+  border-radius: 0.75px;
+  background: var(--th-c-purple);
+  opacity: 0;
+}
+.ui-th-avatar i[data-on] {
+  opacity: 1;
+}
+.ui-th-avatar[data-busy] i {
+  animation: pulse-soft 1.2s ease-in-out infinite both;
+}
+.ui-th-avatar[data-busy] i:not([data-on]) {
+  opacity: 0.16;
+}
+.ui-th-text p {
+  margin: 0;
+}
+/* The caret while it streams: soft, breathing rather than blinking */
+.ui-th-caret--alone {
+  margin-left: 0;
+}
+
+/* ---------- Tools that ran together ---------- */
+.ui-th-tools > .ui-th-tools__head {
+  margin-left: -8px;
+}
+.ui-th-tools__head:hover {
+  color: var(--ui-shell-text);
+  background: var(--ui-shell-hover);
+}
+.ui-th-tools[data-state="done"] .ui-th-tools__glyph {
+  color: var(--th-c-green);
+}
+.ui-th-tools[data-state="failed"] .ui-th-tools__glyph {
+  color: var(--th-c-red);
+}
+/* While they run the words carry a slow sheen, like the Thinking State's */
+.ui-th-tools__title[data-shimmer]::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  background: linear-gradient(90deg, transparent 38%, var(--ui-shell-card) 50%, transparent 62%)
+    100% 0 / 300% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer 1.8s linear infinite;
+  pointer-events: none;
+}
+.ui-th-tools__head:is(:hover, :focus-visible) .ui-th-tools__chev {
+  opacity: 1;
+}
+.ui-th-tools[data-open="true"] .ui-th-tools__chev {
+  transform: rotate(90deg);
+}
+/* The signature: once the last one is done the rows fold together into the one line above */
+.ui-th-tools[data-open="false"] .ui-th-tools__wrap {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.ui-th-tools[data-open="false"] .ui-th-tool {
+  transform: translateY(-4px);
+}
+.ui-th-tool[data-status="done"] .ui-th-tool__mark {
+  color: var(--th-c-green);
+  --tw-enter-opacity: 0;
+  --tw-enter-scale: 0.4;
+  animation: enter 320ms var(--th-out) both;
+}
+.ui-th-tool[data-status="failed"] .ui-th-tool__mark {
+  color: var(--th-c-red);
+}
+.ui-th-tool[data-status="running"] .ui-th-tool__label {
+  color: var(--ui-shell-ink);
+}
+
+/* ---------- Cards inside an answer – the Tasks and Inbox look ---------- */
+.ui-th-card:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+.ui-th-card + .ui-th-card {
+  margin-top: -4px;
+}
+.ui-th-task__main {
+  flex: 1;
+  flex-direction: column;
+}
+.ui-th-btn:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+.ui-th-btn > svg {
+  flex: none;
+  color: var(--ui-shell-muted);
+}
+.ui-th-btn--quiet {
+  background: none;
+  box-shadow: none;
+  color: var(--ui-shell-text);
+}
+.ui-th-btn--quiet:hover {
+  background: var(--ui-shell-chip);
+  box-shadow: none;
+  color: var(--ui-shell-ink);
+}
+.ui-th-btn--dark {
+  background: var(--ui-shell-ink);
+  box-shadow: none;
+  color: var(--ui-shell-card);
+}
+.ui-th-btn--dark:hover {
+  box-shadow: none;
+  filter: brightness(1.15);
+}
+.ui-th-btn:active {
+  transform: scale(0.97);
+}
+.ui-th-link:hover {
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-ink);
+}
+.ui-th-link > svg {
+  flex: none;
+  color: var(--ui-shell-muted);
+}
+.ui-th-link--tight {
+  height: 18px;
+  margin-left: -2px;
+  padding: 0 4px;
+  font-size: 11px;
+}
+
+/* Errors: one quiet line – the color only in its mark */
+
+/* ---------- Away: what happened since, where you left ---------- */
+.ui-th-away__row:hover {
+  background: var(--ui-shell-hover);
+}
+.ui-th-away__row:focus-visible {
+  outline-offset: -2px;
+}
+.ui-th-away__dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--th-c-amber);
+}
+.ui-th-away__row .ui-th-badge {
+  margin-left: auto;
+}
+
+/* ---------- Connection banner and Jump pill ---------- */
+/* A strip right under the head – the thread's top moves down with it, so nothing hides behind it */
+.ui-th-banner-wrap > * {
+  pointer-events: auto;
+}
+.ui-th-banner:not(:has(.ui-th-banner__retry)) {
+  padding-right: 12px;
+}
+.ui-th-jump:hover {
+  box-shadow:
+    0 0 0 0.5px var(--ui-shell-line-strong),
+    0 4px 12px -2px rgba(0, 0, 0, 0.12);
+}
+.ui-th-jump > svg {
+  flex: none;
+  color: var(--ui-shell-muted);
+}
+.ui-th-icon:hover,
+.ui-th-icon[aria-expanded="true"] {
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-ink);
+}
+.ui-th-icon:active {
+  transform: scale(0.94);
+}
+.ui-th-icon--card {
+  background: var(--ui-shell-card);
+  box-shadow: var(--card-shadow);
+  color: var(--ui-shell-ink);
+}
+.ui-th-icon--card:hover {
+  background: var(--ui-shell-card);
+  box-shadow: var(--card-shadow-hover);
+}
+.ui-th-send:hover {
+  filter: brightness(1.15);
+}
+.ui-th-send:active:not([aria-disabled]) {
+  transform: scale(0.94);
+}
+.ui-th-send[aria-disabled] {
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-faint);
+  cursor: default;
+  filter: none;
+}
+/* Dictating: a live waveform and a timer between Discard and Done */
+.ui-th-wave > i {
+  flex: none;
+  width: 2px;
+  min-height: 3px;
+  border-radius: 1px;
+  background: var(--ui-shell-accent);
+  transition: height 90ms ease-out;
+}
+
+/* ---------- Decision card: its own card, 8px above the composer – folds away with its gap ---------- */
+.ui-th-dockwrap[data-mode="none"] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+/* Room for the card's shadow inside the fold's clip */
+.ui-th-dockwrap__inner > * {
+  margin-bottom: 8px;
+  border-radius: calc(var(--ui-radius-lg, 10px) + 6px);
+  background: var(--ui-shell-card);
+  box-shadow: var(--card-shadow);
+}
+.ui-th-dock[data-pulse] {
+  background: var(--ui-shell-hover);
+}
+.ui-th-dock__page:hover {
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-ink);
+}
+.ui-th-dock__facts > div {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 8px;
+  font-size: 13px;
+  line-height: 20px;
+}
+.ui-th-dock__facts dt {
+  color: var(--ui-shell-muted);
+}
+.ui-th-dock__facts dd {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ui-shell-ink);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-th-opt:hover,
+.ui-th-dock__rows:focus-within .ui-th-opt[aria-selected="true"],
+.ui-th-tile:hover .ui-th-tile__frame,
+.ui-th-tile:focus-visible .ui-th-tile__frame {
+  background: var(--ui-shell-chip);
+}
+.ui-th-dock :is(.ui-th-opt, .ui-th-tile):focus-visible {
+  outline-offset: -2px;
+}
+.ui-th-opt__text {
+  flex: 1;
+  flex-direction: column;
+}
+.ui-th-tile__frame {
+  display: grid;
+  place-items: center;
+  height: 92px;
+  padding: 6px;
+  border-radius: var(--ui-radius-lg, 10px);
+  background: var(--ui-shell-hover);
+  box-shadow: inset 0 0 0 0.5px var(--ui-shell-line);
+  transition: background-color 120ms ease;
+}
+.ui-th-tile__frame {
+  overflow: hidden;
+}
+.ui-th-tile .ui-th-opt__row {
+  gap: 6px;
+  padding: 0 2px 2px;
+}
+/* On a tile the tag sits in the frame's corner */
+.ui-th-tile .ui-th-tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--ui-shell-card);
+  box-shadow: var(--card-shadow);
+}
+/* Your own answer: the last row, a quiet field after the numbers */
+.ui-th-own:hover,
+.ui-th-own:focus-within {
+  background: var(--ui-shell-hover);
+}
+.ui-th-own__input {
+  font: inherit;
+  font-size: 13px;
+}
+.ui-th-own__input::placeholder {
+  color: var(--ui-shell-placeholder);
+}
+.ui-th-send.ui-th-own__send {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 140ms ease,
+    transform 140ms var(--th-out);
+}
+.ui-th-own__send[data-shown] {
+  opacity: 1;
+  pointer-events: auto;
+}
+/* Later: one slim line where the dock was */
+
+/* Where it asked: one compact line – the question waits in the dock */
+.ui-th-ask:hover .ui-th-ask__q {
+  color: var(--ui-shell-ink);
+}
+.ui-th-ask[data-state="answered"] .ui-th-ask__dot {
+  background: var(--th-c-green);
+}
+
+/* ---------- Task tab, in the shell's work area ---------- */
+.ui-th-tp .ui-th-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: calc(var(--ui-radius, 7px) - 1px);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ui-th-tp .ui-th-btn--dark {
+  background: var(--ui-shell-ink);
+  color: var(--ui-shell-card);
+}
+.ui-th-tp .ui-th-btn--dark:hover {
+  filter: brightness(1.15);
+}
+.ui-th-tp .ui-th-badge {
+  flex: none;
+  padding: 0 6px;
+  border-radius: calc(var(--ui-radius-sm, 5px) - 1px);
+  background: var(--th-wait-bg);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--th-wait-fg);
+  white-space: nowrap;
+}
+.ui-th-tp .ui-th-num {
+  font-variant-numeric: tabular-nums;
+}
+.ui-th-tp .ui-th-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ui-th-tp .ui-th-ring {
+  flex: none;
+}
+.ui-th-tp :focus-visible {
+  outline-offset: -2px;
+}
+.ui-th-tp__needs-text {
+  flex: 1;
+  flex-direction: column;
+}
+.ui-th-tp__props > div {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  min-height: 28px;
+}
+.ui-th-tp__props dt {
+  font-size: 12px;
+  color: var(--ui-shell-muted);
+}
+.ui-th-tp__props dd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  font-size: 13px;
+  color: var(--ui-shell-ink);
+}
+.ui-th-tp__props dd > span:not(.ui-th-tp__faint) {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-th-tp__steps {
+  --th-tray: color-mix(in srgb, var(--ui-shell-ink) 2%, var(--ui-shell-panel));
+}
+.ui-th-tp__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  bottom: -6px;
+  left: 7px;
+  width: 1px;
+  background: var(--ui-shell-line);
+}
+.ui-th-tp__step[data-state="done"] .ui-th-tp__mark {
+  background: var(--th-c-blue);
+  box-shadow: none;
+}
+.ui-th-tp__step:is([data-state="done"], [data-state="later"]) .ui-th-tp__step-label {
+  color: var(--ui-shell-muted);
+}
+.ui-th-tp__step[data-state="you"] .ui-th-tp__mark {
+  background: color-mix(in srgb, var(--th-c-orange) 18%, var(--th-tray));
+  box-shadow: inset 0 0 0 1.5px var(--th-c-orange);
+}
+.ui-th-tp__step[data-state="now"] .ui-th-tp__mark {
+  background: color-mix(in srgb, var(--th-c-blue) 18%, var(--th-tray));
+  box-shadow: inset 0 0 0 1.5px var(--th-c-blue);
+}
+.ui-th-tp__note {
+  padding: 0 !important;
+}
+/* Loading: the same column, messages and Task tab – gray bars in place of the words */
+:is(.ui-th, .ui-th-tp) [data-skel] {
+  pointer-events: none;
+}
+.ui-th-user[data-skel] .ui-th-user__bubble {
+  display: flex;
+}
+.ui-th-text[data-skel] p {
+  display: grid;
+}
+.ui-th-tp__goal[data-skel] {
+  display: grid;
+}
+.ui-th-tp__props[data-skel] dt,
+.ui-th-tp__props[data-skel] dd {
+  display: flex;
+  align-items: center;
+  height: 28px;
+}
+.ui-th-tp__label > .ui-th-skel-line {
+  flex: 1;
+}
+.ui-th-foot[data-loading] [data-slot="chat-composer-send"] {
+  background: var(--muted) !important;
+  color: var(--muted-foreground);
+  cursor: default;
+}
+.ui-th-tp__history li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ui-shell-text);
+}
+.ui-th-tp__history li::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 5px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ui-shell-faint);
+}
+.ui-th-tp__history li:first-child {
+  color: var(--ui-shell-ink);
+}
+.ui-th-tp__decided li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+}
+.ui-th-tp__decided li + li {
+  box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+}
+.ui-th-tp__decided li > svg {
+  flex: none;
+  color: var(--th-c-green);
+}
+.ui-th-tp__link:hover {
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-text);
+}
+
+/* Files: in a message and waiting in the composer */
+/* The composer: the library's Chat Composer, as wide as the reading column; what only a thread needs sits just above */
+.ui-th-foot__col > [data-slot="chat-composer"] {
+  width: 100%;
+  max-width: none;
+}
+.ui-th-above > .ui-th-uploads {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.ui-th-above > .ui-th-voice {
+  flex: 1;
+  padding: 4px 6px;
+  border-radius: calc(var(--ui-radius-lg, 10px) + 4px);
+  background: var(--ui-shell-card);
+  box-shadow: var(--card-shadow);
+}
+.ui-th-stop-pill:hover {
+  background: var(--ui-shell-hover);
+}
+.ui-th-file--up {
+  padding-right: 4px;
+  background: var(--ui-shell-hover);
+  box-shadow: inset 0 0 0 0.5px var(--ui-shell-line);
+}
+.ui-th-file--up:is([data-state="waiting"], [data-state="transcribing"]) {
+  max-width: 380px;
+}
+/* "Saved – will transcribe…" is the point of the chip: it wraps rather than cuts off */
+.ui-th-file--up[data-state="waiting"] {
+  height: auto;
+  min-height: 40px;
+  padding-block: 6px;
+}
+.ui-th-file--up[data-state="waiting"] .ui-th-file__meta {
+  white-space: normal;
+}
+.ui-th-file__mark[data-kind="video"] {
+  color: var(--th-c-pink);
+}
+.ui-th-file__mark[data-kind="voice"] {
+  color: var(--th-c-purple);
+}
+.ui-th-file__text {
+  flex: 1;
+  flex-direction: column;
+}
+.ui-th-file__meta > svg,
+.ui-th-file__meta > .ui-th-errmark {
+  flex: none;
+}
+.ui-th-file__x:hover {
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-ink);
+}
+.ui-th-file__bar > span {
+  display: block;
+  height: 100%;
+  background: var(--th-c-blue);
+  transform-origin: left;
+  transition: transform 200ms linear;
+}
+
+/* The shell's buttons wait in the corners – the sidebar's on the left below 900px, the folded work area's on the right: the head steps aside */
+.ui-as-app[data-panel="closed"] .ui-th-head {
+  padding-right: 52px;
+}
+/* The head is the shell's head row (--as-head-h), so it shares the icons' centerline at every width */
+@container ui-as (max-width: 900px) {
+  .ui-th-head {
+    padding-left: 46px;
+    padding-right: 52px;
+  }
+}
+
+/* Phones: the column fills the width, the composer hugs the edges */
+@container ui-th (max-width: 560px) {
+  .ui-th-col {
+    gap: 20px;
+    padding: calc(var(--as-head-h, 48px) + 16px) 12px 24px;
+  }
+  .ui-th-foot {
+    padding: 2px 12px 8px;
+  }
+  .ui-th-dock__tiles {
+    gap: 6px;
+  }
+  .ui-th-user__bubble,
+  .ui-th-user__files {
+    max-width: 88%;
+  }
+  .ui-th-summary__item {
+    padding: 0 6px;
+  }
+  .ui-th-divider__label {
+    display: none;
+  }
+  .ui-th-banner {
+    max-width: calc(100cqw - 104px);
+  }
+  /* On a phone the pill takes the top – the counts make room */
+  .ui-th:has(.ui-th-banner) .ui-th-summary {
+    visibility: hidden;
+  }
+  .ui-th-banner__text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@container ui-th (max-width: 400px) {
+  .ui-th-head {
+    gap: 4px;
+  }
+  .ui-th-file {
+    max-width: 100%;
+  }
+  .ui-th-task__steps {
+    display: none;
+  }
+  .ui-th-banner__count {
+    display: none;
+  }
+}
+
+@keyframes ui-th-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes ui-th-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes ui-th-rise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+}
+@keyframes ui-th-caret {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.12;
+  }
+}
+@keyframes ui-th-live {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-th-user,
+  .ui-th-agent,
+  .ui-th-card,
+  .ui-th-away,
+  .ui-th-dock,
+  .ui-th-dockmin,
+  .ui-th-banner,
+  .ui-th-jump,
+  .ui-th-voice,
+  .ui-th-avatar i,
+  .ui-th-tools__title,
+  .ui-th-tool[data-status="done"] .ui-th-tool__mark {
+    animation: none;
+  }
+  .ui-th-tools__wrap,
+  .ui-th-dockwrap,
+  .ui-th-tool,
+  .ui-th-tools__chev,
+  .ui-th-wave > i,
+  .ui-th-file__bar > span {
+    transition: none;
+  }
+  .ui-th-tools[data-open="false"] .ui-th-tool {
+    transform: none;
+  }
+  .ui-th-tools__title[data-shimmer]::after {
+    display: none;
+  }
+  .ui-th-caret {
+    animation: none;
+    opacity: 0.45;
+  }
+  .ui-th-jump__live,
+  .ui-th-voice__dot {
+    animation: none;
+  }
+}
+
+/* Touch: every control at least 36px */
+@media (pointer: coarse) {
+  .ui-th-btn,
+  .ui-th-summary__item {
+    min-height: 36px;
+  }
+  .ui-th-opt {
+    min-height: 40px;
+  }
+  .ui-th-icon,
+  .ui-th-send {
+    width: 36px;
+    height: 36px;
+  }
+  .ui-th-file__x {
+    width: 32px;
+    height: 32px;
+  }
+}

@@ -1,0 +1,30 @@
+---
+title: "Agent Work Context"
+description: "Step through an agent’s task and inspect its working context alongside the result."
+---
+
+<ComponentPreview id="components/agent-work-context">
+  <include cwd lang="tsx" meta='title="examples/agent-work-context.tsx"'>
+    src/examples/agent-work-context.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AgentWorkContext } from "@voidmix/ui/components/agent-work-context";
+```
+
+## Props
+
+| Prop        | Type                                                                            | Default             | Description                                                                                                                                             |
+| ----------- | ------------------------------------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `user`\*    | `{ name: string; message: string; photo?: string; avatar?: ReactNode; }`        | —                   | Who asked – photo is a URL shown round beside the name (avatar takes your own node instead); without one, or if it doesn't load, the person's full mark |
+| `agent`\*   | `{ id: string; name: string; subtitle?: string; details?: WorkbenchDetail[]; }` | —                   | details go in its info card – \{ label: "Model", value: "…" \}                                                                                          |
+| `tools`\*   | `WorkbenchTool[]`                                                               | —                   | —                                                                                                                                                       |
+| `files`     | `WorkbenchFile[]`                                                               | `[]`                | —                                                                                                                                                       |
+| `steps`\*   | `WorkbenchStep[]`                                                               | —                   | What the agent did and does, oldest first – the last three show in its work area                                                                        |
+| `reading`   | `string`                                                                        | —                   | The file it reads right now                                                                                                                             |
+| `done`      | `boolean`                                                                       | `false`             | Finished – the agent says Done and nothing runs                                                                                                         |
+| `title`     | `string`                                                                        | `"Agent workbench"` | —                                                                                                                                                       |
+| `className` | `string`                                                                        | —                   | —                                                                                                                                                       |

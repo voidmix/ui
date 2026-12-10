@@ -1,0 +1,34 @@
+---
+title: "API Key Manager"
+description: "Scoped API key management block with key creation, reveal/copy controls, scope badges, and two-step revocation."
+---
+
+<ComponentPreview id="blocks/api-key-manager">
+
+```tsx title="examples/api-key-manager.tsx"
+import { ApiKeyManager } from "@voidmix/ui/blocks/api-key-manager";
+
+export default function Example() {
+  return <ApiKeyManager />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ApiKeyManager } from "@voidmix/ui/blocks/api-key-manager";
+```
+
+## Props
+
+| Prop              | Type                             | Default         | Description |
+| ----------------- | -------------------------------- | --------------- | ----------- |
+| `title`           | `string`                         | `"API keys"`    | —           |
+| `description`     | `string`                         | —               | —           |
+| `initialKeys`     | `ApiKeyRecord[]`                 | `defaultKeys`   | —           |
+| `availableScopes` | `string[]`                       | `defaultScopes` | —           |
+| `onCreate`        | `(record: ApiKeyRecord) => void` | —               | —           |
+| `onRevoke`        | `(id: string) => void`           | —               | —           |
+| `className`       | `string`                         | —               | —           |

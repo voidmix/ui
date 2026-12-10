@@ -1,0 +1,41 @@
+---
+title: "Live Run Summary"
+description: "Watch the current task, elapsed time and cost of a running agent."
+---
+
+<ComponentPreview id="components/live-run-summary">
+  <include cwd lang="tsx" meta='title="examples/live-run-summary.tsx"'>
+    src/examples/live-run-summary.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { LiveRunSummary } from "@voidmix/ui/components/live-run-summary";
+```
+
+## Props
+
+| Prop            | Type                                                                  | Default  | Description |
+| --------------- | --------------------------------------------------------------------- | -------- | ----------- |
+| `state`         | `AgentRunState`                                                       | `"idle"` | —           |
+| `agent`         | `{ name: string; role?: string; mark?: ReactNode }`                   | —        | —           |
+| `steps`         | `AgentRunStep[]`                                                      | `[]`     | —           |
+| `current`       | `{ label: string; kind?: AgentStepKind; icon?: ReactNode }`           | —        | —           |
+| `since`         | `number`                                                              | —        | —           |
+| `until`         | `number`                                                              | —        | —           |
+| `pausedFor`     | `number`                                                              | `0`      | —           |
+| `cost`          | `number`                                                              | —        | —           |
+| `ask`           | `{ title: string; command?: string; icon?: ReactNode }`               | —        | —           |
+| `outcome`       | `{ added?: number; removed?: number; files?: number; note?: string }` | —        | —           |
+| `error`         | `string`                                                              | —        | —           |
+| `defaultFolded` | `boolean`                                                             | `false`  | —           |
+| `onPause`       | `() => void`                                                          | —        | —           |
+| `onResume`      | `() => void`                                                          | —        | —           |
+| `onCancel`      | `() => void`                                                          | —        | —           |
+| `onAllow`       | `() => void`                                                          | —        | —           |
+| `onDecline`     | `() => void`                                                          | —        | —           |
+| `onRetry`       | `() => void`                                                          | —        | —           |
+| `onOpenLog`     | `() => void`                                                          | —        | —           |
+| `className`     | `string`                                                              | —        | —           |

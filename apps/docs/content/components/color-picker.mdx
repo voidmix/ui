@@ -1,0 +1,30 @@
+---
+title: "Color Picker"
+description: "Choose an agent’s color and preview how it will appear across the workspace."
+---
+
+<ComponentPreview id="components/color-picker">
+  <include cwd lang="tsx" meta='title="examples/color-picker.tsx"'>
+    src/examples/color-picker.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ColorPicker } from "@voidmix/ui/components/color-picker";
+```
+
+## Props
+
+| Prop           | Type                      | Default    | Description |
+| -------------- | ------------------------- | ---------- | ----------- |
+| `open`         | `boolean`                 | —          | —           |
+| `defaultOpen`  | `boolean`                 | `false`    | —           |
+| `onOpenChange` | `(open: boolean) => void` | —          | —           |
+| `label`        | `string`                  | `"Color"`  | —           |
+| `showValue`    | `boolean`                 | `true`     | —           |
+| `size`         | `"sm" \| "md"`            | `"md"`     | —           |
+| `side`         | `"bottom" \| "top"`       | `"bottom"` | —           |
+| `align`        | `"start" \| "end"`        | `"start"`  | —           |
+| `name`         | `string`                  | —          | —           |

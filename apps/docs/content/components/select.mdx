@@ -1,0 +1,39 @@
+---
+title: "Select"
+description: "Choose a role, model or time zone from a list of options."
+---
+
+<ComponentPreview id="components/select">
+  <include cwd lang="tsx" meta='title="examples/select.tsx"'>
+    src/examples/select.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { Select } from "@voidmix/ui/components/select";
+```
+
+## Props
+
+| Prop               | Type                                            | Default     | Description |
+| ------------------ | ----------------------------------------------- | ----------- | ----------- |
+| `options`\*        | `SelectOption[]`                                | —           | —           |
+| `value`            | `string \| null`                                | —           | —           |
+| `defaultValue`     | `string \| null`                                | `null`      | —           |
+| `onChange`         | `(value: string, option: SelectOption) => void` | —           | —           |
+| `placeholder`      | `string`                                        | `"Choose…"` | —           |
+| `label`            | `ReactNode`                                     | —           | —           |
+| `hint`             | `ReactNode`                                     | —           | —           |
+| `error`            | `ReactNode`                                     | —           | —           |
+| `optional`         | `boolean`                                       | `false`     | —           |
+| `size`             | `Size`                                          | `"md"`      | —           |
+| `disabled`         | `boolean`                                       | `false`     | —           |
+| `name`             | `string`                                        | —           | —           |
+| `required`         | `boolean`                                       | —           | —           |
+| `id`               | `string`                                        | —           | —           |
+| `className`        | `string`                                        | —           | —           |
+| `triggerClassName` | `string`                                        | —           | —           |
+| `aria-label`       | `string`                                        | —           | —           |
+| `ref`              | `Ref<HTMLButtonElement>`                        | —           | —           |

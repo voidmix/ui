@@ -1,0 +1,88 @@
+---
+title: "Dialog"
+description: "Edit an agent’s details or confirm a deletion without leaving the list."
+---
+
+<ComponentPreview id="components/dialog">
+  <include cwd lang="tsx" meta='title="examples/dialog.tsx"'>
+    src/examples/dialog.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx title="usage/rename-project-dialog.tsx"
+import { useState } from "react";
+import { Button } from "@voidmix/ui/components/button";
+import { Dialog } from "@voidmix/ui/components/dialog";
+import { TextField } from "@voidmix/ui/components/text-field";
+
+export function RenameProjectDialog({ onSave }: { onSave: (name: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState("Quarterly review");
+
+  return (
+    <Dialog
+      title="Rename project"
+      description="The new name will appear in your workspace."
+      trigger={<Button variant="secondary">Rename</Button>}
+      open={open}
+      onOpenChange={setOpen}
+      footer={
+        <Button
+          disabled={!name.trim()}
+          onClick={() => {
+            onSave(name.trim());
+            setOpen(false);
+          }}
+        >
+          Save
+        </Button>
+      }
+    >
+      <TextField
+        label="Project name"
+        value={name}
+        onChange={(event) => setName(event.target.value)}
+      />
+    </Dialog>
+  );
+}
+```
+
+Use `trigger` on its own for a dialog that manages its open state. Supply `open` and `onOpenChange` when the app needs to open or close it, such as after saving.
+
+## Confirm a destructive action
+
+```tsx title="usage/delete-project-dialog.tsx"
+import { Button } from "@voidmix/ui/components/button";
+import { AlertDialog } from "@voidmix/ui/components/dialog";
+
+export function DeleteProjectDialog({ onDelete }: { onDelete: () => Promise<void> }) {
+  return (
+    <AlertDialog
+      title="Delete project?"
+      description="This permanently removes the project and its runs."
+      trigger={<Button variant="destructive">Delete project</Button>}
+      confirmLabel="Delete project"
+      onConfirm={onDelete}
+      danger
+    />
+  );
+}
+```
+
+If `onConfirm` returns a promise, the dialog waits for it to resolve before closing. If it rejects, the dialog shows an error and lets the user retry.
+
+## Props
+
+| Prop                                    | Description                                                     |
+| --------------------------------------- | --------------------------------------------------------------- |
+| `title`, `description`                  | The required accessible name and an optional description.       |
+| `trigger`                               | Button that opens the dialog and receives focus again on close. |
+| `open`, `defaultOpen`, `onOpenChange`   | Controlled or initial open state and its change callback.       |
+| `children`, `footer`                    | Dialog body and optional action area for `Dialog`.              |
+| `closeOnBackdrop`, `closeButton`        | Control backdrop dismissal and the close button on `Dialog`.    |
+| `closeLabel`                            | Accessible name of the close button. Defaults to `"Close"`.     |
+| `confirmLabel`, `cancelLabel`, `danger` | Customize the actions on `AlertDialog`.                         |
+| `onConfirm`, `onCancel`                 | Callbacks for the confirm and cancel actions on `AlertDialog`.  |

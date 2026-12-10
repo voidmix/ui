@@ -1,0 +1,38 @@
+---
+title: "Run Review"
+description: "Inspect a proposed run’s steps and output, review the draft, and respond when it needs approval."
+full: true
+---
+
+<ComponentPreview id="screens/run-review">
+
+```tsx title="examples/run-review.tsx"
+import { RunReviewScreen } from "@/screens/run-review";
+
+export default function Example() {
+  return <RunReviewScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { RunReviewScreen } from "@/screens/run-review";
+```
+
+## Props
+
+| Prop        | Type                       | Default                   | Description |
+| ----------- | -------------------------- | ------------------------- | ----------- |
+| `title`     | `string`                   | `"Review a refund draft"` | —           |
+| `steps`     | `RunStep[]`                | `defaultRunSteps`         | —           |
+| `draft`     | `RunDraft \| null`         | `defaultRunDraft`         | —           |
+| `agent`     | `string`                   | `"Refund reviewer"`       | —           |
+| `cost`      | `number`                   | `0.061`                   | —           |
+| `autoRun`   | `boolean`                  | `true`                    | —           |
+| `onApprove` | `(stepId: string) => void` | —                         | —           |
+| `onDeny`    | `(stepId: string) => void` | —                         | —           |
+| `onStop`    | `() => void`               | —                         | —           |
+| `onDone`    | `() => void`               | —                         | —           |

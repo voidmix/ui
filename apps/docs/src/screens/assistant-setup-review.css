@@ -1,0 +1,74 @@
+@layer components {
+  .ui-obr-more {
+    padding: 0 6px;
+    background: var(--obw-line);
+    color: var(--obw-muted);
+  }
+  .ui-obr-row {
+    grid-template-columns: 112px minmax(0, 1fr) auto;
+  }
+  .ui-obr-edit {
+    padding: 0 8px;
+    color: var(--obw-faint);
+    transition:
+      background-color 160ms ease,
+      color 160ms ease;
+  }
+  .ui-obr-go {
+    padding: 0 14px;
+    background: var(--obw-dark);
+    color: var(--obw-on-dark);
+    transition:
+      opacity 160ms ease,
+      transform 160ms var(--obw-out);
+  }
+}
+
+/* screens/assistant-setup-review */
+/* The summary: no card, no lines – a label column and the answers, left-aligned, Edit at the end of each */
+.ui-obr-row dt {
+  color: var(--obw-faint);
+}
+.ui-obr-row dd {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  color: var(--obw-ink);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ui-obr-edit {
+  border: 0;
+  border-radius: 6px;
+}
+.ui-obr-edit:hover {
+  background: var(--obw-line);
+  color: var(--obw-ink);
+}
+.ui-obr-go {
+  border: 0;
+  border-radius: 8px;
+}
+.ui-obr-go:hover {
+  opacity: 0.88;
+}
+.ui-obr-go:active {
+  transform: scale(0.98);
+}
+@media (pointer: coarse) {
+  .ui-obr-row {
+    min-height: 44px;
+  }
+  .ui-obr-edit {
+    height: 36px;
+    padding: 0 10px;
+  }
+  .ui-obr-go {
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-obr * {
+    transition: none !important;
+  }
+}

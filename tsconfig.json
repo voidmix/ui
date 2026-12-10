@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@/*": ["./apps/docs/src/*"],
+      "collections/*": ["./apps/docs/.source/*"],
+      "react-native": ["./packages/ui-native/node_modules/react-native/types_generated/index.d.ts"],
+      "uniwind": ["./packages/ui-native/node_modules/uniwind/dist/module/index.d.ts"],
+      "uniwind/types": ["./packages/ui-native/node_modules/uniwind/types.d.ts"]
+    }
+  },
+  "include": [
+    "apps/docs/src",
+    "apps/docs/source.config.ts",
+    "apps/docs/vite.config.ts",
+    "apps/docs/.source",
+    "tests/ui",
+    "packages/ui/src"
+  ]
+}

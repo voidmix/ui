@@ -1,0 +1,35 @@
+---
+title: "Context Map"
+description: "Compare the context passed between agents before and after a handoff."
+---
+
+<ComponentPreview id="components/context-map">
+  <include cwd lang="tsx" meta='title="examples/context-map.tsx"'>
+    src/examples/context-map.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ContextMap } from "@voidmix/ui/components/context-map";
+```
+
+## Props
+
+| Prop            | Type                                    | Default     | Description |
+| --------------- | --------------------------------------- | ----------- | ----------- |
+| `blocks`\*      | `ContextBlock[]`                        | —           | —           |
+| `limit`\*       | `number`                                | —           | —           |
+| `model`         | `string`                                | —           | —           |
+| `modelIcon`     | `ReactNode`                             | —           | —           |
+| `agents`        | `ContextAgent[]`                        | —           | —           |
+| `agent`         | `string`                                | —           | —           |
+| `onAgentChange` | `(id: string) => void`                  | —           | —           |
+| `compaction`    | `ContextCompaction \| null`             | —           | —           |
+| `view`          | `"before" \| "after"`                   | —           | —           |
+| `onViewChange`  | `(view: "before" \| "after") => void`   | —           | —           |
+| `status`        | `string`                                | —           | —           |
+| `onSelect`      | `(block: ContextBlock \| null) => void` | —           | —           |
+| `title`         | `string`                                | `"Context"` | —           |
+| `className`     | `string`                                | —           | —           |

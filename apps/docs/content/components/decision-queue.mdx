@@ -1,0 +1,24 @@
+---
+title: "Decision Queue"
+description: "Work through pending requests and review the context for each decision."
+---
+
+<ComponentPreview id="components/decision-queue">
+  <include cwd lang="tsx" meta='title="examples/decision-queue.tsx"'>
+    src/examples/decision-queue.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { DecisionQueue } from "@voidmix/ui/components/decision-queue";
+```
+
+## Props
+
+| Prop          | Type                                                             | Default | Description |
+| ------------- | ---------------------------------------------------------------- | ------- | ----------- |
+| `decisions`\* | `Decision[]`                                                     | —       | —           |
+| `onDecide`    | `(decision: Decision, answer: "primary" \| "secondary") => void` | —       | —           |
+| `className`   | `string`                                                         | —       | —           |

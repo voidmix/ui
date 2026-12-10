@@ -1,0 +1,32 @@
+---
+title: "Connector Paths"
+description: "Follow paths between a central product and connected tools."
+---
+
+<ComponentPreview id="illustrations/connector-paths">
+
+```tsx title="examples/connector-paths.tsx"
+import { ConnectorPaths } from "@voidmix/ui/illustrations/connector-paths";
+
+export default function Example() {
+  return <ConnectorPaths />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ConnectorPaths } from "@voidmix/ui/illustrations/connector-paths";
+```
+
+## Props
+
+| Prop        | Type         | Default          | Description |
+| ----------- | ------------ | ---------------- | ----------- |
+| `left`      | `BeamTool[]` | `DEFAULT_LEFT`   | —           |
+| `right`     | `BeamTool[]` | `DEFAULT_RIGHT`  | —           |
+| `center`    | `BeamCenter` | `DEFAULT_CENTER` | —           |
+| `className` | `string`     | —                | —           |
+| `label`     | `string`     | —                | —           |

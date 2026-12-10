@@ -1,0 +1,40 @@
+---
+title: "Stat Card"
+description: "See a metric, its recent change and the trend behind the headline number."
+---
+
+<ComponentPreview id="components/stat-card">
+  <include cwd lang="tsx" meta='title="examples/stat-card.tsx"'>
+    src/examples/stat-card.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { StatCard } from "@voidmix/ui/components/stat-card";
+```
+
+## Props
+
+| Prop            | Type                          | Default     | Description |
+| --------------- | ----------------------------- | ----------- | ----------- |
+| `label`\*       | `string`                      | —           | —           |
+| `value`\*       | `number \| string`            | —           | —           |
+| `format`        | `(n: number) => string`       | `plain`     | —           |
+| `change`        | `number`                      | —           | —           |
+| `changeFormat`  | `(n: number) => string`       | `percent`   | —           |
+| `changeLabel`   | `string`                      | —           | —           |
+| `lowerIsBetter` | `boolean`                     | `false`     | —           |
+| `icon`          | `ReactNode`                   | —           | —           |
+| `chart`         | `ReactNode`                   | —           | —           |
+| `layout`        | `"stacked" \| "inline"`       | `"stacked"` | —           |
+| `footer`        | `ReactNode`                   | —           | —           |
+| `loading`       | `boolean`                     | `false`     | —           |
+| `href`          | `string`                      | —           | —           |
+| `onClick`       | `() => void`                  | —           | —           |
+| `hitProps`      | `HTMLAttributes<HTMLElement>` | —           | —           |
+| `action`        | `ReactNode`                   | —           | —           |
+| `selected`      | `boolean`                     | —           | —           |
+| `className`     | `string`                      | —           | —           |
+| `style`         | `CSSProperties`               | —           | —           |

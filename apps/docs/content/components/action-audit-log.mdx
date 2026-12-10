@@ -1,0 +1,31 @@
+---
+title: "Action Audit Log"
+description: "Inspect changes across connected apps and see which dependent actions will be undone together."
+---
+
+<ComponentPreview id="components/action-audit-log">
+  <include cwd lang="tsx" meta='title="examples/action-audit-log.tsx"'>
+    src/examples/action-audit-log.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ActionAuditLog } from "@voidmix/ui/components/action-audit-log";
+```
+
+## Props
+
+| Prop            | Type                      | Default    | Description |
+| --------------- | ------------------------- | ---------- | ----------- |
+| `entries`\*     | `LedgerEntry[]`           | —          | —           |
+| `agent`         | `string`                  | —          | —           |
+| `now`           | `number`                  | —          | —           |
+| `undone`        | `string[]`                | —          | —           |
+| `defaultUndone` | `string[]`                | `[]`       | —           |
+| `onUndo`        | `(ids: string[]) => void` | —          | —           |
+| `onRedo`        | `(ids: string[]) => void` | —          | —           |
+| `pointAt`       | `string \| null`          | `null`     | —           |
+| `title`         | `string`                  | `"Ledger"` | —           |
+| `className`     | `string`                  | —          | —           |

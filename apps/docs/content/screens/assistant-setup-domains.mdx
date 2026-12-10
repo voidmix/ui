@@ -1,0 +1,41 @@
+---
+title: "Assistant Setup · Domains"
+description: "Enter the domains the assistant should learn from before configuring its behavior."
+full: true
+---
+
+<ComponentPreview id="screens/assistant-setup-domains">
+
+```tsx title="examples/assistant-setup-domains.tsx"
+import { AssistantSetupDomainsScreen } from "@/screens/assistant-setup-domains";
+
+export default function Example() {
+  return <AssistantSetupDomainsScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AssistantSetupDomainsScreen } from "@/screens/assistant-setup-domains";
+```
+
+## Props
+
+| Prop             | Type                          | Default                | Description |
+| ---------------- | ----------------------------- | ---------------------- | ----------- |
+| `defaultDomains` | `string[]`                    | `[]`                   | —           |
+| `autoType`       | `string`                      | —                      | —           |
+| `onContinue`     | `(domains: string[]) => void` | —                      | —           |
+| `onBack`         | `() => void`                  | —                      | —           |
+| `onLogout`       | `() => void`                  | —                      | —           |
+| `email`          | `string`                      | `"alex@northwind.com"` | —           |
+| `product`        | `string`                      | `"Lumen"`              | —           |
+| `logo`           | `ReactNode`                   | —                      | —           |
+| `autoFocus`      | `boolean`                     | —                      | —           |
+| `layout`         | `"inset" \| "flat"`           | —                      | —           |
+| `step`           | `number`                      | `1`                    | —           |
+| `steps`          | `number`                      | `4`                    | —           |
+| `className`      | `string`                      | —                      | —           |

@@ -1,0 +1,36 @@
+---
+title: "Empty State"
+description: "Framed or bare empty placeholder with icon frame, heading, description, and action slot."
+---
+
+<NativePreview id="empty-state" />
+
+## Usage
+
+```tsx title="native/empty-state.tsx"
+import { Button, EmptyState } from "@voidmix/ui-native";
+
+export function EmptyQueue({ onNewRun }: { onNewRun: () => void }) {
+  return (
+    <EmptyState
+      title="No active runs"
+      text="Dispatch a task to a connected runner to see live activity here."
+      action={
+        <Button size="sm" variant="primary" onPress={onNewRun}>
+          Start run
+        </Button>
+      }
+    />
+  );
+}
+```
+
+## Props
+
+| Prop     | Type        | Default | Description                                          |
+| -------- | ----------- | ------- | ---------------------------------------------------- |
+| `title`  | `ReactNode` | —       | Primary centered heading.                            |
+| `text`   | `ReactNode` | —       | Supporting muted explanation beneath the heading.    |
+| `icon`   | `ReactNode` | —       | Optional icon rendered inside a muted rounded badge. |
+| `action` | `ReactNode` | —       | Optional CTA buttons rendered below the description. |
+| `bare`   | `boolean`   | `false` | Removes the rounded bordered panel wrapper.          |

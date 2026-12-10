@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+@source "../";
+
+@layer base {
+  html {
+    @apply bg-background text-foreground font-sans;
+  }
+}

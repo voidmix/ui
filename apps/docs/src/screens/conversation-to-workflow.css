@@ -1,0 +1,1386 @@
+@reference "@voidmix/ui/theme.css";
+
+@layer base {
+  .ui-caw-rich p {
+    margin: 0;
+  }
+}
+
+@layer components {
+  .ui-caw-agent-mark {
+    grid-template-columns: repeat(3, 3px);
+    grid-auto-rows: 3px;
+    place-content: center;
+  }
+  .ui-caw-tile {
+    background: var(--ui-shell-card);
+    box-shadow: var(--caw-shadow);
+    color: var(--ui-shell-muted);
+  }
+  .ui-caw-caret {
+    background: rgb(var(--caw-blue));
+    vertical-align: -2px;
+    animation: ui-caw-blink 900ms steps(2) infinite;
+  }
+  .ui-caw-sheet {
+    left: calc(min(var(--caw-chat-w), calc(100% - 360px)) + 8px);
+    border-radius: var(--ui-shell-radius-panel, 12px);
+    background: var(--ui-shell-panel, var(--ui-shell-card));
+    box-shadow:
+      0 0 0 0.5px var(--ui-shell-line-strong),
+      0 12px 40px -12px rgba(0, 0, 0, 0.22),
+      0 2px 6px -2px rgba(0, 0, 0, 0.08);
+    animation: ui-caw-sheet-in 240ms var(--ui-shell-ease) both;
+  }
+  .ui-caw-sheet__head {
+    padding: 0 10px 0 14px;
+    box-shadow: inset 0 -0.5px 0 var(--ui-shell-line);
+  }
+  .ui-caw-icon {
+    border-radius: calc(var(--ui-radius, 7px) - 1px);
+    color: var(--ui-shell-muted);
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+  .ui-caw-sheet__body {
+    overscroll-behavior: contain;
+  }
+  .ui-caw-sheet__table {
+    border-collapse: collapse;
+  }
+  .ui-caw-sheet__cell {
+    display: -webkit-box;
+  }
+  .ui-caw-sheet__empty {
+    color: var(--ui-shell-muted);
+  }
+  .ui-caw-sheet__foot {
+    box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+    color: var(--ui-shell-muted);
+  }
+  .ui-caw {
+    grid-template-columns: min(var(--caw-chat-w), calc(100% - 360px)) minmax(0, 1fr);
+  }
+  .ui-caw-sr {
+    clip-path: inset(50%);
+  }
+  .ui-caw-chat__head {
+    padding: 0 10px 0 16px;
+    box-shadow: inset 0 -0.5px 0 var(--ui-shell-line);
+  }
+  .ui-caw-mark {
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+  }
+  .ui-caw-thread {
+    padding: 18px 16px 12px;
+  }
+  .ui-caw-block {
+    padding: 10px 12px 12px;
+    border-radius: var(--ui-radius-lg, 10px);
+    background: rgba(0, 0, 0, 0.035);
+    --tw-enter-opacity: 0;
+    --tw-enter-translate-y: 4px;
+    animation: enter 260ms var(--ui-shell-ease) both;
+  }
+  .ui-caw-btn {
+    border-radius: calc(var(--ui-radius, 7px) - 1px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+    color: var(--ui-shell-ink);
+    transition:
+      box-shadow 140ms ease,
+      filter 140ms ease;
+  }
+  .ui-caw-file {
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-self: start;
+    padding: 8px 12px 8px 8px;
+    border-radius: var(--ui-radius-lg, 10px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+    transition: box-shadow 140ms ease;
+  }
+  .ui-caw-next {
+    margin: 0 0 0 -6px;
+  }
+  .ui-caw-composer {
+    padding: 0 12px 12px;
+  }
+  .ui-caw-work {
+    container: caw-work / inline-size;
+    grid-template-rows: minmax(0, 1fr) min(var(--caw-logs-h), calc(100% - 180px));
+    transition: grid-template-rows 260ms var(--ui-shell-ease);
+  }
+  .ui-caw-stage {
+    touch-action: none;
+    background-color: var(--caw-canvas);
+    background-image: radial-gradient(circle at 1px 1px, var(--caw-dot) 0.7px, transparent 1.05px);
+  }
+  .ui-caw-path {
+    padding: 0 10px 0 8px;
+    border-radius: calc(var(--ui-radius, 7px) - 1px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--caw-shadow);
+    color: var(--ui-shell-muted);
+  }
+  .ui-caw-publish {
+    border-radius: calc(var(--ui-radius, 7px) - 1px);
+    background: var(--ui-primary, var(--ui-shell-ink));
+    color: var(--ui-on-primary, var(--ui-shell-card));
+    transition: opacity 140ms ease;
+  }
+  .ui-caw-ghost {
+    inset: 56px 16px 64px;
+  }
+  .ui-caw-ghost__link {
+    background: var(--caw-line-muted);
+  }
+  .ui-caw-world {
+    transform-origin: 0 0;
+  }
+  .ui-caw-group {
+    animation: ui-caw-pop 360ms var(--ui-shell-ease) both;
+  }
+  .ui-caw-line {
+    stroke: var(--caw-line-muted);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-dasharray: 1 1;
+    animation: stroke-draw 420ms var(--ui-shell-ease) both;
+    transition: stroke 240ms ease;
+  }
+  .ui-caw-count {
+    translate: -50% calc(-100% - 4px);
+    color: var(--ui-shell-muted);
+    animation: ui-caw-count 300ms var(--ui-shell-ease) both;
+  }
+  .ui-caw-status {
+    padding: 0 6px 0 4px;
+    border-radius: calc(var(--ui-radius-sm, 5px) - 1px);
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-muted);
+  }
+  .ui-caw-node__task {
+    color: var(--ui-shell-text, var(--ui-shell-muted));
+  }
+  .ui-caw-node__meta {
+    color: var(--ui-shell-ink);
+  }
+  .ui-caw-port {
+    fill: var(--ui-shell-card);
+    stroke: var(--caw-line-muted);
+    stroke-width: 1.5;
+    transition: stroke 300ms ease;
+  }
+  .ui-caw-test {
+    translate: -50% 0;
+    padding: 0 10px 0 8px;
+    border-radius: calc(var(--ui-radius, 7px) - 1px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--caw-shadow);
+    color: var(--ui-shell-ink);
+    transition:
+      background-color 140ms ease,
+      opacity 140ms ease;
+  }
+  .ui-caw-logs {
+    grid-template-columns: var(--caw-list) minmax(0, 1fr);
+    background: var(--ui-shell-card);
+    box-shadow: inset 0 0.5px 0 var(--ui-shell-line-strong);
+  }
+  .ui-caw-logs__toggle {
+    border-radius: calc(var(--ui-radius, 7px) - 1px);
+    color: var(--strong);
+  }
+  .ui-caw-logs__status {
+    padding: 10px 14px 4px;
+    color: var(--ui-shell-muted);
+  }
+  .ui-caw-logs__steps {
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 10px,
+      #000 calc(100% - 10px),
+      transparent
+    );
+    padding: 8px 6px 10px;
+  }
+  .ui-caw-logs__group {
+    padding: 10px 6px 4px;
+  }
+  .ui-caw-logs__none {
+    color: var(--ui-shell-muted);
+  }
+  .ui-caw-sheetlink {
+    padding: 0 8px 0 6px;
+    border-radius: calc(var(--ui-radius, 7px) - 1px);
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-ink);
+    transition: background-color 140ms ease;
+  }
+  .ui-caw-data__body {
+    overscroll-behavior: contain;
+  }
+  .ui-caw-table {
+    border-collapse: collapse;
+  }
+  .ui-caw-placeholder {
+    color: var(--caw-wait-fg);
+  }
+}
+
+/* screens/conversation-to-workflow */
+.ui-caw {
+  --ui-caw-focus: var(--ui-focus, rgba(0, 96, 226, 0.7));
+  --caw-blue: 0, 96, 226;
+  --caw-dot: rgba(0, 0, 0, 0.16);
+  --caw-line: #83c7fe;
+  --caw-shadow:
+    0 0 0 0.5px var(--ui-border, rgba(0, 0, 0, 0.06)), 0 1px 1px -1px rgba(0, 0, 0, 0.1),
+    0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --caw-shadow-hover:
+    0 0 0 0.5px var(--ui-border-strong, rgba(0, 0, 0, 0.1)), 0 2px 6px -2px rgba(0, 0, 0, 0.12);
+  --caw-line-muted: rgba(0, 0, 0, 0.12);
+  --caw-light: var(--ui-blue, #0190fe);
+  --caw-canvas: #fbfbfb;
+  --caw-run-bg: #008ff519;
+  --caw-run-fg: #006dcbf2;
+  --caw-ok-bg: #00a43319;
+  --caw-ok-fg: #007d2ee0;
+  --caw-wait-bg: #ff9c0029;
+  --caw-wait-fg: var(--ui-warning, #b25e00);
+  --caw-wait-edge: rgba(255, 156, 0, 0.45);
+  --caw-chat-w: 380px;
+  --caw-logs-h: 252px;
+}
+@variant dark {
+  .ui-caw {
+    --ui-caw-focus: var(--ui-focus, rgba(77, 141, 255, 0.8));
+    --caw-blue: 77, 141, 255;
+    --caw-dot: rgba(255, 255, 255, 0.12);
+    --caw-line: var(--ui-info, #4fb0fe);
+    --caw-shadow:
+      0 0 0 0.5px var(--ui-border, rgba(255, 255, 255, 0.1)), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+    --caw-shadow-hover: 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 2px 6px -2px rgba(0, 0, 0, 0.5);
+    --caw-line-muted: rgba(255, 255, 255, 0.14);
+    --caw-light: #4fb0fe;
+    --caw-canvas: #151517;
+    --caw-run-bg: #0077ff3a;
+    --caw-run-fg: #4fb0fe;
+    --caw-ok-bg: #00f04a1f;
+    --caw-ok-fg: #5fc88a;
+    --caw-wait-bg: #fb6a0025;
+    --caw-wait-fg: var(--ui-warning, #ffb35c);
+    --caw-wait-edge: rgba(255, 179, 92, 0.45);
+  }
+}
+.ui-caw button:focus-visible,
+.ui-caw-node:focus-visible {
+  outline: 2px solid var(--ui-caw-focus);
+  outline-offset: 2px;
+}
+
+/* The agent's pixel mark – blue, twinkling while it writes */
+.ui-caw-agent-mark {
+  --caw-mark: rgba(0, 96, 226, 0.78);
+}
+@variant dark {
+  .ui-caw-agent-mark {
+    --caw-mark: rgba(77, 141, 255, 0.85);
+  }
+}
+.ui-caw-agent-mark i {
+  border-radius: 0.75px;
+  background: var(--caw-mark);
+  opacity: 0;
+}
+.ui-caw-agent-mark i[data-on] {
+  opacity: 1;
+}
+.ui-caw-agent-mark[data-busy] i {
+  animation: blink 1.2s ease-in-out infinite both;
+}
+.ui-caw-agent-mark[data-busy] i:not([data-on]) {
+  opacity: 0.16;
+}
+
+/* A step's tile: Agent Tree's avatar – 22px, white, a hairline, the app's logo, the agent's pixels or a line icon */
+.ui-caw-tile > svg:not(.ui-caw-agent-mark) {
+  width: 13px;
+  height: 13px;
+}
+.ui-caw-icon:hover {
+  background: var(--ui-shell-hover);
+  color: var(--ui-shell-ink);
+}
+.ui-caw [data-tip]:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  translate: -50% 0;
+  z-index: 9;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.86);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+  color: #fff;
+  pointer-events: none;
+}
+.ui-caw-tb [data-tip]:hover::after {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+
+/* Buttons for a question: white with the card's hairline; the way forward dark */
+.ui-caw-btn:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+.ui-caw-btn[data-primary] {
+  background: var(--ui-primary, var(--ui-shell-ink));
+  box-shadow: none;
+  color: var(--ui-on-primary, var(--ui-shell-card));
+}
+.ui-caw-btn[data-primary]:hover {
+  filter: brightness(1.15);
+}
+
+/* Status chips – the only colour: blue live, amber needs you, green done */
+.ui-caw-chip[data-status="live"] {
+  background: var(--caw-run-bg);
+  color: var(--caw-run-fg);
+}
+.ui-caw-chip[data-status="warn"] {
+  background: var(--caw-wait-bg);
+  color: var(--caw-wait-fg);
+}
+.ui-caw-chip[data-status="done"] {
+  background: var(--caw-ok-bg);
+  color: var(--caw-ok-fg);
+}
+
+/* ---------- Chat ---------- */
+.ui-caw-chat__head b {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--strong);
+}
+.ui-caw-thread {
+  flex: 1;
+  flex-direction: column;
+}
+.ui-caw-msg--user {
+  align-self: flex-end;
+  justify-self: end;
+  max-width: 85%;
+  padding: 8px 12px;
+  border-radius: 12px 12px 4px 12px;
+  background: var(--ui-shell-chip);
+  overflow-wrap: anywhere;
+}
+.ui-caw-rich ol {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 20px;
+}
+.ui-caw-rich li::marker {
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-shell-muted);
+}
+.ui-caw-rich b {
+  font-weight: 600;
+  color: var(--strong);
+}
+.ui-caw-rich code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--ui-shell-chip);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px;
+}
+@keyframes ui-caw-blink {
+  50% {
+    opacity: 0;
+  }
+}
+/* A question in the chat: a light gray fill sets it off the chat – no coloured edge; the answer takes its place once given */
+.ui-caw-block[data-done] {
+  padding: 8px 12px;
+}
+@variant dark {
+  .ui-caw-block {
+    background: rgba(255, 255, 255, 0.05);
+  }
+}
+.ui-caw-block b {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--strong);
+}
+.ui-caw-block > span:not(.ui-caw-actions) {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ui-shell-muted);
+}
+.ui-caw-block .ui-caw-actions {
+  margin-top: 6px;
+}
+.ui-caw-block__done {
+  color: var(--ui-shell-muted) !important;
+}
+.ui-caw-block__done > svg {
+  color: var(--caw-ok-fg);
+}
+.ui-caw-file:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+.ui-caw-file > span {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--ui-shell-chip);
+}
+.ui-caw-file > span svg {
+  width: 18px;
+  height: 18px;
+}
+.ui-caw-file b {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--strong);
+}
+.ui-caw-file small {
+  font-size: 12px;
+  color: var(--ui-shell-muted);
+}
+.ui-caw-next button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 30px;
+  padding: 5px 6px;
+  border-radius: calc(var(--ui-radius, 7px) - 1px);
+  font-size: 13px;
+  text-align: left;
+  color: var(--ui-shell-ink);
+}
+.ui-caw-next button > svg {
+  flex: none;
+  color: var(--ui-shell-muted);
+}
+.ui-caw-next button:hover {
+  background: var(--ui-shell-hover);
+}
+.ui-caw-next button:focus-visible {
+  outline-offset: -2px;
+}
+.ui-caw-skel > :first-child {
+  justify-self: end;
+  margin-bottom: 6px;
+}
+
+/* ---------- The workflow: canvas on top, logs docked under it ---------- */
+.ui-caw-work[data-logs="closed"] {
+  grid-template-rows: minmax(0, 1fr) 40px;
+}
+.ui-caw-stage {
+  -webkit-user-select: none;
+}
+.ui-caw-stage:active {
+  cursor: grabbing;
+}
+.ui-caw-stage[data-glide] .ui-caw-world {
+  transition: transform 600ms var(--ui-shell-ease);
+}
+
+/* Floating on top: the path, what needs you, Publish */
+.ui-caw-bar > * {
+  pointer-events: auto;
+}
+.ui-caw-bar[hidden] {
+  display: none;
+}
+.ui-caw-path > svg {
+  flex: none;
+}
+.ui-caw-path i {
+  font-style: normal;
+  color: var(--ui-shell-muted);
+  opacity: 0.5;
+}
+.ui-caw-path b {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ui-shell-ink);
+}
+.ui-caw-chip--bar {
+  height: 28px;
+  padding: 0 8px;
+  border-radius: calc(var(--ui-radius, 7px) - 1px);
+  font-size: 12px;
+}
+.ui-caw-publish:hover:not(:disabled) {
+  opacity: 0.88;
+}
+.ui-caw-publish[data-done] {
+  background: var(--ui-shell-card);
+  box-shadow: var(--caw-shadow);
+  color: var(--ui-shell-ink);
+}
+.ui-caw-publish[data-done] > svg {
+  color: var(--caw-ok-fg);
+}
+.ui-caw-publish:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* No steps yet: three loading cards in a row, joined by a gray line with hollow dots – stacked when the room is narrow */
+.ui-caw-ghost {
+  --ghost-w: 200px;
+}
+.ui-caw-ghost .ui-caw-node.ui-caw-ghost__card {
+  position: relative;
+  flex: none;
+  width: var(--ghost-w);
+  animation: ui-caw-pop 360ms var(--ui-shell-ease) both;
+}
+.ui-caw-ghost .ui-caw-node.ui-caw-ghost__card:nth-child(4) {
+  animation-delay: 80ms;
+}
+.ui-caw-ghost .ui-caw-node.ui-caw-ghost__card:nth-child(6) {
+  animation-delay: 160ms;
+}
+.ui-caw-ghost__link::before,
+.ui-caw-ghost__link::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: var(--ui-shell-card);
+  box-shadow: inset 0 0 0 1.5px var(--caw-line-muted);
+  z-index: 4;
+}
+.ui-caw-ghost__link::before {
+  left: -3.5px;
+}
+.ui-caw-ghost__link::after {
+  right: -3.5px;
+}
+
+/* Groups: only their name over the first card – the gap between groups does the rest */
+/* A group's name as a tag in its colour – on the canvas and over its steps in the logs */
+.ui-caw-tag {
+  --tag-bg: var(--ui-shell-chip);
+  --tag-fg: var(--ui-shell-muted);
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: calc(var(--ui-radius-sm, 5px) - 1px);
+  background: var(--tag-bg);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+  color: var(--tag-fg);
+}
+/* A long group name ends in an ellipsis instead of running out of its column */
+.ui-caw-tag {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 20px;
+}
+.ui-caw-tag[data-tone="blue"] {
+  --tag-bg: #008ff519;
+  --tag-fg: #006dcbf2;
+}
+.ui-caw-tag[data-tone="pink"] {
+  --tag-bg: #e8458b1a;
+  --tag-fg: #c0266be6;
+}
+.ui-caw-tag[data-tone="violet"] {
+  --tag-bg: #7c3aed17;
+  --tag-fg: #6d28d9e6;
+}
+.ui-caw-tag[data-tone="green"] {
+  --tag-bg: #00a43319;
+  --tag-fg: #007d2ee0;
+}
+.ui-caw-tag[data-tone="amber"] {
+  --tag-bg: #ff9c0029;
+  --tag-fg: var(--ui-warning, #b25e00);
+}
+@variant dark {
+  .ui-caw-tag[data-tone="blue"] {
+    --tag-bg: #0077ff3a;
+    --tag-fg: #4fb0fe;
+  }
+  .ui-caw-tag[data-tone="pink"] {
+    --tag-bg: #ff4f9a2b;
+    --tag-fg: #ff8fbf;
+  }
+  .ui-caw-tag[data-tone="violet"] {
+    --tag-bg: #8b5cf633;
+    --tag-fg: #b79cff;
+  }
+  .ui-caw-tag[data-tone="green"] {
+    --tag-bg: #00f04a1f;
+    --tag-fg: #5fc88a;
+  }
+  .ui-caw-tag[data-tone="amber"] {
+    --tag-bg: #fb6a0025;
+    --tag-fg: var(--ui-warning, #ffb35c);
+  }
+}
+
+/* Lines: drawn in as the step appears, blue once data ran through, a light toward the running step */
+.ui-caw-lines g[data-state="done"] .ui-caw-line {
+  stroke: var(--caw-line);
+}
+.ui-caw-port[data-state="done"] {
+  stroke: var(--caw-line);
+}
+/* The dots sit over the cards' edges */
+.ui-caw-lines g[data-state="skipped"] .ui-caw-line {
+  stroke-dasharray: 3 4;
+  animation: none;
+}
+.ui-caw-light path {
+  fill: none;
+  stroke: var(--caw-light);
+  filter: drop-shadow(0 0 1.5px color-mix(in srgb, var(--caw-light) 30%, transparent));
+  stroke-width: 1.5;
+  stroke-linecap: butt;
+  stroke-opacity: 0.2;
+  opacity: 0;
+}
+/* What left a step: a small count over the line */
+@keyframes ui-caw-count {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+/* A branch's name before anything ran through it */
+.ui-caw-count[data-branch] {
+  font-style: italic;
+  opacity: 0.8;
+}
+
+/* A step: Agent Tree's small white card – avatar, name and app, status; what it does; what it gave and how long it took */
+.ui-caw-node:hover,
+.ui-caw-node[data-selected] {
+  box-shadow: var(--caw-shadow-hover);
+}
+.ui-caw-node:focus:not(:focus-visible) {
+  outline: none;
+}
+.ui-caw-node > * {
+  min-width: 0;
+}
+.ui-caw-node:is([data-state="idle"], [data-state="skipped"]) {
+  opacity: 0.6;
+}
+.ui-caw-node[data-skel] {
+  cursor: default;
+  pointer-events: none;
+  animation: none;
+  opacity: 1;
+}
+.ui-caw-node[data-skel] > :not(.ui-caw-node__top) {
+  align-self: center;
+}
+.ui-caw-node__who b {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--strong);
+}
+.ui-caw-node__who small {
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 14px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ui-shell-muted);
+}
+.ui-caw-node[data-state="warn"] .ui-caw-node__task {
+  color: var(--caw-wait-fg);
+}
+/* Running: Agent Crew's shimmer over what it does */
+.ui-caw-node__task[data-live] {
+  background: linear-gradient(
+      90deg,
+      var(--ui-shell-muted) 0 35%,
+      var(--strong) 50%,
+      var(--ui-shell-muted) 65% 100%
+    )
+    100% 0 / 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: ui-caw-shine 2s linear infinite;
+}
+@keyframes ui-caw-shine {
+  to {
+    background-position: -160% 0;
+  }
+}
+.ui-caw-node__meta span {
+  font-weight: 400;
+  color: var(--ui-shell-muted);
+}
+/* Status: Agent Tree's pill – gray ready, blue running, green done, amber needs a fix */
+/* On a card the pill is its icon alone, as Agent Crew's small cards – the name keeps the room */
+.ui-caw-status[data-icon] {
+  width: 18px;
+  padding: 0;
+  justify-content: center;
+  align-self: center;
+}
+.ui-caw-status[data-status="running"] {
+  background: var(--caw-run-bg);
+  color: var(--caw-run-fg);
+}
+.ui-caw-status[data-status="done"] {
+  background: var(--caw-ok-bg);
+  color: var(--caw-ok-fg);
+}
+.ui-caw-status[data-status="warn"] {
+  background: var(--caw-wait-bg);
+  color: var(--caw-wait-fg);
+}
+.ui-caw-status .ui-caw-spin {
+  width: 10px;
+  height: 10px;
+}
+@keyframes ui-caw-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+}
+/* Changed by the assistant: the step glows once in blue */
+.ui-caw-node[data-flash] {
+  animation:
+    ui-caw-pop 360ms var(--ui-shell-ease) both,
+    ui-caw-flash 1.6s cubic-bezier(0.25, 0.8, 0.3, 1) both;
+}
+@keyframes ui-caw-flash {
+  0% {
+    outline: 1.5px solid rgba(var(--caw-blue), 0.55);
+    outline-offset: 0;
+  }
+  100% {
+    outline: 1px solid transparent;
+    outline-offset: 12px;
+  }
+}
+
+/* Toolbar bottom left, Test workflow in the middle – small and flat, the cards' own hairline */
+.ui-caw-tb button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: calc(var(--ui-radius-sm, 5px));
+  color: var(--ui-shell-muted);
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+.ui-caw-tb button:hover {
+  background: var(--ui-shell-hover);
+  color: var(--ui-shell-ink);
+}
+/* Follow the run: blue while it follows, gray when you move freely */
+.ui-caw-tb .ui-caw-follow[aria-pressed="true"] {
+  background: var(--caw-run-bg);
+  color: var(--caw-run-fg);
+}
+.ui-caw-tb > span {
+  width: 0.5px;
+  height: 12px;
+  margin: 0 2px;
+  background: var(--ui-shell-line-strong);
+}
+.ui-caw-test:hover:not(:disabled) {
+  background: var(--ui-shell-hover);
+}
+.ui-caw-test:disabled {
+  cursor: default;
+}
+.ui-caw-test:disabled:not(:has(.ui-caw-spin)) {
+  opacity: 0.45;
+}
+.ui-caw-test > svg {
+  color: var(--ui-shell-muted);
+}
+
+/* The sheet: a window over the canvas and the logs, beside the chat – as an artifact opens in Claude */
+@variant dark {
+  .ui-caw-sheet {
+    box-shadow:
+      0 0 0 0.5px rgba(255, 255, 255, 0.14),
+      0 12px 40px -12px rgba(0, 0, 0, 0.7);
+  }
+}
+@keyframes ui-caw-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+}
+.ui-caw-sheet__title b {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--strong);
+}
+.ui-caw-sheet__title small {
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ui-shell-muted);
+}
+.ui-caw-sheet__table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 36px;
+  padding: 0 12px;
+  background: var(--ui-shell-panel, var(--ui-shell-card));
+  box-shadow: inset 0 -0.5px 0 var(--ui-shell-line);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--ui-shell-muted);
+}
+.ui-caw-sheet__table tbody th {
+  width: 44px;
+  padding: 0 0 0 14px;
+  font-size: 12px;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+  padding-top: 13px;
+  color: var(--ui-shell-muted);
+}
+.ui-caw-sheet__table td {
+  padding: 12px;
+  box-shadow: inset 0 -0.5px 0 var(--ui-shell-line);
+  vertical-align: top;
+  color: var(--ui-shell-ink);
+}
+.ui-caw-sheet__table tbody th {
+  box-shadow: inset 0 -0.5px 0 var(--ui-shell-line);
+}
+.ui-caw-sheet__table td[data-col="date"] {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ui-caw-sheet__table td:is([data-col="platform"], [data-col="status"]) {
+  white-space: nowrap;
+}
+.ui-caw-sheet__table td[data-col="topic"] {
+  min-width: 160px;
+}
+.ui-caw-sheet__table td[data-col="content"] {
+  min-width: 300px;
+  max-width: 460px;
+}
+.ui-caw-sheet__cell {
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+/* What the live run wrote: a soft blue wash on the cell, a blue dot by the row number */
+.ui-caw-sheet__table td[data-changed] {
+  background: rgba(var(--caw-blue), 0.05);
+  animation: ui-caw-wash 1.6s var(--ui-shell-ease) both;
+}
+@keyframes ui-caw-wash {
+  from {
+    background: rgba(var(--caw-blue), 0.16);
+  }
+}
+.ui-caw-sheet__table tr[data-changed] th[scope="row"] {
+  color: var(--caw-run-fg);
+}
+.ui-caw-sheet__foot i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: rgba(var(--caw-blue), 0.3);
+}
+/* The way in from the logs: the sheet's name beside the step's */
+.ui-caw-sheetlink:hover {
+  background: var(--ui-shell-hover);
+}
+.ui-caw-sheetlink > svg {
+  width: 13px;
+  height: 13px;
+}
+.ui-caw-file[aria-expanded="true"] {
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* Splitters: an invisible 12px strip on the border, a hairline shows on hover, focus and while dragging */
+.ui-caw-split[data-axis="x"] {
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  cursor: col-resize;
+}
+.ui-caw-split[data-axis="y"] {
+  left: 0;
+  right: 0;
+  height: 12px;
+  cursor: row-resize;
+}
+.ui-caw-split::after {
+  content: "";
+  position: absolute;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+.ui-caw-split[data-axis="x"]::after {
+  top: 0;
+  bottom: 0;
+  left: 5.5px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--ui-shell-edge-active, var(--ui-shell-line-strong)) 22%,
+    var(--ui-shell-edge-active, var(--ui-shell-line-strong)) 78%,
+    transparent
+  );
+}
+.ui-caw-split[data-axis="y"]::after {
+  left: 0;
+  right: 0;
+  top: 5.5px;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--ui-shell-edge-active, var(--ui-shell-line-strong)) 22%,
+    var(--ui-shell-edge-active, var(--ui-shell-line-strong)) 78%,
+    transparent
+  );
+}
+.ui-caw-split:hover::after {
+  opacity: 1;
+  transition-delay: 100ms;
+}
+.ui-caw-split[data-dragging]::after,
+.ui-caw-split:focus-visible::after {
+  opacity: 1;
+  transition-delay: 0ms;
+}
+.ui-caw-split:focus {
+  outline: none;
+}
+.ui-caw-split:focus-visible {
+  outline: 2px solid var(--ui-caw-focus);
+  outline-offset: -2px;
+}
+.ui-caw-split--chat {
+  left: calc(min(var(--caw-chat-w), calc(100% - 360px)) - 6px);
+}
+.ui-caw-split--logs {
+  bottom: calc(min(var(--caw-logs-h), calc(100% - 180px)) - 6px);
+}
+.ui-caw-split--list {
+  left: calc(var(--caw-list) - 6px);
+}
+/* While dragging: nothing animates, no text gets selected, the cursor stays the drag cursor */
+.ui-caw[data-resizing] {
+  user-select: none;
+}
+.ui-caw[data-resizing="x"] {
+  cursor: col-resize;
+}
+.ui-caw[data-resizing="y"] {
+  cursor: row-resize;
+}
+.ui-caw[data-resizing] .ui-caw-work,
+.ui-caw[data-resizing] .ui-caw-world {
+  transition: none !important;
+}
+
+/* ---------- Logs: the steps of the last run on the left, the picked step's data as a table ---------- */
+.ui-caw-logs {
+  --caw-list: min(var(--caw-list-w, 232px), calc(100% - 280px));
+}
+.ui-caw-logs__head,
+.ui-caw-data__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 10px 0 8px;
+  box-shadow: inset 0 -0.5px 0 var(--ui-shell-line);
+}
+.ui-caw-logs__toggle:hover {
+  background: var(--ui-shell-hover);
+}
+.ui-caw-logs__toggle > svg {
+  color: var(--ui-shell-muted);
+  transition: rotate 220ms var(--ui-shell-ease);
+}
+.ui-caw-logs__toggle[aria-expanded="false"] > svg {
+  rotate: 180deg;
+}
+.ui-caw-logs__status[data-status="success"] > svg {
+  color: var(--caw-ok-fg);
+}
+.ui-caw-logs__status[data-status="stopped"] {
+  color: var(--caw-wait-fg);
+}
+.ui-caw-logs__steps button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 34px;
+  padding: 0 8px 0 6px;
+  border-radius: calc(var(--ui-radius, 7px) - 1px);
+  font-size: 13px;
+  text-align: left;
+  color: var(--ui-shell-ink);
+  --tw-enter-opacity: 0;
+  --tw-enter-translate-y: 4px;
+  animation: enter 220ms var(--ui-shell-ease) both;
+}
+.ui-caw-logs__steps button:hover {
+  background: var(--ui-shell-hover);
+}
+.ui-caw-logs__steps button[aria-pressed="true"] {
+  background: var(--ui-shell-chip);
+  font-weight: 500;
+}
+.ui-caw-logs__steps button:focus-visible {
+  outline-offset: -2px;
+}
+.ui-caw-logs__steps button > span:not(.ui-caw-tile) {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-caw-logs__steps small {
+  display: grid;
+  flex: none;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ui-shell-muted);
+}
+.ui-caw-logs__steps button[data-state="warn"] small {
+  color: var(--caw-wait-fg);
+}
+.ui-caw-data__head {
+  padding-right: 0.75rem;
+  padding-left: 0.875rem;
+}
+.ui-caw-data__head > b {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--strong);
+}
+/* Input / Output: only the picked one filled, no outline around the pair */
+.ui-caw-seg button {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: calc(var(--ui-radius, 7px) - 1px);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ui-shell-muted);
+}
+.ui-caw-seg button:hover {
+  color: var(--ui-shell-ink);
+}
+.ui-caw-seg button[aria-selected="true"] {
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-ink);
+}
+.ui-caw-data__body:focus-visible {
+  outline: 2px solid var(--ui-caw-focus);
+  outline-offset: -2px;
+}
+.ui-caw-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 32px;
+  padding: 0 12px;
+  background: var(--ui-shell-card);
+  box-shadow: inset 0 -0.5px 0 var(--ui-shell-line);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--ui-shell-muted);
+}
+.ui-caw-table td {
+  height: 40px;
+  max-width: 360px;
+  padding: 0 12px;
+  box-shadow: inset 0 -0.5px 0 var(--ui-shell-line);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ui-shell-ink);
+  --tw-enter-opacity: 0;
+  --tw-enter-translate-y: 4px;
+  animation: enter 220ms var(--ui-shell-ease) both;
+}
+.ui-caw-table :is(th, td):first-child {
+  padding-left: 14px;
+}
+.ui-caw-table :is(th, td)[data-col="row_number"],
+.ui-caw-table :is(th, td)[data-col="chars"],
+.ui-caw-table :is(th, td)[data-col="hashtags"] {
+  font-variant-numeric: tabular-nums;
+}
+.ui-caw-table td:is([data-col="post"], [data-col="content"]) {
+  min-width: 280px;
+}
+
+@container ui-as (max-width: 1100px) {
+  .ui-caw {
+    --caw-chat-w: 330px;
+  }
+}
+/* Narrow work area: the steps run along the top of the logs */
+@container caw-work (max-width: 620px) {
+  .ui-caw-split--list {
+    display: none;
+  }
+  .ui-caw-logs {
+    --caw-list: 100%;
+  }
+  .ui-caw-logs {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .ui-caw-logs__list {
+    box-shadow: inset 0 -0.5px 0 var(--ui-shell-line);
+  }
+  .ui-caw-logs__head {
+    box-shadow: none;
+  }
+  .ui-caw-logs__status {
+    display: none;
+  }
+  .ui-caw-ghost {
+    flex-direction: column;
+    scale: 0.8;
+  }
+  .ui-caw-ghost__link {
+    width: 1.5px;
+    height: 20px;
+  }
+  .ui-caw-ghost__link::before,
+  .ui-caw-ghost__link::after {
+    top: auto;
+    left: 50%;
+    margin: 0 0 0 -3.5px;
+  }
+  .ui-caw-ghost__link::before {
+    top: -3.5px;
+  }
+  .ui-caw-ghost__link::after {
+    bottom: -3.5px;
+  }
+  .ui-caw-logs__steps {
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 6px 6px;
+    scrollbar-width: none;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 10px,
+      #000 calc(100% - 10px),
+      transparent
+    );
+  }
+  .ui-caw-logs__group {
+    display: none;
+  }
+  .ui-caw-logs__steps button {
+    width: auto;
+    max-width: 180px;
+  }
+  .ui-caw-path > span,
+  .ui-caw-path > i {
+    display: none;
+  }
+}
+/* Phones: one side at a time, switched on top – a dot on Chat when it waits for you */
+@container ui-as (max-width: 760px) {
+  .ui-caw-split--chat {
+    display: none;
+  }
+  .ui-caw-sheet {
+    left: 8px;
+    top: 8px;
+  }
+  .ui-caw {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    padding-top: 52px;
+    --caw-logs-h: 44%;
+  }
+  .ui-caw-switch {
+    position: absolute;
+    top: 10px;
+    left: 52px;
+    right: 12px;
+    display: flex;
+    gap: 2px;
+  }
+  .ui-caw-switch button {
+    position: relative;
+    flex: 1;
+    height: 30px;
+    border-radius: calc(var(--ui-radius, 7px) - 1px);
+    font-size: 13px;
+    color: var(--ui-shell-muted);
+  }
+  .ui-caw-switch button[aria-selected="true"] {
+    background: var(--ui-shell-chip);
+    font-weight: 500;
+    color: var(--ui-shell-ink);
+  }
+  .ui-caw-switch button:focus-visible {
+    outline-offset: -2px;
+  }
+  .ui-caw-switch__dot {
+    position: absolute;
+    top: 8px;
+    right: calc(50% - 30px);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--caw-wait-fg);
+  }
+  .ui-caw-chat,
+  .ui-caw-work {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  .ui-caw[data-pane="chat"] .ui-caw-work,
+  .ui-caw[data-pane="run"] .ui-caw-chat {
+    display: none;
+  }
+  .ui-caw-chat {
+    box-shadow: none;
+  }
+  .ui-caw-chat__head {
+    display: none;
+  }
+  .ui-caw-test {
+    left: auto;
+    right: 12px;
+    translate: none;
+  }
+}
+@media (pointer: coarse) {
+  .ui-caw-icon,
+  .ui-caw-tb button {
+    width: 36px;
+    height: 36px;
+  }
+  .ui-caw-split[data-axis="x"] {
+    width: 20px;
+    margin-left: -4px;
+  }
+  .ui-caw-split[data-axis="y"] {
+    height: 20px;
+    margin-bottom: -4px;
+  }
+  .ui-caw-btn {
+    height: 36px;
+  }
+  .ui-caw-next button {
+    min-height: 40px;
+  }
+  .ui-caw-seg button {
+    height: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-caw-sheet,
+  .ui-caw-sheet__table td {
+    animation: none !important;
+  }
+  .ui-caw-agent-mark i,
+  .ui-caw-caret,
+  .ui-caw-msg,
+  .ui-caw-block,
+  .ui-caw-node,
+  .ui-caw-group,
+  .ui-caw-line,
+  .ui-caw-count,
+  .ui-caw-table td,
+  .ui-caw-logs__steps button {
+    animation: none !important;
+  }
+  .ui-caw-node__task[data-live] {
+    animation: none;
+    -webkit-text-fill-color: currentColor;
+    background: none;
+  }
+  .ui-caw-stage[data-glide] .ui-caw-world,
+  .ui-caw-work {
+    transition: none;
+  }
+}

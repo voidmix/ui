@@ -1,0 +1,30 @@
+---
+title: "Model Router"
+description: "Explore how routing rules distribute requests and costs across models."
+---
+
+<ComponentPreview id="components/model-router">
+  <include cwd lang="tsx" meta='title="examples/model-router.tsx"'>
+    src/examples/model-router.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ModelRouter } from "@voidmix/ui/components/model-router";
+```
+
+## Props
+
+| Prop           | Type                                              | Default          | Description                                                             |
+| -------------- | ------------------------------------------------- | ---------------- | ----------------------------------------------------------------------- |
+| `models`\*     | `RouterModel[]`                                   | —                | —                                                                       |
+| `strategies`\* | `RouterStrategy[]`                                | —                | —                                                                       |
+| `live`\*       | `RouterPolicy`                                    | —                | The policy that's live now – the one the picked strategy is compared to |
+| `version`      | `number`                                          | `1`              | Its version – "Policy v14"                                              |
+| `environment`  | `string`                                          | —                | Where it runs – "chat-prod"                                             |
+| `onDeploy`     | `(policy: RouterPolicy) => void \| Promise<void>` | —                | Deploy the policy – while the promise runs the button says Deploying…   |
+| `onChange`     | `(policy: RouterPolicy) => void`                  | —                | —                                                                       |
+| `title`        | `string`                                          | `"Model router"` | —                                                                       |
+| `className`    | `string`                                          | —                | —                                                                       |

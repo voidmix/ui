@@ -1,0 +1,29 @@
+---
+title: "Breakdown Chart"
+description: "Compare the volume of restored footage by format, series, and readiness."
+---
+
+<ComponentPreview id="components/breakdown-chart">
+  <include cwd lang="tsx" meta='title="examples/breakdown-chart.tsx"'>
+    src/examples/breakdown-chart.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { BreakdownChart } from "@voidmix/ui/components/breakdown-chart";
+```
+
+## Props
+
+| Prop             | Type                | Default      | Description |
+| ---------------- | ------------------- | ------------ | ----------- |
+| `records`\*      | `BreakdownRecord[]` | —            | —           |
+| `dimensions`\*   | `Dimension[]`       | —            | —           |
+| `measures`\*     | `Measure[]`         | —            | —           |
+| `title`          | `string`            | `"Workload"` | —           |
+| `defaultMeasure` | `string`            | —            | —           |
+| `defaultSlice`   | `string`            | —            | —           |
+| `defaultSegment` | `string`            | —            | —           |
+| `className`      | `string`            | —            | —           |

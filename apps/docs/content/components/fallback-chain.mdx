@@ -1,0 +1,29 @@
+---
+title: "Fallback Chain"
+description: "Follow a request through alternative providers when an earlier attempt fails."
+---
+
+<ComponentPreview id="components/fallback-chain">
+  <include cwd lang="tsx" meta='title="examples/fallback-chain.tsx"'>
+    src/examples/fallback-chain.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { FallbackChain } from "@voidmix/ui/components/fallback-chain";
+```
+
+## Props
+
+| Prop         | Type                | Default     | Description |
+| ------------ | ------------------- | ----------- | ----------- |
+| `attempts`\* | `FallbackAttempt[]` | —           | —           |
+| `title`      | `string`            | `"Request"` | —           |
+| `route`      | `string`            | —           | —           |
+| `request`    | `ChainEnd`          | —           | —           |
+| `response`   | `ChainEnd`          | —           | —           |
+| `now`        | `number`            | —           | —           |
+| `onRetry`    | `() => void`        | —           | —           |
+| `className`  | `string`            | —           | —           |

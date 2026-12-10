@@ -1,0 +1,54 @@
+{
+  "name": "@voidmix/charts",
+  "version": "0.0.2",
+  "description": "Composable Recharts v3 data visualization components styled with Voidmix UI semantic tokens.",
+  "keywords": [
+    "charts",
+    "data-visualization",
+    "react",
+    "recharts",
+    "tailwindcss",
+    "ui",
+    "voidmix"
+  ],
+  "homepage": "https://github.com/voidmix/ui#readme",
+  "bugs": {
+    "url": "https://github.com/voidmix/ui/issues"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/voidmix/ui.git",
+    "directory": "packages/charts"
+  },
+  "files": [
+    "src",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./chart": "./src/chart.tsx",
+    "./recharts": "./src/recharts.ts",
+    "./source.css": "./src/source.css",
+    "./components/*": "./src/components/*.tsx",
+    "./lib/*": "./src/lib/*.ts"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "clsx": "2.1.1",
+    "react-is": "19.3.1",
+    "recharts": "3.11.3",
+    "tailwind-merge": "3.7.1"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0"
+  }
+}

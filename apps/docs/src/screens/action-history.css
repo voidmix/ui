@@ -1,0 +1,506 @@
+@reference "@voidmix/ui/theme.css";
+
+@layer components {
+  .ui-aga-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ui-aga {
+    container: ui-aga / inline-size;
+    background: var(--ui-shell-panel);
+  }
+  .ui-aga-head {
+    height: var(--as-head-h, 48px);
+    padding: 0 12px 0 20px;
+    box-shadow: inset 0 -0.5px 0 var(--ui-shell-line);
+  }
+  .ui-aga-title {
+    color: var(--ui-shell-ink);
+  }
+  .ui-aga-seg__n {
+    color: var(--ui-shell-faint);
+  }
+  .ui-aga-search {
+    flex: 0 1 220px;
+    padding: 0 8px;
+    border-radius: calc(var(--ui-radius, 7px) - 1px);
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-faint);
+    transition:
+      box-shadow 140ms ease,
+      background-color 140ms ease;
+  }
+  .ui-aga-dhead {
+    padding: 0 12px;
+    border-radius: var(--ui-radius-lg, 10px);
+    background: var(--aga-head);
+    color: var(--ui-shell-ink);
+  }
+  .ui-aga-row {
+    border-radius: calc(var(--ui-radius-sm, 5px) + 3px);
+    transition: background-color 140ms ease;
+  }
+  .ui-aga-center {
+    padding: 40px 24px 80px;
+  }
+  .ui-aga-sr {
+    clip-path: inset(50%);
+  }
+  .ui-aga-dhead__n {
+    padding: 0 5px;
+    border-radius: calc(var(--ui-radius-sm, 5px) + 1px);
+    background: var(--ui-shell-card);
+    box-shadow: 0 0 0 0.5px var(--aga-line);
+    color: var(--ui-shell-muted);
+  }
+  .ui-aga-row__line {
+    color: var(--ui-shell-ink);
+  }
+  .ui-aga-row__sentence {
+    background-position: 0 55%;
+    background-size: 0 1px;
+    transition: color 400ms ease 300ms;
+  }
+  .ui-aga-row__meta {
+    color: var(--ui-shell-muted);
+  }
+  .ui-aga-dot {
+    background: var(--aga-auto);
+  }
+  .ui-aga-row__task {
+    color: var(--ui-shell-faint);
+  }
+  .ui-aga-tag {
+    padding: 0 6px;
+    border-radius: calc(var(--ui-radius-sm, 5px) - 1px);
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-muted);
+  }
+  .ui-aga-final {
+    color: var(--ui-shell-faint);
+  }
+  .ui-aga-mark {
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-muted);
+  }
+  .ui-aga-panel__title {
+    color: var(--ui-shell-ink);
+  }
+  .ui-aga-panel__sub {
+    color: var(--ui-shell-muted);
+  }
+  .ui-aga-faint {
+    color: var(--ui-shell-faint);
+  }
+  .ui-aga-label {
+    color: var(--ui-shell-muted);
+  }
+  .ui-aga-why__text {
+    color: var(--ui-shell-text);
+  }
+  .ui-aga-why__rule {
+    margin: 2px 0 0;
+    box-shadow: inset 0 0.5px 0 var(--aga-line);
+    color: var(--ui-shell-ink);
+  }
+  .ui-aga-note {
+    color: var(--ui-shell-muted);
+  }
+  .ui-aga-undo__how {
+    color: var(--ui-shell-ink);
+  }
+  .ui-aga-preview-wrap {
+    justify-items: start;
+  }
+  .ui-aga-preview {
+    box-shadow: inset 2px 0 0 var(--aga-line);
+    color: var(--ui-shell-text);
+  }
+}
+
+/* screens/action-history */
+.ui-aga,
+.ui-aga-panel {
+  --ui-aga-focus: var(--ui-focus, rgba(0, 96, 226, 0.7));
+  --aga-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --aga-card-shadow: var(
+    --ui-shadow-card,
+    0 0 0 0.5px var(--ui-border, rgba(0, 0, 0, 0.06)),
+    0 1px 1px -1px rgba(0, 0, 0, 0.1),
+    0 1px 2px 0 rgba(0, 0, 0, 0.05)
+  );
+  --aga-line: var(--ui-border, rgba(0, 0, 0, 0.06));
+  --aga-head: color-mix(in srgb, var(--ui-shell-ink) 4.5%, var(--ui-shell-panel));
+  --aga-auto: var(--ui-blue, #0190fe);
+  --aga-approved: var(--ui-amber, #e8b000);
+}
+@variant dark {
+  :is(.ui-aga, .ui-aga-panel) {
+    --ui-aga-focus: var(--ui-focus, rgba(77, 141, 255, 0.8));
+    --aga-card-shadow: var(
+      --ui-shadow-card,
+      0 0 0 0.5px var(--ui-border, rgba(255, 255, 255, 0.08)),
+      0 1px 2px 0 rgba(0, 0, 0, 0.3)
+    );
+    --aga-line: var(--ui-border, rgba(255, 255, 255, 0.07));
+    --aga-auto: var(--ui-blue, #4fb0fe);
+    --aga-approved: var(--ui-amber, #e6c24d);
+  }
+}
+:is(.ui-aga, .ui-aga-panel) :focus-visible {
+  outline: 2px solid var(--ui-aga-focus);
+  outline-offset: 2px;
+}
+:is(.ui-aga, .ui-aga-panel) :is(input, textarea):focus-visible {
+  outline: none;
+}
+
+/* ---------- Head ---------- */
+.ui-aga-seg button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: calc(var(--ui-radius, 7px) - 1px);
+  font-size: 13px;
+  color: var(--ui-shell-muted);
+  white-space: nowrap;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+.ui-aga-seg button:hover {
+  color: var(--ui-shell-ink);
+}
+.ui-aga-seg button[aria-selected="true"] {
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-ink);
+}
+.ui-aga-search:focus-within {
+  background: var(--ui-shell-card);
+  box-shadow: var(--card-shadow-hover);
+}
+.ui-aga-search > svg {
+  flex: none;
+}
+.ui-aga-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ui-shell-ink);
+  outline: none;
+  appearance: none;
+}
+.ui-aga-search input::placeholder {
+  color: var(--ui-shell-placeholder);
+}
+.ui-aga-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* ---------- List ---------- */
+.ui-aga-row:hover {
+  background: var(--ui-shell-hover);
+}
+.ui-aga-row[data-selected] {
+  background: var(--ui-shell-chip);
+}
+.ui-aga-row__main:focus-visible {
+  outline-offset: -2px;
+}
+.ui-aga-row:dir(rtl) .ui-aga-row__line {
+  text-align: right;
+}
+/* The sentence carries the strike: a line drawn through it from the left, then the words fade */
+.ui-aga-row[data-undone] .ui-aga-row__sentence {
+  background-size: 100% 1px;
+  color: var(--ui-shell-faint);
+}
+.ui-aga-row[data-struck] .ui-aga-row__sentence {
+  animation: ui-aga-strike 520ms var(--aga-out) both;
+}
+.ui-aga-who[data-by="approved"] .ui-aga-dot {
+  background: var(--aga-approved);
+}
+.ui-aga-row[data-undone] .ui-aga-dot {
+  background: var(--ui-shell-faint);
+}
+.ui-aga-row[data-struck] .ui-aga-tag {
+  animation: ui-aga-pop 360ms var(--aga-out) 360ms both;
+}
+.ui-aga-mark[data-logo] {
+  background: #fff;
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.08),
+    0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+.ui-aga-mark[data-tile] {
+  box-shadow: none;
+}
+@variant dark {
+  .ui-aga-mark[data-tile] {
+    box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.16);
+  }
+}
+.ui-aga-mark[data-logo] svg {
+  display: block;
+  width: var(--aga-glyph);
+  height: var(--aga-glyph);
+}
+.ui-aga-btn:hover {
+  box-shadow:
+    0 0 0 0.5px var(--ui-border-strong, rgba(0, 0, 0, 0.1)),
+    0 2px 4px rgba(0, 0, 0, 0.06);
+}
+.ui-aga-btn > svg {
+  flex: none;
+  color: var(--ui-shell-muted);
+}
+.ui-aga-btn:where(:has(> svg:first-child)) {
+  padding-left: 8px;
+}
+.ui-aga-btn--sm {
+  height: 26px;
+  font-size: 12.5px;
+}
+.ui-aga-btn--dark {
+  background: var(--ui-shell-ink);
+  box-shadow: none;
+  color: var(--ui-shell-card);
+}
+.ui-aga-btn--dark > svg {
+  color: inherit;
+}
+.ui-aga-btn--dark:hover {
+  box-shadow: none;
+  filter: brightness(1.15);
+}
+.ui-aga-btn:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Panel ---------- */
+.ui-aga-panel--empty {
+  display: grid;
+  min-height: 240px;
+  place-items: center;
+}
+.ui-aga-panel :focus-visible {
+  outline-offset: -2px;
+}
+.ui-aga-panel__title[data-undone] {
+  color: var(--ui-shell-faint);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.ui-aga-props > div {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  align-items: center;
+  min-height: 28px;
+}
+.ui-aga-props dt {
+  font-size: 12px;
+  color: var(--ui-shell-muted);
+}
+.ui-aga-props dd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  font-size: 13px;
+  color: var(--ui-shell-ink);
+}
+.ui-aga-props dd > span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-aga-details > div {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 8px;
+  font-size: 13px;
+  line-height: 20px;
+}
+.ui-aga-details dt {
+  color: var(--ui-shell-muted);
+}
+.ui-aga-details dd {
+  margin: 0;
+  color: var(--ui-shell-ink);
+  overflow-wrap: anywhere;
+}
+.ui-aga-preview:not([data-open]) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+}
+.ui-aga-preview-wrap .ui-aga-preview__more {
+  margin-left: 4px;
+}
+.ui-aga-why .ui-aga-who {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+}
+.ui-aga-why__rule > svg {
+  flex: none;
+  color: var(--ui-shell-muted);
+}
+.ui-aga-why__rule > span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-aga-link:hover {
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-ink);
+}
+.ui-aga-link--text {
+  display: inline-flex;
+  gap: 2px;
+  width: auto;
+  margin-left: auto;
+  padding: 0 4px 0 6px;
+  font-size: 12px;
+  color: var(--ui-shell-muted);
+}
+.ui-aga-note > svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+/* Loading: the same day heads and 56px rows, gray bars in place of the text, each centered in its line */
+.ui-aga [data-skel] {
+  pointer-events: none;
+}
+.ui-aga-row[data-skel] .ui-aga-row__end {
+  align-items: center;
+  height: 20px;
+}
+
+.ui-as-app[data-panel="closed"] .ui-aga-head {
+  padding-right: 52px;
+}
+@container ui-as (max-width: 900px) {
+  .ui-aga-head {
+    padding-left: 46px;
+    padding-right: 52px;
+  }
+}
+@container ui-aga (max-width: 720px) {
+  .ui-aga-seg__n {
+    display: none;
+  }
+}
+@container ui-aga (max-width: 560px) {
+  .ui-aga-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .ui-aga-search {
+    flex: 0 0 28px;
+    justify-content: center;
+    padding: 0 7px;
+  }
+  .ui-aga-search input::placeholder {
+    color: transparent;
+  }
+  .ui-aga-search:focus-within,
+  .ui-aga-search:has(input:not(:placeholder-shown)) {
+    flex: 1 1 auto;
+    justify-content: flex-start;
+  }
+  .ui-aga-head:has(.ui-aga-search:focus-within) .ui-aga-seg,
+  .ui-aga-head:has(.ui-aga-search input:not(:placeholder-shown)) .ui-aga-seg {
+    display: none;
+  }
+  /* The filters scroll sideways when they don't fit, fading at the edge */
+  .ui-aga-seg {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+  .ui-aga-seg::-webkit-scrollbar {
+    display: none;
+  }
+  .ui-aga-seg button:focus-visible {
+    outline-offset: -2px;
+  }
+  .ui-aga-row__time {
+    display: none;
+  }
+  .ui-aga-row__line {
+    display: -webkit-box;
+    white-space: normal;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .ui-aga-row__end {
+    width: auto;
+  }
+  .ui-aga-row__end .ui-aga-btn > span {
+    display: none;
+  }
+  .ui-aga-row__end .ui-aga-btn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+  }
+}
+
+@keyframes ui-aga-strike {
+  0% {
+    background-size: 0 1px;
+    color: var(--ui-shell-ink);
+  }
+  60% {
+    background-size: 100% 1px;
+    color: var(--ui-shell-ink);
+  }
+  100% {
+    background-size: 100% 1px;
+    color: var(--ui-shell-faint);
+  }
+}
+@keyframes ui-aga-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-aga-row[data-struck] .ui-aga-row__sentence,
+  .ui-aga-row[data-struck] .ui-aga-tag {
+    animation: none;
+  }
+  .ui-aga-row__sentence {
+    transition: none;
+  }
+}
+@media (pointer: coarse) {
+  .ui-aga-btn,
+  .ui-aga-seg button,
+  .ui-aga-search {
+    min-height: 36px;
+  }
+  .ui-aga-row__end .ui-aga-btn {
+    width: 36px;
+  }
+}

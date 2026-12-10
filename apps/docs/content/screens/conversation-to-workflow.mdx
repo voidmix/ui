@@ -1,0 +1,31 @@
+---
+title: "Conversation to Workflow"
+description: "Turn a request into a workflow and inspect the nodes as the plan takes shape."
+full: true
+---
+
+<ComponentPreview id="screens/conversation-to-workflow">
+  <include cwd lang="tsx" meta='title="examples/conversation-to-workflow.tsx"'>
+    src/examples/conversation-to-workflow.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ConversationToWorkflowScreen } from "@/screens/conversation-to-workflow";
+```
+
+## Props
+
+| Prop        | Type                                      | Default       | Description                                                                                            |
+| ----------- | ----------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------ |
+| `workspace` | `string`                                  | `"Northwind"` | The workspace in the sidebar                                                                           |
+| `prompt`    | `string`                                  | —             | The prompt the screen opens with – the sample build plays it (leave empty to start without a workflow) |
+| `onPrompt`  | `(prompt: string) => void`                | —             | Called when a prompt is sent – build your workflow here                                                |
+| `onRun`     | `(mode: WfRun["mode"]) => void`           | —             | Called when a test run starts – "sample" uses made-up rows, "live" touches real data                   |
+| `onResolve` | `(block: string, action: string) => void` | —             | Called when a question in the chat is answered                                                         |
+| `onPublish` | `() => void`                              | —             | Called when Publish is pressed                                                                         |
+| `chats`     | `ShellChat[]`                             | —             | The chats in the sidebar                                                                               |
+| `loading`   | `boolean`                                 | `false`       | Gray lines in the chat, gray steps on the canvas                                                       |
+| `empty`     | `boolean`                                 | `false`       | No workflow yet – the assistant offers a first prompt                                                  |

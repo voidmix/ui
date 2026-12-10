@@ -1,0 +1,614 @@
+@reference "@voidmix/ui/theme.css";
+
+@layer base {
+  .ui-sb2-card ul {
+    padding: 0;
+  }
+}
+
+@layer components {
+  .ui-as-page-title {
+    letter-spacing: -0.02em;
+    color: var(--ui-shell-ink);
+  }
+  .ui-as-page-sub {
+    margin: 6px 0 0;
+    color: var(--ui-shell-muted);
+  }
+  .ui-sb2-docs {
+    color: var(--ui-shell-text);
+    text-decoration: none;
+  }
+  .ui-sb2-overview__main {
+    border-radius: calc(var(--ui-radius-lg, 10px) + 1px) 0 0 calc(var(--ui-radius-lg, 10px) + 1px);
+    box-shadow: var(--card-shadow);
+  }
+  .ui-sb2-overview__bill {
+    border-radius: 0 calc(var(--ui-radius-lg, 10px) + 1px) calc(var(--ui-radius-lg, 10px) + 1px) 0;
+    box-shadow:
+      var(--card-shadow),
+      inset 0.5px 0 0 var(--ui-shell-line);
+  }
+  .ui-sb2-bill__total {
+    color: var(--strong);
+  }
+  .ui-sb2-bill__lines {
+    margin: 12px 0 0;
+    box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+    animation: ui-as-rise 300ms var(--ui-shell-ease) both;
+  }
+  .ui-sb2-usage {
+    grid-column: 1 / -1;
+    padding: 16px 18px 14px;
+  }
+  .ui-sb2-usage__head {
+    color: var(--ui-shell-muted);
+  }
+  .ui-as-icon-btn {
+    color: var(--ui-shell-muted);
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+  .ui-sb2-usage__value {
+    color: var(--ui-shell-muted);
+  }
+  .ui-sb2-usage__bar {
+    background: var(--ui-shell-chip);
+  }
+  .ui-sb2-tray {
+    border-radius: calc(var(--ui-radius-lg, 10px) + 6px);
+    background: var(--frame);
+    box-shadow: inset 0 0 0 0.5px var(--ui-shell-line);
+  }
+  .ui-sb2-tray__mark {
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+  }
+  .ui-sb2-current {
+    padding: 14px 18px;
+    border-radius: calc(var(--ui-radius-lg, 10px) + 2px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+  }
+  .ui-sb2-tag {
+    padding: 0 7px;
+    border-radius: var(--ui-radius-sm, 5px);
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-text);
+  }
+  .ui-sb2-current__price {
+    color: var(--ui-shell-muted);
+  }
+  .ui-sb2-card {
+    padding: 18px 20px 20px;
+    border-radius: calc(var(--ui-radius-lg, 10px) + 2px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+  }
+  .ui-sb2-card__blurb {
+    margin: 2px 0 0;
+    color: var(--ui-shell-muted);
+  }
+  .ui-sb2-card__lead {
+    color: var(--ui-shell-muted);
+  }
+  .ui-sb2-enterprise {
+    padding: 14px 18px;
+    border-radius: calc(var(--ui-radius-lg, 10px) + 2px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+  }
+  .ui-sb2-compare {
+    border-radius: calc(var(--ui-radius-lg, 10px) + 2px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+    animation: ui-as-rise 320ms var(--ui-shell-ease) both;
+  }
+  .ui-sb2-select {
+    padding: 0 10px;
+    border-radius: calc(var(--ui-radius, 7px) + 1px);
+    background: var(--ui-shell-card);
+    box-shadow: inset 0 0 0 0.5px var(--ui-shell-line-strong);
+    color: var(--ui-shell-ink);
+  }
+  .ui-sb2-box {
+    padding: 16px 18px 18px;
+    border-radius: calc(var(--ui-radius-lg, 10px) + 2px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+  }
+  .ui-as-tool {
+    background: var(--ui-shell-card);
+    box-shadow:
+      0 0 0 1px var(--ui-shell-line),
+      var(--ui-shell-shadow);
+    color: var(--ui-shell-text);
+    transition:
+      box-shadow 140ms ease,
+      color 140ms ease;
+  }
+  .ui-sb2-facts {
+    margin: 16px 0 0;
+  }
+  .ui-sb2-form {
+    animation: ui-as-rise 260ms var(--ui-shell-ease) both;
+  }
+  .ui-sb2-card-row {
+    padding: 10px 12px;
+    border-radius: var(--ui-radius-lg, 10px);
+    background: var(--frame);
+    box-shadow: inset 0 0 0 0.5px var(--ui-shell-line);
+  }
+  .ui-sb2-visa {
+    background: #1a1f71;
+    letter-spacing: 0.02em;
+    color: #fff;
+  }
+  .ui-sb2-history {
+    border-radius: calc(var(--ui-radius-lg, 10px) + 2px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+  }
+  .ui-sb2-check {
+    background: color-mix(in srgb, var(--ui-shell-ink) 8%, transparent);
+    color: var(--ui-shell-ink);
+  }
+}
+
+/* screens/workspace-billing */
+/* Settings / Billing */
+.ui-sb2-docs:hover {
+  color: var(--ui-shell-ink);
+}
+.ui-sb2-link:hover {
+  color: var(--ui-shell-ink);
+}
+.ui-sb2-link svg {
+  color: var(--ui-shell-faint);
+  transition: rotate 220ms var(--ui-shell-ease);
+}
+.ui-sb2-link[aria-expanded="true"] svg {
+  rotate: 180deg;
+}
+.ui-sb2-tag[data-tone="paid"] {
+  background: color-mix(in srgb, var(--ui-green, #5fc88a) 10%, transparent);
+  color: var(--ui-success, #1e8a4f);
+}
+@variant dark {
+  .ui-sb2-tag[data-tone="paid"] {
+    background: color-mix(in srgb, var(--ui-green, #7dcf9f) 14%, transparent);
+    color: var(--ui-green, #5fc88a);
+  }
+}
+.ui-sb2-head h2 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--strong);
+}
+.ui-sb2-head p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ui-shell-muted);
+}
+.ui-sb2-head--row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* ----- The current plan: a card on the soft frame, the usage below it ----- */
+.ui-sb2-overview__main,
+.ui-sb2-overview__bill {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 20px;
+  background: var(--ui-shell-card);
+}
+.ui-sb2-plan__mark,
+.ui-sb2-tray__mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--ui-shell-accent-soft);
+  color: var(--ui-shell-accent);
+}
+.ui-sb2-plan b {
+  display: block;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--strong);
+}
+.ui-sb2-plan small {
+  font-size: 13px;
+  color: var(--ui-shell-muted);
+}
+.ui-sb2-bill__head b {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--strong);
+}
+.ui-sb2-bill__head svg {
+  color: var(--ui-shell-faint);
+}
+.ui-sb2-overview__bill > small {
+  font-size: 13px;
+  color: var(--ui-shell-muted);
+}
+.ui-sb2-bill__lines div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ui-sb2-bill__lines dt {
+  color: var(--ui-shell-muted);
+}
+.ui-sb2-bill__lines dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-shell-ink);
+}
+.ui-sb2-usage__head b {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+}
+.ui-sb2-usage__head span {
+  display: grid;
+  color: var(--ui-shell-faint);
+}
+.ui-sb2-usage__head .ui-as-icon-btn {
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
+}
+.ui-sb2-usage__value b {
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+}
+.ui-sb2-usage__bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ui-shell-accent);
+  transition: width 600ms var(--ui-shell-ease);
+}
+.ui-sb2-usage__bar[data-high] i {
+  background: #e8740e;
+}
+
+/* ----- Plans: one soft tray, white cards inside ----- */
+.ui-sb2-tray__head--addon {
+  margin-top: 12px;
+  padding-top: 20px;
+  box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+}
+.ui-sb2-tray__head small {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ui-shell-muted);
+}
+.ui-sb2-tray__head b {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--strong);
+}
+.ui-sb2-current > b {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--strong);
+}
+.ui-sb2-current__price b {
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--strong);
+}
+/* The suggested plan: an accent hairline and a soft glow rising from its bottom edge, like the Gradient Floor –
+   two blurred lights in the accent and a violet that drift slowly against each other */
+.ui-sb2-card[data-pick] {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ui-shell-accent) 20%, transparent),
+    var(--ui-shell-shadow);
+}
+.ui-sb2-card[data-pick]::before,
+.ui-sb2-card[data-pick]::after {
+  content: "";
+  position: absolute;
+  bottom: -46%;
+  width: 80%;
+  height: 70%;
+  border-radius: 50%;
+  filter: blur(36px);
+  opacity: 0.17;
+  pointer-events: none;
+  animation: ui-sb2-drift 14s ease-in-out infinite alternate;
+}
+.ui-sb2-card[data-pick]::before {
+  left: -14%;
+  background: var(--ui-shell-accent);
+}
+.ui-sb2-card[data-pick]::after {
+  right: -18%;
+  background: var(--ui-purple, #a651f0);
+  opacity: 0.13;
+  animation-delay: -7s;
+}
+@keyframes ui-sb2-drift {
+  from {
+    translate: -8% 6%;
+    scale: 0.92;
+  }
+  to {
+    translate: 10% -4%;
+    scale: 1.08;
+  }
+}
+@variant dark {
+  .ui-sb2-card[data-pick]::before {
+    opacity: 0.15;
+  }
+  .ui-sb2-card[data-pick]::after {
+    opacity: 0.11;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-sb2-card[data-pick]::before,
+  .ui-sb2-card[data-pick]::after {
+    animation: none;
+  }
+}
+/* Content above the glow */
+.ui-sb2-card > * {
+  position: relative;
+  z-index: 1;
+}
+.ui-sb2-card h3 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--strong);
+}
+.ui-sb2-card__price--quiet {
+  margin-top: 4px;
+  color: var(--ui-shell-muted);
+}
+.ui-sb2-card > small {
+  font-size: 12.5px;
+}
+.ui-sb2-card ul {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 20px;
+  list-style: none;
+}
+.ui-sb2-card li {
+  display: flex;
+  gap: 9px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--ui-shell-text);
+}
+.ui-sb2-check svg {
+  stroke-width: 2.2;
+}
+.ui-sb2-check[data-limited] {
+  color: var(--ui-shell-muted);
+}
+.ui-sb2-card li b {
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+}
+.ui-sb2-card > [data-slot="button"] {
+  width: 100%;
+  margin-top: auto;
+}
+.ui-sb2-select svg {
+  color: var(--ui-shell-faint);
+}
+.ui-sb2-select[aria-expanded="true"] {
+  box-shadow:
+    inset 0 0 0 0.5px var(--ui-shell-line-strong),
+    0 0 0 3px var(--ui-shell-accent-soft);
+}
+.ui-sb2-select:focus-visible {
+  outline: 2px solid var(--ui-as-focus);
+  outline-offset: 2px;
+}
+.ui-sb2-card > .ui-as-anchor {
+  display: flex;
+}
+.ui-sb2-byok a {
+  color: var(--ui-shell-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--ui-shell-line-strong);
+  text-underline-offset: 3px;
+}
+.ui-sb2-enterprise span {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.ui-sb2-enterprise b {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--strong);
+}
+.ui-sb2-enterprise small {
+  font-size: 13px;
+  color: var(--ui-shell-muted);
+}
+.ui-sb2-compare__row + .ui-sb2-compare__row {
+  box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+}
+.ui-sb2-compare__row--head {
+  font-weight: 500;
+  color: var(--strong);
+}
+.ui-sb2-compare__row > [role="rowheader"] {
+  color: var(--ui-shell-muted);
+}
+
+/* ----- Billing details ----- */
+.ui-sb2-box header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ui-sb2-box header span {
+  display: grid;
+}
+.ui-sb2-box header b {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--strong);
+}
+.ui-sb2-box header small {
+  font-size: 12.5px;
+  color: var(--ui-shell-muted);
+}
+.ui-sb2-facts div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 12px;
+}
+.ui-sb2-facts dt {
+  color: var(--ui-shell-muted);
+}
+.ui-sb2-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--ui-shell-ink);
+}
+.ui-sb2-facts dd[data-empty] {
+  color: var(--ui-shell-faint);
+}
+.ui-sb2-card-row > span:nth-child(2) {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.ui-sb2-card-row b {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--strong);
+}
+.ui-sb2-card-row small {
+  font-size: 12px;
+  color: var(--ui-shell-muted);
+}
+.ui-sb2-box__note svg {
+  flex: none;
+  color: var(--ui-shell-faint);
+}
+
+/* ----- History ----- */
+.ui-sb2 .ui-sb2-head + .ui-as-empty {
+  margin-top: 14px;
+}
+.ui-sb2-history__row + .ui-sb2-history__row {
+  box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+}
+.ui-sb2-history__row > :first-child {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-sb2-history__end .ui-as-icon-btn {
+  flex: none;
+}
+.ui-sb2-history__row--head {
+  min-height: 40px;
+  font-size: 12px;
+  color: var(--ui-shell-muted);
+}
+.ui-sb2-history__row[data-upcoming] {
+  color: var(--ui-shell-muted);
+}
+
+/* Loading: the same areas and rows, gray shapes in place of the data – nothing moves when it lands */
+.ui-sb2 [data-skel] {
+  pointer-events: none;
+}
+/* Where a row's icon button sits */
+.ui-sb2-confirm b {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--strong);
+}
+.ui-sb2-confirm > span:not([class]) {
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--ui-shell-muted);
+}
+
+/* Narrow: everything in one column */
+@container ui-as-main (max-width: 760px) {
+  .ui-sb2-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ui-sb2-overview__main {
+    border-radius: calc(var(--ui-radius-lg, 10px) + 1px) calc(var(--ui-radius-lg, 10px) + 1px) 0 0;
+  }
+  .ui-sb2-overview__bill {
+    border-radius: 0 0 calc(var(--ui-radius-lg, 10px) + 1px) calc(var(--ui-radius-lg, 10px) + 1px);
+    box-shadow:
+      var(--card-shadow),
+      inset 0 0.5px 0 var(--ui-shell-line);
+  }
+  .ui-sb2-usage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ui-sb2-head--row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ui-sb2-cards,
+  .ui-sb2-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ui-sb2-tray {
+    padding: 12px;
+  }
+  .ui-sb2-tray__end .ui-sb2-muted {
+    display: none;
+  }
+  .ui-sb2-current {
+    flex-wrap: wrap;
+  }
+  .ui-sb2-enterprise {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ui-sb2-compare__row {
+    padding: 0 12px;
+    font-size: 12px;
+  }
+  /* Fixed columns so every row lines up; the upcoming row already says "Upcoming", so its tag gives way */
+  .ui-sb2-history__row {
+    grid-template-columns: minmax(0, 1fr) 88px 72px;
+  }
+  .ui-sb2-history__row[data-upcoming] .ui-sb2-tag {
+    display: none;
+  }
+  .ui-sb2-history__row[data-upcoming] .ui-sb2-skel-tag {
+    display: none;
+  }
+  .ui-sb2-history__row > :nth-child(3) {
+    display: none;
+  }
+}

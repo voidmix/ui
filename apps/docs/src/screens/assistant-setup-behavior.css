@@ -1,0 +1,109 @@
+@layer components {
+  .ui-obt-label {
+    color: var(--obw-ink);
+  }
+  .ui-obt-input {
+    padding: 0 12px;
+    background: var(--obw-card);
+    box-shadow: var(--obw-shadow);
+    transition:
+      box-shadow 160ms ease,
+      opacity 200ms ease;
+  }
+  .ui-obt-note {
+    color: var(--obw-faint);
+  }
+  .ui-obt-go {
+    padding: 0 14px;
+    background: var(--obw-dark);
+    color: var(--obw-on-dark);
+    transition:
+      opacity 160ms ease,
+      transform 160ms var(--obw-out);
+  }
+  .ui-obt-seg {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    background: var(--obw-line);
+  }
+}
+
+/* screens/assistant-setup-behavior */
+/* The form: no card – fields left-aligned under each other, the label on top, Continue across the column */
+.ui-obt-input:focus-within {
+  box-shadow: var(--obw-shadow-firm);
+}
+.ui-obt-input[data-off] {
+  opacity: 0.45;
+}
+.ui-obt-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  color: var(--obw-ink);
+}
+.ui-obt-input input:focus-visible {
+  outline: none;
+  outline-offset: 0;
+}
+.ui-obt-input input[aria-invalid] {
+  color: var(--obw-red);
+}
+.ui-obt-seg button {
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--obw-muted);
+  font-weight: 500;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+.ui-obt-seg button:hover {
+  color: var(--obw-ink);
+}
+.ui-obt-seg button[aria-checked="true"] {
+  background: var(--obw-card);
+  color: var(--obw-ink);
+  box-shadow: var(--obw-shadow);
+}
+.ui-obt-seg button:focus-visible {
+  outline-offset: -2px;
+}
+
+.ui-obt-go {
+  border: 0;
+  border-radius: 8px;
+}
+.ui-obt-go:hover:not(:disabled) {
+  opacity: 0.88;
+}
+.ui-obt-go:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.ui-obt-go:disabled {
+  opacity: 0.45;
+}
+@media (pointer: coarse) {
+  .ui-obt-input {
+    height: 44px;
+  }
+  .ui-obt-seg button {
+    height: 36px;
+  }
+  .ui-obt-go {
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-obt * {
+    transition: none !important;
+  }
+}

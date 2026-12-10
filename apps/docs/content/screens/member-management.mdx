@@ -1,0 +1,34 @@
+---
+title: "Member Management"
+description: "Find team members, review their roles, and send invitations."
+full: true
+---
+
+<ComponentPreview id="screens/member-management">
+
+```tsx title="examples/member-management.tsx"
+import { MemberManagementScreen } from "@/screens/member-management";
+
+export default function Example() {
+  return <MemberManagementScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { MemberManagementScreen } from "@/screens/member-management";
+```
+
+## Props
+
+| Prop         | Type                   | Default         | Description |
+| ------------ | ---------------------- | --------------- | ----------- |
+| `members`    | `Member[]`             | `sampleMembers` | —           |
+| `teams`      | `Team[]`               | `sampleTeams`   | —           |
+| `me`         | `string`               | `"alex"`        | —           |
+| `defaultTab` | `"Members" \| "Teams"` | `"Members"`     | —           |
+| `loading`    | `boolean`              | —               | —           |
+| `empty`      | `boolean`              | —               | —           |

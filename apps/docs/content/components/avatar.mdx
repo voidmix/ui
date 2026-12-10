@@ -1,0 +1,30 @@
+---
+title: "Avatar"
+description: "Identify people by photo or initials and group collaborators when space is limited."
+---
+
+<ComponentPreview id="components/avatar">
+  <include cwd lang="tsx" meta='title="examples/avatar.tsx"'>
+    src/examples/avatar.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { Avatar } from "@voidmix/ui/components/avatar";
+```
+
+## Props
+
+| Prop      | Type                           | Default    | Description |
+| --------- | ------------------------------ | ---------- | ----------- |
+| `name`    | `string`                       | —          | —           |
+| `src`     | `string`                       | —          | —           |
+| `size`    | `AvatarSize`                   | `32`       | —           |
+| `shape`   | `"circle" \| "square"`         | —          | —           |
+| `status`  | `"online" \| "away" \| "busy"` | —          | —           |
+| `kind`    | `"person" \| "agent"`          | `"person"` | —           |
+| `seed`    | `string`                       | —          | —           |
+| `color`   | `string`                       | —          | —           |
+| `working` | `boolean`                      | —          | —           |

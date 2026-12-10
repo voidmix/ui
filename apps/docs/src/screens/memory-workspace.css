@@ -1,0 +1,757 @@
+@reference "@voidmix/ui/theme.css";
+
+@layer components {
+  .ui-am-quote {
+    margin: 0 -10px;
+    padding: 10px 10px 6px;
+    border-radius: var(--ui-radius-lg, 10px);
+    background: var(--am-tray);
+  }
+  .ui-am-uses {
+    margin: 0 -10px;
+    padding: 2px 10px;
+    border-radius: var(--ui-radius-lg, 10px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+  }
+  .ui-am {
+    container: ui-am / inline-size;
+    background: var(--ui-shell-panel);
+  }
+  .ui-am-head {
+    height: var(--as-head-h, 48px);
+    padding: 0 12px 0 20px;
+    box-shadow: inset 0 -0.5px 0 var(--ui-shell-line);
+  }
+  .ui-am-title {
+    color: var(--ui-shell-ink);
+  }
+  .ui-am-sr {
+    clip-path: inset(50%);
+  }
+  .ui-am-search {
+    flex: 0 1 220px;
+    padding: 0 8px;
+    border-radius: calc(var(--ui-radius, 7px) - 1px);
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-faint);
+    transition:
+      box-shadow 140ms ease,
+      background-color 140ms ease;
+  }
+  .ui-am-tree {
+    padding: 8px 8px 72px;
+  }
+  .ui-am-ghead {
+    padding: 0 8px 0 12px;
+    border-radius: var(--ui-radius-lg, 10px);
+    background: var(--am-head);
+    transition:
+      background-color 140ms ease,
+      filter 140ms ease;
+  }
+  .ui-am-ghead__icon {
+    color: var(--am-tone, var(--ui-shell-text));
+  }
+  .ui-am-ghead__chev {
+    color: var(--ui-shell-faint);
+    transition: transform 200ms var(--am-out);
+  }
+  .ui-am-row {
+    height: var(--am-row-h);
+    padding: 0 12px;
+    border-radius: calc(var(--ui-radius-sm, 5px) + 3px);
+    transition: background-color 140ms ease;
+  }
+  .ui-am-center {
+    padding: 40px 24px 80px;
+  }
+  .ui-am-ghead__name {
+    color: var(--ui-shell-ink);
+  }
+  .ui-am-row__text {
+    color: var(--ui-shell-ink);
+  }
+  .ui-am-scope__icon {
+    color: var(--ui-shell-muted);
+  }
+  .ui-am-new {
+    margin: 8px 8px 0;
+    padding: 8px 6px 8px 12px;
+    border-radius: calc(var(--ui-radius, 7px) + 1px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--card-shadow);
+    --tw-enter-opacity: 0;
+    --tw-enter-translate-y: -4px;
+    animation: enter 240ms var(--am-out) both;
+    transition: box-shadow 140ms ease;
+  }
+  .ui-am-new__input {
+    padding: 6px 0;
+    color: var(--ui-shell-ink);
+    resize: none;
+    field-sizing: content;
+    overscroll-behavior: contain;
+  }
+  .ui-am-note {
+    color: var(--ui-shell-muted);
+  }
+  .ui-am-panel__text {
+    width: calc(100% + 20px);
+    margin: -8px -10px;
+    padding: 8px 10px;
+    color: var(--ui-shell-ink);
+    resize: none;
+    field-sizing: content;
+    transition:
+      box-shadow 140ms ease,
+      background-color 140ms ease;
+  }
+  .ui-am-label {
+    color: var(--ui-shell-muted);
+  }
+  .ui-am-quote__q {
+    color: var(--ui-shell-muted);
+  }
+  .ui-am-quote__text {
+    box-shadow: inset 2px 0 0 var(--ui-shell-line-strong, rgba(0, 0, 0, 0.14));
+    color: var(--ui-shell-ink);
+  }
+  .ui-am-quote__foot {
+    color: var(--ui-shell-muted);
+  }
+  .ui-am-link {
+    padding: 0 6px;
+    border-radius: calc(var(--ui-radius-sm, 5px) + 1px);
+    color: var(--ui-shell-muted);
+    transition:
+      color 140ms ease,
+      background-color 140ms ease;
+  }
+  .ui-am-uses__mark {
+    color: var(--ui-shell-muted);
+  }
+  .ui-am-uses__task {
+    color: var(--ui-shell-ink);
+  }
+  .ui-am-uses__how {
+    color: var(--ui-shell-muted);
+  }
+  .ui-am-panel__acts {
+    margin: 0 -4px 0 0;
+  }
+  .ui-am-undo {
+    max-width: calc(100% - 32px);
+    padding: 0 4px 0 12px;
+    border-radius: calc(var(--ui-radius-lg, 10px) - 2px);
+    background: var(--ui-shell-ink);
+    color: var(--ui-shell-card);
+    box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.3);
+    transform: translateX(-50%);
+    animation: ui-am-rise 260ms var(--am-out) both;
+  }
+  .ui-am-undo__btn {
+    padding: 0 10px;
+    border-radius: calc(var(--ui-radius-sm, 5px) + 1px);
+    transition: background-color 140ms ease;
+  }
+}
+
+/* screens/memory-workspace */
+/* Memory: a list grouped by where it applies; the open memory sits in the shell's work area on the right */
+.ui-am,
+.ui-am-panel {
+  --ui-am-focus: var(--ui-focus, rgba(0, 96, 226, 0.7));
+  --am-wait-bg: #ff9c0029;
+  --am-wait-fg: var(--ui-warning, #b25e00);
+  --am-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --am-row-h: 40px;
+  /* The group heads' gray – a step deeper than the rows' hover */
+  --am-head: color-mix(in srgb, var(--ui-shell-ink) 4.5%, var(--ui-shell-panel));
+  --am-head-hover: color-mix(in srgb, var(--ui-shell-ink) 7%, var(--ui-shell-panel));
+  /* The recall: a soft purple, only ever in the sheen */
+  --am-c-purple: var(--ui-purple, #a651f0);
+  --am-c-blue: var(--ui-blue, #0190fe);
+  --am-c-green: var(--ui-green, #5fc88a);
+  --am-c-orange: var(--ui-orange, #f28a2e);
+  --am-c-teal: var(--ui-teal, #13b3a0);
+  --am-c-amber: var(--ui-amber, #e8b000);
+  --am-c-pink: var(--ui-pink, #ee3e9e);
+}
+@variant dark {
+  :is(.ui-am, .ui-am-panel) {
+    --ui-am-focus: var(--ui-focus, rgba(77, 141, 255, 0.8));
+    --am-wait-bg: #fb6a0025;
+    --am-wait-fg: var(--ui-warning, #ffb35c);
+    --am-c-purple: var(--ui-purple, #b98af0);
+    --am-c-blue: var(--ui-blue, #4fb0fe);
+    --am-c-green: var(--ui-green, #7dcf9f);
+    --am-c-orange: var(--ui-orange, #f2a15c);
+    --am-c-teal: var(--ui-teal, #4fc3b4);
+    --am-c-amber: var(--ui-amber, #e6c24d);
+    --am-c-pink: var(--ui-pink, #f06db5);
+  }
+}
+:is(.ui-am, .ui-am-panel) :focus-visible {
+  outline: 2px solid var(--ui-am-focus);
+  outline-offset: 2px;
+}
+/* A text field shows its caret, never a ring */
+:is(.ui-am, .ui-am-panel) :is(input, textarea):focus-visible {
+  outline: none;
+}
+:is(.ui-am, .ui-am-panel) [data-quiet]:focus-visible {
+  outline: none;
+}
+
+/* ---------- Head: the title and its count, Saved / To review, search, Remember ---------- */
+.ui-am-seg button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: calc(var(--ui-radius, 7px) - 1px);
+  font-size: 13px;
+  color: var(--ui-shell-muted);
+  white-space: nowrap;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+.ui-am-seg button:hover {
+  color: var(--ui-shell-ink);
+}
+.ui-am-seg button[aria-selected="true"] {
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-ink);
+}
+/* The only color: what waits for your OK */
+
+/* Search: a quiet field – the edge firms up while you type, no ring */
+.ui-am-search:focus-within {
+  background: var(--ui-shell-card);
+  box-shadow: var(--card-shadow-hover);
+}
+.ui-am-search > svg {
+  flex: none;
+}
+.ui-am-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ui-shell-ink);
+  outline: none;
+  appearance: none;
+}
+.ui-am-search input::placeholder {
+  color: var(--ui-shell-placeholder);
+}
+.ui-am-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.ui-am-btn:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+.ui-am-btn > svg {
+  flex: none;
+  color: var(--ui-shell-muted);
+}
+.ui-am-btn:has(> svg:first-child) {
+  padding-left: 8px;
+}
+.ui-am-btn--quiet {
+  background: none;
+  box-shadow: none;
+  color: var(--ui-shell-text);
+}
+.ui-am-btn--quiet:hover {
+  background: var(--ui-shell-chip);
+  box-shadow: none;
+  color: var(--ui-shell-ink);
+}
+.ui-am-btn--dark {
+  background: var(--ui-shell-ink);
+  box-shadow: none;
+  color: var(--ui-shell-card);
+}
+.ui-am-btn--dark > svg {
+  color: inherit;
+}
+.ui-am-btn--dark:hover {
+  box-shadow: none;
+  filter: brightness(1.15);
+}
+.ui-am-btn--dark[aria-disabled] {
+  opacity: 0.4;
+  cursor: default;
+  filter: none;
+}
+.ui-am-btn--danger:hover {
+  color: #d94820;
+}
+.ui-am-btn--danger:hover > svg {
+  color: inherit;
+}
+@variant dark {
+  .ui-am-btn--danger:hover {
+    color: var(--ui-red, #ff6b5f);
+  }
+}
+.ui-am-btn--sm {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+.ui-am-btn:active:not([aria-disabled]) {
+  transform: scale(0.97);
+}
+
+/* ---------- Remember: one line under the head ---------- */
+/* Above the list: its menu (Applies to) opens over the rows – the rows' own layers (the recall sheen) stay below */
+.ui-am-new:has(.ui-am-new__input:focus) {
+  box-shadow: var(--card-shadow-hover);
+}
+.ui-am-new > :is(.ui-am-btn, .ui-am-scope, .ui-as-anchor) {
+  flex: none;
+  margin-top: 2px;
+}
+.ui-am-new__input {
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+}
+.ui-am-new__input::placeholder {
+  color: var(--ui-shell-placeholder);
+}
+.ui-am-scope .ui-am-btn {
+  max-width: 170px;
+}
+
+/* ---------- List ---------- */
+.ui-am-scroll {
+  flex: 1;
+  flex-direction: column;
+}
+.ui-am-group + .ui-am-group {
+  margin-top: 14px;
+}
+
+/* A group's head: a gray, rounded fill like the Kanban list – its icon in the group's color, the count in a chip, the chevron right */
+.ui-am-ghead:hover {
+  background: var(--am-head-hover);
+}
+.ui-am :is(.ui-am-ghead, .ui-am-row):focus-visible {
+  outline: none;
+}
+.ui-am[data-kb] :is(.ui-am-ghead, .ui-am-row):focus-visible {
+  outline: 2px solid var(--ui-am-focus);
+  outline-offset: -2px;
+}
+.ui-am-ghead[aria-expanded="false"] .ui-am-ghead__chev {
+  transform: rotate(-90deg);
+}
+.ui-am-row:hover {
+  background: var(--ui-shell-hover);
+}
+.ui-am-row[aria-selected="true"] {
+  background: var(--ui-shell-chip);
+}
+/* Where it came from: a small gray glyph – the words stay black */
+/* Right-to-left text in a left-to-right list still starts at the glyph – and the other way round on an RTL page */
+.ui-am-row:dir(rtl) .ui-am-row__text {
+  text-align: right;
+}
+.ui-am-row[data-review] .ui-am-row__text {
+  color: var(--ui-shell-text);
+}
+/* Source, uses and time in fixed columns, so they line up from row to row */
+.ui-am-row__uses > span {
+  display: inline-block;
+}
+
+/* The recall: a soft sheen runs through the row with a glowing leading edge, the count ticks up, the time says now */
+.ui-am-row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+}
+.ui-am-row[data-recalled]::after {
+  background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--am-c-purple) 10%, transparent) 70%,
+      color-mix(in srgb, var(--am-c-purple) 34%, transparent) 99%,
+      transparent 100%
+    )
+    no-repeat;
+  background-size: 45% 100%;
+  animation: ui-am-sheen 1600ms cubic-bezier(0.45, 0, 0.25, 1) both;
+}
+.ui-am-row[data-recalled] .ui-am-glyph {
+  animation: ui-am-glyph 1600ms var(--am-out) both;
+}
+.ui-am-row[data-recalled] .ui-am-row__uses > span {
+  --tw-enter-opacity: 0;
+  --tw-enter-translate-y: 6px;
+  animation: enter 420ms var(--am-out) both;
+}
+.ui-am-row[data-recalled] :is(.ui-am-row__uses, .ui-am-row__time) {
+  color: var(--ui-shell-ink);
+  transition: color 600ms ease;
+}
+/* A new row glides in at the top of its group; a forgotten one folds away */
+.ui-am-row[data-fresh] {
+  overflow: hidden;
+  animation: ui-am-glide 380ms var(--am-out) both;
+}
+.ui-am-row[data-leaving] {
+  overflow: hidden;
+  pointer-events: none;
+  animation: ui-am-leave 300ms var(--am-out) both;
+}
+
+/* ---------- Undo ---------- */
+.ui-am-undo > svg {
+  flex: none;
+  opacity: 0.7;
+}
+.ui-am-undo__btn:hover {
+  background: color-mix(in srgb, var(--ui-shell-card) 14%, transparent);
+}
+.ui-am-undo__btn:focus-visible {
+  outline: 2px solid var(--ui-am-focus);
+  outline-offset: -2px;
+}
+
+/* ---------- Memory panel – in the shell's work area on the right ---------- */
+/* Loading: the same group heads and fixed rows, gray bars in place of the text, each centered in its line */
+.ui-am [data-skel] {
+  pointer-events: none;
+}
+.ui-am-panel--empty {
+  display: grid;
+  min-height: 240px;
+  place-items: center;
+}
+.ui-am-panel :focus-visible {
+  outline-offset: -2px;
+}
+.ui-am-note > svg {
+  flex: none;
+  margin-top: 1px;
+}
+/* Its words: you edit them in place – a quiet card edge shows up on hover and firms up while you type */
+.ui-am-panel__text {
+  border: 0;
+  border-radius: calc(var(--ui-radius, 7px) + 1px);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+}
+.ui-am-panel__text:hover {
+  background: var(--ui-shell-hover);
+}
+.ui-am-panel__text:focus {
+  background: var(--ui-shell-card);
+  box-shadow: var(--card-shadow-hover);
+}
+.ui-am-props > div {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  align-items: center;
+  min-height: 28px;
+}
+.ui-am-props dt {
+  font-size: 12px;
+  color: var(--ui-shell-muted);
+}
+.ui-am-props dd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  font-size: 13px;
+  color: var(--ui-shell-ink);
+}
+.ui-am-props dd > svg {
+  flex: none;
+  color: var(--ui-shell-muted);
+}
+.ui-am-props dd > span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* The value keeps its room; the faint when gives way first */
+.ui-am-props dd > span:not(.ui-am-faint) {
+  flex: 0 1 auto;
+}
+.ui-am-props dd > span.ui-am-faint {
+  flex: 0 1000 auto;
+}
+.ui-am-props .ui-am-scope {
+  margin-left: -8px;
+}
+.ui-am-props .ui-am-scope__btn {
+  color: var(--ui-shell-ink);
+}
+/* Where it came from: your own words on a light tray that reaches out past the column */
+.ui-am-quote {
+  --am-tray: color-mix(in srgb, var(--ui-shell-ink) 2.5%, var(--ui-shell-panel));
+}
+.ui-am-quote__foot > svg {
+  flex: none;
+}
+.ui-am-quote__foot > span:not(.ui-am-faint) {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-am-quote__foot > .ui-am-faint {
+  flex: none;
+}
+.ui-am-link:hover {
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-ink);
+}
+/* Where it was used: task by task, on a white card with the hairline stroke */
+.ui-am-uses li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+}
+.ui-am-uses li + li {
+  box-shadow: inset 0 0.5px 0 var(--ui-shell-line);
+}
+.ui-am-panel__acts .ui-am-btn--quiet:only-child {
+  margin-left: -8px;
+  margin-right: auto;
+}
+
+/* The shell's buttons wait in the corners – the head steps aside */
+.ui-as-app[data-panel="closed"] .ui-am-head {
+  padding-right: 52px;
+}
+@container ui-as (max-width: 900px) {
+  .ui-am-head {
+    padding-left: 46px;
+    padding-right: 52px;
+  }
+}
+@container ui-am (max-width: 720px) {
+  .ui-am-row__source {
+    display: none;
+  }
+}
+/* Phones: each row on two lines – what it knows, and where from under it; search folds to its icon's width */
+@container ui-am (max-width: 560px) {
+  /* On the list, not on .ui-am: a container's own query only reaches what's inside it */
+  .ui-am-tree {
+    --am-row-h: 56px;
+  }
+  .ui-am-head {
+    gap: 8px;
+  }
+  .ui-am-title__count {
+    display: none;
+  }
+  .ui-am-search {
+    flex: 1 1 auto;
+  }
+  .ui-am-head__new > span {
+    display: none;
+  }
+  .ui-am-head .ui-am-btn.ui-am-head__new {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    padding: 0;
+    gap: 0;
+  }
+  .ui-am-row {
+    gap: 10px;
+    padding: 0 10px;
+  }
+  .ui-am-row > .ui-am-glyph {
+    align-self: flex-start;
+    margin-top: 10px;
+  }
+  .ui-am-row__text {
+    display: -webkit-box;
+    white-space: normal;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow-wrap: anywhere;
+  }
+  .ui-am-row__uses {
+    display: none;
+  }
+  .ui-am-row__acts {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .ui-am-row__acts .ui-am-btn--quiet {
+    display: none;
+  }
+}
+/* Narrow: the sidebar already says Memory – the title steps back for the tabs and the search */
+@container ui-am (max-width: 460px) {
+  .ui-am-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@container ui-am (max-width: 400px) {
+  .ui-am-seg button {
+    padding: 0 6px;
+  }
+  .ui-am-search input::placeholder {
+    color: transparent;
+  }
+  /* The search folds to its icon; while you type it takes the tabs' place */
+  .ui-am-search {
+    flex: 0 0 28px;
+    justify-content: center;
+    padding: 0 7px;
+  }
+  .ui-am-search:focus-within,
+  .ui-am-search:has(input:not(:placeholder-shown)) {
+    flex: 1 1 auto;
+    justify-content: flex-start;
+  }
+  .ui-am-head:has(.ui-am-search:focus-within) .ui-am-seg,
+  .ui-am-head:has(.ui-am-search input:not(:placeholder-shown)) .ui-am-seg {
+    display: none;
+  }
+}
+/* The narrowest phones: To review says Review, the head's gaps close up */
+@container ui-am (max-width: 340px) {
+  .ui-am-head {
+    gap: 4px;
+  }
+  .ui-am-seg button {
+    gap: 4px;
+    padding: 0 5px;
+  }
+  .ui-am-seg__long {
+    display: none;
+  }
+  .ui-am-seg__short {
+    display: inline;
+  }
+}
+
+@keyframes ui-am-sheen {
+  0% {
+    opacity: 1;
+    background-position: -60% 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    background-position: 160% 0;
+  }
+}
+@keyframes ui-am-glyph {
+  0%,
+  100% {
+    color: var(--ui-shell-muted);
+  }
+  25%,
+  60% {
+    color: var(--am-c-purple);
+  }
+}
+@keyframes ui-am-glide {
+  from {
+    height: 0;
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    height: var(--am-row-h);
+    transform: none;
+  }
+}
+@keyframes ui-am-leave {
+  from {
+    height: var(--am-row-h);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+    transform: translateX(8px);
+  }
+}
+@keyframes ui-am-rise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}
+@keyframes ui-am-pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-am-row[data-fresh],
+  .ui-am-row[data-leaving],
+  .ui-am-new,
+  .ui-am-undo,
+  .ui-am-badge,
+  .ui-am-row[data-recalled] .ui-am-row__uses > span {
+    animation: none;
+  }
+  .ui-am-row[data-recalled]::after {
+    animation: none;
+  }
+  .ui-am-ghead__chev {
+    transition: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .ui-am-btn,
+  .ui-am-seg button,
+  .ui-am-search,
+  .ui-am-link,
+  .ui-am-undo__btn {
+    min-height: 36px;
+  }
+  .ui-am-btn--sm {
+    min-height: 32px;
+  }
+  .ui-am-head .ui-am-head__new::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+  }
+}

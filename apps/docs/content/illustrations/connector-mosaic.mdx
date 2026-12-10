@@ -1,0 +1,32 @@
+---
+title: "Connector Mosaic"
+description: "A mosaic of integration marks gathers around a focal tile."
+---
+
+<ComponentPreview id="illustrations/connector-mosaic">
+
+```tsx title="examples/connector-mosaic.tsx"
+import { ConnectorMosaic } from "@voidmix/ui/illustrations/connector-mosaic";
+
+export default function Example() {
+  return <ConnectorMosaic />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ConnectorMosaic } from "@voidmix/ui/illustrations/connector-mosaic";
+```
+
+## Props
+
+| Prop        | Type                    | Default         | Description |
+| ----------- | ----------------------- | --------------- | ----------- |
+| `logos`     | `ConnectorMosaicLogo[]` | `DEFAULT_LOGOS` | —           |
+| `mark`      | `ReactNode`             | —               | —           |
+| `columns`   | `5 \| 7 \| 9`           | `9`             | —           |
+| `className` | `string`                | —               | —           |
+| `label`     | `string`                | —               | —           |

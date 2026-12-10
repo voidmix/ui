@@ -1,0 +1,32 @@
+---
+title: "Code Block"
+description: "Read a syntax-highlighted file with line numbers and copy the code."
+---
+
+<ComponentPreview id="components/code-block">
+  <include cwd lang="tsx" meta='title="examples/code-block.tsx"'>
+    src/examples/code-block.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { CodeBlock } from "@voidmix/ui/components/code-block";
+```
+
+## Props
+
+| Prop              | Type                     | Default | Description |
+| ----------------- | ------------------------ | ------- | ----------- |
+| `code`\*          | `string`                 | —       | —           |
+| `language`        | `string`                 | —       | —           |
+| `filename`        | `string`                 | —       | —           |
+| `showLineNumbers` | `boolean`                | `false` | —           |
+| `highlightLines`  | `number[]`               | —       | —           |
+| `wrap`            | `boolean`                | `false` | —           |
+| `maxHeight`       | `number \| string`       | —       | —           |
+| `copyable`        | `boolean`                | `true`  | —           |
+| `onCopy`          | `(code: string) => void` | —       | —           |
+| `className`       | `string`                 | —       | —           |
+| `style`           | `CSSProperties`          | —       | —           |

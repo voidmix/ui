@@ -1,0 +1,33 @@
+---
+title: "Spend Investigation"
+description: "Ask where model spend changed and inspect the chart or breakdown behind the answer."
+full: true
+---
+
+<ComponentPreview id="screens/spend-investigation">
+
+```tsx title="examples/spend-investigation.tsx"
+import { SpendInvestigationScreen } from "@/screens/spend-investigation";
+
+export default function Example() {
+  return <SpendInvestigationScreen />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { SpendInvestigationScreen } from "@/screens/spend-investigation";
+```
+
+## Props
+
+| Prop      | Type                                                                                          | Default       | Description |
+| --------- | --------------------------------------------------------------------------------------------- | ------------- | ----------- |
+| `turns`   | `ChatTurn[]`                                                                                  | `sampleTurns` | —           |
+| `onAsk`   | `( question: string, focus?: ChartFocus, ) => \| Omit<Extract<ChatTurn, { role: "assistan...` | —             | —           |
+| `chats`   | `ShellChat[]`                                                                                 | —             | —           |
+| `loading` | `boolean`                                                                                     | —             | —           |
+| `empty`   | `boolean`                                                                                     | —             | —           |

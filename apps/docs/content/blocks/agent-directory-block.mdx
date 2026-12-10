@@ -1,0 +1,26 @@
+---
+title: "Agent Directory Block"
+description: "Browse agent profiles with their specialties and current availability."
+---
+
+<ComponentPreview id="blocks/agent-directory-block">
+  <include cwd lang="tsx" meta='title="examples/agent-directory-block.tsx"'>
+    src/examples/agent-directory-block.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AgentDirectoryBlock } from "@voidmix/ui/blocks/agent-directory-block";
+```
+
+## Props
+
+| Prop           | Type            | Default                           | Description |
+| -------------- | --------------- | --------------------------------- | ----------- |
+| `title`        | `string`        | `"Agents that run your playbook"` | —           |
+| `subtitle`     | `string`        | —                                 | —           |
+| `items`        | `GalleryItem[]` | `defaultItems`                    | —           |
+| `defaultIndex` | `number`        | —                                 | —           |
+| `className`    | `string`        | —                                 | —           |

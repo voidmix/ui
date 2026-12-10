@@ -1,0 +1,31 @@
+---
+title: "Autonomy Dial"
+description: "Adjust how much an agent can do on its own and see when it will ask for permission."
+---
+
+<ComponentPreview id="components/autonomy-dial">
+  <include cwd lang="tsx" meta='title="examples/autonomy-dial.tsx"'>
+    src/examples/autonomy-dial.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AutonomyDial } from "@voidmix/ui/components/autonomy-dial";
+```
+
+## Props
+
+| Prop             | Type                             | Default               | Description |
+| ---------------- | -------------------------------- | --------------------- | ----------- |
+| `actions`\*      | `AgentAction[]`                  | —                     | —           |
+| `level`          | `AutonomyLevel`                  | —                     | —           |
+| `defaultLevel`   | `AutonomyLevel`                  | `1`                   | —           |
+| `onLevelChange`  | `(level: AutonomyLevel) => void` | —                     | —           |
+| `pinned`         | `string[]`                       | —                     | —           |
+| `defaultPinned`  | `string[]`                       | `[]`                  | —           |
+| `onPinnedChange` | `(pinned: string[]) => void`     | —                     | —           |
+| `title`          | `string`                         | `"Agent permissions"` | —           |
+| `subtitle`       | `string`                         | —                     | —           |
+| `className`      | `string`                         | —                     | —           |

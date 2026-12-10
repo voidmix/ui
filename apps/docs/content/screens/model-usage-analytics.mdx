@@ -1,0 +1,32 @@
+---
+title: "Model Usage Analytics"
+description: "Compare token volume, costs, and success rates by project and model."
+full: true
+---
+
+<ComponentPreview id="screens/model-usage-analytics">
+  <include cwd lang="tsx" meta='title="examples/model-usage-analytics.tsx"'>
+    src/examples/model-usage-analytics.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ModelUsageAnalyticsScreen } from "@/screens/model-usage-analytics";
+```
+
+## Props
+
+| Prop              | Type                                                               | Default                   | Description                                                              |
+| ----------------- | ------------------------------------------------------------------ | ------------------------- | ------------------------------------------------------------------------ |
+| `workspace`       | `string`                                                           | `"Tideglass Observatory"` | The workspace in the sidebar                                             |
+| `project`         | `string`                                                           | —                         | The project in the head – its menu lists `projects`                      |
+| `projects`        | `{ name: string; sub?: string }[]`                                 | `PROJECTS`                | —                                                                        |
+| `models`          | `AanModel[] \| ((range: AanRange, project: string) => AanModel[])` | —                         | The models for a period – left out, a sample that scales with the period |
+| `onProjectChange` | `(project: string) => void`                                        | —                         | For fixed datasets, supply the selected project and its models together. |
+| `today`           | `Date`                                                             | —                         | The last day of the period – the chart's labels count back from it       |
+| `onTab`           | `(tab: (typeof TABS)[number]) => void`                             | —                         | Called when another tab is picked                                        |
+| `onExport`        | `(range: AanRange) => void`                                        | —                         | —                                                                        |
+| `loading`         | `boolean`                                                          | `false`                   | Gray strip, chart and rows while the numbers load                        |
+| `empty`           | `boolean`                                                          | `false`                   | No runs in this project yet                                              |

@@ -1,0 +1,34 @@
+---
+title: "Toaster"
+description: "Trigger success, action, pending and error notifications to compare their behavior."
+---
+
+<ComponentPreview id="components/toaster">
+  <include cwd lang="tsx" meta='title="examples/toaster.tsx"'>
+    src/examples/toaster.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { Toaster } from "@voidmix/ui/components/toaster";
+```
+
+## Props
+
+| Prop            | Type             | Default           | Description |
+| --------------- | ---------------- | ----------------- | ----------- |
+| `position`      | `ToastPosition`  | `"bottom-right"`  | —           |
+| `inline`        | `boolean`        | `false`           | —           |
+| `id`            | `string`         | —                 | —           |
+| `duration`      | `number`         | `4000`            | —           |
+| `visibleToasts` | `number`         | `3`               | —           |
+| `expand`        | `boolean`        | `false`           | —           |
+| `offset`        | `number`         | —                 | —           |
+| `gap`           | `number`         | `10`              | —           |
+| `hotkey`        | `string \| null` | `"F8"`            | —           |
+| `hairline`      | `boolean`        | `true`            | —           |
+| `closeButton`   | `boolean`        | `true`            | —           |
+| `label`         | `string`         | `"Notifications"` | —           |
+| `className`     | `string`         | —                 | —           |

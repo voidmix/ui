@@ -1,0 +1,27 @@
+---
+title: "Selection Bar"
+description: "Floating bulk-action toolbar showing selection count, select-all shortcut, and batch actions."
+---
+
+<ComponentPreview id="components/selection-bar">
+  <include cwd lang="tsx" meta='title="examples/selection-bar.tsx"'>
+    src/examples/selection-bar.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { SelectionBar } from "@voidmix/ui/components/selection-bar";
+```
+
+## Props
+
+| Prop          | Type                   | Default      | Description |
+| ------------- | ---------------------- | ------------ | ----------- |
+| `count`\*     | `number`               | —            | —           |
+| `total`       | `number`               | —            | —           |
+| `label`       | `string`               | `"selected"` | —           |
+| `actions`\*   | `SelectionBarAction[]` | —            | —           |
+| `onSelectAll` | `() => void`           | —            | —           |
+| `onClear`\*   | `() => void`           | —            | —           |

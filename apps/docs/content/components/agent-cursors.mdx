@@ -1,0 +1,40 @@
+---
+title: "Agent Cursors"
+description: "See which parts of a shared document or table each agent is editing."
+---
+
+<ComponentPreview id="components/agent-cursors">
+  <include cwd lang="tsx" meta='title="examples/agent-cursors.tsx"'>
+    src/examples/agent-cursors.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AgentCursors } from "@voidmix/ui/components/agent-cursors";
+```
+
+## Props
+
+| Prop                | Type                                               | Default      | Description |
+| ------------------- | -------------------------------------------------- | ------------ | ----------- |
+| `agents`\*          | `CursorAgent[]`                                    | —            | —           |
+| `blocks`\*          | `DocBlock[]`                                       | —            | —           |
+| `suggestions`       | `DocSuggestion[]`                                  | `[]`         | —           |
+| `comments`          | `DocComment[]`                                     | `[]`         | —           |
+| `onResolveComment`  | `(comment: DocComment) => void`                    | —            | —           |
+| `onReply`           | `(comment: DocComment, text: string) => void`      | —            | —           |
+| `cursors`\*         | `Record<string, AgentCursor \| null \| undefined>` | —            | —           |
+| `onAccept`          | `(suggestion: DocSuggestion) => void`              | —            | —           |
+| `onReject`          | `(suggestion: DocSuggestion) => void`              | —            | —           |
+| `onAcceptAll`       | `() => void`                                       | —            | —           |
+| `following`         | `string \| null`                                   | —            | —           |
+| `onFollowingChange` | `(agent: string \| null) => void`                  | —            | —           |
+| `height`            | `number`                                           | —            | —           |
+| `formatCost`        | `(amount: number) => string`                       | `dollars`    | —           |
+| `tabs`              | `DocTab[]`                                         | —            | —           |
+| `tab`               | `string`                                           | —            | —           |
+| `onTabChange`       | `(tab: string) => void`                            | —            | —           |
+| `title`             | `string`                                           | `"Untitled"` | —           |
+| `className`         | `string`                                           | —            | —           |

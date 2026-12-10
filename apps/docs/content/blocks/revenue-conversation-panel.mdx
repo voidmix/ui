@@ -1,0 +1,32 @@
+---
+title: "Revenue Conversation Panel"
+description: "Explore a revenue question next to the chart and figures that support the answer."
+---
+
+<ComponentPreview id="blocks/revenue-conversation-panel">
+
+```tsx title="examples/revenue-conversation-panel.tsx"
+import { RevenueConversationPanel } from "@voidmix/ui/blocks/revenue-conversation-panel";
+
+export default function Example() {
+  return <RevenueConversationPanel />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { RevenueConversationPanel } from "@voidmix/ui/blocks/revenue-conversation-panel";
+```
+
+## Props
+
+| Prop        | Type                                                                                          | Default       | Description |
+| ----------- | --------------------------------------------------------------------------------------------- | ------------- | ----------- |
+| `turns`     | `ChatTurn[]`                                                                                  | `sampleTurns` | —           |
+| `onAsk`     | `( question: string, focus?: ChartFocus, ) => \| Omit<Extract<ChatTurn, { role: "assistan...` | —             | —           |
+| `className` | `string`                                                                                      | —             | —           |
+| `loading`   | `boolean`                                                                                     | —             | —           |
+| `empty`     | `boolean`                                                                                     | —             | —           |

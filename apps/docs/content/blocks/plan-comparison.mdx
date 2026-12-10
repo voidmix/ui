@@ -1,0 +1,33 @@
+---
+title: "Plan Comparison"
+description: "Compare plans, included features, and billing intervals."
+---
+
+<ComponentPreview id="blocks/plan-comparison">
+
+```tsx title="examples/plan-comparison.tsx"
+import { PlanComparison } from "@voidmix/ui/blocks/plan-comparison";
+
+export default function Example() {
+  return <PlanComparison />;
+}
+```
+
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { PlanComparison } from "@voidmix/ui/blocks/plan-comparison";
+```
+
+## Props
+
+| Prop             | Type      | Default              | Description |
+| ---------------- | --------- | -------------------- | ----------- |
+| `title`          | `string`  | `"Choose your plan"` | —           |
+| `subtitle`       | `string`  | —                    | —           |
+| `plans`          | `Plan[]`  | `defaultPlans`       | —           |
+| `defaultBilling` | `Billing` | `"yearly"`           | —           |
+| `currency`       | `string`  | `"$"`                | —           |
+| `className`      | `string`  | —                    | —           |

@@ -1,0 +1,459 @@
+@reference "@voidmix/ui/theme.css";
+
+@layer components {
+  .ui-apm {
+    container: ui-apm / inline-size;
+    background: var(--ui-shell-panel);
+  }
+  .ui-apm-head {
+    height: var(--as-head-h, 48px);
+    padding: 0 12px 0 20px;
+    box-shadow: inset 0 -0.5px 0 var(--ui-shell-line);
+  }
+  .ui-apm-title {
+    color: var(--ui-shell-ink);
+  }
+  .ui-apm-page {
+    margin: 0 auto;
+    padding: 24px 24px 48px;
+  }
+  .ui-apm-intro {
+    margin: 0 0 -8px;
+    color: var(--ui-shell-muted);
+  }
+  .ui-apm-label {
+    color: var(--ui-shell-muted);
+  }
+  .ui-apm-app {
+    padding: 8px 10px;
+    border-radius: calc(var(--ui-radius-sm, 5px) + 2px);
+    transition: background-color 140ms ease;
+  }
+  .ui-apm-app__text {
+    flex: 0 1 200px;
+  }
+  .ui-apm-sr {
+    clip-path: inset(50%);
+  }
+  .ui-apm-tiles {
+    border-radius: calc(var(--ui-radius, 7px) + 2px);
+    background: color-mix(in srgb, var(--ui-shell-ink) 3.5%, var(--ui-shell-card));
+  }
+  .ui-apm-tiles__thumb {
+    z-index: -1;
+    width: calc((100% - 10px) / 3);
+    border-radius: var(--ui-radius, 7px);
+    background: var(--ui-shell-card);
+    box-shadow: var(--apm-card-shadow);
+    transform: translateX(calc(var(--apm-at, 1) * (100% + 2px)));
+    transition: transform 420ms var(--apm-out);
+  }
+  .ui-apm-tile {
+    align-content: start;
+    padding: 10px 12px 12px;
+    border-radius: var(--ui-radius, 7px);
+    transition: color 160ms ease;
+  }
+  .ui-apm-tile__icon {
+    color: var(--ui-shell-faint);
+    transition: color 240ms ease;
+  }
+  .ui-apm-tile__name {
+    color: var(--ui-shell-ink);
+  }
+  .ui-apm-tile__text {
+    color: var(--ui-shell-muted);
+  }
+  .ui-apm-means {
+    padding: 12px 8px 8px;
+    box-shadow: inset 0 0.5px 0 var(--apm-line);
+  }
+  .ui-apm-means__line {
+    color: var(--ui-shell-muted);
+  }
+  .ui-apm-bar__seg {
+    flex-basis: 0;
+    transition: flex-grow 640ms var(--apm-out);
+  }
+  .ui-apm-note {
+    margin: -4px 0 2px;
+    color: var(--ui-shell-faint);
+  }
+  .ui-apm-action {
+    padding: 6px 4px 6px 8px;
+  }
+  .ui-apm-skel-choice {
+    padding: 0 8px;
+  }
+  .ui-apm-limit {
+    padding: 0 0 4px 26px;
+    color: var(--ui-shell-muted);
+  }
+  .ui-apm-skel-event {
+    padding: 8px 0;
+  }
+  .ui-apm-app__name {
+    color: var(--ui-shell-ink);
+  }
+  .ui-apm-app__account {
+    color: var(--ui-shell-faint);
+  }
+  .ui-apm-app__words {
+    color: var(--ui-shell-muted);
+  }
+  .ui-apm-mark {
+    background: color-mix(in srgb, var(--apm-tone) 13%, var(--ui-shell-card));
+    color: var(--apm-tone);
+  }
+  .ui-apm-mini__seg {
+    flex-basis: 0;
+    background: var(--apm-never);
+    transition:
+      flex-grow 640ms var(--apm-out),
+      background-color 400ms ease;
+  }
+  .ui-apm-action__name {
+    color: var(--ui-shell-ink);
+  }
+  .ui-apm-action__detail {
+    color: var(--ui-shell-faint);
+  }
+  .ui-apm-choice {
+    padding: 0 8px;
+    border-radius: calc(var(--ui-radius-sm, 5px) + 1px);
+    color: var(--ui-shell-text);
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+  .ui-apm-dot {
+    background: var(--apm-never);
+    transition: background-color 400ms ease;
+  }
+  .ui-apm-panel__title {
+    color: var(--ui-shell-ink);
+  }
+  .ui-apm-panel__account {
+    color: var(--ui-shell-muted);
+  }
+  .ui-apm-action__icon {
+    color: var(--ui-shell-muted);
+  }
+  .ui-apm-events__what {
+    color: var(--ui-shell-ink);
+  }
+  .ui-apm-events__when {
+    color: var(--ui-shell-muted);
+  }
+  .ui-apm-badge {
+    padding: 0 6px;
+    border-radius: calc(var(--ui-radius-sm, 5px) - 1px);
+    background: var(--ui-shell-chip);
+    color: var(--ui-shell-muted);
+  }
+  .ui-apm-limit__field {
+    padding: 0 8px;
+    border-radius: calc(var(--ui-radius, 7px) - 1px);
+    background: var(--ui-shell-card);
+    box-shadow: 0 0 0 0.5px var(--ui-border-strong, rgba(0, 0, 0, 0.12));
+    color: var(--ui-shell-muted);
+    transition: box-shadow 140ms ease;
+  }
+}
+
+/* screens/tool-permissions */
+/* Permissions: one choice on top, the apps under it, the red lines last; an app opens in the shell's work area */
+.ui-apm,
+.ui-apm-panel,
+.ui-apm-level {
+  --ui-apm-focus: var(--ui-focus, rgba(0, 96, 226, 0.7));
+  --apm-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --apm-card-shadow: var(
+    --ui-shadow-card,
+    0 0 0 0.5px var(--ui-border, rgba(0, 0, 0, 0.06)),
+    0 1px 1px -1px rgba(0, 0, 0, 0.1),
+    0 1px 2px 0 rgba(0, 0, 0, 0.05)
+  );
+  --apm-line: var(--ui-border, rgba(0, 0, 0, 0.06));
+  /* The three choices – small marks only */
+  --apm-allow: var(--ui-blue, #0190fe);
+  --apm-ask: var(--ui-amber, #e8b000);
+  --apm-never: rgba(0, 0, 0, 0.2);
+  --apm-c-purple: var(--ui-purple, #a651f0);
+  --apm-c-green: var(--ui-green, #5fc88a);
+  --apm-c-orange: var(--ui-orange, #f28a2e);
+  --apm-c-blue: var(--ui-blue, #0190fe);
+  --apm-c-amber: var(--ui-amber, #e8b000);
+  --apm-c-teal: var(--ui-teal, #13b3a0);
+  --apm-c-pink: var(--ui-pink, #ee3e9e);
+}
+@variant dark {
+  :is(.ui-apm, .ui-apm-panel, .ui-apm-level) {
+    --ui-apm-focus: var(--ui-focus, rgba(77, 141, 255, 0.8));
+    --apm-card-shadow: var(
+      --ui-shadow-card,
+      0 0 0 0.5px var(--ui-border, rgba(255, 255, 255, 0.08)),
+      0 1px 2px 0 rgba(0, 0, 0, 0.3)
+    );
+    --apm-line: var(--ui-border, rgba(255, 255, 255, 0.07));
+    --apm-allow: var(--ui-blue, #4fb0fe);
+    --apm-ask: var(--ui-amber, #e6c24d);
+    --apm-never: rgba(255, 255, 255, 0.25);
+    --apm-c-purple: var(--ui-purple, #b98af0);
+    --apm-c-green: var(--ui-green, #7dcf9f);
+    --apm-c-orange: var(--ui-orange, #f2a15c);
+    --apm-c-blue: var(--ui-blue, #4fb0fe);
+    --apm-c-amber: var(--ui-amber, #e6c24d);
+    --apm-c-teal: var(--ui-teal, #4fc3b4);
+    --apm-c-pink: var(--ui-pink, #f06db5);
+  }
+}
+:is(.ui-apm, .ui-apm-panel) :focus-visible {
+  outline: 2px solid var(--ui-apm-focus);
+  outline-offset: 2px;
+}
+:is(.ui-apm, .ui-apm-panel) :is(input, textarea):focus-visible {
+  outline: none;
+}
+.ui-apm-label > svg {
+  flex: none;
+}
+.ui-apm-section > .ui-as-empty {
+  margin-top: 0;
+}
+
+/* ---------- Autonomy: three tiles and what they mean ---------- */
+/* A segmented choice: three options on a gray track, the picked one a white card that glides */
+.ui-apm-tile:focus-visible {
+  outline-offset: -2px;
+}
+.ui-apm-tile:hover .ui-apm-tile__icon {
+  color: var(--ui-shell-muted);
+}
+.ui-apm-tile[aria-checked="true"] .ui-apm-tile__icon {
+  color: var(--apm-allow);
+}
+.ui-apm-tile:not([aria-checked="true"]) .ui-apm-tile__name {
+  color: var(--ui-shell-text);
+}
+.ui-apm-means__line b {
+  font-weight: 500;
+  color: var(--ui-shell-ink);
+}
+.ui-apm-bar__seg[data-level="allow"] {
+  background: var(--apm-allow);
+}
+.ui-apm-bar__seg[data-level="ask"] {
+  background: var(--apm-ask);
+}
+.ui-apm-bar__seg[data-level="never"] {
+  background: var(--apm-never);
+}
+
+/* ---------- Apps: one quiet row each ---------- */
+.ui-apm-app:hover {
+  background: var(--ui-shell-hover);
+}
+.ui-apm-app[aria-current] {
+  background: color-mix(in srgb, var(--ui-shell-ink) 4%, var(--ui-shell-card));
+}
+.ui-apm-app:focus-visible {
+  outline-offset: -2px;
+}
+.ui-apm-apps li + li .ui-apm-app {
+  box-shadow: 0 -0.5px 0 var(--apm-line);
+}
+/* A company's logo: on a white tile with the card's hairline – or on its brand color */
+.ui-apm-mark[data-logo] {
+  background: #fff;
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.08),
+    0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+.ui-apm-mark[data-tile] {
+  box-shadow: none;
+}
+/* On the dark panel a dark brand tile (GitHub) keeps a hairline edge */
+@variant dark {
+  .ui-apm-mark[data-tile] {
+    box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.16);
+  }
+}
+.ui-apm-mark[data-logo] svg {
+  display: block;
+  width: var(--apm-glyph);
+  height: var(--apm-glyph);
+}
+.ui-apm-tablabel .ui-apm-mark {
+  border-radius: 4px;
+}
+.ui-apm-tablabel > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-apm-mini__seg[data-level="allow"] {
+  background: var(--apm-allow);
+}
+.ui-apm-mini__seg[data-level="ask"] {
+  background: var(--apm-ask);
+}
+.ui-apm-dot[data-level="allow"] {
+  background: var(--apm-allow);
+}
+.ui-apm-dot[data-level="ask"] {
+  background: var(--apm-ask);
+}
+.ui-apm-dot[data-level="mixed"] {
+  background: conic-gradient(var(--apm-allow) 0 50%, var(--apm-ask) 0);
+}
+
+/* ---------- Actions: rows in a card, a quiet choice at the end ---------- */
+.ui-apm-action + .ui-apm-action {
+  box-shadow: inset 0 0.5px 0 var(--apm-line);
+}
+.ui-apm-action[data-limit] {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+.ui-apm-choice:hover,
+.ui-apm-choice[aria-expanded="true"] {
+  background: var(--ui-shell-chip);
+  color: var(--ui-shell-ink);
+}
+.ui-apm-choice > svg {
+  flex: none;
+  color: var(--ui-shell-faint);
+}
+.ui-apm-choice > .ui-apm-dot {
+  width: 7px;
+  height: 7px;
+}
+@variant dark {
+  .ui-apm-limit__field {
+    box-shadow: 0 0 0 0.5px var(--ui-border-strong, rgba(255, 255, 255, 0.15));
+  }
+}
+.ui-apm-limit__field:focus-within {
+  box-shadow: 0 0 0 1px var(--ui-shell-muted);
+}
+.ui-apm-limit__field input {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-shell-ink);
+  text-align: right;
+  outline: none;
+}
+
+/* ---------- App panel ---------- */
+.ui-apm-panel--empty {
+  display: grid;
+  min-height: 240px;
+  place-items: center;
+}
+.ui-apm-panel :focus-visible {
+  outline-offset: -2px;
+}
+.ui-apm-panel .ui-apm-card {
+  margin: 0 -8px;
+}
+.ui-apm-events li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+}
+.ui-apm-events li + li {
+  box-shadow: inset 0 0.5px 0 var(--apm-line);
+}
+/* The only colored words: how it ended */
+.ui-apm-badge[data-outcome="approved"] {
+  background: color-mix(in srgb, var(--ui-blue, #0190fe) 14%, var(--ui-shell-card));
+  color: var(--ui-info, #0070d6);
+}
+.ui-apm-badge[data-outcome="blocked"] {
+  background: color-mix(in srgb, var(--ui-red, #f04438) 13%, var(--ui-shell-card));
+  color: var(--ui-danger, #c4320a);
+}
+@variant dark {
+  .ui-apm-badge[data-outcome="approved"] {
+    color: #8dccfe;
+  }
+  .ui-apm-badge[data-outcome="blocked"] {
+    color: var(--ui-danger, #ff8a7a);
+  }
+}
+
+/* The shell's buttons wait in the corners – the head steps aside */
+.ui-as-app[data-panel="closed"] .ui-apm-head {
+  padding-right: 52px;
+}
+@container ui-as (max-width: 900px) {
+  .ui-apm-head {
+    padding-left: 46px;
+    padding-right: 52px;
+  }
+}
+@container ui-apm (max-width: 620px) {
+  .ui-apm-page {
+    padding: 16px 16px 40px;
+    gap: 24px;
+  }
+  /* Stacked on phones: the thumb steps aside, the picked option is its own white card */
+  .ui-apm-tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ui-apm-tiles__thumb {
+    display: none;
+  }
+  .ui-apm-tile {
+    padding: 8px 10px;
+  }
+  .ui-apm-tile[aria-checked="true"] {
+    background: var(--ui-shell-card);
+    box-shadow: var(--apm-card-shadow);
+  }
+  .ui-apm-app__words {
+    display: none;
+  }
+  .ui-apm-app__text {
+    flex: 1 1 auto;
+  }
+}
+
+/* Loading: the same cards, rows and line heights – gray bars in place of the text */
+:is(.ui-apm, .ui-apm-panel) [data-skel] {
+  pointer-events: none;
+}
+.ui-apm-apps > [data-skel] + [data-skel] {
+  box-shadow: 0 -0.5px 0 var(--apm-line);
+}
+.ui-apm-skel-event + .ui-apm-skel-event {
+  box-shadow: inset 0 0.5px 0 var(--apm-line);
+}
+@container ui-apm (max-width: 620px) {
+  .ui-apm .ui-apm-skel-words {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-apm-bar__seg,
+  .ui-apm-tiles__thumb,
+  .ui-apm-dot,
+  .ui-apm-mini__seg {
+    transition: none;
+  }
+}
+@media (pointer: coarse) {
+  .ui-apm-choice {
+    min-height: 36px;
+  }
+  .ui-apm-limit__field {
+    height: 32px;
+  }
+}

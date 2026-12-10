@@ -1,0 +1,37 @@
+---
+title: "Scheduled Runs"
+description: "Compare upcoming agent sessions on a shared schedule and look for overlaps."
+---
+
+<ComponentPreview id="components/scheduled-runs">
+  <include cwd lang="tsx" meta='title="examples/scheduled-runs.tsx"'>
+    src/examples/scheduled-runs.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ScheduledRuns } from "@voidmix/ui/components/scheduled-runs";
+```
+
+## Props
+
+| Prop          | Type                                                                  | Default       | Description |
+| ------------- | --------------------------------------------------------------------- | ------------- | ----------- |
+| `tasks`\*     | `ScheduledTask[]`                                                     | —             | —           |
+| `days`        | `(string \| { name: string; date?: string \| number })[]`             | `DAYS`        | —           |
+| `sessions`    | `string[]`                                                            | `SESSIONS`    | —           |
+| `now`         | `{ day: number; session: number }`                                    | —             | —           |
+| `limit`       | `number`                                                              | `100`         | —           |
+| `minPiece`    | `number`                                                              | `15`          | —           |
+| `agents`      | `ScheduledAgent[]`                                                    | —             | —           |
+| `defaultMode` | `"auto" \| "manual"`                                                  | `"auto"`      | —           |
+| `autoRun`     | `boolean \| number`                                                   | `false`       | —           |
+| `loop`        | `boolean`                                                             | `false`       | —           |
+| `title`       | `string`                                                              | `"This week"` | —           |
+| `note`        | `string`                                                              | —             | —           |
+| `onScheduled` | `(parts: ScheduledPart[]) => void`                                    | —             | —           |
+| `onPlace`     | `(task: ScheduledTask, parts: ScheduledPart[]) => void`               | —             | —           |
+| `onMove`      | `(part: ScheduledPart, to: { day: number; session: number }) => void` | —             | —           |
+| `className`   | `string`                                                              | —             | —           |
