@@ -1,0 +1,18 @@
+README.md
+  h_f0766e80fd3864 172
+apps/docs/content/installation.mdx
+  h_f0766e80fd3864 103
+apps/docs/content/mcp.mdx
+  h_f0766e80fd3864 14,69-83,120,164-179
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "70034102c068c6ed677b44764068690f2e5670f5",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
