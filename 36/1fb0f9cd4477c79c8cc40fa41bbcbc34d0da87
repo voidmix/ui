@@ -1,0 +1,18 @@
+README.md
+  h_f0766e80fd3864 241
+apps/docs/package.json
+  h_f0766e80fd3864 10
+tests/ui/production.mjs
+  h_f0766e80fd3864 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "361fb0f9cd4477c79c8cc40fa41bbcbc34d0da87",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
