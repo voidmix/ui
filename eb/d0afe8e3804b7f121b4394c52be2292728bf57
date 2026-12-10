@@ -1,0 +1,16 @@
+apps/docs/src/app.css
+  h_f0766e80fd3864 43,45
+apps/docs/src/docs/create-studio-canvas.tsx
+  h_f0766e80fd3864 9,33-40,803-813
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "ebd0afe8e3804b7f121b4394c52be2292728bf57",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
