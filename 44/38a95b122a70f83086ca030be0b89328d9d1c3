@@ -1,0 +1,14 @@
+apps/docs/src/docs/theme-builder.tsx
+  h_f0766e80fd3864 323-327,330-336,453-460
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "4438a95b122a70f83086ca030be0b89328d9d1c3",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
