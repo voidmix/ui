@@ -1,0 +1,29 @@
+.changeset/vite-plugin-theme-css.md
+  s_f3e70ac1f8c9d9::t_80b3b0e6d2ad87 1-5
+apps/docs/content/installation.mdx
+  s_f3e70ac1f8c9d9::t_6612d5f1806857 33,45,51
+examples/vite-starter/README.md
+  s_f3e70ac1f8c9d9::t_21e195f3b29c52 21-22
+packages/ui/README.md
+  s_f3e70ac1f8c9d9::t_f00e1ddb3f3c1d 71,84-90
+packages/ui/src/vite.ts
+  s_f3e70ac1f8c9d9::t_50d5c41882f4b0 511,524,590-611,679-688,691
+tests/pkg/package.mjs
+  s_f3e70ac1f8c9d9::t_bc00c58a3a2a65 165,167,172-175
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "bf8ba8e7931e89578d26ba9d8da5e8140a17b302",
+  "prompts": {},
+  "sessions": {
+    "s_f3e70ac1f8c9d9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2602a-6365-7081-8448-b8358e7b8d5a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
