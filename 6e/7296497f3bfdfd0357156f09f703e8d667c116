@@ -1,0 +1,14 @@
+package.json
+  h_f0766e80fd3864 40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "6e7296497f3bfdfd0357156f09f703e8d667c116",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
