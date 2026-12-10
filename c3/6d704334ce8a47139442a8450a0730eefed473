@@ -1,0 +1,20 @@
+README.md
+  h_f0766e80fd3864 172,174-179,185,236-245,261
+packages/charts/README.md
+  h_f0766e80fd3864 3-5,15-74
+packages/ui-native/README.md
+  h_f0766e80fd3864 5-6,88,92-100
+packages/ui/README.md
+  h_f0766e80fd3864 9-10,97,119-120,122
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "c36d704334ce8a47139442a8450a0730eefed473",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
