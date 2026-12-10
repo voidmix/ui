@@ -1,0 +1,20 @@
+apps/docs/content/charts/index.mdx
+  h_f0766e80fd3864 6,14,32-33,37-38
+apps/docs/content/charts/installation.mdx
+  h_f0766e80fd3864 1-183
+apps/docs/content/charts/meta.json
+  h_f0766e80fd3864 4
+packages/charts/README.md
+  h_f0766e80fd3864 15-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "77c0be3ceef1d1ca01e3e7fd92df20d2315e1caf",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
