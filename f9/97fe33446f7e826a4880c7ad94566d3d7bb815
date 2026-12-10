@@ -1,0 +1,19 @@
+tests/pkg/package.mjs
+  s_e0bd0fb827d6c3::t_4663cb44dd0a67 18,35,38-50,141-158
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "f997fe33446f7e826a4880c7ad94566d3d7bb815",
+  "prompts": {},
+  "sessions": {
+    "s_e0bd0fb827d6c3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25482-70cc-73c2-8502-805c5543afc8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
