@@ -1,0 +1,18 @@
+.changeset/README.md
+  h_f0766e80fd3864 3,5-18
+.github/workflows/version-packages.yml
+  h_f0766e80fd3864 1-36
+package.json
+  h_f0766e80fd3864 38,40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "08f45fa34ed9d48070895fa1710afe2d9d58ce5c",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
