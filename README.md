@@ -199,7 +199,7 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Open `http://127.0.0.1:4173` for the homepage, `/create` for Theme Studio, or `/docs` for the interactive catalog (including live React Native Web previews and Twoslash type tooltips on Charts docs).
+Open `http://127.0.0.1:3000` for the homepage, `/create` for Theme Studio, or `/docs` for the interactive catalog (including live React Native Web previews and Twoslash type tooltips on Charts docs).
 
 ### Standalone Tarballs & Vite Starter
 
