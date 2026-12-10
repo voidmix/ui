@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/banner-dark.png" />
     <source media="(prefers-color-scheme: light)" srcset="./.github/assets/banner-light.png" />
-    <img alt="Voidmix UI — React components for agent workflows" src="./.github/assets/banner-light.png" width="100%" />
+    <img alt="Voidmix UI — React & React Native components for agent workflows" src="./.github/assets/banner-light.png" width="100%" />
   </picture>
 </p>
 
@@ -15,41 +15,45 @@
 </h1>
 
 <p align="center">
-  React 19 components, blocks, and full-page screens for AI agent workflows.<br />
-  Built on <strong>Base UI</strong>, <strong>Tailwind CSS v4</strong>, <strong>Motion</strong>, <code>@voidmix/themes</code>, and <code>base-cmdk</code>.
+  React 19, React Native, and Recharts v3 component suite for AI agent workflows.<br />
+  Built on <strong>Base UI</strong>, <strong>Tailwind CSS v4</strong>, <strong>Motion</strong>, <strong>Uniwind</strong>, <strong>Recharts v3</strong>, <code>@voidmix/themes</code>, and <code>base-cmdk</code>.
 </p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/@voidmix/ui">
-    <img src="https://img.shields.io/npm/v/@voidmix/ui?style=flat-square&color=18181b&label=npm" alt="npm version" />
+    <img src="https://img.shields.io/npm/v/@voidmix/ui?style=flat-square&color=18181b&label=%40voidmix%2Fui" alt="@voidmix/ui npm version" />
+  </a>
+  <a href="https://www.npmjs.com/package/@voidmix/ui-native">
+    <img src="https://img.shields.io/npm/v/@voidmix/ui-native?style=flat-square&color=18181b&label=%40voidmix%2Fui-native" alt="@voidmix/ui-native npm version" />
+  </a>
+  <a href="https://www.npmjs.com/package/@voidmix/charts">
+    <img src="https://img.shields.io/npm/v/@voidmix/charts?style=flat-square&color=18181b&label=%40voidmix%2Fcharts" alt="@voidmix/charts npm version" />
   </a>
   <a href="./LICENSE">
     <img src="https://img.shields.io/badge/license-Apache--2.0-18181b?style=flat-square" alt="Apache-2.0 License" />
   </a>
-  <a href="https://react.dev">
-    <img src="https://img.shields.io/badge/React-19-18181b?style=flat-square" alt="React 19" />
-  </a>
-  <a href="https://tailwindcss.com">
-    <img src="https://img.shields.io/badge/Tailwind_CSS-v4-18181b?style=flat-square" alt="Tailwind CSS v4" />
+  <a href="https://ui.voidmix.com">
+    <img src="https://img.shields.io/badge/docs-ui.voidmix.com-18181b?style=flat-square" alt="Voidmix UI Docs" />
   </a>
 </p>
 
 <p align="center">
+  <a href="https://ui.voidmix.com">Docs</a> &nbsp;·&nbsp;
+  <a href="https://ui.voidmix.com/create">Theme Studio</a> &nbsp;·&nbsp;
+  <a href="#packages">Packages</a> &nbsp;·&nbsp;
   <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
-  <a href="#catalog-highlights">Highlights</a> &nbsp;·&nbsp;
   <a href="#coding-agents--mcp">Coding Agents &amp; MCP</a> &nbsp;·&nbsp;
-  <a href="#local-development">Develop</a> &nbsp;·&nbsp;
-  <a href="./packages/ui/README.md">Package Docs</a>
+  <a href="#local-development">Develop</a>
 </p>
 
 ---
 
-## Catalog Highlights
+## Highlights
 
-- **300+ agent-ready building blocks** — 177 components, 28 product blocks, 56 [docs-only screen examples](./apps/docs/src/screens) (agent activity, workflow builders, chat threads, approvals, inbox, kanban, settings, onboarding), 31 animated illustrations, and 14 motion primitives.
-- **Pure Tailwind CSS v4 on Base UI** — Accessible `@base-ui/react` primitives with zero component `.css` files, crisp semantic design tokens, and zero Radix dependencies.
-- **Scoped theming & Shadow DOM safety** — Light/dark themes via `.dark` or `data-theme="light" | "dark"` powered by [`@voidmix/themes`](https://github.com/voidmix/themes), with `OverlayContainer` for portaled overlays inside themed subtrees and Shadow Roots.
-- **Zero-provider drop-in** — Install `@voidmix/ui` from npm, import `@voidmix/ui/styles.css`, and render components immediately (`ThemeProvider` and `MotionRoot` are optional).
+- **319 Web catalog entries** — 190 components, 28 product blocks, 56 [docs-only screen examples](./apps/docs/src/screens) (agent activity, workflow builders, chat threads, approvals, inbox, kanban, settings, onboarding), 31 animated illustrations, and 14 motion primitives.
+- **Cross-platform token parity** — `@voidmix/ui` (Web / Base UI), `@voidmix/ui-native` (21 React Native components on Uniwind + Tailwind CSS v4), and `@voidmix/charts` (9 Recharts v3 visualizations + composable primitives) share one semantic token system across Light/Dark and Default/Lagoon/Iris palettes.
+- **Precompiled ESM + zero-path Tailwind v4** — All three packages ship precompiled ESM (`dist/*.js`) and TypeScript declarations (`dist/*.d.ts`) with zero Vite `optimizeDeps` or Radix UI dependencies, plus `@voidmix/ui/source.css` and `@voidmix/charts/source.css` for zero-path Tailwind v4 scanning across single-repo and monorepo setups.
+- **Live Theme Studio & Registry** — Customize tokens, fonts, radii, shadows, and WCAG contrast live at [ui.voidmix.com/create](https://ui.voidmix.com/create), publish shareable `/r/theme/<id>.json` registry URLs backed by Cloudflare KV, or install any component via the shadcn CLI.
 
 <p align="center">
   <picture>
@@ -61,27 +65,46 @@
 
 ---
 
+## Packages
+
+| Package                                                | Target                             | Stack                                             | Docs                                                             |
+| ------------------------------------------------------ | ---------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------- |
+| [`@voidmix/ui`](./packages/ui/README.md)               | Web (React 19)                     | Base UI, Tailwind CSS v4, Motion, `base-cmdk`     | [ui.voidmix.com/docs](https://ui.voidmix.com/docs)               |
+| [`@voidmix/ui-native`](./packages/ui-native/README.md) | iOS & Android (React Native 0.81+) | Uniwind, Tailwind CSS v4, optional `expo-haptics` | [ui.voidmix.com/docs/native](https://ui.voidmix.com/docs/native) |
+| [`@voidmix/charts`](./packages/charts/README.md)       | Web Data Visualization (React 19)  | Recharts v3, Tailwind CSS v4 (`--chart-1..5`)     | [ui.voidmix.com/docs/charts](https://ui.voidmix.com/docs/charts) |
+
+---
+
 ## Quick Start
 
-### Install @voidmix/ui
+### 1. Web UI (`@voidmix/ui`)
 
 ```bash
-npm install @voidmix/ui
-# or
 bun add @voidmix/ui
+# or
+npm install @voidmix/ui
 ```
+
+Add Voidmix UI tokens and Tailwind CSS v4 source scanning in your CSS entry (no `../node_modules/` paths needed):
+
+```css
+@import "tailwindcss";
+@import "@voidmix/ui/theme.css";
+@import "@voidmix/ui/source.css";
+```
+
+_(Or use `@import "@voidmix/ui/styles.css";` as a single all-in-one entry.)_
 
 ```tsx
 import { ApprovalCard } from "@voidmix/ui/components/approval-card";
 import { Button } from "@voidmix/ui/components/button";
 import { CountUp } from "@voidmix/ui/motion/count-up";
-import "@voidmix/ui/styles.css";
 
 export function App() {
   return (
     <>
       <ApprovalCard
-        title="Deploy release v0.2"
+        title="Deploy release v0.1"
         description="All checks and size budgets passed."
         status="pending"
         onApprove={() => {}}
@@ -94,7 +117,39 @@ export function App() {
 }
 ```
 
-For minimal production CSS, import `@voidmix/ui/theme.css` instead of `@voidmix/ui/styles.css` and declare `@source` paths for the components you use. See [`packages/ui/README.md`](./packages/ui/README.md) for subpath exports, optional `ThemeProvider` / `MotionRoot`, and Vite setup.
+### 2. Charts (`@voidmix/charts`)
+
+```bash
+bun add @voidmix/charts
+# or
+npm install @voidmix/charts
+```
+
+```css
+@import "tailwindcss";
+@import "@voidmix/ui/theme.css";
+@import "@voidmix/charts/source.css";
+```
+
+```tsx
+import { AreaChart, ChartCard } from "@voidmix/charts";
+
+export function Throughput({ data }: { data: Array<Record<string, unknown>> }) {
+  return (
+    <ChartCard title="Agent throughput" description="Automated vs reviewed runs">
+      <AreaChart data={data} index="day" series={["automated", "reviewed"]} height={240} />
+    </ChartCard>
+  );
+}
+```
+
+### 3. React Native (`@voidmix/ui-native`)
+
+```bash
+bun add @voidmix/ui-native uniwind tailwindcss
+```
+
+See [`packages/ui-native/README.md`](./packages/ui-native/README.md) or [ui.voidmix.com/docs/native/installation](https://ui.voidmix.com/docs/native/installation) for Metro + Uniwind setup.
 
 ---
 
@@ -102,7 +157,7 @@ For minimal production CSS, import `@voidmix/ui/theme.css` instead of `@voidmix/
 
 Voidmix UI works natively with the official [shadcn MCP server](https://ui.shadcn.com/docs/mcp), an installable Agent Skill, and `/llms.txt` Markdown endpoints so coding agents generate accurate imports and props on the first try.
 
-### shadcn MCP (@voidmix registry)
+### shadcn MCP (`@voidmix` registry)
 
 Add `@voidmix` to your project's `components.json`:
 
@@ -116,13 +171,14 @@ Add `@voidmix` to your project's `components.json`:
 
 Follow the [MCP guide](https://ui.voidmix.com/docs/mcp) to connect Claude Code, Cursor, VS Code, or Codex and verify that your agent can find `@voidmix/approval-card`.
 
-### Agent Skill & llms.txt
+### Agent Skill & `llms.txt`
 
 ```bash
 npx skills add voidmix/ui
 ```
 
 - `/r/registry.json` — Standard shadcn registry index (also aliased at `/r/index.json`)
+- `/r/theme/<id>.json` — Published custom theme registry items from [Theme Studio](https://ui.voidmix.com/create)
 - `/llms.txt` — Compact catalog index
 - `/llms/<section>/<slug>.md` — Clean Markdown documentation and examples for every entry
 
@@ -137,13 +193,15 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Open `http://127.0.0.1:4173` for the homepage or `http://127.0.0.1:4173/docs` for the interactive catalog.
+Open `http://127.0.0.1:4173` for the homepage, `/create` for Theme Studio, or `/docs` for the interactive catalog (including live React Native Web previews and Twoslash type tooltips on Charts docs).
 
-### Standalone Tarball & Vite Starter
+### Standalone Tarballs & Vite Starter
 
 ```bash
-# Build dist/voidmix-ui-<version>.tgz with precompiled CSS subpaths
+# Build precompiled ESM dist tarballs in dist/
 bun run pack:ui
+bun run pack:ui-native
+bun run pack:charts
 
 # Build dist/voidmix-ui-vite-starter-<version>.tar.gz (React 19 + Vite + Tailwind v4)
 bun run pack:starter
@@ -155,29 +213,32 @@ See [`examples/vite-starter/README.md`](./examples/vite-starter/README.md).
 
 ## Repository Structure
 
-| Path                                               | Description                                                                                                     |
-| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| [`packages/ui`](./packages/ui)                     | `@voidmix/ui` package source (components, blocks, illustrations, motion, icons, hooks, styles)                  |
-| [`apps/docs`](./apps/docs)                         | TanStack Start + Fumadocs + Nitro docs site with screen examples, Shadow DOM previews and `/llms.txt` endpoints |
-| [`examples/vite-starter`](./examples/vite-starter) | Standalone React 19 + Vite + Tailwind CSS v4 + `@voidmix/themes` starter template                               |
-| `scripts/`                                         | Catalog MDX generator, doc example typechecker, structure/CSS auditor, size budget, and release scripts         |
-| `tests/`                                           | Playwright Chromium UI/theme/drawer/production E2E suites and isolated tarball install tests (`pkg`)            |
+| Path                                               | Description                                                                                                                   |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| [`packages/ui`](./packages/ui)                     | `@voidmix/ui` package source (190 components, 28 blocks, 31 illustrations, 14 motion primitives, icons, hooks, styles)        |
+| [`packages/ui-native`](./packages/ui-native)       | `@voidmix/ui-native` React Native package (21 Uniwind components, 6-dimension token system, haptics/theme provider)           |
+| [`packages/charts`](./packages/charts)             | `@voidmix/charts` Recharts v3 package (core primitives, 9 chart components, `@voidmix/charts/recharts`, `source.css`)         |
+| [`apps/docs`](./apps/docs)                         | TanStack Start + Fumadocs + Nitro docs site on Cloudflare Workers (Shadow DOM previews, Theme Studio, Twoslash, `/llms.txt`)  |
+| [`examples/vite-starter`](./examples/vite-starter) | Standalone zero-`optimizeDeps` React 19 + Vite + Tailwind CSS v4 + `@voidmix/themes` starter template                         |
+| `scripts/`                                         | Catalog MDX generator, doc example typechecker, structure/CSS/native auditors, size budgets, precompiled pack & release tools |
+| `tests/`                                           | Unit tests (`native`, `charts`), Playwright Chromium E2E suites (`ui`), and isolated tarball/Node ESM consumer tests (`pkg`)  |
 
 ---
 
 ## Verification & Releases
 
-| Command                    | What it runs                                                                                                                                               |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `bun run check`            | MDX compile, `oxfmt`, `oxlint`, `tsc` + doc example typecheck, Nitro production build, structural & CSS audit, size budgets, isolated package tarball test |
-| `bun run test:ui`          | Playwright Chromium regression, drawer, theme scope, and docs tests (run `bunx playwright install chromium` once)                                          |
-| `bun run test:e2e`         | Cold-cache production E2E against the built Nitro server (first-paint CSS, search, previews, layouts)                                                      |
-| `bun run preview`          | Serve the production build locally at `http://127.0.0.1:4173`                                                                                              |
-| `bun run changeset`        | Record a Changeset entry for `@voidmix/ui` versioning and changelog generation                                                                             |
-| `bun run version-packages` | Apply pending changesets, bump `@voidmix/ui` version, update `CHANGELOG.md` and `bun.lock` (push tag `v<version>` to publish via npm OIDC)                 |
-| `bun run release:dry-run`  | Pack the precompiled `@voidmix/ui` tarball and run `npm publish --dry-run`                                                                                 |
+| Command                    | What it runs                                                                                                                                              |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bun run check`            | MDX compile, `oxfmt`, `oxlint`, `tsc` (all workspaces + doc examples), unit tests, Nitro build, audits, 15 size budgets, and all 3 isolated tarball tests |
+| `bun run test:ui`          | Playwright Chromium regression, drawer, theme scope, and docs tests (run `bunx playwright install chromium` once)                                         |
+| `bun run test:e2e`         | Cold-cache production E2E against `wrangler dev` (first-paint CSS, search, previews, layouts)                                                             |
+| `bun run preview`          | Serve the production Cloudflare Workers bundle locally at `http://127.0.0.1:4173`                                                                         |
+| `bun run changeset`        | Record a Changeset entry for `@voidmix/ui`, `@voidmix/ui-native`, and/or `@voidmix/charts`                                                                |
+| `bun run version-packages` | Apply pending changesets, bump versions, update `CHANGELOG.md` and `bun.lock` (also automated via the `Version Packages` PR workflow on `canary`)         |
+| `bun run release:tag`      | Run `changeset git-tag` to create `@voidmix/<pkg>@<version>` tags; pushing tags triggers npm OIDC Trusted Publishing (`release*.yml`)                     |
+| `bun run release:dry-run`  | Dry-run precompiled publish for `@voidmix/ui` (also `release:native:dry-run` and `release:charts:dry-run`)                                                |
 
-Cloudflare Workers deploys `https://ui.voidmix.com` via [`apps/docs/wrangler.jsonc`](./apps/docs/wrangler.jsonc) and [`.github/workflows/deploy-cloudflare.yml`](./.github/workflows/deploy-cloudflare.yml) (prerendered static assets + Worker for `/healthz`, `/mcp`, and `/r/theme/<id>.json`; build locally with `bun run build`, preview with `bun run preview`, deploy with `bun run deploy`).
+Cloudflare Workers deploys `https://ui.voidmix.com` via [`apps/docs/wrangler.jsonc`](./apps/docs/wrangler.jsonc) and [`.github/workflows/deploy-cloudflare.yml`](./.github/workflows/deploy-cloudflare.yml) (prerendered static assets + Worker for `/healthz`, `/mcp`, and KV-backed `/r/theme/<id>.json`).
 
 ---
 
