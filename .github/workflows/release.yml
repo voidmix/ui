@@ -2,6 +2,10 @@ name: Release
 
 on:
   push:
+    branches:
+      - canary
+    paths:
+      - "packages/ui/package.json"
     tags:
       - "@voidmix/ui@*"
   workflow_dispatch:
@@ -26,22 +30,46 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: "22"
+      - name: Check if version needs publishing
+        id: check
+        shell: bash
+        run: |
+          NAME=$(node -p 'require("./packages/ui/package.json").name')
+          VERSION=$(node -p 'require("./packages/ui/package.json").version')
+          TAG="${NAME}@${VERSION}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          PUBLISHED=$(npm view "${NAME}@${VERSION}" version 2>/dev/null || true)
+          if [ "$PUBLISHED" = "$VERSION" ]; then
+            echo "${TAG} is already published on npm; skipping release."
+            echo "should_release=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "${TAG} is not yet on npm; proceeding with release."
+            echo "should_release=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Upgrade npm for OIDC trusted publishing
+        if: steps.check.outputs.should_release == 'true'
         run: npm install -g npm@latest
       - uses: oven-sh/setup-bun@v2
+        if: steps.check.outputs.should_release == 'true'
         with:
           bun-version: "1.4.5"
       - name: Install dependencies
+        if: steps.check.outputs.should_release == 'true'
         run: bun install --frozen-lockfile
       - name: Verify package types and tarball
+        if: steps.check.outputs.should_release == 'true'
         run: bun run compile && bun run typecheck && bun run test:pkg
       - name: Publish @voidmix/ui to npm
+        if: steps.check.outputs.should_release == 'true'
         run: bun run release
-      - name: Create GitHub Release
-        if: github.ref_type == 'tag'
+      - name: Create Git tag and GitHub Release
+        if: steps.check.outputs.should_release == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ steps.check.outputs.tag }}
+          VERSION: ${{ steps.check.outputs.version }}
+          TARGET_SHA: ${{ github.sha }}
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "GitHub Release $TAG already exists; skipping."
@@ -49,7 +77,7 @@ jobs:
           fi
           NOTES=$(node -e '
             const fs = require("node:fs");
-            const ver = process.env.TAG.replace(/^@voidmix\/ui@/, "");
+            const ver = process.env.VERSION;
             const path = "packages/ui/CHANGELOG.md";
             if (!fs.existsSync(path)) process.exit(0);
             const md = fs.readFileSync(path, "utf8");
@@ -58,7 +86,7 @@ jobs:
             if (match) process.stdout.write(match[1].trim());
           ')
           if [ -n "$NOTES" ]; then
-            gh release create "$TAG" --title "$TAG" --notes "$NOTES"
+            gh release create "$TAG" --target "$TARGET_SHA" --title "$TAG" --notes "$NOTES"
           else
-            gh release create "$TAG" --title "$TAG" --generate-notes
+            gh release create "$TAG" --target "$TARGET_SHA" --title "$TAG" --generate-notes
           fi

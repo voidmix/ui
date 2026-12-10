@@ -16,21 +16,72 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Check whether E2E is required
+        id: changes
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "run_e2e=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [ "$EVENT_NAME" = "pull_request" ] && [ "$HEAD_REF" = "changeset-release/canary" ]; then
+            echo "Skipping full E2E for Changesets release PR ($HEAD_REF)."
+            echo "run_e2e=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [ "$EVENT_NAME" = "pull_request" ] && [ -n "$BASE_SHA" ]; then
+            FILES=$(git diff --name-only "$BASE_SHA"...HEAD)
+          elif [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null; then
+            FILES=$(git diff --name-only "$BEFORE_SHA" HEAD)
+          else
+            echo "run_e2e=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [ -z "$FILES" ]; then
+            echo "No changed files detected; skipping E2E."
+            echo "run_e2e=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          NON_META=$(printf '%s\n' "$FILES" | grep -Ev '^(README\.md|LICENSE|.*/README\.md|.*/CHANGELOG\.md|\.changeset/.*|\.github/workflows/(release.*|version-packages)\.yml)$' || true)
+          if [ -z "$NON_META" ]; then
+            echo "Only README, CHANGELOG, changesets, or release workflows changed; skipping E2E."
+            echo "run_e2e=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          echo "run_e2e=true" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v6
+        if: steps.changes.outputs.run_e2e == 'true'
         with:
           node-version: "22"
       - uses: oven-sh/setup-bun@v2
+        if: steps.changes.outputs.run_e2e == 'true'
         with:
           bun-version: "1.4.5"
       - name: Install dependencies
+        if: steps.changes.outputs.run_e2e == 'true'
         run: bun install --frozen-lockfile
       - name: Install Chromium
+        if: steps.changes.outputs.run_e2e == 'true'
         run: bunx --no-install playwright install --with-deps chromium
       - name: Check and build Cloudflare Workers
+        if: steps.changes.outputs.run_e2e == 'true'
         env:
           VOIDMIX_GIT_COMMIT_SHA: ${{ github.sha }}
         run: bun run check
       - name: Test the production build
+        if: steps.changes.outputs.run_e2e == 'true'
         env:
           VOIDMIX_GIT_COMMIT_SHA: ${{ github.sha }}
         run: bun run test:e2e

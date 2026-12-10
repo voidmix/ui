@@ -3,6 +3,15 @@ name: Deploy Cloudflare Workers
 on:
   push:
     branches: [canary]
+    paths-ignore:
+      - "README.md"
+      - "**/README.md"
+      - "**/CHANGELOG.md"
+      - ".changeset/**"
+      - ".github/workflows/release*.yml"
+      - ".github/workflows/version-packages.yml"
+      - ".github/workflows/production-e2e.yml"
+      - "LICENSE"
   workflow_dispatch:
 
 permissions:
