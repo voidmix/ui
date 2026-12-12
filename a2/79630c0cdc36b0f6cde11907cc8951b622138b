@@ -1,0 +1,31 @@
+.changeset/update-voidmix-themes.md
+  s_d4677f991ef9c9::t_af27c7b202ee42 1-5
+apps/docs/content/theming.mdx
+  s_d4677f991ef9c9::t_a1ea237c7a3fc6 29
+bun.lock
+  s_d4677f991ef9c9::t_11d22f0381a2d9 90,736
+examples/vite-starter/package.json
+  s_d4677f991ef9c9::t_ae0b5b98e80a7d 11
+packages/ui/package.json
+  s_d4677f991ef9c9::t_e6c25f1355ee6c 145
+packages/ui/src/styles/dark-variant.css
+  s_d4677f991ef9c9::t_3cedbe818f3cec 1-16
+tests/ui/theme.mjs
+  s_d4677f991ef9c9::t_a3363cd5d9b70f 57-59,62-66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "a279630c0cdc36b0f6cde11907cc8951b622138b",
+  "prompts": {},
+  "sessions": {
+    "s_d4677f991ef9c9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26948-4d46-7850-be4d-bff71f744bc8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
