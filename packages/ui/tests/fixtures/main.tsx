@@ -1,4 +1,4 @@
-import "@fontsource-variable/geist/index.css";
+import "./font.css";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button } from "../../src/components/button";
@@ -89,7 +89,6 @@ function Fixture() {
     </>
   );
 }
-document.documentElement.style.setProperty("--font-sans", "Geist Variable, sans-serif");
 document.documentElement.dataset.theme = query.get("theme") ?? "light";
 document.documentElement.dataset.palette = query.get("palette") ?? "default";
 createRoot(document.getElementById("root")!).render(<Fixture />);
