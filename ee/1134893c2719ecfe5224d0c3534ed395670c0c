@@ -1,0 +1,397 @@
+README.md
+  s_c0d4acdeb23b1f::t_de31f2333fcc59 240-248
+  s_c0d4acdeb23b1f::t_e3ed5259c2ea0e 82-83,224-234
+  s_c0d4acdeb23b1f::t_3556cd6034ddd4 220-223,257-259
+  s_c0d4acdeb23b1f::t_e10ef78fa5ba49 249-251,261-278
+  s_c0d4acdeb23b1f::t_5f29a5f33a8d8b 235,260
+packages/ui/src/components/active-agent-overview.tsx
+  s_c0d4acdeb23b1f::t_e10ef78fa5ba49 24-28,31,55,322-331,895-898,900,906-909,911,1083
+packages/ui/src/blocks/hero-section.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,32
+  s_c0d4acdeb23b1f::t_4d8834036d3a3c 33,41
+packages/ui/src/components/review-center.tsx
+  s_c0d4acdeb23b1f::t_912dede1b4fdd3 805
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,559
+  s_c0d4acdeb23b1f::t_4d8834036d3a3c 560,1560
+examples/tanstack-start-starter/vite.config.ts
+  s_c0d4acdeb23b1f::t_dd6136e994102e 1-16
+apps/docs/vite.config.ts
+  s_c0d4acdeb23b1f::t_4efa8678f54163 1,143-146
+packages/ui/src/components/execution-tree.tsx
+  s_c0d4acdeb23b1f::t_4d8834036d3a3c 338,605
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,337
+packages/ui/src/components/notification-stack.tsx
+  s_c0d4acdeb23b1f::t_912dede1b4fdd3 37,69
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,36
+packages/ui/src/index.ts
+  s_c0d4acdeb23b1f::t_4efa8678f54163 28-34
+  s_c0d4acdeb23b1f::t_8170215f985467 35
+scripts/audit-state.ts
+  s_c0d4acdeb23b1f::t_4efa8678f54163 1-27
+  s_c0d4acdeb23b1f::t_422536e2295f70 28
+examples/agent-workflows/README.md
+  s_c0d4acdeb23b1f::t_c812d93cacd207 1-32
+.changeset/config.json
+  s_c0d4acdeb23b1f::t_4efa8678f54163 10
+packages/ui/src/components/plan-cards.tsx
+  s_c0d4acdeb23b1f::t_6c441633ee59b8 49,74
+examples/tanstack-start-starter/src/routes/index.tsx
+  s_c0d4acdeb23b1f::t_eaab2bf9fa53f8 3-7,35,42,63,96
+  s_c0d4acdeb23b1f::t_dd6136e994102e 1-2,8-34,36-41,43-62,64-95,97-107
+tests/smoke/mcp.mjs
+  s_c0d4acdeb23b1f::t_bd0eaca288d193 1,20,22,31-32
+  s_c0d4acdeb23b1f::t_da8567f4a86d00 2-19,21,23-30
+packages/ui/src/internal/network-timing.ts
+  s_c0d4acdeb23b1f::t_39a55e6f764989 59-61,71,86
+  s_c0d4acdeb23b1f::t_c0262e2f993ce3 62-70,72-85
+  s_c0d4acdeb23b1f::t_4efa8678f54163 1,40
+  s_c0d4acdeb23b1f::t_9f298493b624a4 2-39,41-58
+packages/ui/src/internal/demo-keys.ts
+  s_c0d4acdeb23b1f::t_4efa8678f54163 1,34-48
+  s_c0d4acdeb23b1f::t_67463e48a64a90 2-33,49
+.changeset/native-approval-retry.md
+  s_c0d4acdeb23b1f::t_dfb86e8ddd668e 1-5
+scripts/pack-ui-native.mjs
+  s_c0d4acdeb23b1f::t_9e279447802e91 97
+scripts/generate-native-colors.mjs
+  s_c0d4acdeb23b1f::t_4efa8678f54163 1-2,5-51,54-65,67-74,76-97,99-108,110
+  s_c0d4acdeb23b1f::t_5bdf0a70a115bd 3-4,52-53,66,75,98,109
+packages/ui-native/jest.config.cjs
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2-5
+  s_c0d4acdeb23b1f::t_63ea5aefc7b9c2 1,6
+packages/ui/tests/fixtures/main.tsx
+  s_c0d4acdeb23b1f::t_5953cc305966f5 1
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2-11,15-42,44-90,93-95
+  s_c0d4acdeb23b1f::t_ffb79fd1aedb2e 43
+  s_c0d4acdeb23b1f::t_39b7d9f709eed0 12-14,91
+  s_c0d4acdeb23b1f::t_da8567f4a86d00 92
+scripts/pack-charts.mjs
+  s_c0d4acdeb23b1f::t_9e279447802e91 97
+packages/ui/src/components/integration-settings.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,95,109,142-143,167,169-170
+  s_c0d4acdeb23b1f::t_5680bfac7f4065 126,135,162,192
+  s_c0d4acdeb23b1f::t_912dede1b4fdd3 96,132,154
+.github/workflows/release-charts.yml
+  s_c0d4acdeb23b1f::t_7f4729d75f1279 25,60,65-67,69
+.changeset/nice-cameras-make.md
+  s_c0d4acdeb23b1f::t_be55c48bc6b449 1-4
+  s_c0d4acdeb23b1f::t_dfb86e8ddd668e 5
+packages/ui/src/components/agent-handoff.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,390
+  s_c0d4acdeb23b1f::t_4d8834036d3a3c 391,441
+packages/ui/tests/web-consumer.mjs
+  s_c0d4acdeb23b1f::t_57a44474a9cb95 1-158,189
+  s_c0d4acdeb23b1f::t_4efa8678f54163 159-188
+packages/ui/src/components/setup-guide.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,72
+  s_c0d4acdeb23b1f::t_912dede1b4fdd3 73,95
+packages/ui-native/babel.config.cjs
+  s_c0d4acdeb23b1f::t_4efa8678f54163 1
+packages/ui/src/internal/use-now.ts
+  s_c0d4acdeb23b1f::t_4efa8678f54163 3,6-7,39
+  s_c0d4acdeb23b1f::t_9f298493b624a4 4,20,38,40
+packages/ui/src/components/run-review-queue.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 12-15,24,257,259,265,267-291,294-295,364-374,562,565,570,573,581,584
+  s_c0d4acdeb23b1f::t_a9fe77d160ce9c 622
+apps/docs/content/installation.mdx
+  s_c0d4acdeb23b1f::t_e3ed5259c2ea0e 6-33,79
+examples/agent-workflows/src/styles.css
+  s_c0d4acdeb23b1f::t_0f0582959f8568 1-2
+  s_c0d4acdeb23b1f::t_ffb79fd1aedb2e 3-6
+apps/docs/content/mcp.mdx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 89-97
+packages/ui/src/components/decision-queue.tsx
+  s_c0d4acdeb23b1f::t_912dede1b4fdd3 47
+  s_c0d4acdeb23b1f::t_5680bfac7f4065 75,115
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,5-7,11,46,48-54,58-74,83-88,90-103,226,236
+packages/ui/src/components/run-plan-editor.tsx
+  s_c0d4acdeb23b1f::t_912dede1b4fdd3 168,467
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,167
+package.json
+  s_c0d4acdeb23b1f::t_6c441633ee59b8 29,55
+  s_c0d4acdeb23b1f::t_54a33903b70365 12,14-15,21-28,31,36-38,48-53,82,89-90
+  s_c0d4acdeb23b1f::t_e896cc2541d452 7-8
+  s_c0d4acdeb23b1f::t_9c7681a12f64a4 54
+  s_c0d4acdeb23b1f::t_ffb79fd1aedb2e 56-57
+  s_c0d4acdeb23b1f::t_da8567f4a86d00 65
+  s_c0d4acdeb23b1f::t_4efa8678f54163 71-72,75,77
+  s_c0d4acdeb23b1f::t_63ea5aefc7b9c2 84
+packages/ui/src/components/experiment-card.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,146
+  s_c0d4acdeb23b1f::t_912dede1b4fdd3 147,263
+examples/agent-workflows/src/main.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 1-2,5-12
+  s_c0d4acdeb23b1f::t_0f0582959f8568 3-4
+packages/ui/src/components/terminal-log.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,107
+  s_c0d4acdeb23b1f::t_4d8834036d3a3c 108,149
+packages/ui/src/components/data-table.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,119
+  s_c0d4acdeb23b1f::t_912dede1b4fdd3 120,259
+packages/ui/src/internal/locale.ts
+  s_c0d4acdeb23b1f::t_e10ef78fa5ba49 22-24
+  s_c0d4acdeb23b1f::t_4efa8678f54163 1-21,25-28,30-33,35-41
+  s_c0d4acdeb23b1f::t_8170215f985467 29,34
+packages/ui/src/components/approval-card.tsx
+  s_c0d4acdeb23b1f::t_9772490ec35fc3 118,472
+  s_c0d4acdeb23b1f::t_dc49629d51381e 299
+  s_c0d4acdeb23b1f::t_67463e48a64a90 120
+  s_c0d4acdeb23b1f::t_13238218ab1954 51,60,471
+  s_c0d4acdeb23b1f::t_4ac14f8e236cee 101-106
+  s_c0d4acdeb23b1f::t_da8567f4a86d00 8,45-50,53-59,112-114,124,351,361,380,523,651
+  s_c0d4acdeb23b1f::t_4efa8678f54163 3-4,81-82,95-98,143-150,153-163
+  s_c0d4acdeb23b1f::t_912dede1b4fdd3 649
+  s_c0d4acdeb23b1f::t_72ba8f121931b8 52
+packages/ui/src/components/email-draft.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,112
+  s_c0d4acdeb23b1f::t_912dede1b4fdd3 113,157
+apps/docs/package.json
+  s_c0d4acdeb23b1f::t_54a33903b70365 12-15
+packages/ui/src/components/artifact-preview.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,93
+  s_c0d4acdeb23b1f::t_4d8834036d3a3c 94,106
+packages/ui/src/blocks/api-key-manager.tsx
+  s_c0d4acdeb23b1f::t_ffb79fd1aedb2e 8-11,47
+  s_c0d4acdeb23b1f::t_67463e48a64a90 25,48,147,198
+  s_c0d4acdeb23b1f::t_e10ef78fa5ba49 163
+  s_c0d4acdeb23b1f::t_4efa8678f54163 26,37-39,46,49,79-93,110-117,122,136,158,180,260,271,283,295
+packages/ui/tests/performance.mjs
+  s_c0d4acdeb23b1f::t_c0262e2f993ce3 1,18
+  s_c0d4acdeb23b1f::t_4efa8678f54163 3-17,19,21-23
+  s_c0d4acdeb23b1f::t_39b7d9f709eed0 2,20
+packages/ui/src/components/agent-dependency-graph.tsx
+  s_c0d4acdeb23b1f::t_4d8834036d3a3c 655,700,1119
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,654
+packages/ui/src/components/execution-sequence.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,792
+  s_c0d4acdeb23b1f::t_4d8834036d3a3c 793,980
+packages/ui/src/ui/voidmix-provider.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2-5,8-25,29,31-50,53-66
+  s_c0d4acdeb23b1f::t_8170215f985467 1,6-7,30,51-52,67
+  s_c0d4acdeb23b1f::t_e10ef78fa5ba49 26-28
+examples/agent-workflows/src/workspace.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 1-6,8-28,30-87
+  s_c0d4acdeb23b1f::t_0f0582959f8568 7,29,88
+packages/ui-native/src/components/approval-card.tsx
+  s_c0d4acdeb23b1f::t_da8567f4a86d00 78-79,98-100,108,116-117,119-123,137-140,144-147,149,151-152,154-157,268,289
+  s_c0d4acdeb23b1f::t_dc49629d51381e 94,115,118,141-142,148,299
+.github/actions/quality/action.yml
+  s_c0d4acdeb23b1f::t_302e40096942e9 1-26,28
+  s_c0d4acdeb23b1f::t_ffb79fd1aedb2e 27
+.github/workflows/release-native.yml
+  s_c0d4acdeb23b1f::t_7f4729d75f1279 25,60,65-67,69
+examples/tanstack-start-starter/src/router.tsx
+  s_c0d4acdeb23b1f::t_dd6136e994102e 1-12
+packages/ui/src/internal/use-schedule.ts
+  s_c0d4acdeb23b1f::t_4d8834036d3a3c 3-4,39
+  s_c0d4acdeb23b1f::t_4efa8678f54163 1-2,5-38
+packages/ui/src/lib/agent-run.ts
+  s_c0d4acdeb23b1f::t_4efa8678f54163 4-7
+  s_c0d4acdeb23b1f::t_b54979a2a44ac4 1-3,8-19
+packages/ui/src/components/response-stream.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,262
+  s_c0d4acdeb23b1f::t_912dede1b4fdd3 263,356
+packages/ui/src/internal/use-in-view.ts
+  s_c0d4acdeb23b1f::t_4efa8678f54163 1,3-13
+  s_c0d4acdeb23b1f::t_9f298493b624a4 2,14
+scripts/component-contracts.ts
+  s_c0d4acdeb23b1f::t_422536e2295f70 3,5,36,74,143-144,170,196
+  s_c0d4acdeb23b1f::t_7f4729d75f1279 174
+  s_c0d4acdeb23b1f::t_4efa8678f54163 1-2,4,6-35,37-73,75-142,145-169,171-173,175-195
+.oxfmtrc.json
+  s_c0d4acdeb23b1f::t_54a33903b70365 4
+packages/ui/package.json
+  s_c0d4acdeb23b1f::t_4efa8678f54163 140-147,150
+  s_c0d4acdeb23b1f::t_ffb79fd1aedb2e 148-149
+packages/ui/src/internal/network-icons.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 1
+  s_c0d4acdeb23b1f::t_9f298493b624a4 2-232
+packages/ui/src/components/approval-review-stack.tsx
+  s_c0d4acdeb23b1f::t_912dede1b4fdd3 479,567,576,585
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,478
+packages/ui/src/blocks/run-operations-panel.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 10-18,92,114-115,117-122,125,136,139-142
+  s_c0d4acdeb23b1f::t_67463e48a64a90 238
+  s_c0d4acdeb23b1f::t_a9fe77d160ce9c 19-20,116,124,204,222,256,326
+  s_c0d4acdeb23b1f::t_e10ef78fa5ba49 185,275,295
+packages/ui/src/components/critical-path.tsx
+  s_c0d4acdeb23b1f::t_912dede1b4fdd3 457
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,456
+  s_c0d4acdeb23b1f::t_5680bfac7f4065 884
+packages/ui/src/blocks/client-context-panel.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,354
+  s_c0d4acdeb23b1f::t_912dede1b4fdd3 355,514,537,568,582,588
+.github/workflows/release.yml
+  s_c0d4acdeb23b1f::t_7f4729d75f1279 25,60,65-67,69
+packages/charts/tests/charts.test.ts
+  s_c0d4acdeb23b1f::t_54a33903b70365 1-148
+tests/ui/tanstack-start.mjs
+  s_c0d4acdeb23b1f::t_232168dcb1fa9e 1-59,61-73,77-83,86-93,98-105
+  s_c0d4acdeb23b1f::t_b5c26e643e7a61 60,76,84-85,94-97
+  s_c0d4acdeb23b1f::t_933fb7a70ec96b 74-75
+examples/agent-workflows/tsconfig.json
+  s_c0d4acdeb23b1f::t_0f0582959f8568 1-3,5-10,13,15
+  s_c0d4acdeb23b1f::t_4efa8678f54163 4,11-12,14
+packages/ui/tests/agent.test.tsx
+  s_c0d4acdeb23b1f::t_39b7d9f709eed0 10,29,64
+  s_c0d4acdeb23b1f::t_4efa8678f54163 1-4,6-9,11-28,30-45
+  s_c0d4acdeb23b1f::t_c0262e2f993ce3 5,46-63
+packages/ui/src/blocks/metric-dashboard-block.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,242
+  s_c0d4acdeb23b1f::t_4d8834036d3a3c 243,346
+packages/ui/src/components/decision-tree.tsx
+  s_c0d4acdeb23b1f::t_912dede1b4fdd3 339,371
+  s_c0d4acdeb23b1f::t_4d8834036d3a3c 257,590,1204
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,256
+packages/ui/tests/fixtures/index.html
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2-12
+  s_c0d4acdeb23b1f::t_39b7d9f709eed0 1
+packages/ui/tests/browser.mjs
+  s_c0d4acdeb23b1f::t_da8567f4a86d00 49
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2-6,8-9,11-29,31-44,46-47,50-71,74-110,112-114
+  s_c0d4acdeb23b1f::t_02a82d519c72db 45
+  s_c0d4acdeb23b1f::t_ffb79fd1aedb2e 48
+  s_c0d4acdeb23b1f::t_c0262e2f993ce3 30,72-73
+  s_c0d4acdeb23b1f::t_39b7d9f709eed0 1,7,10,111,115
+.oxlintrc.json
+  s_c0d4acdeb23b1f::t_54a33903b70365 4
+.gitignore
+  s_c0d4acdeb23b1f::t_54a33903b70365 9-10
+tests/ui/production.mjs
+  s_c0d4acdeb23b1f::t_bd0eaca288d193 60
+packages/ui/src/components/quick-chat.tsx
+  s_c0d4acdeb23b1f::t_67463e48a64a90 85,91,94,246,257,265-266
+  s_c0d4acdeb23b1f::t_4efa8678f54163 3-4,52,67-69,76-80,233,248
+  s_c0d4acdeb23b1f::t_e10ef78fa5ba49 255
+packages/ui/src/components/memory-graph.tsx
+  s_c0d4acdeb23b1f::t_4ac14f8e236cee 2
+  s_c0d4acdeb23b1f::t_4efa8678f54163 3-17
+packages/charts/tests/package.mjs
+  s_c0d4acdeb23b1f::t_54a33903b70365 1-144
+turbo.json
+  s_c0d4acdeb23b1f::t_e896cc2541d452 68-69,72-73,75
+  s_c0d4acdeb23b1f::t_54a33903b70365 1-2,4-19,21-22,24-25,27-28,30-31,34,37-39,41-43,46-60,86-88
+  s_c0d4acdeb23b1f::t_da8567f4a86d00 3,20,23,26,29,35-36,40,44-45,63-64,67,70-71,74,81-82,85
+  s_c0d4acdeb23b1f::t_9e279447802e91 61-62,65-66
+  s_c0d4acdeb23b1f::t_ffb79fd1aedb2e 32-33,76-80,83-84
+packages/ui-native/tests/ui-native.test.ts
+  s_c0d4acdeb23b1f::t_54a33903b70365 1-165
+packages/ui/src/components/collaboration-stream.tsx
+  s_c0d4acdeb23b1f::t_4d8834036d3a3c 312,807
+  s_c0d4acdeb23b1f::t_912dede1b4fdd3 486,588,617
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,311
+examples/tanstack-start-starter/tsconfig.json
+  s_c0d4acdeb23b1f::t_dd6136e994102e 1-12,14
+  s_c0d4acdeb23b1f::t_eaab2bf9fa53f8 13
+packages/ui/src/components/otp-input.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,84
+  s_c0d4acdeb23b1f::t_4d8834036d3a3c 85,486
+  s_c0d4acdeb23b1f::t_912dede1b4fdd3 202
+packages/ui/src/internal/memory-layout.ts
+  s_c0d4acdeb23b1f::t_9f298493b624a4 1-120
+packages/ui/src/components/chat-composer.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2-3,141-143,145,149-155,162,166-172,241,244-252,285
+packages/ui/src/components/reaction-bar.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,117
+  s_c0d4acdeb23b1f::t_4d8834036d3a3c 118,131
+packages/ui/src/components/running-now.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,110
+  s_c0d4acdeb23b1f::t_912dede1b4fdd3 111,202
+examples/tanstack-start-starter/src/routes/__root.tsx
+  s_c0d4acdeb23b1f::t_dd6136e994102e 1-42
+examples/agent-workflows/package.json
+  s_c0d4acdeb23b1f::t_0f0582959f8568 1-6,11-12,14-29
+  s_c0d4acdeb23b1f::t_e896cc2541d452 7-10,13
+packages/ui/tests/vite-starter.mjs
+  s_c0d4acdeb23b1f::t_da8567f4a86d00 1-40
+examples/agent-workflows/test.mjs
+  s_c0d4acdeb23b1f::t_4efa8678f54163 1-21
+AGENTS.md
+  s_c0d4acdeb23b1f::t_3556cd6034ddd4 9,12,21-22
+packages/ui/src/components/tool-call-network.tsx
+  s_c0d4acdeb23b1f::t_c0262e2f993ce3 2,939-940,952,1805-1816
+  s_c0d4acdeb23b1f::t_9f298493b624a4 39,747,773
+  s_c0d4acdeb23b1f::t_4efa8678f54163 3-17,774-775,804,1274-1275
+packages/ui/tsconfig.json
+  s_c0d4acdeb23b1f::t_4efa8678f54163 8
+packages/ui-native/tests/package.mjs
+  s_c0d4acdeb23b1f::t_54a33903b70365 1-111
+apps/docs/src/cf/mcp.ts
+  s_c0d4acdeb23b1f::t_4efa8678f54163 49-59,469-480,499,533-535
+  s_c0d4acdeb23b1f::t_6c441633ee59b8 481,720
+  s_c0d4acdeb23b1f::t_a17c7df0f440b8 48
+packages/ui/src/components/run-recap.tsx
+  s_c0d4acdeb23b1f::t_5680bfac7f4065 133
+  s_c0d4acdeb23b1f::t_4efa8678f54163 3-4,122,127-130,136-137
+packages/ui/src/internal/memory-artifacts.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2
+  s_c0d4acdeb23b1f::t_4ac14f8e236cee 1,3
+  s_c0d4acdeb23b1f::t_9f298493b624a4 4-264
+packages/ui-native/tests/controls.native.jsx
+  s_c0d4acdeb23b1f::t_da8567f4a86d00 6,33-56
+  s_c0d4acdeb23b1f::t_dc49629d51381e 32
+  s_c0d4acdeb23b1f::t_63ea5aefc7b9c2 1,8,57
+  s_c0d4acdeb23b1f::t_9c7681a12f64a4 2
+  s_c0d4acdeb23b1f::t_4efa8678f54163 3-5,7,9-31
+packages/charts/package.json
+  s_c0d4acdeb23b1f::t_4efa8678f54163 63-67
+packages/ui/tests/package.mjs
+  s_c0d4acdeb23b1f::t_54a33903b70365 1-200
+packages/ui/src/internal/use-transaction.ts
+  s_c0d4acdeb23b1f::t_4efa8678f54163 1,4,6-9,11-14,17-19,21-24,26,28-30
+  s_c0d4acdeb23b1f::t_8170215f985467 2-3,31
+  s_c0d4acdeb23b1f::t_4ac14f8e236cee 5,10,15-16,20,25,27
+examples/tanstack-start-starter/src/styles.css
+  s_c0d4acdeb23b1f::t_dd6136e994102e 1-2
+packages/ui/src/components/comments-panel.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,61
+  s_c0d4acdeb23b1f::t_912dede1b4fdd3 62,133
+  s_c0d4acdeb23b1f::t_5680bfac7f4065 111
+examples/agent-workflows/vite.config.ts
+  s_c0d4acdeb23b1f::t_0f0582959f8568 1-2,4-6,9
+  s_c0d4acdeb23b1f::t_4efa8678f54163 3,7-8
+packages/ui/src/components/model-picker.tsx
+  s_c0d4acdeb23b1f::t_4efa8678f54163 2,365,406
+  s_c0d4acdeb23b1f::t_912dede1b4fdd3 366
+scripts/verify-release.mjs
+  s_c0d4acdeb23b1f::t_302e40096942e9 1,7,38,48
+  s_c0d4acdeb23b1f::t_da8567f4a86d00 2-6,8-37,39-47
+.github/workflows/production-e2e.yml
+  s_c0d4acdeb23b1f::t_7f4729d75f1279 16,75
+packages/ui-native/package.json
+  s_c0d4acdeb23b1f::t_4efa8678f54163 84-88
+  s_c0d4acdeb23b1f::t_9e279447802e91 95,100
+  s_c0d4acdeb23b1f::t_22e89439035160 96-99,102
+scripts/pack-ui.mjs
+  s_c0d4acdeb23b1f::t_9e279447802e91 194
+examples/tanstack-start-starter/README.md
+  s_c0d4acdeb23b1f::t_de31f2333fcc59 1-34
+packages/ui/src/internal/use-request-actions.ts
+  s_c0d4acdeb23b1f::t_5680bfac7f4065 34
+  s_c0d4acdeb23b1f::t_4efa8678f54163 1-2,4,7-12,15-23,25-29,33,35-36,38-39,43
+  s_c0d4acdeb23b1f::t_b54979a2a44ac4 3,5-6,13-14,24,30-32,37,40-42,44
+examples/agent-workflows/index.html
+  s_c0d4acdeb23b1f::t_0f0582959f8568 1-12
+bun.lock
+  s_c0d4acdeb23b1f::t_f15dfca8642c77 13,19-20,23,25,30,32,74-90,141-146,148,177-178,181-186,189-190,195-204,211-212,217-305,317-318,507-528,531-538,551,661-664,677-680,741-744,817-836,861-862,885-886,1003-1004,1007,1011-1013,1021-1022,1025-1042,1045-1046,1053-1056,1067-1069,1075-1077,1091-1092,1103-1104,1107-1108,1121-1122,1133-1136,1177-1180,1195-1196,1205-1206,1219-1220,1231-1232,1257-1259,1283-1288,1295-1296,1315-1316,1319-1320,1337-1338,1359-1360,1363-1364,1369-1370,1403-1404,1413-1414,1421-1422,1427-1430,1445-1448,1455-1456,1459-1460,1463-1464,1471-1498,1501-1524,1529-1530,1539,1545-1546,1551,1581-1586,1597-1600,1743-1744,1751-1752,1755-1756,1769-1770,1785-1788,1803-1806,1817-1822,1827-1828,1831-1834,1837-1838,1847-1852,1857-1858,1869-1870,1873-1874,1901-1902,1919-1922,1931-1936,1955-1960,1963-1964,2001-2002,2005-2006,2015-2016,2019-2020,2027-2028,2035-2040,2047-2048,2057-2058,2071-2074,2087-2088,2091-2092,2097-2098,2111-2118,2151-2152,2167-2170,2191-2194,2209-2210,2233,2235-2239,2241,2243,2245,2247-2267,2271-2272,2299-2306,2325-2331,2335-2337,2343,2349-2350,2353-2354,2357,2381-2389,2391,2393-2401,2451,2543-2544
+examples/tanstack-start-starter/.gitignore
+  s_c0d4acdeb23b1f::t_0aaebc69dcb95a 1-5
+examples/tanstack-start-starter/package.json
+  s_c0d4acdeb23b1f::t_abb24d09925beb 1-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "ee1134893c2719ecfe5224d0c3534ed395670c0c",
+  "prompts": {},
+  "sessions": {
+    "s_c0d4acdeb23b1f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a268f7-8940-7532-8388-23f6ac4a8019",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
