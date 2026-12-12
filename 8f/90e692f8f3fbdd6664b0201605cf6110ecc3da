@@ -1,0 +1,83 @@
+packages/ui/src/components/form-field.tsx
+  s_e55190b31b2b4c::t_39692f12f56b9f 11,20-21,67-69,73,85-86,104,147,156,158
+  s_e55190b31b2b4c::t_dd333f5e4b8eee 95-98,105
+packages/ui/src/components/dialog.tsx
+  s_e55190b31b2b4c::t_dd333f5e4b8eee 127-130,227-229
+  s_e55190b31b2b4c::t_39692f12f56b9f 2,117-118,126,135,137,231
+packages/ui/tests/fixtures/main.tsx
+  s_e55190b31b2b4c::t_abe4811bb7eadb 2,108-114
+packages/ui/src/components/pagination.tsx
+  s_e55190b31b2b4c::t_417ca9ec64447a 48,59,169,175
+  s_e55190b31b2b4c::t_dd333f5e4b8eee 52-56,117-119,211,242,256
+apps/docs/content/components/pagination.mdx
+  s_e55190b31b2b4c::t_7e680153c7e47e 18-21
+packages/ui/tests/fixtures/foundations.tsx
+  s_e55190b31b2b4c::t_f788b8ab316c90 29-33,35,99
+  s_e55190b31b2b4c::t_abe4811bb7eadb 1-28,34,36-43,45-98,100-101
+  s_e55190b31b2b4c::t_2e60a5cc3c050b 44
+.changeset/consistent-form-navigation.md
+  s_e55190b31b2b4c::t_39e818c5c196cf 1-7
+apps/docs/content/components/data-table.mdx
+  s_e55190b31b2b4c::t_7e680153c7e47e 18-21
+packages/ui/src/components/data-table.tsx
+  s_e55190b31b2b4c::t_417ca9ec64447a 6,119,251-258,339-341,464-465,484-485,488,495-496,573,575,664,747,766,780,813,942,975-976,978,987,1008,1042
+  s_e55190b31b2b4c::t_dd333f5e4b8eee 284-291,499,755,1082-1086
+  s_e55190b31b2b4c::t_a7ce206b3ba4ee 748
+packages/ui/tests/foundations.mjs
+  s_e55190b31b2b4c::t_dd333f5e4b8eee 36-39
+  s_e55190b31b2b4c::t_abe4811bb7eadb 1-2,4-35,40-46,48,50-52,54-93,108-124,147
+  s_e55190b31b2b4c::t_a6d3dab3a4db4f 47,53,94-107
+  s_e55190b31b2b4c::t_2e60a5cc3c050b 3
+  s_e55190b31b2b4c::t_f788b8ab316c90 49
+  s_e55190b31b2b4c::t_9baf1c74624bbe 126-127
+  s_e55190b31b2b4c::t_275333fef170a8 125,128-146
+apps/docs/content/components/breadcrumb.mdx
+  s_e55190b31b2b4c::t_7e680153c7e47e 18-19
+packages/ui/src/components/text-field.tsx
+  s_e55190b31b2b4c::t_dd333f5e4b8eee 106-109,176-178,240-246
+  s_e55190b31b2b4c::t_39e818c5c196cf 13,184,186,339
+  s_e55190b31b2b4c::t_39692f12f56b9f 11-12,92-93,168,232,239,247,253,259,330,334,336
+  s_e55190b31b2b4c::t_2e60a5cc3c050b 185
+apps/docs/content/components/text-field.mdx
+  s_e55190b31b2b4c::t_7e680153c7e47e 18-21
+apps/docs/content/components/dialog.mdx
+  s_e55190b31b2b4c::t_7e680153c7e47e 77-78
+tests/ui/docs.mjs
+  s_e55190b31b2b4c::t_dd333f5e4b8eee 263-264,267-268,270-271,274-275
+  s_e55190b31b2b4c::t_39e818c5c196cf 259-262,265-266,269,272-273,276
+apps/docs/src/examples/form-field.tsx
+  s_e55190b31b2b4c::t_dd333f5e4b8eee 85-87
+  s_e55190b31b2b4c::t_39e818c5c196cf 1-2,5-10,13-20,22-33,35,37,39-43,45-49,53-56,58-67,70,72-80,83-84,88-89
+packages/ui/src/components/breadcrumb.tsx
+  s_e55190b31b2b4c::t_417ca9ec64447a 46
+  s_e55190b31b2b4c::t_dd333f5e4b8eee 113-116
+packages/ui/tests/browser.mjs
+  s_e55190b31b2b4c::t_abe4811bb7eadb 1
+  s_e55190b31b2b4c::t_2e60a5cc3c050b 12,62,71
+apps/docs/content/components/select.mdx
+  s_e55190b31b2b4c::t_7e680153c7e47e 18-19
+  s_e55190b31b2b4c::t_dd333f5e4b8eee 22-45
+packages/ui/tests/fixtures/fixture.css
+  s_e55190b31b2b4c::t_abe4811bb7eadb 6-7
+apps/docs/content/components/form-field.mdx
+  s_e55190b31b2b4c::t_7e680153c7e47e 18-21
+packages/ui/src/components/select.tsx
+  s_e55190b31b2b4c::t_dd333f5e4b8eee 90-94,127-129,199-202
+  s_e55190b31b2b4c::t_39692f12f56b9f 38-41,62-65,75-78,97,117,125-126,131,162,203
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "8f90e692f8f3fbdd6664b0201605cf6110ecc3da",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
