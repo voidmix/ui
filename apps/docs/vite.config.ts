@@ -1,3 +1,4 @@
+import { downloadsPlugin } from "./source-bundles.ts";
 import { writeContracts } from "../../scripts/component-contracts.ts";
 import { isCatalogFolder } from "../../scripts/catalog-identity.ts";
 import { readdirSync } from "node:fs";
@@ -83,6 +84,9 @@ const prerenderPaths = [
 export default defineConfig(({ command }) => ({
   define: {
     __CATALOG_COUNTS__: JSON.stringify(catalogCounts),
+    __NATIVE_COUNT__: JSON.stringify(
+      docPaths.filter((p) => p.startsWith("/native/components/")).length,
+    ),
     __VOIDMIX_REVISION__: JSON.stringify(buildRevision),
     global: "globalThis",
   },
@@ -117,6 +121,7 @@ export default defineConfig(({ command }) => ({
         return null;
       },
     },
+    downloadsPlugin(appDir),
     mdx(sourceConfig),
     tailwind(),
     previewStylesPlugin(appDir),

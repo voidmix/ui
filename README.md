@@ -15,7 +15,7 @@
 </h1>
 
 <p align="center">
-  React 19, React Native, and Recharts v3 component suite for AI agent workflows.<br />
+  React and React Native components, charts and editable layouts for apps and agent workflows.<br />
   Built on <strong>Base UI</strong>, <strong>Tailwind CSS v4</strong>, <strong>Motion</strong>, <strong>Uniwind</strong>, <strong>Recharts v3</strong>, <code>@voidmix/themes</code>, and <code>base-cmdk</code>.
 </p>
 
@@ -48,9 +48,22 @@
 
 ---
 
+## Choose a starting point
+
+| Goal                          | Start here                                                                                                                                | First change                                                                    |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Build a settings page         | [React UI](https://ui.voidmix.com/docs/react) · [Download ZIP](https://ui.voidmix.com/downloads/react.zip)                                | Edit the dialog in `src/main.tsx`                                               |
+| Launch a product homepage     | [Palette preview](https://ui.voidmix.com/preview/blocks/hero-section) · [Download ZIP](https://ui.voidmix.com/downloads/product-page.zip) | Change the palette data and actions in `src/product-page.tsx`                   |
+| Connect chat and approvals    | [Agent UI](https://ui.voidmix.com/docs/agent) · [Download ZIP](https://ui.voidmix.com/downloads/agent-workflows.zip)                      | Try `npm run dev:api` in two tabs, then adapt the HTTP client in `src/main.tsx` |
+| Customize an existing project | [Blocks](https://ui.voidmix.com/docs/blocks) · [Screens](https://ui.voidmix.com/docs/screens)                                             | Choose **Source ZIP** to get the layout and local helpers                       |
+
+All three Vite starters use `@voidmix/ui` from npm. Extract one into a new folder and run `npm install` followed by `npm run dev` with Node.js 22.22 or later.
+
+For a Block or Screen, extract the archive separately. Review `source.json` and run `node add-source.mjs /path/to/app/src` to preview changes. Add `--write` to copy missing files. If a local file differs the script stops before writing. Install the listed dependencies in your app and connect the new source to your routes.
+
 ## Highlights
 
-- **319 Web catalog entries** — 190 components, 28 product blocks, 56 [docs-only screen examples](./apps/docs/src/screens) (agent activity, workflow builders, chat threads, approvals, inbox, kanban, settings, onboarding), 31 animated illustrations, and 14 motion primitives.
+- **319 Web catalog entries** — 190 components, 28 product blocks, 56 [editable screen examples](./apps/docs/src/screens) (agent activity, workflow builders, chat threads, approvals, inbox, kanban, settings, onboarding), 31 animated illustrations, and 14 motion primitives.
 - **Cross-platform token parity** — `@voidmix/ui` (Web / Base UI), `@voidmix/ui-native` (21 React Native components on Uniwind + Tailwind CSS v4), and `@voidmix/charts` (9 Recharts v3 visualizations + composable primitives) share one semantic token system across Light/Dark and Default/Lagoon/Iris palettes.
 - **Precompiled ESM + zero-path Tailwind v4** — All three packages ship precompiled ESM (`dist/*.js`) and TypeScript declarations (`dist/*.d.ts`) with zero Vite `optimizeDeps` or Radix UI dependencies, plus `@voidmix/ui/source.css` and `@voidmix/charts/source.css` for zero-path Tailwind v4 scanning across single-repo and monorepo setups.
 - **Live Theme Studio & Registry** — Customize tokens, fonts, radii, shadows, and WCAG contrast live at [ui.voidmix.com/create](https://ui.voidmix.com/create), publish shareable `/r/theme/<id>.json` registry URLs backed by Cloudflare KV, or install any component via the shadcn CLI.
@@ -213,6 +226,12 @@ bun run pack:charts
 
 # Build dist/voidmix-ui-vite-starter-<version>.tar.gz (React 19 + Vite + Tailwind v4)
 bun run pack:starter
+
+# Generate npm-based starters and editable source ZIPs in dist/downloads/
+bun run pack:examples
+
+# Install, build and exercise all three starters, then import and type-check the whole catalog
+bun run test:examples
 ```
 
 See [`examples/vite-starter/README.md`](./examples/vite-starter/README.md).

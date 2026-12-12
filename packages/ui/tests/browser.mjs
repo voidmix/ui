@@ -66,6 +66,26 @@ try {
     );
     assert.deepEqual(issues, []);
   }
+  await page.goto(url + "?history");
+  const history = slot("quick-chat-history");
+  await history.waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  const remaining = () =>
+    history.evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop);
+  assert.ok(await history.evaluate((el) => el.scrollTop > 0 && el.scrollWidth <= el.clientWidth));
+  await button("Append").click();
+  await history.getByText(/Message 16/).waitFor();
+  assert.ok((await remaining()) < 2);
+  await history.evaluate(
+    (el) =>
+      new Promise((resolve) => {
+        el.addEventListener("scroll", () => resolve(), { once: true });
+        el.scrollTop = 0;
+      }),
+  );
+  await button("Append").click();
+  await history.getByText(/Message 17/).waitFor();
+  assert.equal(await history.evaluate((el) => el.scrollTop), 0);
   await page.goto(url);
   await page.locator("#chart .recharts-area-curve, #chart .recharts-line-curve").first().waitFor();
   assert.ok((await slot("agent-recap").locator("svg line").count()) <= 27);

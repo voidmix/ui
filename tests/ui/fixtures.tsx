@@ -1,3 +1,6 @@
+import { HeroSection } from "@voidmix/ui/blocks/hero-section";
+import { QuickChat } from "@voidmix/ui/components/quick-chat";
+import { DecisionQueue } from "@voidmix/ui/components/decision-queue";
 import {
   RevenueConversationPanel,
   type ChatTurn,
@@ -61,6 +64,40 @@ function Onboarding() {
       <AssistantSetupReviewScreen />
       <output>{done ? "signed out" : ""}</output>
     </OnboardingProvider>
+  );
+}
+
+function Deliveries() {
+  const release = useRef<() => void>(() => {});
+  const [draft, setDraft] = useState("");
+  const [revision, setRevision] = useState("first");
+  const [count, setCount] = useState(0);
+  function hold() {
+    setCount((n) => n + 1);
+    return new Promise<void>((resolve) => {
+      release.current = resolve;
+    });
+  }
+  return (
+    <>
+      <button onClick={() => release.current()}>Complete delivery</button>
+      <button onClick={() => setRevision("second")}>Replace request</button>
+      <output id="deliveries">{count}</output>
+      <QuickChat messages={[]} onSend={async (text) => (text === "decline" ? false : hold())} />
+      <ChatComposer tray={false} value={draft} onValueChange={setDraft} onSend={hold} />
+      <DecisionQueue
+        decisions={[
+          {
+            id: "same",
+            requestId: revision,
+            title: "Review",
+            primary: "Confirm task",
+            secondary: "Reject task",
+          },
+        ]}
+        onDecide={hold}
+      />
+    </>
   );
 }
 
@@ -507,7 +544,19 @@ function Requests() {
   );
 }
 
+function Heroes() {
+  return (
+    <>
+      <HeroSection />
+      <HeroSection preview={null} installCommand="" />
+      <HeroSection preview={<p>Custom preview</p>} />
+    </>
+  );
+}
+
 const scenarios = {
+  heroes: Heroes,
+  deliveries: Deliveries,
   requests: Requests,
   boundaries: Boundaries,
   onboarding: Onboarding,

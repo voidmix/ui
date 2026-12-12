@@ -1,4 +1,10 @@
-import { BookOpen01Icon, Copy01Icon, SparklesIcon, Tick01Icon } from "@hugeicons/core-free-icons";
+import {
+  Download01Icon,
+  BookOpen01Icon,
+  Copy01Icon,
+  SparklesIcon,
+  Tick01Icon,
+} from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Link } from "@tanstack/react-router";
 import { focus } from "@voidmix/ui/ui/control-styles";
@@ -155,7 +161,7 @@ export function ComponentInstallMenu({
         </button>
       </div>
 
-      <div className="flex shrink-0 items-center gap-1.5">
+      <div className="flex flex-wrap items-center gap-1.5">
         <button
           type="button"
           aria-label="Copy AI install prompt"
@@ -180,6 +186,12 @@ export function ComponentInstallMenu({
           <HugeiconsIcon icon={BookOpen01Icon} size={13} aria-hidden />
           <span>MCP</span>
         </Link>
+        {(isScreen || section === "blocks") && (
+          <a className={actionClass} href={`/downloads/${section}/${slug}.zip`} download>
+            <HugeiconsIcon icon={Download01Icon} size={13} aria-hidden />
+            Source ZIP
+          </a>
+        )}
         {isScreen && (
           <Suspense fallback={null}>
             <ScreenBulkActions slug={slug} title={title} cliCommand={command} />

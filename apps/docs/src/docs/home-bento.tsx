@@ -125,7 +125,7 @@ const CATEGORY_CARDS: readonly CategoryCardSpec[] = [
   {
     slug: "native",
     title: "React Native",
-    count: "Uniwind · 19 items",
+    count: `Uniwind · ${__NATIVE_COUNT__} items`,
     wireframe: () => (
       <div className="flex items-center justify-center rounded-control border border-border bg-background p-2">
         <div

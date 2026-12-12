@@ -24,5 +24,6 @@ runs:
         VOIDMIX_GIT_COMMIT_SHA: ${{ github.sha }}
       run: |
         bun run test:e2e
+        bun run test:examples
         bun run test:vite
         bun run test:tanstack-start

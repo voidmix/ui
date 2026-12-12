@@ -11,13 +11,13 @@ npm install
 npm run dev
 ```
 
-Open the address printed by Vite. Edit the workspace name and switch between system, light, and dark themes powered by `@voidmix/themes`.
+Open the address printed by Vite. Edit the workspace name, switch between system, light and dark themes and choose a color palette. Reload to check the saved preferences. The name and palette live in browser storage.
 
 Run `npm run build` to type-check and build the app for production. Run `npm run preview` to view the build.
 
 ## Adapt the example
 
-- `src/main.tsx` mounts `@voidmix/themes` (`ThemeProvider` + `useTheme`) and renders the starter settings page with `OverlayContainer`.
+- `src/main.tsx` mounts `@voidmix/themes` (`ThemeProvider` + `useTheme`) and renders the starter settings page with `OverlayContainer`. Replace `loadPreference` and `savePreference` to connect your own store. If a save fails, the dialog keeps the draft for another attempt.
 - `src/styles.css` imports Tailwind CSS v4 and `@voidmix/ui/theme.css`.
 - `vite.config.ts` registers `voidmix()` from `@voidmix/ui/vite` alongside the React and Tailwind CSS plugins so `@voidmix/ui/theme.css` automatically scans only the Voidmix UI components you import.
 

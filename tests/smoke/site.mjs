@@ -49,8 +49,10 @@ async function checkPage(path, title) {
 
 await checkHealth();
 const stylesheets = await Promise.all([
-  checkPage("/", "Voidmix UI · Build agent workflows people can review"),
+  checkPage("/", "Voidmix UI · React components for apps and agents"),
   checkPage("/docs", "Overview · Voidmix UI"),
+  checkPage("/docs/react", "React UI · Voidmix UI"),
+  checkPage("/docs/agent", "Agent UI · Voidmix UI"),
   checkPage("/docs/screens/action-history", "Action History · Voidmix UI"),
   checkPage("/preview/screens/action-history", "Action History Preview · Screens"),
 ]);
@@ -77,6 +79,23 @@ assert.ok(llmsText.includes("apps/docs/src/screens/action-history.tsx"), "/llms.
 assert.ok(llmsText.includes("/llms/screens/action-history.md"), "/llms.txt canonical screen link");
 assert.ok(!llmsText.includes("@voidmix/ui/screens/"), "/llms.txt lists a removed package path");
 
+for (const id of [
+  "react",
+  "product-page",
+  "agent-workflows",
+  "blocks/hero-section",
+  "screens/action-history",
+]) {
+  const url = "/downloads/" + id + ".zip";
+  const archive = await get(url);
+  assert.equal(archive.status, 200, url);
+  assert.deepEqual([...new Uint8Array(await archive.arrayBuffer(), 0, 4)], [80, 75, 3, 4], url);
+}
+for (const id of ["react", "agent"]) {
+  assert.ok(llmsText.includes("/llms/" + id + ".md"));
+  const guide = await get("/llms/" + id + ".md");
+  assert.match(await guide.text(), /downloads\/.*\.zip/);
+}
 const screenMd = await get("/llms/screens/action-history.md");
 assert.equal(screenMd.status, 200, "/llms/screens/action-history.md");
 assert.match(

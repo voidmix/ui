@@ -11,8 +11,9 @@ import {
   SparklesIcon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { type ComponentPropsWithoutRef, type FormEvent, useState } from "react";
+import { type ComponentPropsWithoutRef, type FormEvent, useRef, useState } from "react";
 import { useControllableState } from "../hooks";
+import { useIsomorphicLayoutEffect } from "../lib/use-isomorphic-layout-effect";
 import { cn } from "../lib/utils";
 import { focus } from "../ui/control-styles";
 import { Badge } from "./badge";
@@ -34,7 +35,8 @@ export interface QuickChatProps extends Omit<ComponentPropsWithoutRef<"section">
   onModeChange?: (mode: QuickChatMode) => void;
   messages?: QuickChatMessage[];
   defaultMessages?: QuickChatMessage[];
-  onSend?: (prompt: string) => void;
+  /** Return false or reject to keep the draft for another attempt. */
+  onSend?: (prompt: string) => unknown;
   suggestions?: string[];
   placeholder?: string;
 }
@@ -69,13 +71,24 @@ export function QuickChat({
   const placeholder = customPlaceholder ?? labels.placeholder ?? "Ask anything about this page…";
   const [draft, setDraft] = useState("");
 
+  const history = useRef<HTMLDivElement>(null);
+  const following = useRef(true);
+  const latest = messages.at(-1);
+  useIsomorphicLayoutEffect(() => {
+    if (mode === "pill" || !latest) following.current = true;
+    const el = history.current;
+    if (el && following.current) el.scrollTop = el.scrollHeight;
+  }, [mode, latest?.id, latest?.content, messages.length, send.failed]);
+
   const submitPrompt = (text: string) => {
     const clean = text.trim();
     if (!clean) return;
     if (onSend) {
       return send.run(
         () => onSend(clean),
-        () => setDraft((value) => (value === text ? "" : value)),
+        (result) => {
+          if (result !== false) setDraft((value) => (value === text ? "" : value));
+        },
       );
     } else if (!controlledMessages) {
       const nextUser: QuickChatMessage = {
@@ -184,7 +197,15 @@ export function QuickChat({
         </div>
       </header>
 
-      <div className="flex-1 space-y-3 overflow-y-auto bg-background/40 p-3.5">
+      <div
+        ref={history}
+        data-slot="quick-chat-history"
+        onScroll={(event) => {
+          const el = event.currentTarget;
+          following.current = el.scrollHeight - el.clientHeight - el.scrollTop < 16;
+        }}
+        className="flex-1 space-y-3 overflow-y-auto bg-background/40 p-3.5"
+      >
         {messages.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
             <HugeiconsIcon
@@ -208,7 +229,7 @@ export function QuickChat({
             >
               <div
                 className={cn(
-                  "max-w-[85%] rounded-control px-3 py-2 text-xs leading-relaxed",
+                  "max-w-[85%] rounded-control px-3 py-2 text-xs leading-relaxed whitespace-pre-wrap wrap-anywhere",
                   msg.role === "user"
                     ? "bg-primary text-primary-foreground"
                     : "border border-border bg-card text-card-foreground",

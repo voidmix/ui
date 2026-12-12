@@ -193,6 +193,49 @@ try {
     assert.ok(offset <= 1.5, `Workspace initial is off-center by ${offset}px`);
     assert.equal(await button("Alex Morgan").locator(".ui-as-user__initials").textContent(), "AM");
 
+    await go("heroes");
+    await page.getByText("Custom preview").waitFor();
+    assert.equal(await page.getByRole("tablist").count(), 1);
+    assert.equal(await slot("hero-section").nth(1).getByRole("button").count(), 2);
+    const selected = page.getByRole("tab", { selected: true });
+    await selected.focus();
+    for (const [key, label] of [
+      ["ArrowLeft", "sandbox"],
+      ["Home", "approvals"],
+      ["ArrowRight", "traces"],
+      ["End", "sandbox"],
+    ]) {
+      await page.keyboard.press(key);
+      await page.getByRole("tabpanel", { name: label, exact: true }).waitFor();
+      assert.equal(await selected.textContent(), label);
+      assert.ok(await selected.evaluate((tab) => tab.matches(":focus")));
+    }
+
+    await go("deliveries");
+    const quick = page.getByLabel("Quick chat prompt");
+    await quick.fill("decline");
+    await quick.press("Enter");
+    assert.equal(await quick.inputValue(), "decline");
+    for (const editor of [quick, slot("chat-composer-input")]) {
+      await editor.fill("original");
+      await editor.press("Enter");
+      await editor.fill("new draft");
+      await editor.press("Enter");
+      await button("Complete delivery").click();
+      assert.equal(await editor.inputValue(), "new draft");
+    }
+    assert.equal(await page.locator("#deliveries").textContent(), "2");
+    await button("Confirm task").click();
+    assert.equal(await button("Reject task").isDisabled(), true);
+    await button("Replace request").click();
+    await button("Complete delivery").click();
+    assert.equal(await button("Confirm task").isEnabled(), true);
+    assert.equal(await page.locator("#deliveries").textContent(), "3");
+    await button("Confirm task").click();
+    await button("Complete delivery").click();
+    await button("Confirm task").waitFor({ state: "detached" });
+    assert.equal(await page.locator("#deliveries").textContent(), "4");
+
     await go("chat");
     const input = slot("chat-composer-input");
     await input.fill("Keep this draft");

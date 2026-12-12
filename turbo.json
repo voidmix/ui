@@ -30,7 +30,13 @@
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/scripts/**",
-        "$TURBO_ROOT$/examples/agent-workflows/src/workspace.tsx"
+        "$TURBO_ROOT$/examples/{agent-workflows,vite-starter}/src/**",
+        "$TURBO_ROOT$/examples/{agent-workflows,vite-starter}/{index.html,package.json}",
+        "$TURBO_ROOT$/examples/agent-workflows/{README.md,demo-api.mjs}",
+        "$TURBO_ROOT$/examples/vite-starter/{tsconfig.json,vite.config.ts}",
+        "$TURBO_ROOT$/packages/ui/src/**",
+        "$TURBO_ROOT$/packages/ui/package.json",
+        "$TURBO_ROOT$/LICENSE"
       ],
       "env": ["VOIDMIX_GIT_COMMIT_SHA", "GITHUB_SHA"],
       "outputs": [".output/**", ".wrangler/deploy/**"]

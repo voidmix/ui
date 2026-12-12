@@ -4,11 +4,11 @@ import { HomePage } from "../docs/home-page";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Voidmix UI · Build agent workflows people can review" },
+      { title: "Voidmix UI · React components for apps and agents" },
       {
         name: "description",
         content:
-          "Working React examples for reviewing runs, approving actions, and building agent workspaces.",
+          "React controls, editable blocks and screens for settings, conversations and approvals. Start with a working Vite project.",
       },
     ],
   }),

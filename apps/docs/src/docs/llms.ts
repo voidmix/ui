@@ -16,6 +16,16 @@ const guides = [
     description: "Catalog structure and interactive preview guide.",
   },
   {
+    slug: "react",
+    title: "React UI",
+    description: "Build a workspace settings form or an editable product homepage.",
+  },
+  {
+    slug: "agent",
+    title: "Agent UI",
+    description: "Connect chat, approvals and a dashboard.",
+  },
+  {
     slug: "installation",
     title: "Installation",
     description: "Add @voidmix/ui to a React 19 and Tailwind CSS v4 project.",
@@ -71,7 +81,8 @@ export function buildLlmsTxt(): string {
     "- Vite apps should register `voidmix()` from `@voidmix/ui/vite` and import `@voidmix/ui/theme.css` after Tailwind.",
     '- Without the plugin, also add `@import "@voidmix/ui/source.css";` or use `@voidmix/ui/styles.css` alone.',
     "- Subpath imports: `@voidmix/ui/components/<slug>`, `@voidmix/ui/blocks/<slug>`, `@voidmix/ui/illustrations/<slug>`, `@voidmix/ui/motion/<slug>`, `@voidmix/ui/icons`",
-    "- Screen examples live in `apps/docs/src/screens`. In these examples, `@/` resolves to `apps/docs/src/`.",
+    "- [Workspace settings](/downloads/react.zip), [product homepage](/downloads/product-page.zip) and [Agent workspace](/downloads/agent-workflows.zip) use the same @voidmix/ui package.",
+    "- Editable source: /downloads/blocks/<slug>.zip and /downloads/screens/<slug>.zip. Preview with node add-source.mjs <src-directory> before using --write.",
     "- Scoped / Shadow DOM overlays: wrap subtree with `<OverlayContainer value={containerRef}>` from `@voidmix/ui`.",
     "- Per-page Markdown: fetch `/llms/<path>.md` (for example `/llms/components/button.md`).",
     "",
@@ -146,6 +157,9 @@ export async function buildPageMarkdown(rawPath: string): Promise<string | null>
     ...(page.data.description ? [`> ${page.data.description}`, ""] : []),
     `URL: ${page.url}`,
     "",
+    ...((section === "blocks" || section === "screens") && folder
+      ? [`[Download editable source](/downloads/${section}/${folder}.zip)`, ""]
+      : []),
     body.trim(),
     "",
   ];

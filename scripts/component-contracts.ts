@@ -3,37 +3,8 @@ import { join } from "node:path";
 import ts from "typescript-api";
 import { catalogExportName } from "./catalog-identity.ts";
 
-const workflows = {
-  chat: {
-    components: ["quick-chat", "chat-composer"],
-    steps: [
-      "Choose QuickChat for contextual prompts or ChatComposer for a full-page conversation.",
-      "Persist the message in onSend before clearing the draft.",
-    ],
-  },
-  dashboard: {
-    components: ["run-operations-panel", "tool-call-network"],
-    steps: [
-      "Pass a stable agent id and a fresh requestId per decision.",
-      "Use the same run clock for the overview and tool timeline.",
-    ],
-  },
-  approval: {
-    components: ["approval-card", "run-review-queue"],
-    steps: [
-      "Use ApprovalCard for one decision or RunReviewQueue for multiple requests.",
-      "Await the server decision and refresh status from the server.",
-    ],
-  },
-  workspace: {
-    components: ["quick-chat", "approval-card", "run-operations-panel"],
-    steps: [
-      "Create a request on send.",
-      "Share requestId and pending state between the approval card and dashboard.",
-      "Deduplicate mutations on the server and refresh both views after a decision.",
-    ],
-  },
-};
+import { workflows } from "./workflow-plans.ts";
+
 function inspect(section: string, slug: string, text: string) {
   const file = ts.createSourceFile(slug + ".tsx", text, ts.ScriptTarget.Latest, true);
   const expected = catalogExportName(section, slug);
@@ -176,8 +147,12 @@ export function writeContracts(root: string, output: string) {
       join(output, (item.importPath.includes("ui-native/") ? "native/" : "") + item.slug + ".json"),
       JSON.stringify(item),
     );
-  const example = readFileSync(join(root, "examples/agent-workflows/src/workspace.tsx"), "utf8");
   for (const [scenario, plan] of Object.entries(workflows)) {
+    const source = readFileSync(join(root, plan.source), "utf8");
+    const example =
+      scenario === "product-page"
+        ? source.replaceAll('"@voidmix/ui/blocks/', '"./blocks/')
+        : source;
     const components = plan.components.map((slug) => {
       const item = data.find((item) => item.slug === slug);
       if (!item) throw Error("Unknown workflow component " + slug);
@@ -190,7 +165,14 @@ export function writeContracts(root: string, output: string) {
     });
     writeFileSync(
       join(output, "workflow-" + scenario + ".json"),
-      JSON.stringify({ scenario, components, steps: plan.steps, example }),
+      JSON.stringify({
+        scenario,
+        components,
+        steps: plan.steps,
+        example,
+        starter: "/downloads/" + plan.starter + ".zip",
+        guide: plan.guide,
+      }),
     );
   }
 }

@@ -2,6 +2,8 @@
   "title": "Voidmix UI",
   "pages": [
     "index",
+    "react",
+    "agent",
     "installation",
     "design-system",
     "theming",

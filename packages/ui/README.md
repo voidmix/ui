@@ -4,9 +4,16 @@
 
 # @voidmix/ui
 
-React 19 UI components, AI agent workflow blocks, motion primitives, and animated illustrations built with **Base UI**, **Tailwind CSS v4**, **Motion**, **`@voidmix/themes`**, and **`base-cmdk`**.
+React 19 components, editable product pages, agent workflow blocks, motion primitives, and animated illustrations built with **Base UI**, **Tailwind CSS v4**, **Motion**, **`@voidmix/themes`**, and **`base-cmdk`**.
 
 Browse live interactive docs at [ui.voidmix.com](https://ui.voidmix.com) or customize themes at [ui.voidmix.com/create](https://ui.voidmix.com/create).
+
+## Start with a working example
+
+- [React UI](https://ui.voidmix.com/docs/react) includes a [settings form](https://ui.voidmix.com/downloads/react.zip) with a themed dialog and an [editable product homepage](https://ui.voidmix.com/downloads/product-page.zip).
+- [Agent UI](https://ui.voidmix.com/docs/agent) connects chat to a shared approval queue and an editable dashboard.
+
+All three starters use this package. To adapt a [Block](https://ui.voidmix.com/docs/blocks) or [Screen](https://ui.voidmix.com/docs/screens) in an existing app, choose **Source ZIP** and follow the [import guide](https://ui.voidmix.com/docs/installation#add-editable-source).
 
 ## Requirements
 

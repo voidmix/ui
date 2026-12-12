@@ -1,0 +1,52 @@
+---
+title: React UI
+description: Build a settings form or a product homepage with editable React components.
+---
+
+| Build              | Try it                                                     | Download                                        |
+| ------------------ | ---------------------------------------------------------- | ----------------------------------------------- |
+| Workspace settings | [Edit a name and switch themes](#workspace-settings)       | [Settings ZIP](/downloads/react.zip)            |
+| A product homepage | [Preview the palette picker](/preview/blocks/hero-section) | [Product page ZIP](/downloads/product-page.zip) |
+
+Both projects use React 19, Vite, TypeScript and Tailwind CSS v4. Already have an app? [Install the library](/docs/installation#add-voidmix-ui-to-an-existing-app) or [add editable source](/docs/installation#add-editable-source).
+
+## Run a starter
+
+Unzip one project into an empty folder. With Node.js 22.22 or later, run these commands next to `package.json`.
+
+```bash
+npm install
+npm run dev
+```
+
+## Workspace settings
+
+1. Choose **Edit name**. Clear the field to see the validation message. Type a name and press Enter to save.
+2. Reopen the dialog, change the name and press Escape. The saved name stays the same.
+3. Choose **Dark** and **Iris**. Open the dialog to check its colors, then reload to see your saved preferences.
+
+In `src/main.tsx`, replace `loadPreference` and `savePreference` with your data layer. The example uses browser storage. A failed write leaves the [Dialog](/docs/components/dialog) open with the draft intact. [TextField](/docs/components/text-field) connects validation feedback to the input. [Button](/docs/components/button) displays the pending state.
+
+The [Select](/docs/components/select) changes the palette on the same element that contains the dialog portal. Follow [the theming guide](/docs/theming) to add your own colors.
+
+## Forms and tables
+
+Try the [member invitation form](/docs/components/form-field). Choose **Prepare invite** with the role empty, then choose a role and submit again. The preview prepares a draft locally.
+
+For a directory, use [Breadcrumb](/docs/components/breadcrumb) to show the workspace path. Keep the member list in the parent, pass one page of rows to [Data Table](/docs/components/data-table), and use [Pagination](/docs/components/pagination) to change the visible range.
+
+## Product homepage
+
+In the [live preview](/preview/blocks/hero-section), choose **Next palette**, switch to dark mode and select **Download CSS**. Import that file after your theme and apply the `palette` class to a container to use the exported colors.
+
+The product page ZIP includes the source of both blocks. Start with these files.
+
+| File                           | First edit                                                                                                                   |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| `src/product-page.tsx`         | Replace the sample palettes and connect the two actions to your product.                                                     |
+| `src/blocks/hero-section.tsx`  | Adjust the layout of the [Hero Section](/docs/blocks/hero-section). Pass custom content to `preview` or hide it with `null`. |
+| `src/blocks/feature-bento.tsx` | Adapt the [Feature Bento](/docs/blocks/feature-bento) grid. Each item can render a custom visual.                            |
+
+Keep the blocks in your project when upgrading the npm package. The starter uses the local Hero Section because version 0.2.0 predates its preview slot.
+
+For a complete page in an existing app, try the [workspace settings screen](/docs/screens/workspace-settings). For server rendering, see the [TanStack Start example](/docs/installation#run-the-tanstack-start-starter).

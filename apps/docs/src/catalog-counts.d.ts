@@ -7,3 +7,5 @@ declare const __CATALOG_COUNTS__: {
 };
 
 declare const __VOIDMIX_REVISION__: string;
+
+declare const __NATIVE_COUNT__: number;

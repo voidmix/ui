@@ -1,3 +1,4 @@
+import { writeSourceBundles } from "./source-bundles.ts";
 import { catalogMetadata } from "../../scripts/catalog-metadata.ts";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -388,6 +389,7 @@ export async function buildFullShadcnRegistry(
 
 export async function writeShadcnRegistryFiles(appDir: string, outputDir: string) {
   const { filesByScreen, sources } = await createScreenSourceCatalog(appDir);
+  await writeSourceBundles(appDir, join(outputDir, "../downloads"), { filesByScreen, sources });
   const { files } = await buildFullShadcnRegistry(appDir, filesByScreen, sources);
   for (const [relPath, content] of files) {
     const dest = join(outputDir, relPath);

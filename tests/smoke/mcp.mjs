@@ -26,7 +26,20 @@ assert.equal(native.contract.name, "Button");
 for (const scenario of ["chat", "approval", "dashboard", "workspace"]) {
   const plan = await call("plan_workflow", { scenario });
   assert.equal(plan.scenario, scenario);
+  assert.equal(plan.starter, "/downloads/agent-workflows.zip");
+  if (scenario === "workspace") assert.match(plan.steps.join(" "), /dev:api/);
   assert.ok(plan.components.length >= 2);
   assert.match(plan.example, /export function Workspace/);
 }
-console.log("MCP verified Web and Native contracts and four workflow plans.");
+for (const [scenario, starter, expected] of [
+  ["settings", "react", "WorkspaceSettings"],
+  ["product-page", "product-page", "./blocks/hero-section"],
+]) {
+  const plan = await call("plan_workflow", { scenario });
+  assert.equal(plan.scenario, scenario);
+  assert.equal(plan.starter, "/downloads/" + starter + ".zip");
+  assert.equal(plan.guide, "/docs/react");
+  assert.ok(plan.example.includes(expected));
+  assert.ok(plan.components.every((item) => !item.importPath.includes("agent")));
+}
+console.log("MCP verified Web and Native contracts and six workflow plans.");

@@ -11,7 +11,9 @@ description: "Switch a persistent workspace assistant seamlessly between pill, f
 
 ## Usage
 
-Pass `messages` and `onSend` together for a live conversation. Without either prop, the component displays a local sample reply.
+Pass `messages` and `onSend` together for a live conversation. Return the send promise so the input can track delivery. Return `false` to decline a send without clearing the draft, or reject to show a retry message. A successful send preserves any newer draft. Without either prop, the component displays a local sample reply.
+
+The message list follows incoming replies while you are near the bottom. Scroll up to read earlier messages without losing your place. Scroll back down to resume following.
 
 ```tsx
 import { QuickChat } from "@voidmix/ui/components/quick-chat";
@@ -28,6 +30,6 @@ import { QuickChat } from "@voidmix/ui/components/quick-chat";
 | `onModeChange`    | `(mode: QuickChatMode) => void` | —                                 | —           |
 | `messages`        | `QuickChatMessage[]`            | —                                 | —           |
 | `defaultMessages` | `QuickChatMessage[]`            | `[]`                              | —           |
-| `onSend`          | `(prompt: string) => void`      | —                                 | —           |
+| `onSend`          | `(prompt: string) => unknown`   | —                                 | —           |
 | `suggestions`     | `string[]`                      | `[]`                              | —           |
 | `placeholder`     | `string`                        | `"Ask anything about this page…"` | —           |

@@ -186,7 +186,7 @@ export async function createScreenSourceCatalog(appDir: string, watch: WatchFile
   }
 
   const rendered = new Map<string, ReturnType<typeof render>>();
-  const filesByScreen = Object.fromEntries(
+  const filesByScreen: Record<string, string[]> = Object.fromEntries(
     await Promise.all(
       roots.map(async (root) => {
         const slug = root.slice(0, -4);
@@ -210,7 +210,7 @@ export async function createScreenSourceCatalog(appDir: string, watch: WatchFile
           }
           for (const dependency of (await pending).dependencies) files.add(dependency);
         }
-        return [slug, [...files]];
+        return [slug, [...files]] as [string, string[]];
       }),
     ),
   );

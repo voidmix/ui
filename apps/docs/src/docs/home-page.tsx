@@ -359,14 +359,18 @@ export function HomePage() {
         <div
           className={`${containerClass} flex min-h-16 items-center justify-between gap-4 [@media(width<=30rem)]:min-h-14`}
         >
-          <Link to="/" aria-label="Voidmix UI home">
+          <Link to="/" aria-label="Voidmix UI home" className="shrink-0 whitespace-nowrap">
             <BrandMark />
           </Link>
           <nav
             aria-label="Main navigation"
             className="flex items-center gap-[clamp(0.75rem,2.2vw,1.5rem)] text-[0.875rem] font-medium text-muted-foreground"
           >
-            <Link to="/docs/$" params={{ _splat: "components" }} className={linkHoverClass}>
+            <Link
+              to="/docs/$"
+              params={{ _splat: "components" }}
+              className={`${linkHoverClass} [@media(width<=32rem)]:hidden`}
+            >
               Components
             </Link>
             <Link to="/docs" className={linkHoverClass}>
@@ -394,7 +398,7 @@ export function HomePage() {
                 rel="noreferrer"
                 aria-label="GitHub repository"
                 title="GitHub"
-                className="inline-flex size-8 items-center justify-center rounded-control border border-border bg-card text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                className="inline-flex size-8 items-center justify-center rounded-control border border-border bg-card text-muted-foreground transition-colors hover:bg-muted hover:text-foreground [@media(width<=24rem)]:hidden"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -420,14 +424,14 @@ export function HomePage() {
             aria-labelledby="home-title"
             className="grid items-center gap-8 border-b border-border p-6 sm:p-10 lg:grid-cols-2 lg:gap-12 lg:py-14"
           >
-            <div className="space-y-5">
+            <div className="flex flex-col items-start gap-5">
               <Link
                 to="/docs/$"
                 params={{ _splat: "charts" }}
                 className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground shadow-xs transition-colors hover:text-foreground"
               >
                 <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
-                <span>New: @voidmix/charts (Recharts v3)</span>
+                <span>Charts for React</span>
                 <HugeiconsIcon icon={ArrowUpRight01Icon} size={12} aria-hidden="true" />
               </Link>
 
@@ -435,39 +439,39 @@ export function HomePage() {
                 id="home-title"
                 className="m-0 text-[clamp(2.25rem,3.8vw,3.25rem)] leading-[1.06] font-[650] tracking-[-0.035em] text-balance"
               >
-                Build agent workflows people can review.
+                React components for apps and agents.
               </h1>
 
-              <div className="flex flex-wrap items-center gap-2.5 pt-1 text-sm font-medium">
+              <div className="flex flex-wrap items-center gap-2.5 text-sm font-medium">
                 <Link
-                  to="/docs"
+                  to="/docs/$"
+                  params={{ _splat: "react" }}
                   className="group inline-flex h-10 items-center gap-2 rounded-control bg-primary px-4 text-primary-foreground transition-colors hover:bg-[color-mix(in_srgb,var(--primary),var(--primary-foreground)_10%)]"
                 >
-                  Browse docs{" "}
+                  React UI{" "}
                   <Arrow className="transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none" />
                 </Link>
                 <Link
-                  to="/create"
+                  to="/docs/$"
+                  params={{ _splat: "agent" }}
                   className="inline-flex h-10 items-center gap-1.5 rounded-control border border-border bg-card px-4 text-foreground shadow-xs transition-colors hover:bg-muted"
                 >
                   <HugeiconsIcon icon={SparklesIcon} size={14} aria-hidden="true" />
-                  Theme Studio
+                  Agent UI
                 </Link>
                 <Link
-                  to="/docs/$"
-                  params={{ _splat: "installation" }}
-                  className={`px-2 text-muted-foreground ${linkHoverClass}`}
+                  to="/docs"
+                  className={`px-2 text-muted-foreground ${linkHoverClass} [@media(width<=28rem)]:hidden`}
                 >
-                  Installation
+                  Browse docs
                 </Link>
               </div>
             </div>
 
-            <div className="space-y-5 lg:border-l lg:border-border lg:pl-10">
+            <div className="grid min-w-0 gap-5 lg:border-l lg:border-border lg:pl-10">
               <p className="m-0 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Save weeks of UI engineering with 300+ accessible Base UI components, Recharts data
-                visualizations, React Native primitives, and agentic approval flows — all driven by
-                one scoped theme contract.
+                Install the controls you need. Bring editable forms, dashboards and approval flows
+                into your own project, then connect them to your data.
               </p>
               <InstallCommand />
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-muted-foreground">

@@ -30,7 +30,7 @@ try {
   const go = (path) => page.goto(new URL(path, base).href);
 
   await go("/");
-  await page.getByRole("heading", { name: "Build agent workflows people can review." }).waitFor();
+  await page.getByRole("heading", { name: "React components for apps and agents." }).waitFor();
   await page.waitForLoadState("networkidle");
   const approve = page.getByRole("button", { name: "Approve", exact: true });
   const resetDemo = page.getByRole("button", { name: "Reset demo" });
@@ -41,6 +41,21 @@ try {
   await page.getByText("Decision logged.", { exact: false }).waitFor();
   await resetDemo.click();
   await approve.waitFor();
+  for (const [id, name, zip] of [
+    ["react", "React UI", "react"],
+    ["agent", "Agent UI", "agent-workflows"],
+  ]) {
+    await page.getByRole("main").getByRole("link", { name, exact: true }).first().click();
+    await page.getByRole("heading", { name, level: 1 }).waitFor();
+    assert.equal(new URL(page.url()).pathname, "/docs/" + id);
+    await page.locator('main a[href="/downloads/' + zip + '.zip"]').waitFor();
+    if (id === "react") {
+      await page.locator('main a[href="/downloads/product-page.zip"]').waitFor();
+      await page.locator('main a[href="/preview/blocks/hero-section"]').first().waitFor();
+    }
+    await page.goBack();
+    await page.getByRole("heading", { name: "React components for apps and agents." }).waitFor();
+  }
   await page.getByRole("link", { name: "Browse docs" }).click();
   await page.getByRole("heading", { name: "Overview", level: 1 }).waitFor();
   assert.equal(new URL(page.url()).pathname, "/docs");
@@ -71,6 +86,7 @@ try {
   }
 
   await go("/docs/blocks/integration-showcase");
+  await page.locator('a[download][href="/downloads/blocks/integration-showcase.zip"]').waitFor();
   const showcase = page.locator('[data-slot="integration-showcase"]');
   await showcase.getByRole("heading", { name: "Knowledge" }).waitFor();
   await showcase.getByRole("link", { name: "Browse integrations" }).click();
@@ -563,6 +579,7 @@ try {
   await source.getByText("workspace-shell.tsx", { exact: true }).waitFor();
   assert.equal(await copyCurrentSource(), appShellSource);
 
+  await page.locator('a[download][href="/downloads/screens/action-history.zip"]').waitFor();
   const registryResponse = await fetch(new URL("/r/screens/action-history.json", base));
   assert.equal(registryResponse.status, 200);
   const registryItem = await registryResponse.json();
@@ -758,6 +775,12 @@ try {
   await go("/docs/screens/action-history");
   await frame.locator('html[data-palette="iris"]').waitFor();
 
+  await go("/preview/blocks/hero-section");
+  await page.getByRole("button", { name: "Next palette" }).click();
+  await page.getByText("Harbor · Light").waitFor();
+  await page.getByRole("button", { name: "Switch to dark" }).click();
+  await page.getByText("Harbor · Dark").waitFor();
+  await page.getByRole("heading", { name: "CSS variables" }).waitFor();
   assert.deepEqual(invalidCoordinates, []);
   console.log(
     "Checked catalog navigation, search, previews, screen source files, and palette persistence.",

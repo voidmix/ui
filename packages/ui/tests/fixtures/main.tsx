@@ -27,6 +27,20 @@ function Fixture() {
   const [version, setVersion] = useState(0);
   const fail = () => Promise.reject(new Error("offline"));
   const [pending, setPending] = useState<(() => void)[]>([]);
+  if (query.has("history")) {
+    return (
+      <>
+        <button onClick={() => setCount((n) => n + 1)}>Append</button>
+        <QuickChat
+          messages={Array.from({ length: 16 + count }, (_, i) => ({
+            id: String(i),
+            role: "assistant",
+            content: "Message " + i + "\n" + "x".repeat(90),
+          }))}
+        />
+      </>
+    );
+  }
   function approve() {
     setCount((n) => n + 1);
     return new Promise<void>((resolve) => setPending((p) => [...p, resolve]));

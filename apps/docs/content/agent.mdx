@@ -1,0 +1,50 @@
+---
+title: Agent UI
+description: Connect a conversation, an approval card and a live task dashboard using @voidmix/ui.
+---
+
+[Download the Agent workspace (.zip)](/downloads/agent-workflows.zip) to edit the page and dashboard in your project. The shared controls come from `@voidmix/ui`. Choose a page-local demo or a shared local HTTP server.
+
+## Review your first task
+
+Extract the archive into a new directory. With Node.js 22.22 or later, run these commands next to `package.json`.
+
+```bash
+npm install
+npm run dev
+```
+
+1. Send **Review changes** in Chat. A single pending request appears in Approvals and Dashboard.
+2. Approve it in either view. Both pending lists should clear.
+3. Send another request and deny it. Try **Retry** in the dashboard.
+
+## Review a task across two tabs
+
+Run `npm run dev:api` from the extracted project and use the printed 127.0.0.1 URL.
+
+1. Send a task in the first tab. Open the same URL in a second tab.
+2. Approve in the first tab. Deny the old request in the second tab.
+3. The server returns HTTP 409 with the current state. The second tab shows a conflict notice and keeps the first decision.
+
+Use **Refresh tasks** to pick up other changes. The server stores demo data in memory until you stop it. The default `npm run dev` mode keeps data in one tab and resets on reload. Neither mode executes tasks.
+
+## Connect your data
+
+| File                                  | What to change                                                                                 |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `src/main.tsx`                        | Connect the HTTP adapter to your own service. Select it for your app when rendering Workspace. |
+| `src/workspace.tsx`                   | Adapt the shared task list, draft recovery and conflict notice.                                |
+| `src/workflow.ts`                     | Review the example transitions, stable task IDs and per-decision request IDs.                  |
+| `src/blocks/run-operations-panel.tsx` | Adjust the filters, timeline and review queue to suit your workflow.                           |
+
+Your service owns authorization, storage and execution. Check the current request ID before applying a decision. Return the updated list and a monotonically increasing revision with each write. The included README describes the request and response formats.
+
+## Adopt one piece
+
+- [Quick Chat](/docs/components/quick-chat) handles short prompts. Use [Chat Composer](/docs/components/chat-composer) for a controlled draft and model selection.
+- [Approval Card](/docs/components/approval-card) handles one decision. Key the card by request ID when replacing a pending request. [Run Review Queue](/docs/components/run-review-queue) handles a list.
+- Open the [Run Operations Panel](/docs/blocks/run-operations-panel) or the [Run Review screen](/docs/screens/run-review) and choose **Source ZIP** for editable files. See [how to import them](/docs/installation#add-editable-source).
+
+## Explore more workflows
+
+<ScreenWorkflows />

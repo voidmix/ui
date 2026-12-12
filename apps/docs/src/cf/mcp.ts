@@ -1,3 +1,4 @@
+import { workflowNames } from "../../../../scripts/workflow-plans";
 import { normalizeSearchText, searchAliases } from "../docs/search-aliases";
 import { buildThemeLinks, canonicalOrigin, saveCustomTheme } from "./themes";
 import type { CloudflareWorkerEnv } from "./types";
@@ -48,12 +49,12 @@ const TOOLS = [
   {
     name: "plan_workflow",
     description:
-      "Recommend compatible components, state ownership and a typed React example for an agent workflow.",
+      "Recommend compatible components, state ownership and a typed example for a React app or agent workflow.",
     inputSchema: {
       type: "object",
       required: ["scenario"],
       properties: {
-        scenario: { type: "string", enum: ["chat", "approval", "dashboard", "workspace"] },
+        scenario: { type: "string", enum: workflowNames },
       },
     },
   },
@@ -468,10 +469,7 @@ async function executeTool(
 
   if (name === "plan_workflow") {
     const scenario = args.scenario;
-    if (
-      typeof scenario !== "string" ||
-      !["chat", "approval", "dashboard", "workspace"].includes(scenario)
-    )
+    if (typeof scenario !== "string" || !workflowNames.some((name) => name === scenario))
       return { text: "Unknown workflow.", isError: true };
     return {
       text: JSON.stringify(
