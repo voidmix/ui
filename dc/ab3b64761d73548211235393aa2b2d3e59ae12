@@ -1,0 +1,61 @@
+apps/docs/src/docs/theme-builder.tsx
+  s_e55190b31b2b4c::t_99fb83372260bb 10,17,90-96,98,145,149-151,156,387,391,395,404,420-424,429-430,440-441,448-450
+  s_e55190b31b2b4c::t_08f68a95678ede 21,152-155,235,241,245,315-316,392-394,396,405-409,411-419,425-428,433-439,444-447
+  s_e55190b31b2b4c::t_8570a1a420f1c9 388,390,399-401,403
+  s_e55190b31b2b4c::t_d3e85dc0c047f8 402,410
+apps/docs/src/docs/custom-theme.ts
+  s_e55190b31b2b4c::t_83ebe32ee45a8b 533-536,690,698,700-703,710,717,730-731,733-737,739-740,742,772,811-812,814-815,818-820,824,826,829,831-837
+  s_e55190b31b2b4c::t_7bcdca38e7ef10 699
+  s_e55190b31b2b4c::t_08f68a95678ede 691-693,718-729
+tests/ui/custom-theme.ts
+  s_e55190b31b2b4c::t_552c54936885a2 1-21,24-26,28-35,37-43,45-53
+  s_e55190b31b2b4c::t_08f68a95678ede 22-23,27,36,44,54-56
+apps/docs/package.json
+  s_e55190b31b2b4c::t_552c54936885a2 13
+apps/docs/content/components/button.mdx
+  s_e55190b31b2b4c::t_06f5c2b102e5a2 28-45,49-55
+  s_e55190b31b2b4c::t_08f68a95678ede 46-48,58-65
+packages/ui/src/components/button.tsx
+  s_e55190b31b2b4c::t_08f68a95678ede 45-48
+  s_e55190b31b2b4c::t_f46aec05367f53 10,12,18-29,39-41,61,87
+apps/docs/src/docs/design-system-tokens.tsx
+  s_e55190b31b2b4c::t_99fb83372260bb 31-33
+apps/docs/content/design-system/tokens.mdx
+  s_e55190b31b2b4c::t_08f68a95678ede 25-29
+  s_e55190b31b2b4c::t_06f5c2b102e5a2 20-24,30-31
+.changeset/theme-control-variants.md
+  s_e55190b31b2b4c::t_06f5c2b102e5a2 1-5
+apps/docs/content/theming.mdx
+  s_e55190b31b2b4c::t_06f5c2b102e5a2 19-21
+apps/docs/src/docs/create-studio-canvas.tsx
+  s_e55190b31b2b4c::t_08f68a95678ede 538-540
+  s_e55190b31b2b4c::t_99fb83372260bb 533,541,544
+tests/ui/docs.mjs
+  s_e55190b31b2b4c::t_08f68a95678ede 645-646,648,650,652-656,658-670,672-677,679-685,688
+  s_e55190b31b2b4c::t_8570a1a420f1c9 690-702
+  s_e55190b31b2b4c::t_d942b116ffda43 644,647,649,651,657,671,678,686-687,689
+packages/ui/src/styles/theme.css
+  s_e55190b31b2b4c::t_f46aec05367f53 114,116-117,128-130
+apps/docs/src/examples/button.tsx
+  s_e55190b31b2b4c::t_99fb83372260bb 25
+apps/docs/src/docs/create-studio-utils.ts
+  s_e55190b31b2b4c::t_7bcdca38e7ef10 629,691
+  s_e55190b31b2b4c::t_552c54936885a2 3-6,628,630,669,677-679,688-690,692-695,703-704,712-717,731-732
+  s_e55190b31b2b4c::t_08f68a95678ede 632-633,670-676,680-687,696-702,706-711
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "dcab3b64761d73548211235393aa2b2d3e59ae12",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
