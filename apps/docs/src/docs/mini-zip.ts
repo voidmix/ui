@@ -26,14 +26,19 @@ export interface ZipEntry {
 }
 
 /** Build a valid uncompressed (STORE) ZIP archive in pure JS with zero dependencies. */
-export function createZipBlob(entries: readonly ZipEntry[]): Blob {
+export function createZipBlob(
+  entries: readonly (ZipEntry | { path: string; content: Uint8Array })[],
+): Blob {
   const localParts: Uint8Array<ArrayBuffer>[] = [];
   const centralParts: Uint8Array<ArrayBuffer>[] = [];
   let offset = 0;
 
   for (const entry of entries) {
     const nameBytes = encoder.encode(entry.path.replaceAll("\\", "/"));
-    const dataBytes = encoder.encode(entry.content);
+    const dataBytes =
+      typeof entry.content === "string"
+        ? encoder.encode(entry.content)
+        : new Uint8Array(entry.content);
     const checksum = crc32(dataBytes);
 
     const localHeader = new Uint8Array(new ArrayBuffer(30 + nameBytes.length));

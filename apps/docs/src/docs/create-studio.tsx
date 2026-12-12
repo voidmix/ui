@@ -376,11 +376,12 @@ export default function CreateStudio() {
           <div
             role="group"
             aria-label="Canvas view"
-            className="flex items-center rounded-control border border-border bg-muted/60 p-0.5"
+            className="flex max-w-full flex-wrap items-center rounded-control border border-border bg-muted/60 p-0.5"
           >
             {(
               [
                 ["console", "Agent Console"],
+                ["workspace", "Workspace"],
                 ["components", "Components"],
                 ["dual", "Web + Native"],
                 ["palette", "Color Palette"],
@@ -722,7 +723,7 @@ export default function CreateStudio() {
                     <div
                       role="group"
                       aria-label="CSS color format"
-                      className="flex items-center rounded-control border border-border bg-muted/60 p-0.5"
+                      className="flex max-w-full flex-wrap items-center rounded-control border border-border bg-muted/60 p-0.5"
                     >
                       {(["hex", "oklch", "hsl"] as const).map((fmt) => (
                         <button

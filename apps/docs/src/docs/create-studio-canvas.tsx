@@ -13,9 +13,10 @@ import { Button } from "@voidmix/ui/components/button";
 import { Dialog } from "@voidmix/ui/components/dialog";
 import { Switch } from "@voidmix/ui/components/switch";
 import { focus } from "@voidmix/ui/ui/control-styles";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { evaluateContrastPairs } from "./create-studio-utils";
 import {
+  buildCustomThemePreviewStyle,
   DENSITY_SCALE,
   deriveThemeModeTokens,
   FONT_SCALE,
@@ -28,7 +29,7 @@ import {
   type CustomThemeInput,
 } from "./custom-theme";
 
-export type StudioCanvasView = "console" | "components" | "dual" | "palette";
+export type StudioCanvasView = "workspace" | "console" | "components" | "dual" | "palette";
 
 const CHART_DATA = [
   { day: "Mon", approved: 42, automated: 28, escalated: 12 },
@@ -419,6 +420,46 @@ function ColorPaletteView({
   );
 }
 
+function WorkspacePreview({ config, mode }: { config: CustomThemeInput; mode: "light" | "dark" }) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  useEffect(() => {
+    const element = frame.current;
+    function sync() {
+      const html = element?.contentDocument?.documentElement;
+      if (!html) return;
+      html.dataset.theme = mode;
+      const style = buildCustomThemePreviewStyle(config, mode);
+      Object.assign(html.style, {
+        fontFamily: style.fontFamily,
+        letterSpacing: style.letterSpacing,
+      });
+      for (const [key, value] of Object.entries(style))
+        if (key.startsWith("--")) html.style.setProperty(key, value);
+    }
+    sync();
+    element?.addEventListener("load", sync);
+    return () => element?.removeEventListener("load", sync);
+  }, [config, mode]);
+  return (
+    <div className="grid gap-3">
+      <div className="flex flex-wrap justify-between gap-2 text-sm">
+        <a href="/workspace/" target="_blank" rel="noreferrer" className="underline">
+          Open workspace
+        </a>
+        <a href="/downloads/workspace.zip" download className="underline">
+          Download workspace ZIP
+        </a>
+      </div>
+      <iframe
+        title="Workspace preview"
+        ref={frame}
+        src="/workspace/?studio=1"
+        className="h-[76dvh] min-h-96 w-full rounded-panel border border-border"
+      />
+    </div>
+  );
+}
+
 export function CreateStudioCanvas({
   view,
   config,
@@ -435,6 +476,7 @@ export function CreateStudioCanvas({
   const [requireReview, setRequireReview] = useState(true);
   const radiusMetrics = resolveRadiusMetrics(config);
 
+  if (view === "workspace") return <WorkspacePreview config={config} mode={mode} />;
   if (view === "palette") {
     return <ColorPaletteView config={config} mode={mode} colorFormat={colorFormat} />;
   }

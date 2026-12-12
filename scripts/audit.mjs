@@ -75,17 +75,28 @@ if (fs.existsSync(publicDir)) {
   if (!fs.existsSync(path.join(publicDir, "docs", "index.html"))) {
     issues.push("Nitro output is missing the prerendered /docs overview");
   }
+  const workspaceEntry = path.join(publicDir, "workspace", "index.html");
+  if (!fs.existsSync(workspaceEntry)) issues.push("Missing the /workspace/ starter preview");
   for (const file of htmlFiles) {
     const html = fs.readFileSync(path.join(root, file), "utf8");
     const head = html.match(/<head>([\s\S]*?)<\/head>/i)?.[1] ?? "";
+    const starter = path.join(root, file) === workspaceEntry;
+    const available = starter
+      ? new Set(fs.readdirSync(path.join(publicDir, "workspace", "assets")))
+      : assets;
+    const expected = starter
+      ? [...available].filter((name) => /^index-.*\.css$/.test(name))
+      : appStylesheets;
+    const prefix = starter ? "/workspace/assets/" : "/assets/";
     const stylesheetFiles = [...head.matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*>/gi)]
-      .map(([link]) => link.match(/\bhref="\/assets\/([^"]+\.css)"/i)?.[1])
-      .filter(Boolean);
-    if (!appStylesheets.some((file) => stylesheetFiles.includes(file))) {
+      .map(([link]) => link.match(/\bhref="([^"]+\.css)"/i)?.[1])
+      .filter((url) => url?.startsWith(prefix))
+      .map((url) => url.slice(prefix.length));
+    if (!expected.some((name) => stylesheetFiles.includes(name))) {
       issues.push(`${file}: missing the built application stylesheet in the document head`);
     }
     for (const stylesheet of stylesheetFiles) {
-      if (!assets.has(stylesheet)) issues.push(`${file}: missing asset ${stylesheet}`);
+      if (!available.has(stylesheet)) issues.push(`${file}: missing asset ${stylesheet}`);
     }
   }
 }

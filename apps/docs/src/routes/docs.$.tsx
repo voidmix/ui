@@ -23,6 +23,19 @@ import { getSidebarPageTree, source } from "../docs/source";
 import { loadStaticDocPage } from "../docs/static-docs";
 import * as Twoslash from "fumadocs-twoslash/ui";
 
+// These files are served outside the TanStack route tree.
+function GuideLink(props: ComponentProps<typeof defaultMdxComponents.a>) {
+  const { href, children } = props;
+  if (href === "/workspace/" || href === "/workspace") return <a href="/workspace/">{children}</a>;
+  if (href?.startsWith("/downloads/") && href.endsWith(".zip"))
+    return (
+      <a href={href} download>
+        {children}
+      </a>
+    );
+  return <defaultMdxComponents.a {...props} />;
+}
+
 const IconsGallery = lazy(() =>
   import("../docs/icons-gallery").then((m) => ({ default: m.IconsGallery })),
 );
@@ -54,6 +67,7 @@ const loadDocPage = createServerFn({ method: "GET" })
 const proseGuideSlugs = new Set([
   "react",
   "agent",
+  "workspace",
   "installation",
   "theming",
   "tanstack-form",
@@ -105,6 +119,7 @@ const clientLoader = browserCollections.docs.createClientLoader<{
           <MDX
             components={{
               ...defaultMdxComponents,
+              a: GuideLink,
               CatalogList: (props: ComponentProps<typeof CatalogList>) => (
                 <CatalogList {...props} descriptions={descriptions} />
               ),

@@ -1,0 +1,65 @@
+---
+title: Workspace starter
+description: Build an editable admin application with settings, a member directory and a streaming approval inbox.
+---
+
+[Open the workspace](/workspace/) or [download the source ZIP](/downloads/workspace.zip). Open [Theme Studio](/create) and select **Workspace** to try the app with your own colors, radius and typography.
+
+The ZIP includes a local preview build of `@voidmix/ui`. Keep `voidmix-ui.tgz` next to `package.json`. The preview uses TanStack Table 8, TanStack Virtual 3, TanStack Form 1 and Zod 4. The other starters continue to use the published UI package.
+
+## Start locally
+
+Extract the ZIP into a new folder. With Node.js 22.22 or later, run the following commands there.
+
+```bash
+npm install
+npm run dev
+```
+
+Use the sidebar or press **⌘ K** or **Ctrl K** to find a page. Try the Chinese language switch, dark mode and the reading direction control in **Appearance**. All sample data stays local. Never enter live credentials.
+
+## Settings and forms
+
+`@voidmix/ui/application-shell` provides the responsive sidebar, header and command menu. Import `SettingsLayout`, `SettingsNavigation`, `SettingsPage`, `SettingsSection`, `SettingsRow`, `SettingsSaveBar` and `useUnsavedChanges` from `@voidmix/ui/settings`. The hook handles browser unload. Connect internal navigation to a discard dialog, as shown in `src/main.tsx`.
+
+- In **General**, try saving `admin` as the address, then choose another address. `src/blocks/settings-account.tsx` passes an abortable field check to `serverValidation` and uses a Zod schema for local validation.
+- In **MCP servers**, add two rows and remove the first. Each row has a stable ID, while TanStack field paths use the current array index. See `src/blocks/settings-agent.tsx` for the reusable `FieldArray`.
+- In **API keys**, generate a demo key and revoke it. Replace the callbacks in `src/main.tsx` with authenticated operations. Only sample metadata belongs in browser storage.
+
+## Members
+
+Open **Members** and select a name to edit it. Press Enter to save or Escape to cancel. Use the checkboxes to change several roles. **Columns** controls visibility and pinning. Drag a column separator or focus it and use the arrow keys to resize. Switch to **Virtual scroll** to render only a window of rows.
+
+`src/screens/team-directory.tsx` uses `@voidmix/ui/integrations/tanstack-table`. Replace `directory()` in `src/demo.ts` with your paged API and return rows plus a total. Keep stable IDs, honor the request signal and validate access on the server. View preferences stay in local storage. The URL includes the search text, primary sort and page. Omit `useTableUrl` when searches are private.
+
+## Agent workflow
+
+In **Approval inbox**, enter a task containing `/retry` to simulate a lost connection. Retry, inspect the tool status, then approve or deny the request. Stop a running task to cancel its stream.
+
+`useAgentRun` from `@voidmix/ui/agent/run` accepts an async event stream. Replace `reviewer()` in `src/demo.ts`. Yield text deltas and tool progress, then end the stream with a request ID when a decision is needed. The decision starts another stream. Check permissions and reject stale request IDs in your service. Deduplicate retries by command ID. The demo does not execute real tools.
+
+## Manage editable source
+
+From the Voidmix **repository root**, run `bun install --frozen-lockfile` and use the checkout CLI below. It reads the local source registry. The destination must already exist. The create command takes a new folder name under that destination.
+
+```bash
+bun run voidmix create orbit --write
+bun run voidmix list
+bun run voidmix init --cwd ../my-app --write
+bun run voidmix add blocks/hero-section screens/workspace-settings --cwd ../my-app
+bun run voidmix add blocks/hero-section screens/workspace-settings --cwd ../my-app --write
+bun run voidmix diff --cwd ../my-app
+bun run voidmix doctor --cwd ../my-app
+```
+
+Keep `voidmix.json` and `voidmix.lock.json` in Git. Configure the relative source directory before adding files. Install the reported dependencies yourself. The five workspace-specific items require the preview UI archive. `doctor` checks local declarations, installed packages and missing files. Run `add <id> --update` to preview an upstream change, then append `--write` to update unmodified files. A conflict stops the batch. Removed upstream files stay on disk.
+
+## Editable examples
+
+<include cwd lang="tsx" meta='title="src/blocks/settings-agent.tsx"'>
+  ../../examples/workspace/src/blocks/settings-agent.tsx
+</include>
+
+<include cwd lang="tsx" meta='title="src/screens/team-directory.tsx"'>
+  ../../examples/workspace/src/screens/team-directory.tsx
+</include>

@@ -55,6 +55,31 @@
       "types": "./dist/integrations/tanstack-form/extended.d.ts",
       "default": "./dist/integrations/tanstack-form/extended.js"
     },
+    "./settings": {
+      "source": "./src/settings.tsx",
+      "types": "./dist/settings.d.ts",
+      "default": "./dist/settings.js"
+    },
+    "./application-shell": {
+      "source": "./src/application-shell.tsx",
+      "types": "./dist/application-shell.d.ts",
+      "default": "./dist/application-shell.js"
+    },
+    "./integrations/tanstack-table": {
+      "source": "./src/integrations/tanstack-table.tsx",
+      "types": "./dist/integrations/tanstack-table.d.ts",
+      "default": "./dist/integrations/tanstack-table.js"
+    },
+    "./integrations/tanstack-form/advanced": {
+      "source": "./src/integrations/tanstack-form/advanced.tsx",
+      "types": "./dist/integrations/tanstack-form/advanced.d.ts",
+      "default": "./dist/integrations/tanstack-form/advanced.js"
+    },
+    "./agent/run": {
+      "source": "./src/agent/run.tsx",
+      "types": "./dist/agent/run.d.ts",
+      "default": "./dist/agent/run.js"
+    },
     "./components/*": {
       "source": "./src/components/*.tsx",
       "types": "./dist/components/*.d.ts",
@@ -173,12 +198,20 @@
   },
   "peerDependencies": {
     "@tanstack/react-form": "^1.33.6",
+    "@tanstack/react-table": "^8.21.3",
+    "@tanstack/react-virtual": "^3.14.34",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "tailwindcss": "^4.0.0",
     "vite": ">=6.0.0"
   },
   "peerDependenciesMeta": {
+    "@tanstack/react-table": {
+      "optional": true
+    },
+    "@tanstack/react-virtual": {
+      "optional": true
+    },
     "@tanstack/react-form": {
       "optional": true
     },

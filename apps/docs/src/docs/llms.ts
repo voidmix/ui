@@ -26,6 +26,11 @@ const guides = [
     description: "Connect chat, approvals and a dashboard.",
   },
   {
+    slug: "workspace",
+    title: "Workspace starter",
+    description: "Settings, virtual tables and a streaming approval inbox in one application.",
+  },
+  {
     slug: "installation",
     title: "Installation",
     description: "Add @voidmix/ui to a React 19 and Tailwind CSS v4 project.",

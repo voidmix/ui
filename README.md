@@ -61,6 +61,10 @@ All three Vite starters use `@voidmix/ui` from npm. Extract one into a new folde
 
 For a Block or Screen, extract the archive separately. Review `source.json` and run `node add-source.mjs /path/to/app/src` to preview changes. Add `--write` to copy missing files. If a local file differs the script stops before writing. Install the listed dependencies in your app and connect the new source to your routes.
 
+### Workspace preview
+
+[Open the workspace](https://ui.voidmix.com/workspace/) or [download the ZIP](https://ui.voidmix.com/downloads/workspace.zip) with a local UI preview archive. In this checkout, run `bun run voidmix create orbit --write`, then install dependencies in `orbit`. The [starter guide](apps/docs/content/workspace.mdx) covers advanced forms, table views, streaming approvals and safe source updates.
+
 ## Highlights
 
 - **320 Web catalog entries** — 191 components, 28 product blocks, 56 [editable screen examples](./apps/docs/src/screens) (agent activity, workflow builders, chat threads, approvals, inbox, kanban, settings, onboarding), 31 animated illustrations, and 14 motion primitives.

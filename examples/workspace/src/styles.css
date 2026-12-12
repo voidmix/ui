@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@import "@voidmix/ui/theme.css";
+@import "@voidmix/ui/palettes.css";
+@import "@fontsource-variable/geist";
+
+@theme {
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  ::selection {
+    @apply bg-accent text-accent-foreground;
+  }
+  input,
+  textarea {
+    caret-color: var(--ring);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--input) transparent;
+  }
+}

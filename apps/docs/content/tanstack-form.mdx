@@ -64,6 +64,8 @@ Use the local year, month and day when your API expects a date without a time zo
 
 A touched field displays the first error string or issue with a string `message`. Pass `error` to customize the message. Use TanStack validators for field and form rules. The wrapper sets `noValidate` by default so browser prompts do not interrupt those rules.
 
+See the [workspace starter](/docs/workspace#settings-and-forms) for Zod validation, repeatable fields, async address checks and unsaved changes.
+
 ## Submit and reset
 
 `AppForm` renders the HTML form and provides TanStack context. It calls `form.handleSubmit()` on submit, focuses the first invalid control and calls `form.reset()` on reset. Return the save promise from `onSubmit` to show progress on `form.SubmitButton`. Set `submitError` on `AppForm` to customize the alert for a rejected promise. Reset restores defaults and does not cancel your network request.

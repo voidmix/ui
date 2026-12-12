@@ -9,6 +9,9 @@
   ],
   "type": "module",
   "scripts": {
+    "voidmix": "bun scripts/voidmix.ts",
+    "pack:workspace": "bun scripts/pack-workspace.ts",
+    "test:workspace": "node scripts/test-workspace.mjs",
     "compile": "turbo run compile --filter=docs",
     "docs:generate": "node scripts/generate-mdx.mjs --missing",
     "dev": "turbo run dev --filter=docs",
@@ -68,11 +71,14 @@
     "@fumadocs/base-ui": "16.20.2",
     "@tailwindcss/vite": "4.3.5",
     "@tanstack/react-form": "1.33.6",
+    "@tanstack/react-table": "8.21.3",
+    "@tanstack/react-virtual": "3.14.34",
     "@types/node": "^24.0.0",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "axe-core": "4.14.1",
     "culori": "4.0.2",
+    "lucide-react": "0.577.0",
     "oxfmt": "0.80.0",
     "oxlint": "1.95.0",
     "pixelmatch": "7.1.0",
@@ -85,7 +91,8 @@
     "turbo": "2.11.14",
     "typescript": "7.0.2",
     "typescript-api": "npm:typescript@6.0.3",
-    "vite": "8.4.0"
+    "vite": "8.4.0",
+    "zod": "4.6.7"
   },
   "overrides": {
     "fumadocs-ui": "npm:@fumadocs/base-ui@16.20.2"

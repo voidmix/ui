@@ -1,3 +1,4 @@
+import { workspacePreview, writeWorkspace } from "./workspace-preview.ts";
 import { downloadsPlugin } from "./source-bundles.ts";
 import { writeContracts } from "../../scripts/component-contracts.ts";
 import { isCatalogFolder } from "../../scripts/catalog-identity.ts";
@@ -121,6 +122,7 @@ export default defineConfig(({ command }) => ({
         return null;
       },
     },
+    workspacePreview(appDir),
     downloadsPlugin(appDir),
     mdx(sourceConfig),
     tailwind(),
@@ -149,6 +151,7 @@ export default defineConfig(({ command }) => ({
               resolve(appDir, "../.."),
               join(nitroInstance.options.output.publicDir, "r", "contracts"),
             );
+            await writeWorkspace(appDir, nitroInstance.options.output.publicDir);
             await writeCloudflareWorkerOutput(
               appDir,
               nitroInstance.options.output.dir,

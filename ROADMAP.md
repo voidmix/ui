@@ -1,6 +1,6 @@
 # Voidmix 发展路线｜从 Kipivo 的需求到独立采用
 
-2026-12-12 · 本地实施进度与规划 · UI 基线 `72b27bc` · Kipivo 依据本地工作区快照（HEAD `1c67691`，含未提交改动）。以下里程碑是建议，尚未对外承诺。
+2026-12-13 · 本地实施进度与规划 · UI 基线 `72b27bc` · Kipivo 依据本地工作区快照（HEAD `1c67691`，含未提交改动）。以下里程碑是建议，尚未对外承诺。
 
 **Kipivo 是第一个真实用户。Voidmix 的第一项独立产品，是让 React 团队把可编辑的任务审批工作台接进自己的应用。** 从这里出发，逐步让开发者能单独采用任一组件或工具库。未来的需求优先级由 Kipivo 的使用反馈、外部项目的接入成本和维护负担共同决定。
 
@@ -33,7 +33,7 @@
 | `@voidmix/intl`、`@voidmix/env`、`@voidmix/drizzle`            | Kipivo 分别直接使用 1.0.0、0.1.0、0.3.2 | 各自维护快速入门、版本和测试。优先补请求语言选择、空环境变量和 PostgreSQL 查询三个用例                                 |
 | `@voidmix/ui-native`、`@voidmix/charts`                        | 当前 Kipivo 依赖清单没有直接引用        | 继续维护兼容性和独立示例，按真实请求扩充，避免照搬 Web 的所有功能                                                      |
 | `@voidmix/devkit`、`@voidmix/tsconfig`、`@voidmix/drizzle-kit` | Alpha 包，元数据仍指向旧仓库            | 逐项核对源码、维护人、使用方和替代方案。尤其要区分 drizzle-kit 命令行与 drizzle/kit 配置 API。确认迁移路径前保留现状   |
-| `voidmix`                                                      | 已有包名，当前未声明可执行入口          | 若复制和安装反复遇到同一问题，先试一个 CLI，优先做 add，再按项目创建需求做 create。两个命令均为提案                    |
+| `voidmix`                                                      | 已有包名，当前未声明可执行入口          | 仓库内已有 `bun run voidmix` 原型。先验证源码升级与项目创建流程，再决定是否发布 CLI                                    |
 | `@voidmix/agent-ui`                                            | 候选产品入口                            | 先用现有 UI 子路径交付。出现独立升级、专有依赖或外部团队单独采用的需求后，再做拆包实验                                 |
 
 短期不另外发布 create、cli、blocks、screens、templates、icons、hooks 或 tokens 包。新增公开包前需要写清使用者、现有入口的局限、独立安装收益、兼容成本和维护人。目录拆分并不要求新增 npm 包。
@@ -48,6 +48,9 @@
 | Template | 框架配置、主题、路由、页面和运行说明                         | 解压后可安装、构建并跑通一个关键操作                         |
 
 ### 本地已完成
+
+- [Workspace 模板](examples/workspace/README.md) 组合应用导航、设置、TanStack 表单与表格、Agent 流式审批。可在 Theme Studio 预览，运行 `bun run pack:workspace` 获取包含本地 UI 预览包的 ZIP。成员、密钥和工具调用使用模拟数据，接入产品时需要服务端鉴权与持久化。
+- [仓库 CLI](scripts/voidmix.ts) 提供 init、list、add、diff、doctor 和 create。覆盖已有 84 份源码和模板里的 5 份源码。按文件记录摘要，升级需显式指定 `--update --write`。使用 `bun run test:workspace` 验证独立安装与升级保护。尚未发布 CLI 或新增 npm 包。
 
 - 首页提供 [React UI](apps/docs/content/react.mdx) 和 [Agent UI](apps/docs/content/agent.mdx) 两个入口。README、MCP、Skills 和 llms.txt 指向同一套用法。文档和下载地址随站点部署生效。
 - [源码生成器](apps/docs/source-bundles.ts) 为 28 个 Block 和 56 个 Screen 输出 Source ZIP。页面和区块的业务代码及必要的本地依赖归用户维护，基础组件通过 npm 升级。原有 [shadcn Registry](apps/docs/shadcn-registry.ts) 和 npm 子路径继续可用。

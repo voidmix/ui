@@ -122,6 +122,15 @@ All components and blocks are pure Tailwind CSS v4 (zero component `.css` files)
 
 Install `@tanstack/react-form@^1.33.6` and import `AppForm` and `useAppForm` from `@voidmix/ui/integrations/tanstack-form` for typed fields and cross-field validation. For Switch, Combobox and DatePicker, use the same imports from `@voidmix/ui/integrations/tanstack-form/extended`. The native `@voidmix/ui/components/form` entry works without this peer.
 
+### Workspace APIs
+
+- `@voidmix/ui/settings` and `@voidmix/ui/application-shell` expose settings sections, navigation, save controls and a responsive application shell.
+- `@voidmix/ui/integrations/tanstack-form/advanced` provides FieldArray and serverValidation for TanStack Form.
+- `@voidmix/ui/integrations/tanstack-table` provides useDataTable, DataGrid, TableControls, TablePager, URL synchronization and saved views. Install `@tanstack/react-table@^8.21.3` and `@tanstack/react-virtual@^3.14.34` to use this entry.
+- `@voidmix/ui/agent/run` connects an abortable async event stream to tool progress and approvals. The host owns authorization and execution.
+
+See the [workspace guide](https://ui.voidmix.com/docs/workspace) for a full example.
+
 ## Scoped Theming & Shadow DOM
 
 - Light and dark themes are controlled via `.light` / `.dark` classes or `data-theme="light"` / `data-theme="dark"` attributes, powered by [`@voidmix/themes`](https://github.com/voidmix/themes).

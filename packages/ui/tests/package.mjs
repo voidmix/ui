@@ -28,8 +28,11 @@ try {
       encoding: "utf8",
     }),
   );
-  assert.equal(manifest.peerDependenciesMeta["@tanstack/react-form"].optional, true);
-  assert.equal(manifest.dependencies?.["@tanstack/react-form"], undefined);
+  for (const peer of ["@tanstack/react-form", "@tanstack/react-table", "@tanstack/react-virtual"]) {
+    assert.equal(manifest.peerDependenciesMeta[peer].optional, true);
+    assert.equal(manifest.dependencies?.[peer], undefined);
+  }
+
   assert.ok(Object.keys(manifest.exports).every((key) => !key.includes("screens")));
   assert.ok(
     files.every((file) => !file.includes("/screens/") && !file.endsWith("/patterns-screens.css")),
@@ -162,7 +165,7 @@ assert.match(html, /<svg[^>]*data-static-icon/);
        import { Button } from "@voidmix/ui/components/button";
        import { useControllableState } from "@voidmix/ui/hooks";
        import { voidmix } from "@voidmix/ui/vite";
-       assert.throws(() => import.meta.resolve("@tanstack/react-form"), { code: "ERR_MODULE_NOT_FOUND" });
+       for(const peer of ["@tanstack/react-form","@tanstack/react-table","@tanstack/react-virtual"]) assert.throws(() => import.meta.resolve(peer), { code: "ERR_MODULE_NOT_FOUND" });
        assert.ok(OverlayContainer && typeof MotionRoot === "function");
        assert.equal(typeof useControllableState, "function");
        assert.match(renderToString(createElement(Button, null, "Ship")), /Ship/);
@@ -189,6 +192,8 @@ assert.match(html, /<svg[^>]*data-static-icon/);
     [
       "vite",
       "@tanstack/react-form",
+      "@tanstack/react-table",
+      "@tanstack/react-virtual",
       "@tailwindcss/vite",
       "@types/node",
       "@types/react",

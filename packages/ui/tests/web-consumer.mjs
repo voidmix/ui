@@ -113,6 +113,7 @@ writeFileSync(
 );
 writeFileSync("app/main.css", '@import "tailwindcss";\n@import "@voidmix/ui/theme.css";');
 const cases = [
+  ["tanstack-table", ["integrations/tanstack-table"], 9600],
   ["tanstack-form", ["integrations/tanstack-form"], 8300],
   ["extended-form", ["integrations/tanstack-form/extended"], 10000],
   ["button", ["components/button"], 6144],

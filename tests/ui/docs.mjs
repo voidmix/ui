@@ -930,6 +930,40 @@ try {
   await page.getByRole("button", { name: "Switch to dark" }).click();
   await page.getByText("Harbor · Dark").waitFor();
   await page.getByRole("heading", { name: "CSS variables" }).waitFor();
+  await go("/docs/workspace");
+  await page.getByRole("heading", { name: "Workspace starter", exact: true }).first().waitFor();
+  await page.waitForLoadState("networkidle");
+  const [starter] = await Promise.all([
+    page.waitForEvent("download", { timeout: 60000 }),
+    page
+      .getByRole("link", { name: "download the source ZIP", exact: true })
+      .click({ timeout: 60000 }),
+  ]);
+  assert.equal(starter.suggestedFilename(), "workspace.zip");
+  assert.equal(await starter.failure(), null);
+  await page.getByRole("link", { name: "Open the workspace", exact: true }).click();
+  await page
+    .getByRole("heading", { name: "Workspace settings", exact: true })
+    .waitFor({ timeout: 30000 });
+  await go("/create");
+  await page.waitForLoadState("networkidle");
+  await page
+    .getByRole("group", { name: "Canvas view" })
+    .getByRole("button", { name: "Workspace", exact: true })
+    .click();
+  const app = page.frameLocator('iframe[title="Workspace preview"]');
+  await app
+    .getByRole("heading", { name: "Workspace settings", exact: true })
+    .waitFor({ timeout: 30000 });
+  await app.locator("html[data-theme=light]").waitFor();
+  const light = await app.locator("html").evaluate((e) => e.style.getPropertyValue("--background"));
+  assert.ok(light);
+  await page.getByRole("button", { name: "Switch preview to dark mode" }).click();
+  await app.locator("html[data-theme=dark]").waitFor();
+  assert.notEqual(
+    await app.locator("html").evaluate((e) => e.style.getPropertyValue("--background")),
+    light,
+  );
   assert.deepEqual(invalidCoordinates, []);
   console.log(
     "Checked catalog navigation, search, previews, screen source files, and palette persistence.",
