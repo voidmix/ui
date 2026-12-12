@@ -1,0 +1,22 @@
+packages/ui/tests/fixtures/main.tsx
+  s_c0d4acdeb23b1f::t_e3e38a250755c4 1
+packages/ui/tests/fixtures/font.css
+  s_c0d4acdeb23b1f::t_e3e38a250755c4 1-7
+  s_c0d4acdeb23b1f::t_a344d0cfed6a28 8-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "f7c8baf1874ccb829e707e253082476a07439f8c",
+  "prompts": {},
+  "sessions": {
+    "s_c0d4acdeb23b1f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a268f7-8940-7532-8388-23f6ac4a8019",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
