@@ -7,15 +7,18 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Badge } from "@voidmix/ui/components/badge";
+import { TextField } from "@voidmix/ui/components/text-field";
 import { Button } from "@voidmix/ui/components/button";
 import { focus } from "@voidmix/ui/ui/control-styles";
 import { type CSSProperties, useEffect, useMemo, useState } from "react";
 import {
   buildCustomThemeCssSnippet,
   buildCustomThemePreviewStyle,
+  contrastRatio,
   DENSITY_SCALE,
   normalizeHex,
   RADIUS_SCALE,
+  resolveRadiusMetrics,
   THEME_PRESETS,
   type CustomThemeDensity,
   type CustomThemeInput,
@@ -84,7 +87,15 @@ function ColorControl({
   );
 }
 
+const samples = [
+  ["primary", "Primary"],
+  ["secondary", "Secondary"],
+  ["accent", "Accent"],
+  ["card", "Card"],
+] as const;
+
 export function ThemeBuilder() {
+  const [sample, setSample] = useState<(typeof samples)[number][0]>("primary");
   const [config, setConfig] = useState<CustomThemeInput>(DEFAULT_CONFIG);
   const [previewMode, setPreviewMode] = useState<"light" | "dark">("light");
   const [runner, setRunner] = useState<RunnerKey>("bun");
@@ -131,10 +142,18 @@ export function ThemeBuilder() {
   }, []);
 
   const previewStyle = useMemo(
-    () => buildCustomThemePreviewStyle(config, previewMode) as CSSProperties,
+    () => buildCustomThemePreviewStyle(config, previewMode),
     [config, previewMode],
   );
 
+  const color = previewStyle["--" + sample];
+  const foreground = previewStyle["--" + sample + "-foreground"];
+  const ratio = contrastRatio(color, foreground);
+  const radiusLabel =
+    config.radiusRem == null
+      ? RADIUS_SCALE[config.radius].label
+      : resolveRadiusMetrics(config).radius;
+  const copyKey = sample + color;
   const cssSnippet = useMemo(() => buildCustomThemeCssSnippet(config), [config]);
 
   const updateConfig = (patch: Partial<CustomThemeInput>) => {
@@ -213,16 +232,17 @@ export function ThemeBuilder() {
             <button
               key={preset.id}
               type="button"
+              aria-pressed={config === preset.config}
               onClick={() => {
                 setConfig(preset.config);
                 setPublished(null);
                 setError(null);
               }}
-              className={`inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-control border border-border bg-background px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground ${focus}`}
+              className={`inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-control border border-border bg-background px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground aria-pressed:border-primary aria-pressed:text-foreground ${focus}`}
             >
               <span
                 aria-hidden="true"
-                className="size-2.5 shrink-0 rounded-full border border-current/20"
+                className="size-2.5 shrink-0 rounded-full border border-current/35"
                 style={{ backgroundColor: preset.swatch }}
               />
               {preset.label}
@@ -292,8 +312,8 @@ export function ThemeBuilder() {
                 <button
                   key={key}
                   type="button"
-                  aria-pressed={config.radius === key}
-                  onClick={() => updateConfig({ radius: key })}
+                  aria-pressed={config.radiusRem == null && config.radius === key}
+                  onClick={() => updateConfig({ radius: key, radiusRem: undefined })}
                   className={`inline-flex h-8 cursor-pointer items-center rounded-control border px-2.5 text-xs font-medium transition-colors aria-pressed:border-primary aria-pressed:bg-accent aria-pressed:text-accent-foreground border-border bg-background text-muted-foreground hover:text-foreground ${focus}`}
                 >
                   {RADIUS_SCALE[key].label}
@@ -364,53 +384,70 @@ export function ThemeBuilder() {
 
           <div
             data-theme={previewMode}
-            style={previewStyle}
-            className="flex flex-1 flex-col justify-between gap-4 bg-background p-4 text-foreground transition-colors"
+            style={previewStyle as CSSProperties}
+            className="flex flex-1 flex-col justify-center gap-4 bg-background p-2 text-foreground transition-colors sm:p-4"
           >
-            <div className="space-y-3 rounded-panel border border-border bg-card p-4 shadow-xs">
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <div className="text-sm font-semibold text-card-foreground">
-                    {config.name || "Custom Voidmix Theme"}
-                  </div>
-                  <div className="mt-0.5 text-xs text-muted-foreground">
-                    Scoped semantic tokens · {RADIUS_SCALE[config.radius].label} ·{" "}
-                    {DENSITY_SCALE[config.density].label}
-                  </div>
+            <div className="space-y-4 rounded-panel border border-border bg-card p-2 text-card-foreground shadow-xs sm:p-4">
+              <div>
+                <div className="text-sm font-semibold wrap-anywhere">
+                  {config.name || "Custom Voidmix Theme"}
                 </div>
-                <Badge tone="success">Ready</Badge>
+                <div className="mt-0.5 text-xs text-muted-foreground">
+                  {radiusLabel} corners · {DENSITY_SCALE[config.density].label} density
+                </div>
               </div>
-
-              <div className="rounded-control border border-border bg-muted px-3 py-2 text-xs text-muted-foreground">
-                Approval required for{" "}
-                <span className="font-mono text-foreground">deploy-production</span>
+              <div
+                role="group"
+                aria-label="Inspect theme color"
+                className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,6rem),1fr))] gap-2"
+              >
+                {samples.map(([key, label]) => (
+                  <Button
+                    key={key}
+                    size="sm"
+                    matchField
+                    variant={sample === key ? "secondary" : "outline"}
+                    className="justify-start px-1.5 sm:px-2"
+                    aria-pressed={sample === key}
+                    onClick={() => setSample(key)}
+                    icon={
+                      <span
+                        aria-hidden="true"
+                        className="size-3 rounded-full border border-current/35"
+                        style={{ backgroundColor: previewStyle["--" + key] }}
+                      />
+                    }
+                  >
+                    {label}
+                  </Button>
+                ))}
               </div>
-
+              <div
+                className="flex flex-wrap items-center justify-between gap-2 rounded-control p-3"
+                style={{ backgroundColor: color, color: foreground }}
+              >
+                <span className="font-mono text-xs">--{sample}</span>
+                <span className="text-sm font-medium">Aa 123</span>
+              </div>
               <div className="flex flex-wrap items-center gap-2">
-                <Button size="sm">Approve</Button>
-                <Button size="sm" variant="secondary">
-                  Inspect diff
-                </Button>
-                <Button size="sm" variant="ghost">
-                  Dismiss
+                <TextField
+                  aria-label="Selected color"
+                  className="min-w-28 flex-1"
+                  inputClassName="font-mono"
+                  readOnly
+                  value={color}
+                />
+                <Button matchField onClick={() => copyText(copyKey, color)}>
+                  {copiedKey === copyKey ? "Copied" : "Copy HEX"}
                 </Button>
               </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
-              {(
-                [
-                  ["Primary", "bg-primary"],
-                  ["Accent", "bg-accent"],
-                  ["Surface", "bg-card"],
-                  ["Muted", "bg-muted"],
-                ] as const
-              ).map(([label, cls]) => (
-                <span key={label} className="inline-flex items-center gap-1.5">
-                  <span className={`size-3 rounded-sm border border-border ${cls}`} />
-                  {label}
-                </span>
-              ))}
+              <div
+                className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground"
+                role="status"
+              >
+                <Badge tone={ratio >= 4.5 ? "success" : "warning"}>{ratio.toFixed(2)}:1</Badge>
+                Text contrast · {ratio >= 4.5 ? "Meets 4.5:1" : "Below 4.5:1"}
+              </div>
             </div>
           </div>
         </div>

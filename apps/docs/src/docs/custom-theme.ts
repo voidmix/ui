@@ -530,9 +530,10 @@ export function contrastRatio(a: string, b: string): number {
 }
 
 function pickReadableForeground(bg: string, darkCandidate: string, lightCandidate: string): string {
-  return contrastRatio(bg, lightCandidate) >= contrastRatio(bg, darkCandidate)
-    ? lightCandidate
-    : darkCandidate;
+  const light = contrastRatio(bg, lightCandidate);
+  const dark = contrastRatio(bg, darkCandidate);
+  if (Math.max(light, dark) >= 4.5) return light >= dark ? lightCandidate : darkCandidate;
+  return contrastRatio(bg, "#000000") >= 4.5 ? "#000000" : "#ffffff";
 }
 
 export function resolveRadiusMetrics(input: CustomThemeInput): {
@@ -686,51 +687,59 @@ export function deriveThemeModeTokens(
   if (modeOverrides) {
     Object.assign(tokens, modeOverrides);
     const softMix = mode === "light" ? 0.88 : 0.78;
-    if (modeOverrides.destructive && !modeOverrides["destructive-foreground"]) {
-      tokens["destructive-foreground"] = pickReadableForeground(
-        modeOverrides.destructive,
-        "#1a0909",
+    if (modeOverrides.secondary && !modeOverrides["secondary-foreground"]) {
+      tokens["secondary-foreground"] = pickReadableForeground(
+        modeOverrides.secondary,
+        "#18181b",
         "#ffffff",
       );
     }
     for (const tone of ["destructive", "info", "success", "warning"] as const) {
-      if (modeOverrides[tone]) tokens[`${tone}-soft`] = mixHex(bg, modeOverrides[tone], softMix);
+      const color = modeOverrides[tone];
+      if (!color || color === baseStatus[tone]) continue;
+      tokens[`${tone}-soft`] = mixHex(bg, color, softMix);
+      if (tone !== "destructive" || !modeOverrides["destructive-foreground"]) {
+        tokens[`${tone}-foreground`] = pickReadableForeground(color, "#18181b", "#ffffff");
+      }
     }
   }
 
   return tokens;
 }
 
-export function buildCustomThemePreviewStyle(
-  input: CustomThemeInput,
-  mode: "light" | "dark",
-): Record<string, string> {
-  const tokens = deriveThemeModeTokens(input, mode);
+function sharedThemeTokens(input: CustomThemeInput) {
   const radius = resolveRadiusMetrics(input);
   const density = DENSITY_SCALE[input.density];
   const font = FONT_SCALE[input.font ?? "geist"];
   const serif = SERIF_FONT_SCALE[input.serifFont ?? "georgia"];
   const mono = MONO_FONT_SCALE[input.monoFont ?? "ibm"];
   const shadow = resolveShadowTokens(input);
-  const tracking = `${input.letterSpacing ?? 0}em`;
-
-  const style: Record<string, string> = {
-    fontFamily: font.sans,
-    letterSpacing: tracking,
-    "--font-sans": font.sans,
-    "--font-serif": serif.serif,
-    "--font-mono": mono.mono,
-    "--tracking-normal": tracking,
-    "--radius-control": radius.control,
-    "--radius-panel": radius.panel,
-    "--spacing-control-sm": density.sm,
-    "--spacing-control-md": density.md,
-    "--spacing-control-lg": density.lg,
-    "--shadow-xs": shadow.xs,
-    "--shadow-card": shadow.card,
-    "--shadow-float": shadow.float,
+  return {
+    "font-sans": font.sans,
+    "font-serif": serif.serif,
+    "font-mono": mono.mono,
+    "tracking-normal": `${input.letterSpacing ?? 0}em`,
+    "spacing-control-sm": density.sm,
+    "spacing-control-md": density.md,
+    "spacing-control-lg": density.lg,
+    "radius-control": radius.control,
+    "radius-panel": radius.panel,
+    "shadow-xs": shadow.xs,
+    "shadow-card": shadow.card,
+    "shadow-float": shadow.float,
   };
-  for (const [key, value] of Object.entries(tokens)) {
+}
+
+export function buildCustomThemePreviewStyle(
+  input: CustomThemeInput,
+  mode: "light" | "dark",
+): Record<string, string> {
+  const shared = sharedThemeTokens(input);
+  const style: Record<string, string> = {
+    fontFamily: shared["font-sans"],
+    letterSpacing: shared["tracking-normal"],
+  };
+  for (const [key, value] of Object.entries({ ...shared, ...deriveThemeModeTokens(input, mode) })) {
     style[`--${key}`] = value;
   }
   return style;
@@ -738,11 +747,6 @@ export function buildCustomThemePreviewStyle(
 
 export function buildCustomThemeRegistryItem(id: string, input: CustomThemeInput) {
   const radius = resolveRadiusMetrics(input);
-  const density = DENSITY_SCALE[input.density];
-  const font = FONT_SCALE[input.font ?? "geist"];
-  const serif = SERIF_FONT_SCALE[input.serifFont ?? "georgia"];
-  const mono = MONO_FONT_SCALE[input.monoFont ?? "ibm"];
-  const shadow = resolveShadowTokens(input);
   const light = deriveThemeModeTokens(input, "light");
   const dark = deriveThemeModeTokens(input, "dark");
 
@@ -765,18 +769,7 @@ export function buildCustomThemeRegistryItem(id: string, input: CustomThemeInput
         "color-warning": "var(--warning)",
         "color-warning-foreground": "var(--warning-foreground)",
         "color-warning-soft": "var(--warning-soft)",
-        "font-sans": font.sans,
-        "font-serif": serif.serif,
-        "font-mono": mono.mono,
-        "tracking-normal": `${input.letterSpacing ?? 0}em`,
-        "spacing-control-sm": density.sm,
-        "spacing-control-md": density.md,
-        "spacing-control-lg": density.lg,
-        "radius-control": radius.control,
-        "radius-panel": radius.panel,
-        "shadow-xs": shadow.xs,
-        "shadow-card": shadow.card,
-        "shadow-float": shadow.float,
+        ...sharedThemeTokens(input),
         "animate-accordion-down": "accordion-down 0.2s ease-out",
         "animate-accordion-up": "accordion-up 0.2s ease-out",
         "animate-status-pulse": "status-pulse 1.8s ease-in-out infinite",
@@ -814,87 +807,34 @@ export function buildCustomThemeCssSnippet(
   input: CustomThemeInput,
   format: ColorExportFormat = "hex",
 ): string {
-  const radius = resolveRadiusMetrics(input);
-  const density = DENSITY_SCALE[input.density];
-  const font = FONT_SCALE[input.font ?? "geist"];
-  const serif = SERIF_FONT_SCALE[input.serifFont ?? "georgia"];
-  const mono = MONO_FONT_SCALE[input.monoFont ?? "ibm"];
-  const shadow = resolveShadowTokens(input);
-  const light = deriveThemeModeTokens(input, "light");
-  const dark = deriveThemeModeTokens(input, "dark");
-
-  const coreKeys = [
-    "background",
-    "foreground",
-    "card",
-    "card-foreground",
-    "popover",
-    "popover-foreground",
-    "primary",
-    "primary-foreground",
-    "secondary",
-    "secondary-foreground",
-    "muted",
-    "muted-foreground",
-    "accent",
-    "accent-foreground",
-    "destructive",
-    "destructive-foreground",
-    "border",
-    "input",
-    "ring",
-    "radius",
-    "info",
-    "success",
-    "warning",
-    "sidebar",
-    "sidebar-foreground",
-    "sidebar-primary",
-    "sidebar-primary-foreground",
-    "sidebar-accent",
-    "sidebar-accent-foreground",
-    "sidebar-border",
-    "sidebar-ring",
-    "chart-1",
-    "chart-2",
-    "chart-3",
-    "chart-4",
-    "chart-5",
-  ] as const;
-
   const formatVars = (tokens: Record<string, string>) =>
-    coreKeys
-      .map((key) => {
-        const val = key === "radius" ? tokens[key] : formatColorValue(tokens[key], format);
-        return `  --${key}: ${val};`;
-      })
+    Object.entries(tokens)
+      .map(([key, value]) => `  --${key}: ${formatColorValue(value, format)};`)
       .join("\n");
+  const light = formatVars(deriveThemeModeTokens(input, "light"));
+  const dark = formatVars(deriveThemeModeTokens(input, "dark"));
 
   return [
-    `/* ${input.name} — Custom Voidmix UI theme (${format.toUpperCase()}) */`,
-    "@theme inline {",
-    `  --font-sans: ${font.sans};`,
-    `  --font-serif: ${serif.serif};`,
-    `  --font-mono: ${mono.mono};`,
-    ...(input.letterSpacing ? [`  --tracking-normal: ${input.letterSpacing}em;`] : []),
-    `  --radius-control: ${radius.control};`,
-    `  --radius-panel: ${radius.panel};`,
-    `  --spacing-control-sm: ${density.sm};`,
-    `  --spacing-control-md: ${density.md};`,
-    `  --spacing-control-lg: ${density.lg};`,
-    `  --shadow-xs: ${shadow.xs};`,
-    `  --shadow-card: ${shadow.card};`,
-    `  --shadow-float: ${shadow.float};`,
+    `/* ${input.name.replaceAll("*/", "* /")} — Custom Voidmix UI theme (${format.toUpperCase()}) */`,
+    "@theme {",
+    formatVars(sharedThemeTokens(input)),
     "}",
     "",
     ":root,",
+    '.light:not([data-theme="dark"]),',
     '[data-theme="light"] {',
-    formatVars(light),
+    light,
     "}",
     "",
-    ".dark,",
+    '.dark:not([data-theme="light"]),',
     '[data-theme="dark"] {',
-    formatVars(dark),
+    dark,
+    "}",
+    "",
+    "@media (prefers-color-scheme: dark) {",
+    '  :root:not(.light):not([data-theme="light"]) {',
+    dark.replace(/^/gm, "  "),
+    "  }",
     "}",
     "",
   ].join("\n");

@@ -641,6 +641,65 @@ try {
   assert.match(onboardingSource, /export function Preview/);
   assert.match(onboardingSource, /<style href="voidmix-onboarding-frame"/);
 
+  await go("/docs/theming");
+  const builder = page.getByRole("region", { name: "Custom theme builder" });
+  const swatches = builder.getByRole("group", { name: "Inspect theme color" });
+  const selectedColor = builder.getByRole("textbox", { name: "Selected color" });
+  const copyColor = builder.getByRole("button", { name: "Copy HEX" });
+  await builder.getByRole("button", { name: "Cobalt", exact: true }).click();
+  await builder.getByText("Cobalt Console", { exact: true }).waitFor();
+  assert.equal(await selectedColor.inputValue(), "#1d4ed8");
+  const measure = (control) =>
+    control.evaluate((el) => [
+      el.getBoundingClientRect().height,
+      getComputedStyle(el).borderRadius,
+    ]);
+  const previewField = builder.locator('[data-slot="text-field-box"]');
+  assert.deepEqual(await measure(copyColor), [36, "5px"]);
+  assert.deepEqual(await measure(previewField), [36, "5px"]);
+  await builder.getByRole("button", { name: "Comfortable", exact: true }).click();
+  await builder.getByRole("button", { name: "None", exact: true }).click();
+  assert.deepEqual(await measure(copyColor), [44, "0px"]);
+  assert.deepEqual(await measure(previewField), [44, "0px"]);
+  await builder
+    .getByRole("group", { name: "Preview color mode" })
+    .getByRole("button", { name: /dark/i })
+    .click();
+  assert.equal(await selectedColor.inputValue(), "#60a5fa");
+  const secondary = swatches.getByRole("button", { name: "Secondary" });
+  assert.equal(await secondary.getAttribute("data-variant"), "outline");
+  await secondary.click();
+  assert.equal(await secondary.getAttribute("aria-pressed"), "true");
+  assert.equal(await secondary.getAttribute("data-variant"), "secondary");
+  assert.equal(
+    await secondary.evaluate((el) => getComputedStyle(el).getPropertyValue("--secondary").trim()),
+    await selectedColor.inputValue(),
+  );
+  await copyColor.click();
+  await builder.getByRole("button", { name: "Copied", exact: true }).waitFor();
+  assert.equal(
+    await page.evaluate(() => navigator.clipboard.readText()),
+    await selectedColor.inputValue(),
+  );
+  await builder.getByRole("button", { name: "Copy CSS", exact: true }).click();
+  await builder.getByRole("button", { name: "Copied CSS" }).waitFor();
+  const themeCss = await page.evaluate(() => navigator.clipboard.readText());
+  assert.match(themeCss, /--spacing-control-md: 2.75rem;/);
+  assert.ok(themeCss.includes("--secondary: " + (await selectedColor.inputValue()) + ";"));
+
+  const originalViewport = page.viewportSize();
+  await page.setViewportSize({ width: 320, height: 820 });
+  await page.waitForFunction(() => {
+    const names = document.querySelectorAll(
+      '[aria-label="Inspect theme color"] [data-slot="button-label"]',
+    );
+    return (
+      names.length === 4 && Array.from(names).every((el) => el.scrollWidth <= el.clientWidth + 1)
+    );
+  });
+  assert.ok(await builder.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+  await page.setViewportSize(originalViewport);
+
   const html = page.locator("html");
   const palette = (doc) => doc.locator("html").getAttribute("data-palette");
 

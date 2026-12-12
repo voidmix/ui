@@ -22,6 +22,7 @@ export default function Example() {
           <Button variant="secondary" onClick={() => console.log("Secondary action")}>
             Secondary
           </Button>
+          <Button variant="outline">Outline</Button>
           <Button variant="ghost" onClick={() => console.log("Ghost action")}>
             Ghost
           </Button>

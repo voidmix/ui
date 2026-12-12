@@ -25,12 +25,41 @@ export function SaveButton({ saving }: { saving: boolean }) {
 
 Place the button in a form and manage the pending state in the form's submit handler. Use `variant="destructive"` for actions such as deleting a project. For an icon-only action, use [Icon Button](/docs/components/icon-button) with an accessible label.
 
+## Align a button with a field
+
+Set `matchField` on an action next to [Text Field](/docs/components/text-field) or [Select](/docs/components/select). Give both controls the same `size` to follow the [theme density](/docs/theming). An icon-only button stays square.
+
+```tsx title="usage/search-form.tsx"
+import { Button } from "@voidmix/ui/components/button";
+import { TextField } from "@voidmix/ui/components/text-field";
+
+export function SearchForm({ onSearch }: { onSearch: (query: string) => void }) {
+  return (
+    <form
+      className="flex items-center gap-2"
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSearch(String(new FormData(event.currentTarget).get("query") ?? ""));
+      }}
+    >
+      <TextField name="query" aria-label="Search projects" className="flex-1" />
+      <Button type="submit" matchField>
+        Search
+      </Button>
+    </form>
+  );
+}
+```
+
+Use `secondary` for a filled alternative action. Use `outline` when a secondary action needs a visible edge on a shared surface. It uses the field border color and the accent pair on hover.
+
 ## Props
 
-| Prop        | Type                                                   | Default     | Description                                                                                 |
-| ----------- | ------------------------------------------------------ | ----------- | ------------------------------------------------------------------------------------------- |
-| `variant`   | `"primary" \| "secondary" \| "ghost" \| "destructive"` | `"primary"` | —                                                                                           |
-| `size`      | `Size`                                                 | `"md"`      | `sm`, `md`, and `lg` are 24, 28, and 32 px tall, or 32, 34, and 36 px with a touch pointer. |
-| `loading`   | `boolean`                                              | `false`     | —                                                                                           |
-| `icon`      | `ReactNode`                                            | —           | —                                                                                           |
-| `iconRight` | `ReactNode`                                            | —           | —                                                                                           |
+| Prop         | Type                                                                | Default     | Description                                                                                 |
+| ------------ | ------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------- |
+| `variant`    | `"primary" \| "secondary" \| "outline" \| "ghost" \| "destructive"` | `"primary"` | —                                                                                           |
+| `size`       | `Size`                                                              | `"md"`      | `sm`, `md`, and `lg` are 24, 28, and 32 px tall, or 32, 34, and 36 px with a touch pointer. |
+| `matchField` | `boolean`                                                           | `false`     | Use the theme’s control height for the selected size.                                       |
+| `loading`    | `boolean`                                                           | `false`     | —                                                                                           |
+| `icon`       | `ReactNode`                                                         | —           | —                                                                                           |
+| `iconRight`  | `ReactNode`                                                         | —           | —                                                                                           |

@@ -1,5 +1,9 @@
 import {
   contrastRatio,
+  DENSITY_SCALE,
+  RADIUS_SCALE,
+  SERIF_FONT_SCALE,
+  SHADOW_SCALE,
   normalizeHex,
   OVERRIDE_TOKEN_KEYS,
   rgbToHex,
@@ -621,9 +625,12 @@ export function parseCssThemeImport(
   let match: RegExpExecArray | null = blockRegex.exec(stripped);
   while (match !== null) {
     matchedBlock = true;
-    const selector = match[1].toLowerCase();
+    const selector = match[1].toLowerCase().replace(/:not\([^)]*\)/g, "");
+    const media = stripped.slice(Math.max(0, match.index - 128), match.index);
+    const prefersDark = /@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*$/i.test(media);
     const body = match[2];
-    const isDark = selector.includes(".dark") || selector.includes('data-theme="dark"');
+    const isDark =
+      prefersDark || selector.includes(".dark") || selector.includes('data-theme="dark"');
     const target = isDark ? darkVars : lightVars;
 
     const declRegex = /--([a-z0-9-]+)\s*:\s*([^;]+);?/gi;
@@ -659,7 +666,55 @@ export function parseCssThemeImport(
     const ov: ThemeTokenOverrides = { ...next.overrides?.[mode] };
     let modeHits = 0;
     for (const [key, rawVal] of Object.entries(vars)) {
+      if (key === "spacing-control-md") {
+        const density = (Object.keys(DENSITY_SCALE) as Array<keyof typeof DENSITY_SCALE>).find(
+          (key) => DENSITY_SCALE[key].md === rawVal,
+        );
+        if (density) {
+          next.density = density;
+          modeHits++;
+        }
+        continue;
+      }
+      if (key === "shadow-card") {
+        const shadow = (Object.keys(SHADOW_SCALE) as Array<keyof typeof SHADOW_SCALE>).find(
+          (key) => SHADOW_SCALE[key].card === rawVal,
+        );
+        if (shadow) {
+          next.shadow = shadow;
+          delete next.shadowConfig;
+          modeHits++;
+        }
+        continue;
+      }
+      if (key === "tracking-normal" && /^-?\d+(?:\.\d+)?em$/.test(rawVal)) {
+        next.letterSpacing = Math.min(0.1, Math.max(-0.05, parseFloat(rawVal)));
+        modeHits++;
+        continue;
+      }
+      if (key === "font-serif") {
+        const font = (Object.keys(SERIF_FONT_SCALE) as Array<keyof typeof SERIF_FONT_SCALE>).find(
+          (key) => SERIF_FONT_SCALE[key].serif === rawVal,
+        );
+        if (font) {
+          next.serifFont = font;
+          modeHits++;
+        }
+        continue;
+      }
       if (key === "radius") {
+        const preset = (Object.keys(RADIUS_SCALE) as Array<keyof typeof RADIUS_SCALE>).find(
+          (key) =>
+            RADIUS_SCALE[key].radius === rawVal &&
+            RADIUS_SCALE[key].control === lightVars["radius-control"] &&
+            RADIUS_SCALE[key].panel === lightVars["radius-panel"],
+        );
+        if (preset) {
+          next.radius = preset;
+          delete next.radiusRem;
+          modeHits++;
+          continue;
+        }
         const remMatch = rawVal.match(/^([\d.]+)\s*rem$/i);
         const pxMatch = rawVal.match(/^([\d.]+)\s*px$/i);
         if (remMatch) {
@@ -673,7 +728,8 @@ export function parseCssThemeImport(
       }
       if (key === "font-sans") {
         const lower = rawVal.toLowerCase();
-        if (lower.includes("inter")) next.font = "inter";
+        if (lower.startsWith("geist")) next.font = "geist";
+        else if (lower.includes("inter")) next.font = "inter";
         else if (lower.includes("mono")) next.font = "mono";
         else if (lower.includes("geist")) next.font = "geist";
         else next.font = "system";

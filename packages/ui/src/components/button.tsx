@@ -7,11 +7,24 @@ import { cn } from "../lib/utils";
 import { disabled, focus, type Size } from "../ui/control-styles";
 
 export type ButtonProps = ComponentPropsWithRef<"button"> & {
-  variant?: "primary" | "secondary" | "ghost" | "destructive";
+  variant?: "primary" | "secondary" | "outline" | "ghost" | "destructive";
   size?: Size;
+  matchField?: boolean;
   loading?: boolean;
   icon?: ReactNode;
   iconRight?: ReactNode;
+};
+
+const buttonHeights = {
+  sm: "[--button-height:1.5rem] [@media(pointer:coarse)]:[--button-height:2rem]",
+  md: "[--button-height:1.75rem] [@media(pointer:coarse)]:[--button-height:2.125rem]",
+  lg: "[--button-height:2rem] [@media(pointer:coarse)]:[--button-height:2.25rem]",
+};
+
+const fieldHeights = {
+  sm: "[--button-height:var(--spacing-control-sm)]",
+  md: "[--button-height:var(--spacing-control-md)]",
+  lg: "[--button-height:var(--spacing-control-lg)]",
 };
 
 const buttonVariants = cva(
@@ -23,13 +36,16 @@ const buttonVariants = cva(
   {
     variants: {
       size: {
-        sm: "gap-1 px-2 text-xs leading-4 [--button-height:1.5rem] [--button-icon-size:0.875rem] [@media(pointer:coarse)]:[--button-height:2rem]",
-        md: "px-2.5 [--button-height:1.75rem] [@media(pointer:coarse)]:[--button-height:2.125rem]",
-        lg: "px-3 [--button-height:2rem] [@media(pointer:coarse)]:[--button-height:2.25rem]",
+        sm: "gap-1 px-2 text-xs leading-4 [--button-icon-size:0.875rem]",
+        md: "px-2.5",
+        lg: "px-3",
       },
       variant: {
         primary: "bg-primary text-primary-foreground hover:brightness-90",
-        secondary: "border border-transparent bg-muted text-foreground hover:bg-accent",
+        secondary:
+          "border border-transparent bg-secondary text-secondary-foreground hover:brightness-95",
+        outline:
+          "border border-input bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground",
         destructive: "bg-destructive/10 text-destructive hover:bg-destructive/15",
         ghost: "text-foreground hover:bg-muted",
       },
@@ -42,6 +58,7 @@ const iconClass = "grid shrink-0 place-items-center [&_svg]:size-(--button-icon-
 export function Button({
   variant = "primary",
   size = "md",
+  matchField = false,
   loading = false,
   icon,
   iconRight,
@@ -67,6 +84,7 @@ export function Button({
       title={title}
       className={cn(
         buttonVariants({ size, variant }),
+        matchField ? fieldHeights[size] : buttonHeights[size],
         iconOnly && "w-(--button-height) px-0",
         className,
       )}

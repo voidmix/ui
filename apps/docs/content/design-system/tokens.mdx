@@ -17,3 +17,15 @@ Import `@voidmix/ui/theme.css` for the semantic tokens and control sizes. Import
 - Pair surfaces and text using `--background` and `--foreground`, `--card` and `--card-foreground`, or `--primary` and `--primary-foreground`.
 - Use `--font-sans` for interface text and `--font-mono` for code and identifiers. Use `--spacing-control-sm`, `--spacing-control-md`, and `--spacing-control-lg` for control heights.
 - Use `--radius-control` for buttons and fields, `--radius-panel` for containers, and `--ring` for keyboard focus. Use `--shadow-card` and `--shadow-float` when a surface needs elevation.
+
+## Field sizes
+
+Choose a size for the row, then use it for [Text Field](/docs/components/text-field), [Select](/docs/components/select) and [Button](/docs/components/button) with `matchField`. The table shows the heights at a root font size of 16px.
+
+| Size   | Variable               | Compact | Default | Comfortable |
+| ------ | ---------------------- | ------- | ------- | ----------- |
+| Small  | `--spacing-control-sm` | 28px    | 32px    | 36px        |
+| Medium | `--spacing-control-md` | 36px    | 40px    | 44px        |
+| Large  | `--spacing-control-lg` | 44px    | 48px    | 52px        |
+
+For a dense toolbar, keep the default button sizing. For a form, use a consistent size across each row. Use the comfortable preset when larger targets are helpful.
