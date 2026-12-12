@@ -1,0 +1,26 @@
+.changeset/nice-cameras-make.md
+  s_c0d4acdeb23b1f::t_2062445ac11346 5
+packages/ui/tests/agent.test.tsx
+  s_c0d4acdeb23b1f::t_2062445ac11346 3,66-77
+  s_c0d4acdeb23b1f::t_443df31d02da63 78
+packages/ui/tests/browser.mjs
+  s_c0d4acdeb23b1f::t_2062445ac11346 71
+packages/ui/src/components/run-recap.tsx
+  s_c0d4acdeb23b1f::t_2062445ac11346 5,130-133,256-263,355
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "9bea00c2cb7d6a681419262ab602626669e8a971",
+  "prompts": {},
+  "sessions": {
+    "s_c0d4acdeb23b1f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a268f7-8940-7532-8388-23f6ac4a8019",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
