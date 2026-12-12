@@ -1,0 +1,78 @@
+packages/ui/tests/fixtures/foundations.tsx
+  s_e55190b31b2b4c::t_32f85d302bc525 49,68-71,105,108-149
+  s_e55190b31b2b4c::t_970ba41b0e01f5 2,47,50,56,73,89,104,106-107
+  s_e55190b31b2b4c::t_477f7693f3c214 150
+tests/smoke/site.mjs
+  s_e55190b31b2b4c::t_83767ab4529447 155-166
+packages/ui/src/components/form.tsx
+  s_e55190b31b2b4c::t_f399adc10517da 1-8,11-35,42-63,65-83,94-100,104-105,109-114,119-130,136-163,166-175,177-186,190-215
+  s_e55190b31b2b4c::t_32f85d302bc525 36-41,64,84-93,101-103,106-108,115-118,131-135,164-165,176,187-189
+  s_e55190b31b2b4c::t_83767ab4529447 9-10
+apps/docs/content/components/meta.json
+  s_e55190b31b2b4c::t_994984f73677be 29
+packages/ui/src/components/form-field.tsx
+  s_e55190b31b2b4c::t_f399adc10517da 7,12,18,30,45-46,58,67-68,89,124
+  s_e55190b31b2b4c::t_32f85d302bc525 110
+apps/docs/src/docs/component-preview.tsx
+  s_e55190b31b2b4c::t_994984f73677be 155
+apps/docs/content/react.mdx
+  s_e55190b31b2b4c::t_994984f73677be 34
+packages/ui/tests/foundations.mjs
+  s_e55190b31b2b4c::t_32f85d302bc525 33,63,80-82,90-91,97,103,110-111,118
+  s_e55190b31b2b4c::t_970ba41b0e01f5 30-32,52-53,83-89,92-96,98-102,104-109,112-117
+  s_e55190b31b2b4c::t_bd8a7ffc6d6d68 119
+packages/ui/src/internal/form-context.ts
+  s_e55190b31b2b4c::t_f399adc10517da 1-9
+README.md
+  s_e55190b31b2b4c::t_994984f73677be 66,261
+apps/docs/content/components/form.mdx
+  s_e55190b31b2b4c::t_994984f73677be 1-14,16-46,54-55
+  s_e55190b31b2b4c::t_83767ab4529447 15
+  s_e55190b31b2b4c::t_32f85d302bc525 47-53
+packages/ui/src/components/select.tsx
+  s_e55190b31b2b4c::t_d281d313d6e29f 3,8,70,113
+apps/docs/src/examples/form.tsx
+  s_e55190b31b2b4c::t_994984f73677be 1-2,4-30,44-46,50-54
+  s_e55190b31b2b4c::t_32f85d302bc525 31-43,47-49
+  s_e55190b31b2b4c::t_83767ab4529447 3
+packages/ui/tests/fixtures/fixture.css
+  s_e55190b31b2b4c::t_970ba41b0e01f5 7
+scripts/preview-descriptions.json
+  s_e55190b31b2b4c::t_994984f73677be 94
+.changeset/composable-form.md
+  s_e55190b31b2b4c::t_ff06fa81223bba 1-5
+packages/ui/tests/package.mjs
+  s_e55190b31b2b4c::t_83767ab4529447 98
+  s_e55190b31b2b4c::t_32f85d302bc525 115-117
+apps/docs/content/components/form-field.mdx
+  s_e55190b31b2b4c::t_32f85d302bc525 24-36
+  s_e55190b31b2b4c::t_994984f73677be 20
+scripts/catalog-groups.json
+  s_e55190b31b2b4c::t_994984f73677be 38
+packages/ui/README.md
+  s_e55190b31b2b4c::t_994984f73677be 113
+apps/docs/src/docs/demo.tsx
+  s_e55190b31b2b4c::t_994984f73677be 20
+apps/docs/src/examples/form-field.tsx
+  s_e55190b31b2b4c::t_83767ab4529447 2
+  s_e55190b31b2b4c::t_994984f73677be 1,16,18-25,28-29,31-32,40,45,50
+tests/ui/docs.mjs
+  s_e55190b31b2b4c::t_32f85d302bc525 260-261,263-264,266-268,271-273
+  s_e55190b31b2b4c::t_ff06fa81223bba 259,262,265,269-270,274
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "9b0fcbb06824fbc9a8d05f0b28b8745751e0b0b1",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
