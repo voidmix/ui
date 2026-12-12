@@ -10,7 +10,7 @@ import {
 } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { compile } from "tailwindcss";
@@ -71,6 +71,76 @@ async function compilePackage(distDir) {
     },
     logLevel: "warn",
   });
+  await compileMotionTypes(distDir);
+}
+
+// Motion 14 inherits pathLength from both CSSProperties (string in csstype 3.2.4)
+// and SVGPathProperties (number). Bundle just the affected declarations, keeping
+// the SVG animation type and leaving the runtime and React's CSS types untouched.
+async function compileMotionTypes(distDir) {
+  const cwd = join(root, "packages/ui");
+  const ui = createRequire(join(cwd, "package.json"));
+  const motion = createRequire(ui.resolve("motion/package.json"));
+  const framerDir = dirname(motion.resolve("framer-motion/package.json"));
+  await tsdownBuild({
+    cwd,
+    entry: [
+      "src/icons/*.{ts,tsx}",
+      "src/motion/{auto-height,highlight,sliding-number}.tsx",
+      "src/ui/motion-utils.ts",
+    ],
+    format: "esm",
+    platform: "neutral",
+    dts: { dtsOnly: true },
+    clean: false,
+    outDir: distDir,
+    tsconfig: "tsconfig.json",
+    deps: { dts: { alwaysBundle: [/^@animate-ui\//, /^motion\/react$/, /^framer-motion$/] } },
+    plugins: [
+      {
+        name: "voidmix-motion-types",
+        enforce: "pre",
+        load(id) {
+          if (id.endsWith("/motion/dist/react.d.ts")) {
+            // Select named types so the React barrel doesn't pull in the entire library.
+            return `
+              export { HTMLMotionProps, SVGMotionProps, UseInViewOptions } from "framer-motion";
+              export { LegacyAnimationControls, Variants, SpringOptions, Transition, TargetAndTransition } from "motion";
+            `;
+          }
+          if (!id.endsWith("/framer-motion/dist/index.d.ts")) return;
+          const source = readFileSync(id, "utf8");
+          const fixed = source.replace(
+            "type MotionCSS = MakeMotion<Omit<CSSProperties,",
+            "type MotionCSS = MakeMotion<Omit<CSSProperties, keyof SVGPathProperties |",
+          );
+          if (fixed === source)
+            throw new Error("Review the MotionStyle compatibility fix after upgrading Motion.");
+          // The public motion entry re-exports both modules, even in isolated installs.
+          return fixed.replaceAll(/from ['"]motion-(?:dom|utils)['"]/g, 'from "motion"');
+        },
+      },
+    ],
+    logLevel: "warn",
+  });
+  const animateDir = dirname(ui.resolve("@animate-ui/react/package.json"));
+  cpSync(join(animateDir, "LICENSE.md"), join(distDir, "LICENSE-animate-ui.md"));
+  cpSync(join(framerDir, "LICENSE.md"), join(distDir, "LICENSE-framer-motion.md"));
+}
+
+// Native Node ESM has no CSS loader. Keep browser imports static for CSS extraction.
+function mapStyleImports(distDir) {
+  for (const name of readdirSync(distDir, { recursive: true })) {
+    if (!name.endsWith(".js")) continue;
+    const file = join(distDir, name);
+    const source = readFileSync(file, "utf8");
+    const mapped = source.replace(/^import ["'](\.\.?\/[^"']+\.css)["'];/gm, (_, specifier) => {
+      const target = relative(distDir, resolve(dirname(file), specifier)).replaceAll("\\", "/");
+      return 'import "#voidmix-css/' + target + '";';
+    });
+    if (mapped !== source) writeFileSync(file, mapped);
+  }
+  writeFileSync(join(distDir, "no-css.js"), "export {};\n");
 }
 
 function copyStylesheets(srcDir, distDir) {
@@ -121,6 +191,14 @@ function rewriteManifestForDist(stage) {
     nextExports[subpath] = target;
   }
   pkg.exports = nextExports;
+  pkg.imports = {
+    ...pkg.imports,
+    "#voidmix-css/*.css": {
+      browser: "./dist/*.css",
+      node: "./dist/no-css.js",
+      default: "./dist/*.css",
+    },
+  };
 
   writeFileSync(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`);
 }
@@ -134,6 +212,7 @@ try {
   mkdirSync(distDir, { recursive: true });
   await compilePackage(distDir);
   copyStylesheets(srcDir, distDir);
+  mapStyleImports(distDir);
   await compileComponentStyles(distDir);
   rewriteManifestForDist(stage);
   rmSync(srcDir, { recursive: true, force: true });

@@ -1,7 +1,9 @@
 "use client";
 
+import { createUseNow } from "../internal/use-now";
+
 import { chars } from "../internal/text";
-import { useEffect, useId, useRef, useState, type ReactNode, type SyntheticEvent } from "react";
+import { useId, useRef, useState, type ReactNode, type SyntheticEvent } from "react";
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "../lib/use-isomorphic-layout-effect";
 import { cn } from "../lib/utils";
 
@@ -320,6 +322,8 @@ function linkPathClass(status: AttemptStatus | "idle", outgoing?: boolean) {
   );
 }
 
+const useNow = createUseNow(100);
+
 export function FallbackChain({
   attempts,
   title = "Request",
@@ -350,12 +354,7 @@ export function FallbackChain({
     return () => ro.disconnect();
   }, [attempts.length]);
 
-  const [tick, setTick] = useState(() => Date.now());
-  useEffect(() => {
-    if (nowProp !== undefined || !live) return;
-    const id = window.setInterval(() => setTick(Date.now()), 100);
-    return () => window.clearInterval(id);
-  }, [nowProp, live]);
+  const tick = useNow(nowProp === undefined && live);
   const now = nowProp ?? tick;
 
   const ran = (a: FallbackAttempt) => ["trying", "failed", "answered"].includes(statusOf(a));

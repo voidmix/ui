@@ -1,3 +1,11 @@
+import {
+  RevenueConversationPanel,
+  type ChatTurn,
+} from "@voidmix/ui/blocks/revenue-conversation-panel";
+import { ApiKeyManager } from "@voidmix/ui/blocks/api-key-manager";
+import { ApprovalCard } from "@voidmix/ui/components/approval-card";
+import { Dropzone } from "@voidmix/ui/components/dropzone";
+import { useOutsidePointerDown } from "@voidmix/ui/hooks";
 import { useRef, useState } from "react";
 import { useControllableState } from "@voidmix/ui/hooks/use-controllable-state";
 import { createRoot } from "react-dom/client";
@@ -424,7 +432,84 @@ function AnimatedPrimitives() {
   );
 }
 
+function Boundaries() {
+  const host = useRef<HTMLDivElement>(null);
+  const [outside, setOutside] = useState(0);
+  const [enabled, setEnabled] = useState(false);
+  const [log, setLog] = useState("");
+  const [scopes, setScopes] = useState(["reports:read", "runs:read"]);
+  const attempts = useRef(0);
+  useOutsidePointerDown(host, () => setOutside((n) => n + 1));
+  return (
+    <>
+      <div id="host" ref={host} />
+      <output id="outside">{outside}</output>
+      <output id="log">{log}</output>
+      <button onClick={() => setEnabled(true)}>Enable shortcuts</button>
+      <ApprovalCard
+        title="Review"
+        status="pending"
+        shortcuts={enabled}
+        onApprove={() => {
+          setLog((l) => l + "approve");
+        }}
+        onDeny={() => setLog((l) => l + "deny")}
+      >
+        <textarea aria-label="Comment" />
+      </ApprovalCard>
+      <button onClick={() => setScopes(["reports:read"])}>Limit scopes</button>
+      <ApiKeyManager
+        initialKeys={[]}
+        availableScopes={scopes}
+        onCreate={(record) => setLog(record.scopes.join(","))}
+      />
+      <Dropzone
+        onUpload={() => {
+          if (!attempts.current++) throw new Error("Network unavailable");
+          return Promise.resolve();
+        }}
+        onChange={(items) => {
+          if (items.length) setLog(items[0]!.status);
+        }}
+      />
+    </>
+  );
+}
+
+function Requests() {
+  const [turns, setTurns] = useState<ChatTurn[]>([]);
+  const release = useRef<() => void>(() => {});
+  const attempts = useRef(0);
+  return (
+    <>
+      <ApprovalCard
+        title="Submit changes"
+        onApprove={async () => {
+          if (attempts.current++ === 0) throw new Error("Retry");
+        }}
+      />
+      <button onClick={() => setTurns([{ id: "new", role: "user", text: "New thread" }])}>
+        Switch thread
+      </button>
+      <button onClick={() => release.current()}>Finish old request</button>
+      <RevenueConversationPanel
+        turns={turns}
+        onAsk={async (text) => {
+          if (text === "Fail") throw new Error("Offline");
+          if (text === "Wait")
+            await new Promise<void>((resolve) => {
+              release.current = resolve;
+            });
+          return { role: "assistant", text: "Answer for " + text };
+        }}
+      />
+    </>
+  );
+}
+
 const scenarios = {
+  requests: Requests,
+  boundaries: Boundaries,
   onboarding: Onboarding,
   preferences: Preferences,
   commands: Commands,

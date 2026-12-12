@@ -50,6 +50,10 @@ Put this stylesheet in `src/styles.css` and import it once from your app entry. 
 
 If you are not using Vite (for example in Next.js or standalone PostCSS), add `@import "@voidmix/ui/source.css";` after `@voidmix/ui/theme.css` (or import `@voidmix/ui/styles.css` as a single one-line entry).
 
+Use literal import paths for automatic scanning. For shared code outside the Vite root, pass its directory to `voidmix({ include: ["../shared"] })`. For computed imports, use the full stylesheet or source scan without the plugin.
+
+All public TypeScript entry points, including animated icons and Motion utilities, are tested with `strict: true` and `skipLibCheck: false`. No `csstype` override is required.
+
 ## Importing components
 
 Use a component's subpath in application code.

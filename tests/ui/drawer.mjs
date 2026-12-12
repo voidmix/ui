@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { chromium, devices } from "playwright";
-import { createServer } from "vite";
+import { createServer, defaultClientConditions } from "vite";
 import tailwind from "@tailwindcss/vite";
 
 const fixture = "tests/ui/drawer.html";
@@ -10,6 +10,7 @@ const server = origin
   ? undefined
   : await createServer({
       configFile: false,
+      resolve: { conditions: ["source", ...defaultClientConditions] },
       cacheDir: "node_modules/.vite-drawer-test",
       plugins: [tailwind()],
       optimizeDeps: { entries: [fixture] },

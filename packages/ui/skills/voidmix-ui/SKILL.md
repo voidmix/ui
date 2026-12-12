@@ -10,14 +10,15 @@ description: Use when building React 19 + Tailwind CSS v4 interfaces with @voidm
 ## Setup
 
 1. Install `@voidmix/ui` in a React 19 + Tailwind CSS v4 app.
-2. Import the theme stylesheet once in your root CSS after Tailwind:
+2. In Vite, register `voidmix()` from `@voidmix/ui/vite` alongside `@tailwindcss/vite`. Import the theme once after Tailwind.
 
 ```css
 @import "tailwindcss";
 @import "@voidmix/ui/theme.css";
 ```
 
-3. For theme switching (`light` / `dark` / `system`), use `@voidmix/themes`.
+3. Without the Vite plugin, add `@import "@voidmix/ui/source.css";` after the theme to generate component utilities. For computed module paths, use the full scan.
+4. For theme switching (`light` / `dark` / `system`), use `@voidmix/themes`.
 
 ## Importing
 
@@ -32,6 +33,8 @@ Prefer subpath imports so bundlers tree-shake unused sections:
 - Shared wrappers: `MotionRoot`, `OverlayContainer`, `OnboardingProvider` from `@voidmix/ui`
 
 ## Key Rules
+
+- For production data, supply `onUpload` to Dropzone, `messages` and `onSend` to QuickChat, and `turns` and `onAsk` to RevenueConversationPanel. ApiKeyManager creates local demo records only.
 
 - **Scoped themes and Shadow DOM overlays**: Portaled overlays (`Dialog`, `Popover`, `Select`, `DropdownMenu`, `CommandMenuDialog`, `Tooltip`, `Drawer`, `DatePicker`) mount on `document.body` by default. Wrap any themed subtree or Shadow DOM preview with `<OverlayContainer value={containerRef}>` so overlays stay inside the same theme scope and ShadowRoot.
 - **No raw HTML `<select>`**: Always use `@voidmix/ui/components/select`, `combobox`, or `dropdown-menu`.

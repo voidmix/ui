@@ -20,6 +20,7 @@
 
 /* Components transitively imported by screens/ and screen-commands.tsx (verified by scripts/audit.mjs). */
 @source "../../../../packages/ui/src/components/run-plan-editor.tsx";
+@source "../../../../packages/ui/src/ui";
 @source "../../../../packages/ui/src/components/approval-card.tsx";
 @source "../../../../packages/ui/src/components/badge.tsx";
 @source "../../../../packages/ui/src/components/button.tsx";

@@ -46,7 +46,7 @@ const MAX_LABELS = 3;
 
 const PAGE = 50;
 
-const formatCount = (n: number) => new Intl.NumberFormat("en-US").format(n);
+const formatCount = new Intl.NumberFormat("en-US").format;
 
 const shortCount = (n: number) => (n > 999 ? "999+" : formatCount(n));
 
@@ -155,6 +155,11 @@ export function TaskBoardBlock({
   className,
 }: TaskBoardBlockProps) {
   const [tasks, setTasksState] = useState(initialTasks);
+  const [previousTasks, setPreviousTasks] = useState(initialTasks);
+  if (previousTasks !== initialTasks) {
+    setPreviousTasks(initialTasks);
+    setTasksState(initialTasks);
+  }
   const [query, setQuery] = useState("");
   const [labelFilter, setLabelFilter] = useState<Set<string>>(new Set());
   const [compact, setCompact] = useState(false);
@@ -320,7 +325,13 @@ export function TaskBoardBlock({
       if (focusNew) pendingFocus.current = () => addButton(status);
       return;
     }
-    counter.current += 1;
+    do {
+      counter.current += 1;
+    } while (
+      tasks.some(
+        (task) => task.id === "t-" + counter.current || task.key === "NW-" + counter.current,
+      )
+    );
     const task: Task = {
       id: `t-${counter.current}`,
       key: `NW-${counter.current}`,

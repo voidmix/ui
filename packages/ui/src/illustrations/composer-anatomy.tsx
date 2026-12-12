@@ -1,3 +1,5 @@
+"use client";
+
 import "./composer-anatomy.css";
 import { useRef } from "react";
 import { useInspectSelection } from "../internal/use-inspect-selection";

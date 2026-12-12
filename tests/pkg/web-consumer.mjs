@@ -1,0 +1,156 @@
+// Copied into the isolated installation so Vite and Node resolve the packed library.
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { gzipSync } from "node:zlib";
+import { build } from "vite";
+import tailwindcss from "@tailwindcss/vite";
+import { voidmix } from "@voidmix/ui/vite";
+
+const pkg = "node_modules/@voidmix/ui";
+const manifest = JSON.parse(readFileSync(pkg + "/package.json", "utf8"));
+const files = readdirSync(pkg + "/dist", { recursive: true }).map(
+  (name) => "./dist/" + name.replaceAll("\\", "/"),
+);
+const entries = new Set();
+for (const [subpath, target] of Object.entries(manifest.exports)) {
+  const pattern = target.default ?? target;
+  const [prefix, suffix] = pattern.split("*");
+  const matches =
+    suffix === undefined
+      ? [pattern]
+      : files.filter((file) => file.startsWith(prefix) && file.endsWith(suffix));
+  assert.ok(matches.length, "Empty export " + subpath);
+  for (const file of matches) {
+    const star = suffix === undefined ? "" : file.slice(prefix.length, -suffix.length);
+    const spec = "@voidmix/ui" + subpath.slice(1).replace("*", star);
+    assert.ok(existsSync(new URL(import.meta.resolve(spec))), spec);
+    if (!file.endsWith(".js")) continue;
+    assert.ok(
+      existsSync(resolve(pkg, target.types.replace("*", star))),
+      "Missing types for " + spec,
+    );
+    entries.add(spec);
+  }
+}
+for (const spec of entries) await import(spec);
+console.log("Node ESM resolved", entries.size, "public JS entries.");
+
+writeFileSync(
+  "types.tsx",
+  [...entries].map((spec) => 'import "' + spec + '";').join("\n") +
+    `
+      import { defineConfig } from "vite";
+      import { voidmix } from "@voidmix/ui/vite";
+      import { AnimateIcon, Check } from "@voidmix/ui/icons";
+      import { Search01 } from "@voidmix/ui/icons/search-01";
+      import { AutoHeight } from "@voidmix/ui/motion/auto-height";
+      import { Highlight } from "@voidmix/ui/motion/highlight";
+      import { SlidingNumber } from "@voidmix/ui/motion/sliding-number";
+      import { motionTokens } from "@voidmix/ui/motion/utils";
+
+      defineConfig({ plugins: [voidmix()] });
+      <AnimateIcon animateOnHover><Check style={{ pathLength: 0.5 }} /></AnimateIcon>;
+      <Search01 style={{ pathLength: 1, opacity: 0.8 }} />;
+      <AutoHeight transition={motionTokens.spring.press}>Content</AutoHeight>;
+      <Highlight defaultValue="a"><span data-value="a">A</span></Highlight>;
+      <SlidingNumber number={5} transition={{ damping: 15 }} />;
+      // @ts-expect-error Motion animates numeric SVG lengths, not CSS strings.
+      <Check style={{ pathLength: "none" }} />;
+    `,
+);
+writeFileSync(
+  "tsconfig.json",
+  JSON.stringify({
+    compilerOptions: {
+      strict: true,
+      skipLibCheck: false,
+      noUncheckedSideEffectImports: true,
+      moduleResolution: "bundler",
+      module: "ESNext",
+      target: "ES2022",
+      jsx: "react-jsx",
+      types: ["vite/client", "node"],
+      noEmit: true,
+    },
+    files: ["types.tsx"],
+  }),
+);
+execFileSync(process.argv[2], ["--pretty", "false"], { stdio: "inherit" });
+console.log("Strict TypeScript checked", entries.size, "public entries.");
+
+mkdirSync("app");
+writeFileSync(
+  "app/index.html",
+  '<div id="root"></div><script type="module" src="/main.jsx"></script>',
+);
+writeFileSync("app/main.css", '@import "tailwindcss";\n@import "@voidmix/ui/theme.css";');
+const cases = [
+  ["button", ["components/button"], 6144],
+  ["overlays", ["components/dialog", "components/select", "components/tooltip"], 7500],
+  ["commands", ["components/command-menu", "icons"], 8000],
+  [
+    "agent",
+    ["components/approval-card", "components/tool-call-card", "components/chat-composer"],
+    13500,
+  ],
+  ["styles", ["illustrations/dictation-scene", "motion/iris-surface"], 6500],
+];
+for (const [name, imports, limit] of cases) {
+  const entry = imports
+    .map((path, i) => "import * as item" + i + ' from "@voidmix/ui/' + path + '";')
+    .join("\n");
+  writeFileSync(
+    "app/main.jsx",
+    entry +
+      '\nimport "./main.css";\nwindow.components=[' +
+      imports.map((_, i) => "item" + i).join(",") +
+      "];",
+  );
+  const { output } = await build({
+    configFile: false,
+    root: "app",
+    logLevel: "error",
+    plugins: [voidmix(), tailwindcss()],
+    build: { write: false },
+  });
+  const css = output
+    .filter((f) => f.fileName.endsWith(".css"))
+    .map((f) => f.source)
+    .join("");
+  const scan = readFileSync("app/node_modules/.vite/voidmix-sources/voidmix-ui/index.css", "utf8");
+  for (const path of imports)
+    assert.ok(scan.includes("dist/" + path + (path === "icons" ? "/index" : "") + ".js"), path);
+  assert.ok(!scan.includes("components/petri-net.js"));
+  if (name === "button") {
+    assert.match(css, /--button-height:1.75rem/);
+    assert.match(css, /\.focus-visible/);
+    assert.match(scan, /ui\/control-styles\.js/);
+  }
+  if (name === "styles") {
+    assert.match(css, /\.ui-warped-gradient-canvas/);
+    assert.match(css, /\.ui-vcp/);
+  }
+  const bytes = gzipSync(css, { level: 9 }).byteLength;
+  console.log(name, "CSS gzip", bytes, "B");
+  assert.ok(bytes > 0 && bytes <= limit, name + " CSS over budget: " + bytes + " B");
+}
+
+// A linked workspace can add and remove static imports while the dev server runs.
+mkdirSync("shared");
+const linked = resolve("shared/entry.ts");
+writeFileSync(linked, 'import { type DialogProps } from "@voidmix/ui/components/dialog";');
+writeFileSync("app/main.jsx", 'import("@voidmix/ui/components/button");');
+const plugin = voidmix({ include: ["../shared"] });
+const aliases = plugin.config({ root: resolve("app") }).resolve.alias;
+plugin.configResolved({ root: resolve("app") });
+const readSources = () =>
+  readFileSync(aliases.find((a) => a.find.test("@voidmix/ui/source.css")).replacement, "utf8");
+assert.match(readSources(), /components\/button\.js/);
+assert.doesNotMatch(readSources(), /components\/dialog\.js/);
+writeFileSync(linked, 'export { Dialog } from "@voidmix/ui/components/dialog";');
+plugin.watchChange(linked, { event: "update" });
+assert.match(readSources(), /components\/dialog\.js/);
+plugin.watchChange(linked, { event: "delete" });
+assert.doesNotMatch(readSources(), /components\/dialog\.js/);

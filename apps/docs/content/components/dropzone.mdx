@@ -11,6 +11,8 @@ description: "Drop files into the upload area or browse for files on your device
 
 ## Usage
 
+Provide `onUpload` for real transfers. Resolve the promise after the server accepts the file, or reject it to show a retry action. Without this handler, progress and completion are simulated locally, even when `autoplay` is off.
+
 ```tsx
 import { Dropzone } from "@voidmix/ui/components/dropzone";
 ```

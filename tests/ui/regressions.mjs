@@ -5,6 +5,7 @@ import { chromium } from "playwright";
 const build = await Bun.build({
   entrypoints: [import.meta.dir + "/fixtures.tsx"],
   target: "browser",
+  conditions: ["source"],
   loader: { ".css": "text" },
   define: { "process.env.NODE_ENV": JSON.stringify("production") },
 });
@@ -36,6 +37,62 @@ try {
     const go = (name) => page.goto(new URL(name, server.url).href);
     const button = (name) => page.getByRole("button", { name, exact: true });
     const slot = (name) => page.locator('[data-slot="' + name + '"]');
+
+    await go("boundaries");
+    await page.locator("#host").evaluate((host) => {
+      const root = host.attachShadow({ mode: "open" });
+      const inner = root.appendChild(document.createElement("div")).attachShadow({ mode: "open" });
+      inner.appendChild(document.createElement("button")).textContent = "Inside";
+    });
+    await button("Inside").click();
+    assert.equal(await page.locator("#outside").textContent(), "0");
+    const comment = page.getByLabel("Comment");
+    await comment.click();
+    assert.equal(await page.locator("#outside").textContent(), "1");
+    for (const key of ["Control+Enter", "Meta+Enter", "Escape"]) await comment.press(key);
+    assert.equal(await page.locator("#log").textContent(), "");
+    assert.equal(await page.locator("[aria-keyshortcuts]").count(), 0);
+    await button("Enable shortcuts").click();
+    await slot("approval-card-approve").press("Control+Enter");
+    await slot("approval-card-deny").press("Escape");
+    assert.equal(await page.locator("#log").textContent(), "approvedeny");
+    await button("Create API key").click();
+    await page.getByLabel("Key label").fill("Reports");
+    await button("Limit scopes").click();
+    assert.ok(await button("Generate token").isDisabled());
+    await button("reports:read").click();
+    await button("Generate token").click();
+    assert.equal(await page.locator("#log").textContent(), "reports:read");
+    await page
+      .locator("input[type=file]")
+      .setInputFiles({ name: "test.txt", mimeType: "text/plain", buffer: Buffer.from("test") });
+    await page.locator("#log").getByText("error").waitFor();
+    await page.getByRole("button", { name: /retry/i }).click();
+    await page.locator("#log").getByText("done").waitFor();
+
+    await go("requests");
+    await slot("approval-card-approve").click();
+    await page.getByText("Approval failed. Try again.").waitFor();
+    await slot("approval-card-approve").click();
+    await page.locator('[data-slot="approval-card"][data-status="approved"]').waitFor();
+    const ask = async (text) => {
+      const field = slot("chat-composer-input");
+      await field.fill(text);
+      await field.press("Enter");
+    };
+    await ask("Fail");
+    await page
+      .getByRole("alert")
+      .getByText(/Could not load/)
+      .waitFor();
+    await ask("Wait");
+    await slot("revenue-chat-thinking").waitFor();
+    await button("Switch thread").click();
+    await page.getByText("New thread").waitFor();
+    await button("Finish old request").click();
+    await ask("Retry");
+    await page.getByText("Answer for Retry").waitFor();
+    assert.equal(await page.getByText("Answer for Wait").count(), 0);
 
     await go("onboarding");
     for (const path of [

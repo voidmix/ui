@@ -59,6 +59,7 @@ try {
     ["tests/smoke/site.mjs", ...smokeArgs],
     ["tests/ui/first-paint.mjs", origin],
     ["tests/ui/docs.mjs", origin],
+    ["tests/ui/accessibility.mjs", origin],
     ["tests/ui/preview.mjs", origin],
   ]) {
     const child = spawn(process.execPath, [file, ...args], { stdio: "inherit" });

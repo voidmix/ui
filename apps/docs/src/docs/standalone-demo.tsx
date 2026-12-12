@@ -39,6 +39,8 @@ export function StandaloneDemo({ entry }: { entry: Entry }) {
   const resource = getDemo(entry);
   // The route loader resolves this before SSR. On a direct browser load, retain
   // the server DOM inside Suspense while React fetches the same modules.
-  const { Demo, component, ScreenCommands } = resource.modules ?? use(resource.pending);
+  // On the client a suspended render must read the same thenable on retry.
+  const { Demo, component, ScreenCommands } =
+    typeof window === "undefined" && resource.modules ? resource.modules : use(resource.pending);
   return <Demo entry={entry} component={component} ScreenCommands={ScreenCommands} />;
 }

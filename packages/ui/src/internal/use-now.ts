@@ -1,22 +1,33 @@
 import { useEffect, useState } from "react";
 
-// Each component family owns its timer so mounting another family never shifts its ticks.
+// One visual clock per component family. Resume from wall time after a hidden tab returns.
 export function createUseNow(interval: number) {
-  const ticker = { subs: new Set<() => void>(), id: 0 };
+  const subscribers = new Set<(time: number) => void>();
+  let timer: number | undefined;
+  const publish = () => {
+    const time = Date.now();
+    subscribers.forEach((update) => update(time));
+  };
+  const sync = () => {
+    window.clearInterval(timer);
+    if (document.hidden) return;
+    publish();
+    timer = window.setInterval(publish, interval);
+  };
   return function useNow(active: boolean) {
     const [now, setNow] = useState(() => Date.now());
     useEffect(() => {
       if (!active) return;
-      const tick = () => setNow(Date.now());
-      tick();
-      ticker.subs.add(tick);
-      if (!ticker.id)
-        ticker.id = window.setInterval(() => ticker.subs.forEach((f) => f()), interval);
+      subscribers.add(setNow);
+      if (subscribers.size === 1) {
+        document.addEventListener("visibilitychange", sync);
+        sync();
+      } else setNow(Date.now());
       return () => {
-        ticker.subs.delete(tick);
-        if (!ticker.subs.size) {
-          window.clearInterval(ticker.id);
-          ticker.id = 0;
+        subscribers.delete(setNow);
+        if (!subscribers.size) {
+          document.removeEventListener("visibilitychange", sync);
+          window.clearInterval(timer);
         }
       };
     }, [active]);

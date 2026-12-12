@@ -12,6 +12,7 @@ import {
   type RefObject,
 } from "react";
 import { getEventTarget } from "../lib/dom";
+import { useOutsidePointerDown } from "../hooks/use-outside-pointer-down";
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "../lib/use-isomorphic-layout-effect";
 import { useControllableState } from "../hooks/use-controllable-state";
 import { cn } from "../lib/utils";
@@ -254,7 +255,8 @@ export function ChatComposer({
   };
 
   const focusMessage = (event: PointerEvent<HTMLDivElement>) => {
-    if ((event.target as HTMLElement).closest("button, textarea, input")) return;
+    const target = getEventTarget(event.nativeEvent);
+    if (target instanceof Element && target.closest("button, textarea, input")) return;
     event.preventDefault();
     textarea.current?.focus();
   };
@@ -741,16 +743,7 @@ function ModelMenu({
     wasShown.current = shown;
   }, [active, open, shown]);
 
-  useEffect(() => {
-    if (!open) return;
-    const away = (event: globalThis.PointerEvent) => {
-      const target = getEventTarget(event) as Node;
-      if (panel.current?.contains(target) || anchor.current?.contains(target)) return;
-      onClose(false);
-    };
-    document.addEventListener("pointerdown", away);
-    return () => document.removeEventListener("pointerdown", away);
-  }, [open, onClose, anchor]);
+  useOutsidePointerDown([panel, anchor], () => onClose(false), open);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const last = models.length - 1;

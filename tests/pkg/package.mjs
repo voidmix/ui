@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -176,6 +176,24 @@ assert.match(html, /<svg[^>]*data-static-icon/);
     ],
     { cwd: temp, stdio: "inherit" },
   );
+  // Keep Vite optional during the runtime checks above.
+  const consumer = JSON.parse(readFileSync(join(temp, "package.json"), "utf8"));
+  consumer.devDependencies = Object.fromEntries(
+    ["vite", "@tailwindcss/vite", "@types/node", "@types/react", "@types/react-dom"].map((key) => [
+      key,
+      devDependencies[key],
+    ]),
+  );
+  writeFileSync(join(temp, "package.json"), JSON.stringify(consumer));
+  execFileSync("bun", ["install", "--prefer-offline", "--ignore-scripts"], {
+    cwd: temp,
+    stdio: "inherit",
+  });
+  copyFileSync(join(root, "tests/pkg/web-consumer.mjs"), join(temp, "web-consumer.mjs"));
+  execFileSync("node", ["web-consumer.mjs", join(root, "node_modules/.bin/tsc")], {
+    cwd: temp,
+    stdio: "inherit",
+  });
   console.log("Packed @voidmix/ui passed an isolated installation and SSR checks.");
 } finally {
   rmSync(temp, { recursive: true, force: true });

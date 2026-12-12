@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, type RefObject } from "react";
 import { getEventTarget } from "../lib/dom";
 
@@ -21,7 +23,11 @@ export function useOutsidePointerDown(
       const list = Array.isArray(refsRef.current)
         ? refsRef.current
         : [refsRef.current as ElementRef];
-      if (list.some((ref) => ref.current?.contains(target))) return;
+      const path = event.composedPath?.();
+      if (
+        list.some(({ current }) => current && (path?.includes(current) || current.contains(target)))
+      )
+        return;
       handlerRef.current(event);
     };
     document.addEventListener("pointerdown", listener);

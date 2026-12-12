@@ -9,6 +9,7 @@ import {
   ThumbsUpIcon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
+import { useCopyFeedback } from "../hooks/use-copy-feedback";
 import { getEventTarget } from "../lib/dom";
 import { ChatComposer } from "../components/chat-composer";
 import { EmptyState } from "../components/empty-state";
@@ -659,6 +660,17 @@ export type RevenueConversationPanelProps = {
   empty?: boolean;
 };
 
+async function sampleAnswer(text: string, focus?: ChartFocus) {
+  if (!reduced()) await new Promise((resolve) => window.setTimeout(resolve, 1400));
+  return focus
+    ? answerAbout(text, focus)
+    : (sampleReplies[text] ?? {
+        role: "assistant" as const,
+        text: "Connect your revenue data to ask a question outside this demo.",
+        next: Object.keys(sampleReplies),
+      });
+}
+
 export function RevenueConversationPanel({
   turns: first = sampleTurns,
   onAsk,
@@ -667,10 +679,20 @@ export function RevenueConversationPanel({
   className,
 }: RevenueConversationPanelProps) {
   const [turns, setTurns] = useState<ChatTurn[]>(first);
-  useEffect(() => setTurns(first), [first]);
+  const request = useRef(0);
+  const [failed, setFailed] = useState(false);
   const [thinking, setThinking] = useState<string | null>(null);
   const [live, setLive] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    setTurns(first);
+    setThinking(null);
+    setFailed(false);
+    setLive(null);
+    return () => {
+      request.current++;
+    };
+  }, [first]);
+  const { copied, copy } = useCopyFeedback(1400);
   const thread = useRef<HTMLDivElement>(null);
   const shown = empty ? [] : turns;
 
@@ -685,6 +707,15 @@ export function RevenueConversationPanel({
     return () => (window.clearInterval(t), window.clearTimeout(stop));
   }, [live]);
 
+  useEffect(() => {
+    if (!thinking) return;
+    const timer = window.setTimeout(() => {
+      const el = thread.current;
+      el?.scrollTo({ top: el.scrollHeight, behavior: reduced() ? "auto" : "smooth" });
+    }, 30);
+    return () => window.clearTimeout(timer);
+  }, [thinking]);
+
   const ask = async (q: string, focus?: ChartFocus) => {
     const text = q.trim();
     if (!text || thinking) return;
@@ -698,36 +729,27 @@ export function RevenueConversationPanel({
         quote: focus ? `${focus.label} · ${focus.detail}` : undefined,
       },
     ]);
+    const generation = ++request.current;
+    setFailed(false);
     setThinking(text);
-    window.setTimeout(
-      () => thread.current?.scrollTo({ top: thread.current.scrollHeight, behavior: "smooth" }),
-      30,
-    );
-    const fallback = focus
-      ? answerAbout(text, focus)
-      : (sampleReplies[text] ?? {
-          role: "assistant" as const,
-          text: "I can only answer the sample questions here – connect your revenue data to ask anything.",
-          next: Object.keys(sampleReplies),
-        });
-    const [reply] = await Promise.all([
-      Promise.resolve(onAsk ? onAsk(text, focus) : fallback),
-      new Promise((r) => window.setTimeout(r, reduced() ? 0 : 1400)),
-    ]);
-    const id = `a${Date.now()}`;
-    setThinking(null);
-    setLive(id);
-    setTurns((l) => [...l, { id, ...reply }]);
-  };
-  const copy = (t: string) => {
-    navigator.clipboard?.writeText(t).catch(() => {});
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1400);
+
+    try {
+      const reply = onAsk ? await onAsk(text, focus) : await sampleAnswer(text, focus);
+      if (generation !== request.current) return;
+      const id = "a" + generation + "-" + Date.now();
+      setLive(id);
+      setTurns((l) => [...l, { ...reply, id }]);
+    } catch {
+      if (generation === request.current) setFailed(true);
+    } finally {
+      if (generation === request.current) setThinking(null);
+    }
   };
 
   return (
     <div
       data-slot="revenue-chat"
+      data-simulated={!onAsk || undefined}
       className={cn(
         "@container/rcb relative flex h-full min-h-0 flex-col font-sans text-foreground antialiased [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-ring [&_input:focus-visible]:outline-none [&_textarea:focus-visible]:outline-none",
         className,
@@ -785,7 +807,9 @@ export function RevenueConversationPanel({
                           type="button"
                           className={nextButtonClass}
                           onClick={() =>
-                            q in sampleReplies ? ask(q) : (setTurns(sampleTurns), setLive("a1"))
+                            onAsk || q in sampleReplies
+                              ? ask(q)
+                              : (setTurns(sampleTurns), setLive("a1"))
                           }
                         >
                           {q}
@@ -851,6 +875,11 @@ export function RevenueConversationPanel({
         data-slot="revenue-chat-composer"
         className="mx-auto mb-5 w-[min(760px,calc(100%-48px))] flex-none @max-[560px]/rcb:w-[calc(100%-24px)] [&>*]:max-w-none [&_[data-slot=chat-composer]]:max-w-none"
       >
+        {failed && (
+          <p role="alert" className="text-sm text-destructive">
+            Could not load the answer. Try again.
+          </p>
+        )}
         <ChatComposer
           placeholder="Ask about revenue, customers or plans…"
           tray={false}

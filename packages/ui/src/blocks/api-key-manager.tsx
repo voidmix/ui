@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { copyText } from "../internal/copy-text";
 import { cn } from "../lib/utils";
 import { focus } from "../ui/control-styles";
@@ -70,7 +70,19 @@ export function ApiKeyManager({
   const [keys, setKeys] = useState<ApiKeyRecord[]>(initialKeys);
   const [creating, setCreating] = useState(false);
   const [newName, setNewName] = useState("");
-  const [selectedScopes, setSelectedScopes] = useState<string[]>(["runs:read", "runs:write"]);
+  const [selectedScopes, setSelectedScopes] = useState(() =>
+    ["runs:read", "runs:write"].filter((scope) => availableScopes.includes(scope)),
+  );
+  const scopes = selectedScopes.filter((scope) => availableScopes.includes(scope));
+  const copyTimer = useRef<number | undefined>(undefined);
+  const copyAttempt = useRef(0);
+  useEffect(
+    () => () => {
+      copyAttempt.current++;
+      window.clearTimeout(copyTimer.current);
+    },
+    [],
+  );
   const [revealedId, setRevealedId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [confirmRevokeId, setConfirmRevokeId] = useState<string | null>(null);
@@ -84,14 +96,18 @@ export function ApiKeyManager({
   function handleCreate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const label = newName.trim();
-    if (!label || selectedScopes.length === 0) return;
-    const tokenSuffix = Math.random().toString(16).slice(2, 10);
+    if (!label || scopes.length === 0) return;
+    // The local preview never issues a server credential.
+    const token = Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) =>
+      byte.toString(16).padStart(2, "0"),
+    ).join("");
+    const tokenSuffix = token.slice(0, 8);
     const created: ApiKeyRecord = {
       id: `key_${tokenSuffix}`,
       name: label,
-      prefix: `vmx_live_${tokenSuffix.slice(0, 4)}`,
-      secret: `vmx_live_${tokenSuffix}${Math.random().toString(16).slice(2, 18)}`,
-      scopes: [...selectedScopes],
+      prefix: `vmx_demo_${tokenSuffix.slice(0, 4)}`,
+      secret: `vmx_demo_${token}`,
+      scopes,
       lastUsed: "Never",
       status: "active",
     };
@@ -103,10 +119,15 @@ export function ApiKeyManager({
   }
 
   function handleCopy(record: ApiKeyRecord) {
+    const id = ++copyAttempt.current;
     void copyText(record.secret).then((ok) => {
-      if (!ok) return;
+      if (!ok || id !== copyAttempt.current) return;
       setCopiedId(record.id);
-      window.setTimeout(() => setCopiedId((cur) => (cur === record.id ? null : cur)), 1500);
+      window.clearTimeout(copyTimer.current);
+      copyTimer.current = window.setTimeout(
+        () => setCopiedId((cur) => (cur === record.id ? null : cur)),
+        1500,
+      );
     });
   }
 
@@ -189,7 +210,7 @@ export function ApiKeyManager({
 
           <button
             type="submit"
-            disabled={!newName.trim() || selectedScopes.length === 0}
+            disabled={!newName.trim() || scopes.length === 0}
             className={cn(
               "inline-flex h-8 cursor-pointer items-center rounded-control bg-primary px-3 text-xs font-medium text-primary-foreground shadow-xs disabled:cursor-not-allowed disabled:opacity-50",
               focus,

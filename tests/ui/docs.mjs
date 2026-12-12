@@ -1,13 +1,15 @@
 import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
 
 const origin = process.argv[2];
+// Resolve workspace imports and MDX includes from the same directory as bun run dev.
+if (!origin) process.chdir(fileURLToPath(new URL("../../apps/docs/", import.meta.url)));
 const server = origin
   ? undefined
   : await createServer({
-      root: "apps/docs",
-      configFile: "apps/docs/vite.config.ts",
+      configFile: "vite.config.ts",
       server: { host: "127.0.0.1", port: 0, strictPort: true, hmr: false },
     });
 let browser;
@@ -18,6 +20,12 @@ try {
   browser = await chromium.launch();
   const context = await browser.newContext({ reducedMotion: "reduce" });
   const page = await context.newPage();
+  const invalidCoordinates = [];
+  page.on("console", (message) => {
+    if (message.type() === "error" && /NaN.*attribute|attribute .*NaN/i.test(message.text())) {
+      invalidCoordinates.push(message.text());
+    }
+  });
   page.setDefaultTimeout(15_000);
   const go = (path) => page.goto(new URL(path, base).href);
 
@@ -750,6 +758,7 @@ try {
   await go("/docs/screens/action-history");
   await frame.locator('html[data-palette="iris"]').waitFor();
 
+  assert.deepEqual(invalidCoordinates, []);
   console.log(
     "Checked catalog navigation, search, previews, screen source files, and palette persistence.",
   );

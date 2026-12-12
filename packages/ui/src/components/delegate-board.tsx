@@ -1,5 +1,7 @@
 "use client";
 
+import { createUseNow } from "../internal/use-now";
+
 import { initials } from "../internal/identity";
 import { cva } from "class-variance-authority";
 import {
@@ -236,6 +238,8 @@ type Drag = {
 const scaleOf = (el: HTMLElement | null) =>
   el && el.offsetWidth ? el.getBoundingClientRect().width / el.offsetWidth : 1;
 
+const useNow = createUseNow(30000);
+
 export function DelegateBoard({
   agents,
   tasks,
@@ -259,12 +263,7 @@ export function DelegateBoard({
   const [announce, setAnnounce] = useState("");
 
   const [broken, setBroken] = useState<Record<string, true>>({});
-  const [tick, setTick] = useState(() => Date.now());
-  useEffect(() => {
-    if (nowProp !== undefined) return;
-    const id = window.setInterval(() => setTick(Date.now()), 30_000);
-    return () => window.clearInterval(id);
-  }, [nowProp]);
+  const tick = useNow(nowProp === undefined);
   const now = nowProp ?? tick;
   const [innerMode, setInnerMode] = useState<DelegateMode>(defaultMode);
   const currentMode = mode ?? innerMode;

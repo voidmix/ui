@@ -30,6 +30,7 @@ export type DropzoneProps = {
 type Item = UploadItem & {
   failAt?: number;
   retryable?: boolean;
+  simulated: boolean;
   startedAt: number;
   duration: number;
   removing?: boolean;
@@ -504,33 +505,53 @@ export function Dropzone({
       progress: 0,
       error,
       failAt: entry.failAt,
+      simulated: !onUpload || !entry.file,
       startedAt: performance.now(),
       duration: simDuration(bytesOf(entry.size)),
     };
     setItems((list) => [...list, item]);
     if (error) setAnnounce(`${entry.name}: ${error}`);
-    else if (onUpload && entry.file) run(item);
+    else if (!item.simulated) void run(item);
   };
 
-  const run = (item: Item) => {
-    onUpload!(item.file!, (p) =>
-      setItems((list) =>
-        list.map((i) =>
-          i.id === item.id && i.status === "uploading"
-            ? { ...i, progress: Math.max(i.progress, clamp01(p)) }
-            : i,
-        ),
-      ),
-    )
-      .then(() => {
-        update(item.id, { status: "done", progress: 1 });
-        setAnnounce(`${item.name} uploaded`);
-      })
-      .catch((e: unknown) => {
-        const message = e instanceof Error && e.message ? e.message : "Upload failed";
-        update(item.id, { status: "error", error: message, retryable: true });
-        setAnnounce(`${item.name}: ${message}`);
+  const pending = useRef(new Map<string, symbol>());
+  const removals = useRef(new Set<number>());
+  useEffect(
+    () => () => {
+      pending.current.clear();
+      removals.current.forEach(clearTimeout);
+      removals.current.clear();
+    },
+    [],
+  );
+
+  const run = async (item: Item) => {
+    if (!onUpload || !item.file || pending.current.has(item.id)) return;
+    const attempt = Symbol();
+    pending.current.set(item.id, attempt);
+    const isCurrent = () => pending.current.get(item.id) === attempt;
+    try {
+      await onUpload(item.file, (p) => {
+        if (!isCurrent()) return;
+        setItems((list) =>
+          list.map((i) =>
+            i.id === item.id && i.status === "uploading"
+              ? { ...i, progress: Math.max(i.progress, clamp01(p)) }
+              : i,
+          ),
+        );
       });
+      if (!isCurrent()) return;
+      update(item.id, { status: "done", progress: 1 });
+      setAnnounce(item.name + " uploaded");
+    } catch (error) {
+      if (!isCurrent()) return;
+      const message = error instanceof Error && error.message ? error.message : "Upload failed";
+      update(item.id, { status: "error", error: message, retryable: true });
+      setAnnounce(item.name + ": " + message);
+    } finally {
+      if (isCurrent()) pending.current.delete(item.id);
+    }
   };
 
   const stopDemo = () => {
@@ -548,14 +569,14 @@ export function Dropzone({
     Array.from(files).forEach((file) => start({ name: file.name, size: file.size, file }));
   };
 
-  const simulated = items.some((i) => i.status === "uploading" && (!onUpload || !i.file));
+  const simulated = items.some((i) => i.status === "uploading" && i.simulated && !i.removing);
   useEffect(() => {
     if (!simulated) return;
     const t = window.setInterval(() => {
       const now = performance.now();
       setItems((list) =>
         list.map((i) => {
-          if (i.status !== "uploading" || (onUpload && i.file)) return i;
+          if (i.status !== "uploading" || !i.simulated || i.removing) return i;
           const raw = Math.min(1, (now - i.startedAt) / i.duration);
           const progress = Math.max(i.progress, raw < 1 ? raw * (0.92 + Math.random() * 0.08) : 1);
           if (i.failAt !== undefined && progress >= i.failAt) {
@@ -577,13 +598,14 @@ export function Dropzone({
       );
     }, 90);
     return () => clearInterval(t);
-  }, [simulated, onUpload]);
+  }, [simulated]);
 
+  const realUpload = items.some((i) => i.status === "uploading" && !i.simulated && !i.removing);
   useEffect(() => {
-    if (!items.some((i) => i.status === "uploading")) return;
+    if (!realUpload) return;
     const t = window.setInterval(() => setTick((n) => n + 1), 500);
     return () => clearInterval(t);
-  }, [items]);
+  }, [realUpload]);
 
   useEffect(() => {
     if (!autoplay || interacted.current) return;
@@ -596,6 +618,7 @@ export function Dropzone({
   }, [autoplay]);
 
   const retry = (item: Item) => {
+    if (!item.simulated && !onUpload) return;
     update(item.id, {
       status: "uploading",
       progress: 0,
@@ -604,11 +627,16 @@ export function Dropzone({
       failAt: undefined,
       startedAt: performance.now(),
     });
-    if (onUpload && item.file) run({ ...item, progress: 0 });
+    if (!item.simulated) void run(item);
   };
   const remove = (id: string) => {
     update(id, { removing: true });
-    window.setTimeout(() => setItems((list) => list.filter((i) => i.id !== id)), 480);
+    pending.current.delete(id);
+    const timer = window.setTimeout(() => {
+      removals.current.delete(timer);
+      setItems((list) => list.filter((i) => i.id !== id));
+    }, 480);
+    removals.current.add(timer);
   };
   const clearDone = () => {
     stopDemo();
@@ -676,6 +704,7 @@ export function Dropzone({
             <Glyph d={icons.checkCircle} solid className="size-4 text-success" />
           )}
           <span className="min-w-0 truncate">
+            {visible.some((i) => i.simulated) && "Demo · "}
             {failed.length
               ? `${num.format(done.length)} of ${num.format(visible.length)} uploaded`
               : `${num.format(done.length)} ${done.length === 1 ? "file" : "files"} uploaded`}
@@ -688,6 +717,7 @@ export function Dropzone({
   return (
     <div
       data-slot="dropzone"
+      data-simulated={visible.some((i) => i.simulated) || undefined}
       className={cn(
         "@container relative box-border grid w-full max-w-[520px] font-sans text-[13px] leading-5 font-normal text-foreground antialiased",
         className,

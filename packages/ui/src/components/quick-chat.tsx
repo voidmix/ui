@@ -79,10 +79,10 @@ export function QuickChat({
       const nextReply: QuickChatMessage = {
         id: `a-${Date.now() + 1}`,
         role: "assistant",
-        content: `Checking "${clean}" in ${contextLabel}. Ready to draft the next action or inspect linked records.`,
+        content: `Demo · Checking "${clean}" in ${contextLabel}. Ready to draft the next action or inspect linked records.`,
         timestamp: "Just now",
       };
-      setMessages([...messages, nextUser, nextReply]);
+      setMessages((previous) => [...previous, nextUser, nextReply]);
     }
     setDraft("");
   };
@@ -124,6 +124,7 @@ export function QuickChat({
     <section
       data-slot="quick-chat"
       data-mode={mode}
+      data-simulated={(!onSend && !controlledMessages) || undefined}
       aria-label={`${assistantName} quick chat`}
       className={cn(
         "flex flex-col overflow-hidden rounded-panel border border-border bg-card text-card-foreground shadow-float",

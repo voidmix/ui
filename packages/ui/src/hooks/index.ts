@@ -1,3 +1,5 @@
+"use client";
+
 export { useIsomorphicLayoutEffect } from "../lib/use-isomorphic-layout-effect";
 export { useControllableState, type UseControllableStateOptions } from "./use-controllable-state";
 export { useCopyFeedback } from "./use-copy-feedback";

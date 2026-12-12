@@ -1,9 +1,11 @@
 "use client";
 
+import { createUseNow } from "../internal/use-now";
+
 import { timestamp as ms } from "../internal/duration";
 import { letters } from "../internal/text";
 import { cva } from "class-variance-authority";
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { cn } from "../lib/utils";
 import { SparkOutlineIcon as Spark } from "../internal/inline-icons";
 
@@ -185,6 +187,8 @@ function Face({ avatar, name }: { avatar?: ReactNode; name: string }) {
   );
 }
 
+const useNow = createUseNow(5000);
+
 export function ParallelFindings({
   agents,
   findings,
@@ -194,13 +198,8 @@ export function ParallelFindings({
   onOpen,
   className,
 }: ParallelFindingsProps) {
-  const [tick, setTick] = useState(() => Date.now());
   const [only, setOnly] = useState<string | null>(null);
-  useEffect(() => {
-    if (nowProp !== undefined) return;
-    const id = window.setInterval(() => setTick(Date.now()), 5000);
-    return () => window.clearInterval(id);
-  }, [nowProp]);
+  const tick = useNow(nowProp === undefined && findings?.length > 0);
   const now = nowProp ?? tick;
 
   const rowsN =

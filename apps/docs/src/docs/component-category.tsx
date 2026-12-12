@@ -48,7 +48,12 @@ function FittedPreview({
       <div
         ref={sample}
         className="absolute top-1/2 left-1/2"
-        style={{ width, transform: `translate(-50%, -50%) scale(${scale})` }}
+        style={{
+          width,
+          // Let diagrams measure their bounds before the thumbnail scale is known.
+          visibility: scale ? undefined : "hidden",
+          transform: `translate(-50%, -50%) scale(${scale || 1})`,
+        }}
       >
         <MotionRoot>
           <Suspense fallback={null}>

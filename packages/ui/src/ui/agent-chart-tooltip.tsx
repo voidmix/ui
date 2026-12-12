@@ -2,6 +2,7 @@
 
 import { Tooltip } from "@animate-ui/react/primitives/base-ui/tooltip";
 import type { ReactNode, RefObject } from "react";
+import { getEventTarget } from "../lib/dom";
 import { cn } from "../lib/utils";
 import { usePortalContainer } from "./overlay-container";
 
@@ -33,7 +34,7 @@ export function AgentChartTooltip({
       open={open}
       disableHoverablePopup
       onOpenChange={(next, details) => {
-        const target = details.event.target;
+        const target = getEventTarget(details.event);
         // The chart handles presses on its own cells, including a second tap to close.
         if (
           details.reason === "outside-press" &&

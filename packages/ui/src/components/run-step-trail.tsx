@@ -1,5 +1,7 @@
 "use client";
 
+import { createUseNow } from "../internal/use-now";
+
 import { useTouch } from "../internal/use-touch";
 import { cva } from "class-variance-authority";
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
@@ -115,16 +117,7 @@ const cleanSteps = (steps: unknown) =>
 const subsOf = (s: TrailStep) =>
   Array.isArray(s.substeps) ? s.substeps.filter((x) => !!x && typeof x === "object") : [];
 
-function useNow(active: boolean) {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    if (!active) return;
-    setNow(Date.now());
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, [active]);
-  return now;
-}
+const useNow = createUseNow(1000);
 
 const ROW = 32;
 const SUB = 24;

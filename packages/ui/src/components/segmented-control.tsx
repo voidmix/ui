@@ -13,6 +13,7 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react";
+import { getEventTarget } from "../lib/dom";
 import { cn } from "../lib/utils";
 import { disabled as disabledStyles, focus, sizes, type Size } from "../ui/control-styles";
 import { uniqueByValue } from "../ui/unique-by-value";
@@ -149,8 +150,9 @@ export function SegmentedControl<T extends string = string>({
     ),
     onPointerDown(event: PointerEvent<HTMLDivElement>) {
       suppressClick.current = false;
-      if (disabled || event.button !== 0 || !(event.target instanceof Element)) return;
-      const candidate = event.target.closest<HTMLElement>('[data-slot="segment-option"]');
+      const target = getEventTarget(event.nativeEvent);
+      if (disabled || event.button !== 0 || !(target instanceof Element)) return;
+      const candidate = target.closest<HTMLElement>('[data-slot="segment-option"]');
       const option = options.find((entry) => entry.value === candidate?.dataset.value);
       if (!option || option.disabled || (event.pointerType === "touch" && option.value !== current))
         return;

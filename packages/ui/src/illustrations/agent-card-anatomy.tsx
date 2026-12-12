@@ -1,3 +1,5 @@
+"use client";
+
 import "./agent-card-anatomy.css";
 import { useRef, type ReactNode } from "react";
 import { useInspectSelection } from "../internal/use-inspect-selection";

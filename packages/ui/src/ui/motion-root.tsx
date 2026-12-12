@@ -1,14 +1,14 @@
 "use client";
 
-import { AnimateUIProvider, type AnimateUIProviderProps } from "@animate-ui/react/provider";
+import { AnimateUIProvider } from "@animate-ui/react/provider";
 import { MotionConfig } from "motion/react";
 import type { ReactNode } from "react";
 
 export type MotionRootProps = {
   children: ReactNode;
-  tempo?: AnimateUIProviderProps["tempo"];
-  checkAnimation?: AnimateUIProviderProps["checkAnimation"];
-  reducedMotion?: AnimateUIProviderProps["reducedMotion"];
+  tempo?: number;
+  checkAnimation?: "draw" | "pop";
+  reducedMotion?: "user" | "never" | "always";
 };
 
 export function MotionRoot({

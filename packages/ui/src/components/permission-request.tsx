@@ -1,7 +1,10 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { createUseNow } from "../internal/use-now";
+
+import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "../lib/use-isomorphic-layout-effect";
+import { getEventTarget } from "../lib/dom";
 import { cn } from "../lib/utils";
 import { prefersReducedMotion as reduced } from "../internal/reduced-motion";
 
@@ -206,6 +209,8 @@ const hideBroken = (e: { target: EventTarget }) => {
   if (e.target instanceof HTMLImageElement) e.target.style.visibility = "hidden";
 };
 
+const useNow = createUseNow(1000);
+
 export function PermissionRequest({
   agent,
   action,
@@ -248,15 +253,14 @@ export function PermissionRequest({
   };
   const [open, setOpen] = useState(false);
 
-  const [tick, setTick] = useState(() => Date.now());
   const running =
-    current?.allow && current.scope === "timed" && finite(current.until) && nowProp === undefined;
-  useEffect(() => {
-    if (!running) return;
-    const t = window.setInterval(() => setTick(Date.now()), 1000);
-    return () => window.clearInterval(t);
-  }, [running]);
-  const now = nowProp ?? tick;
+    current?.allow &&
+    current.scope === "timed" &&
+    finite(current.until) &&
+    nowProp === undefined &&
+    current.until > Date.now();
+  const tick = useNow(!!running);
+  const now = nowProp ?? (running ? tick : Date.now());
 
   const decide = (next: PermissionDecision | null) => {
     setInnerDecision(next);
@@ -274,8 +278,11 @@ export function PermissionRequest({
   const deny = () => decide({ allow: false, scope, at: nowProp ?? Date.now() });
 
   const onKey = (e: KeyboardEvent) => {
-    if (current) return;
-    const tag = (e.target as HTMLElement).tagName;
+    if (current || e.defaultPrevented || e.nativeEvent.isComposing || e.repeat) return;
+    const target = getEventTarget(e.nativeEvent);
+    if (!(target instanceof Element) || target.closest('input, textarea, [contenteditable="true"]'))
+      return;
+    const tag = target.tagName;
     if (e.key === "Enter" && tag !== "BUTTON") {
       e.preventDefault();
       allow();

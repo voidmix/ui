@@ -1,5 +1,7 @@
 "use client";
 
+import { createUseNow } from "../internal/use-now";
+
 import { cva } from "class-variance-authority";
 import {
   useEffect,
@@ -191,6 +193,8 @@ const Lock = () => (
   </svg>
 );
 
+const useNow = createUseNow(15000);
+
 export function ActionAuditLog({
   entries,
   agent,
@@ -221,12 +225,7 @@ export function ActionAuditLog({
     if (fresh.length) setOrder(Object.fromEntries(fresh.map((id, i) => [id, i])));
   }, [undoneProp]);
 
-  const [tick, setTick] = useState(() => Date.now());
-  useEffect(() => {
-    if (nowProp !== undefined) return;
-    const t = window.setInterval(() => setTick(Date.now()), 15000);
-    return () => window.clearInterval(t);
-  }, [nowProp]);
+  const tick = useNow(nowProp === undefined && entries.length > 0);
   const now = nowProp ?? tick;
 
   const sorted = [...entries].sort((a, b) => b.at - a.at);

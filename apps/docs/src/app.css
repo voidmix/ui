@@ -36,6 +36,7 @@
 /* Compile only the docs shell, homepage, and routes; previews load Shadow DOM or screen CSS. */
 @source "./docs";
 @source "./routes";
+@source "../../../packages/ui/src/ui";
 @source "../../../packages/ui/src/components/approval-card.tsx";
 @source "../../../packages/ui/src/components/badge.tsx";
 @source "../../../packages/ui/src/components/button.tsx";

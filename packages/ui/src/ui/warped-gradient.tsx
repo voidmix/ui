@@ -317,7 +317,7 @@ export function WarpedGradient({
     const play = () => {
       cancelMotionFrame(raf);
       last = 0;
-      if (!contextLost && visible && !still) raf = scheduleMotionFrame(tick);
+      if (!contextLost && !document.hidden && visible && !still) raf = scheduleMotionFrame(tick);
     };
 
     const updateMotionPreference = () => {
@@ -334,6 +334,7 @@ export function WarpedGradient({
     const onContextRestored = () => setContextVersion((version) => version + 1);
     canvas.addEventListener("webglcontextlost", onContextLost);
     canvas.addEventListener("webglcontextrestored", onContextRestored);
+    document.addEventListener("visibilitychange", play);
     motionPreference.addEventListener("change", updateMotionPreference);
     restart();
 
@@ -370,6 +371,7 @@ export function WarpedGradient({
     return () => {
       canvas.removeEventListener("webglcontextlost", onContextLost);
       canvas.removeEventListener("webglcontextrestored", onContextRestored);
+      document.removeEventListener("visibilitychange", play);
       motionPreference.removeEventListener("change", updateMotionPreference);
       cancelMotionFrame(raf);
       io?.disconnect();

@@ -24,13 +24,38 @@ bun add @voidmix/ui
 
 ## Quick Start
 
-Import `@voidmix/ui/styles.css` once at your app entry, then import components by subpath — no root providers required:
+### Vite and Tailwind CSS
+
+In Vite apps (including monorepos), add `voidmix()` from `@voidmix/ui/vite` to `vite.config.ts`, then import only `@voidmix/ui/theme.css` in your Tailwind stylesheet — the plugin automatically scans static package imports in the project and follows their internal dependencies:
+
+```ts
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { voidmix } from "@voidmix/ui/vite";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [voidmix(), react(), tailwindcss()],
+});
+```
+
+```css
+@import "tailwindcss";
+@import "@voidmix/ui/theme.css";
+```
+
+Without Vite (for example in Next.js or standalone PostCSS), also add `@import "@voidmix/ui/source.css";` after `@voidmix/ui/theme.css`.
+
+For a single full stylesheet, import `@voidmix/ui/styles.css` once instead. It includes all component utilities and illustration styles. Use the full scan for computed import paths that the plugin cannot discover.
+
+### Import components
+
+Import components by subpath. Root providers are optional.
 
 ```tsx
 import { ApprovalCard } from "@voidmix/ui/components/approval-card";
 import { Button } from "@voidmix/ui/components/button";
 import { CountUp } from "@voidmix/ui/motion/count-up";
-import "@voidmix/ui/styles.css";
 
 export function Example() {
   return (
@@ -66,28 +91,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
 }
 ```
 
-### Custom Tailwind Entry & Vite Plugin
-
-In Vite apps (including monorepos), add `voidmix()` from `@voidmix/ui/vite` to `vite.config.ts`, then import only `@voidmix/ui/theme.css` in your Tailwind stylesheet — the plugin automatically scans **only** the `@voidmix/ui` and `@voidmix/charts` components your app actually imports:
-
-```ts
-import tailwindcss from "@tailwindcss/vite";
-import react from "@vitejs/plugin-react";
-import { voidmix } from "@voidmix/ui/vite";
-import { defineConfig } from "vite";
-
-export default defineConfig({
-  plugins: [voidmix(), react(), tailwindcss()],
-});
-```
-
-```css
-@import "tailwindcss";
-@import "@voidmix/ui/theme.css";
-```
-
-Without Vite (for example in Next.js or standalone PostCSS), also add `@import "@voidmix/ui/source.css";` after `@voidmix/ui/theme.css`.
-
 Full-page examples live in [apps/docs/src/screens](https://github.com/voidmix/ui/tree/canary/apps/docs/src/screens). To adapt one, copy its source, scoped styles, and local dependencies into your app. The examples use `@/` for the docs app’s `src/` directory.
 
 All components and blocks are pure Tailwind CSS v4 (zero component `.css` files). Illustrations import their scoped CSS on demand. If you consume stylesheets outside a CSS-import bundler, aggregate entries are also exported:
@@ -101,11 +104,11 @@ All components and blocks are pure Tailwind CSS v4 (zero component `.css` files)
 | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `@voidmix/ui`                 | `ThemeProvider`, `ThemeScope`, `useTheme`, `useThemeScope`, `observeTheme`, `MotionRoot`, `OnboardingProvider`, `OverlayContainer`                                               |
 | `@voidmix/ui/components/*`    | 190 UI and agent workflow components (`button`, `dialog`, `select`, `command-menu`, `approval-card`, `tool-call-card`, `thinking-state`, `data-table`, `tree-view`, `drawer`, …) |
-| `@voidmix/ui/blocks/*`        | 28 composed product and agent sections (`task-board`, `mission-control`, `run-inspector`, `pricing-plans`, …)                                                                    |
+| `@voidmix/ui/blocks/*`        | 28 composed product and agent sections (`task-board-block`, `run-operations-panel`, `execution-inspector`, `plan-comparison`, …)                                                 |
 | `@voidmix/ui/illustrations/*` | 31 animated product, model, and integration scenes                                                                                                                               |
-| `@voidmix/ui/motion/*`        | 14 motion primitives (`auto-height`, `highlight`, `number-ticker`, `sliding-number`, …) and `@voidmix/ui/motion/utils`                                                           |
+| `@voidmix/ui/motion/*`        | 14 motion primitives (`auto-height`, `highlight`, `count-up`, `sliding-number`, …) and `@voidmix/ui/motion/utils`                                                                |
 | `@voidmix/ui/icons`           | Animated icon primitives (`AnimateIcon` and icon components)                                                                                                                     |
-| `@voidmix/ui/hooks`           | Shared hooks (`useControllableState`)                                                                                                                                            |
+| `@voidmix/ui/hooks`           | Shared hooks (`useControllableState`, `useElementSize`, `useReducedMotion`, `useOutsidePointerDown`, `useCopyFeedback`, `useIsomorphicLayoutEffect`)                             |
 | `@voidmix/ui/*.css`           | Stylesheets: `styles.css` (all-in-one), `theme.css` (tokens), `source.css` (Tailwind v4 `@source`), `palettes.css` (Lagoon & Iris)                                               |
 
 ## Scoped Theming & Shadow DOM
@@ -114,9 +117,17 @@ All components and blocks are pure Tailwind CSS v4 (zero component `.css` files)
 - Theme tokens live in `@voidmix/ui/theme.css` and can be overridden on any ancestor container.
 - Portaled overlays mount into the document by default. When scoping a theme to a subtree or rendering inside a Shadow Root, pass the container ref to `OverlayContainer` so popovers, dialogs, and menus inherit the same CSS variables and focus boundaries.
 
-## Vite Configuration
+## Runtime compatibility
 
 `@voidmix/ui` ships precompiled ESM `.js` and `.d.ts` files, so Vite apps only need the React and Tailwind CSS plugins—no custom `optimizeDeps` configuration is needed. See [`examples/vite-starter/vite.config.ts`](https://github.com/voidmix/ui/blob/canary/examples/vite-starter/vite.config.ts).
+
+Browser bundlers load illustration and surface CSS on demand. Native Node ESM can render the same modules without a CSS loader. Include the corresponding styles in the browser build.
+
+All public TypeScript entry points, including animated icons and Motion utilities, are tested with `strict: true` and `skipLibCheck: false`. No `csstype` override is required.
+
+## Example data
+
+`ApiKeyManager` creates local demo records. `Dropzone` simulates progress without `onUpload`. For live chat, pass `messages` and `onSend` to `QuickChat`, or `turns` and `onAsk` to `RevenueConversationPanel`.
 
 ## Coding Agent Skill
 

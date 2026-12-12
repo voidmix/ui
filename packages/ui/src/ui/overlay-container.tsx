@@ -1,3 +1,5 @@
+"use client";
+
 import { createContext, useContext, useEffect, useState, type RefObject } from "react";
 
 type PortalRef = RefObject<HTMLElement | null>;
@@ -7,12 +9,14 @@ export function useOverlayContainer() {
   return useContext(OverlayContainer);
 }
 
-function observeRoots(observer: MutationObserver, root: Document | ShadowRoot, seen: Set<Node>) {
-  if (seen.has(root)) return;
-  seen.add(root);
-  observer.observe(root, { childList: true, subtree: true });
+function observeRoots(observer: MutationObserver, root: Document | ShadowRoot | Element) {
+  if (root instanceof Element) {
+    if (root.shadowRoot) observeRoots(observer, root.shadowRoot);
+  } else {
+    observer.observe(root, { childList: true, subtree: true });
+  }
   for (const el of root.querySelectorAll("*")) {
-    if (el.shadowRoot) observeRoots(observer, el.shadowRoot, seen);
+    if (el.shadowRoot) observeRoots(observer, el.shadowRoot);
   }
 }
 
@@ -23,20 +27,25 @@ export function useResolvedPortalContainer(ref: PortalRef | undefined) {
   useEffect(() => {
     const current = ref?.current ?? null;
     if (host !== current) setHost(current);
-    if (!ref || current) return;
+  });
+  useEffect(() => {
+    if (!ref || ref.current) return;
     // The container may also be mounted by a sibling in a later commit, including inside a ShadowRoot.
-    const seen = new Set<Node>();
-    const observer = new MutationObserver(() => {
+    const observer = new MutationObserver((changes) => {
       if (ref.current) {
         setHost(ref.current);
         observer.disconnect();
         return;
       }
-      observeRoots(observer, document, seen);
+      for (const change of changes) {
+        for (const node of change.addedNodes) {
+          if (node instanceof Element && node.isConnected) observeRoots(observer, node);
+        }
+      }
     });
-    observeRoots(observer, document, seen);
+    observeRoots(observer, document);
     return () => observer.disconnect();
-  });
+  }, [ref, host]);
   if (!ref) return undefined;
   return host === ref.current ? host : null;
 }

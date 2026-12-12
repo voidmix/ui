@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { defaultItems } from "../internal/agent-directory-sample";
 import { cn } from "../lib/utils";
 
 export type GalleryItem = {
@@ -27,107 +28,6 @@ export type AgentDirectoryBlockProps = {
   defaultIndex?: number;
   className?: string;
 };
-
-const defaultItems: GalleryItem[] = [
-  {
-    id: "triage",
-    name: "Support triage",
-    description: "Sorts new tickets by urgency and routes them to the right team.",
-    colors: ["#a651f0", "#e9dafa"],
-    trigger: "Ticket created",
-    steps: [
-      "Read the ticket and detect the product area.",
-      "Set priority from customer plan and sentiment.",
-      "Assign the team and post a summary in the thread.",
-    ],
-    skills: ["Classify ticket", "Summarize thread"],
-    guardrail: "Cannot close tickets",
-  },
-  {
-    id: "enrich",
-    name: "Lead enrichment",
-    description: "Fills in company data for every new lead before sales picks it up.",
-    colors: ["#4fb0fe", "#c7e6ff"],
-    trigger: "Lead added",
-    steps: [
-      "Look up the company by email domain.",
-      "Add size, industry and location to the record.",
-      "Score the lead and notify the owner above 80.",
-    ],
-    skills: ["Find company", "Score lead"],
-    guardrail: "Cannot change lead owner",
-  },
-  {
-    id: "recap",
-    name: "Meeting recap",
-    description: "Turns call transcripts into notes, decisions and next steps.",
-    colors: ["#ee3e9e", "#fad0e7"],
-    trigger: "Call ended",
-    steps: [
-      "Pull the transcript from the recording.",
-      "Write a short recap with decisions and owners.",
-      "Create follow-up tasks and share the notes.",
-    ],
-    skills: ["Write recap", "Create tasks"],
-    guardrail: "Cannot email external guests",
-  },
-  {
-    id: "churn",
-    name: "Churn watch",
-    description: "Spots accounts that go quiet and suggests a save play.",
-    colors: ["#f28a2e", "#fed7aa"],
-    trigger: "Usage drops 30%",
-    steps: [
-      "Compare weekly usage against the last quarter.",
-      "Check open tickets and recent NPS answers.",
-      "Draft a check-in for the account manager.",
-    ],
-    skills: ["Read usage", "Draft check-in"],
-    guardrail: "Cannot offer discounts",
-  },
-  {
-    id: "onboard",
-    name: "Onboarding coach",
-    description: "Guides new customers through setup and nudges when they get stuck.",
-    colors: ["#13b3a0", "#d6f1ee"],
-    trigger: "Workspace created",
-    steps: [
-      "Send a welcome note with the first three steps.",
-      "Watch for steps that stay open for two days.",
-      "Offer a short call when setup stalls.",
-    ],
-    skills: ["Send nudge", "Book call"],
-    guardrail: "Cannot change billing",
-  },
-  {
-    id: "review",
-    name: "Content review",
-    description: "Checks drafts for tone, claims and brand terms before they ship.",
-    colors: ["#4fb0fe", "#e0f1ff"],
-    trigger: "Draft submitted",
-    steps: [
-      "Check tone against the brand guide.",
-      "Flag claims that need a source.",
-      "Suggest fixes inline and tag the author.",
-    ],
-    skills: ["Check tone", "Flag claims"],
-    guardrail: "Cannot publish",
-  },
-  {
-    id: "release",
-    name: "Release notes",
-    description: "Writes customer-facing notes from merged pull requests.",
-    colors: ["#a651f0", "#e6d4fa"],
-    trigger: "Release tagged",
-    steps: [
-      "Collect merged pull requests since the last tag.",
-      "Group them into features, fixes and changes.",
-      "Draft notes in plain language for review.",
-    ],
-    skills: ["Group changes", "Write notes"],
-    guardrail: "Cannot post without review",
-  },
-];
 
 const MOVE = 620;
 

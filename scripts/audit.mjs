@@ -21,6 +21,32 @@ for (const dir of ["components", "blocks", "ui"]) {
   }
 }
 
+// Guard published examples and document-level DOM access across the whole web library.
+const readme = fs.readFileSync(path.join(kitSrc, "../README.md"), "utf8");
+for (const section of ["components", "blocks", "illustrations", "motion"]) {
+  const entries = fs
+    .readdirSync(path.join(kitSrc, section))
+    .filter((file) => file.endsWith(".tsx"));
+  const row = readme.split("\n").find((line) => line.includes("@voidmix/ui/" + section + "/*"));
+  const description = row?.split("|")[2]?.trim() ?? "";
+  if (parseInt(description, 10) !== entries.length)
+    issues.push("README entry count for " + section + " must be " + entries.length);
+  for (const [, slug] of description.matchAll(/`([a-z0-9-]+)`/g)) {
+    if (!entries.includes(slug + ".tsx"))
+      issues.push("README references missing " + section + "/" + slug);
+  }
+}
+for (const file of [...walk(kitSrc, ".ts"), ...walk(kitSrc, ".tsx")]) {
+  if (file.endsWith("lib/dom.ts")) continue;
+  const text = fs.readFileSync(file, "utf8");
+  if (/\bdocument\s*\.\s*(?:activeElement|elementFromPoint)\b/.test(text)) {
+    issues.push(file + ": use the Shadow DOM helpers in lib/dom.ts");
+  }
+  for (const [portal] of text.matchAll(/<[\w.]+\.Portal\b[^>]*>/g)) {
+    if (!/\bcontainer=/.test(portal)) issues.push(file + ": missing Portal container");
+  }
+}
+
 // 2. Compiled CSS checks (when the Nitro build exists)
 const publicDir = path.join(root, "apps/docs/.output/public");
 const assetsDir = path.join(publicDir, "assets");

@@ -1,3 +1,5 @@
+"use client";
+
 import { Popover } from "@animate-ui/react/primitives/base-ui/popover";
 import type { ReactNode } from "react";
 import { Button } from "../components/button";

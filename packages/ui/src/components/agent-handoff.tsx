@@ -491,7 +491,8 @@ export function AgentHandoff({
     if (!el) return;
     const draw = () => {
       const base = el.getBoundingClientRect();
-      const s = base.width / (el.offsetWidth || 1);
+      if (!base.width || !el.offsetWidth) return;
+      const s = base.width / el.offsetWidth;
       const at = (e: HTMLElement) => {
         const r = e.getBoundingClientRect();
         return {

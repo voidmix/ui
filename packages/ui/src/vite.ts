@@ -60,7 +60,6 @@ type MinimalVitePlugin = {
     env: { command: string; mode: string },
   ) => { resolve?: { alias?: AliasEntry[] } };
   configResolved?: (config: MinimalResolvedConfig) => void;
-  buildStart?: () => void;
   configureServer?: (server: MinimalDevServer) => void;
   watchChange?: (id: string, change: { event: "create" | "update" | "delete" }) => void;
 };
@@ -100,7 +99,7 @@ const IGNORED_DIRS = new Set([
 
 const CSS_IMPORT_RE = /@import\s+(?:url\(\s*)?["']([^"']+)["']\s*\)?[^;]*;/g;
 const CSS_SOURCE_RE = /@source\s+(?!not\b)(?!inline\()(["'])([^"']+)\1\s*;/g;
-const RELATIVE_JS_IMPORT_RE = /(?:from\s+|import\s+|import\s*\(\s*)["'](\.\.?\/[^"']+)["']/g;
+const RELATIVE_JS_IMPORT_RE = /(?:\bfrom\s*|\bimport\s*|\bimport\s*\(\s*)["'](\.\.?\/[^"']+)["']/g;
 
 function toPosix(filePath: string): string {
   return filePath.replaceAll("\\", "/");
@@ -160,7 +159,16 @@ function extractPackageSpecifiers(source: string, importRe: RegExp): Set<string>
     const spec = match[2] ?? match[3];
     if (!spec || spec.endsWith(".css") || spec.endsWith("/vite")) continue;
     // Skip pure `import type ...` and `export type ...` statements.
-    if (clause !== undefined && /^\s+type(?:\s|\{)/.test(clause)) continue;
+    if (clause !== undefined) {
+      const decl = clause.trim();
+      if (/^type(?:\s|\{)/.test(decl)) continue;
+      const named = /^\{([^}]*)\}\s*from$/.exec(decl);
+      if (
+        named &&
+        named[1]!.split(",").every((item) => !item.trim() || /^type\s+(?!as\b)/.test(item.trim()))
+      )
+        continue;
+    }
     found.add(spec);
   }
   return found;
@@ -215,7 +223,11 @@ function resolveCssImport(specifier: string, fromCssFile: string): string | null
   }
 }
 
-function discoverScanRoots(root: string, extraIncludes: readonly string[]): Set<string> {
+function isSource(file: string) {
+  return SOURCE_EXTENSIONS.has(extname(file)) && !/\.d\.[cm]?ts$/.test(file);
+}
+
+function discoverScanRoots(root: string, extraIncludes: readonly string[]) {
   const scanRoots = new Set<string>([resolve(root)]);
   for (const entry of extraIncludes) {
     const resolved = resolve(root, entry);
@@ -223,7 +235,8 @@ function discoverScanRoots(root: string, extraIncludes: readonly string[]): Set<
   }
 
   const visitedCss = new Set<string>();
-  const queue = walkFiles(root, (file) => file.endsWith(".css"));
+  const files = walkFiles(root, (file) => file.endsWith(".css") || isSource(file));
+  const queue = files.filter((file) => file.endsWith(".css"));
 
   while (queue.length > 0) {
     const cssFile = queue.pop()!;
@@ -267,7 +280,7 @@ function discoverScanRoots(root: string, extraIncludes: readonly string[]): Set<
     }
   }
 
-  return scanRoots;
+  return { scanRoots, files };
 }
 
 type PackageManifest = {
@@ -513,6 +526,7 @@ export function voidmix(options: VoidmixViteOptions = {}): MinimalVitePlugin {
   const fileSpecifiers = new Map<string, Set<string>>();
   const manifestCache = new Map<string, PackageManifest | null>();
   const transitiveDepCache = new Map<string, string[]>();
+  const scannedDependencies = new Set<string>();
   let devServer: MinimalDevServer | null = null;
 
   function initOutputPaths(nextRoot: string, nextCacheDir: string) {
@@ -572,6 +586,7 @@ export function voidmix(options: VoidmixViteOptions = {}): MinimalVitePlugin {
     }
 
     const changedOutputs: string[] = [];
+    scannedDependencies.clear();
     for (const pkg of packages) {
       const outFile = outputByPackage.get(pkg);
       if (!outFile) continue;
@@ -580,6 +595,7 @@ export function voidmix(options: VoidmixViteOptions = {}): MinimalVitePlugin {
       const transitive = manifest
         ? collectTransitivePackageFiles(entries, manifest.root, transitiveDepCache)
         : [];
+      for (const file of transitive) scannedDependencies.add(file);
       const { css, scanJs } = renderPackageArtifacts(pkg, manifest?.root ?? null, transitive);
       const scanChanged = writeIfChanged(join(dirname(outFile), "scan.js"), scanJs);
       const cssChanged = writeIfChanged(outFile, css);
@@ -613,11 +629,14 @@ export function voidmix(options: VoidmixViteOptions = {}): MinimalVitePlugin {
   }
 
   function fullScan(): string[] {
-    scanRoots = discoverScanRoots(root, extraIncludes);
+    const discovered = discoverScanRoots(root, extraIncludes);
+    scanRoots = discovered.scanRoots;
+    manifestCache.clear();
+    transitiveDepCache.clear();
     fileSpecifiers.clear();
     const seen = new Set<string>();
     for (const entry of scanRoots) {
-      const files = walkFiles(entry, (file) => SOURCE_EXTENSIONS.has(extname(file)));
+      const files = entry === root ? discovered.files.filter(isSource) : walkFiles(entry, isSource);
       for (const file of files) {
         const key = resolve(file);
         if (seen.has(key)) continue;
@@ -699,9 +718,6 @@ export function voidmix(options: VoidmixViteOptions = {}): MinimalVitePlugin {
       }
       fullScan();
     },
-    buildStart() {
-      fullScan();
-    },
     configureServer(server) {
       devServer = server;
       const externalRoots = [...scanRoots].filter((dir) => {
@@ -719,7 +735,14 @@ export function voidmix(options: VoidmixViteOptions = {}): MinimalVitePlugin {
         invalidateGeneratedOutputs(fullScan());
         return;
       }
-      if (!SOURCE_EXTENSIONS.has(extname(resolved)) || !isInsideScanRoots(resolved)) return;
+      if (!isSource(resolved)) return;
+      // Linked workspace sources may live outside the application's scan roots.
+      if (scannedDependencies.has(resolved)) {
+        transitiveDepCache.delete(resolved);
+        invalidateGeneratedOutputs(emitSourceFiles());
+        return;
+      }
+      if (!isInsideScanRoots(resolved)) return;
       const changed =
         event === "delete" ? fileSpecifiers.delete(resolved) : scanSingleFile(resolved);
       if (changed) {

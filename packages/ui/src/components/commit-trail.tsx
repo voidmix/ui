@@ -1,5 +1,7 @@
 "use client";
 
+import { createUseNow } from "../internal/use-now";
+
 import { useTouch } from "../internal/use-touch";
 import { cva } from "class-variance-authority";
 import {
@@ -179,14 +181,7 @@ const clean = (commits: unknown, depth = 0): TrailCommit[] =>
       commits: depth === 0 ? clean(c.commits, 1) : undefined,
     }));
 
-function useNow() {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 30_000);
-    return () => clearInterval(id);
-  }, []);
-  return now;
-}
+const useNow = createUseNow(30000);
 
 const markerVariants = cva(
   "relative me-3.5 grid h-4 w-[18px] flex-none place-items-center before:absolute before:start-px before:size-4 before:rounded-full before:content-[''] before:transition-colors before:duration-300 motion-reduce:before:transition-none [&_svg]:relative [&_svg]:block [&_svg]:flex-none [&_path]:fill-none [&_path]:[stroke-width:1.5] [&_path]:[stroke-linecap:round] [&_path]:[stroke-linejoin:round] [&_circle]:fill-none [&_circle]:[stroke-width:1.5] [&_circle]:[stroke-linecap:round] [&_circle]:[stroke-linejoin:round]",
@@ -432,7 +427,7 @@ export function CommitTrail({
   const labels: CommitTrailLabels = { ...defaults, ...labelsProp };
   const list = clean(commits);
   const uid = useId();
-  const now = useNow();
+  const now = useNow(true);
   const touch = useTouch();
   const rootRef = useRef<HTMLDivElement>(null);
 

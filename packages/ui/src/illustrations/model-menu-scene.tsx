@@ -1,3 +1,5 @@
+"use client";
+
 import "./model-menu-scene.css";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { DeepSeekLogo, ClaudeMark as ClaudeLogo } from "../internal/model-logos";

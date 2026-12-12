@@ -23,13 +23,7 @@ const cases = {
     const selected = list.getByRole("option", { selected: true });
     const before = await selected.getAttribute("id");
     await field.press("ArrowDown");
-    await page.waitForFunction(
-      (id) =>
-        document
-          .querySelector('[data-slot="collaboration-stream-field"]')
-          .getAttribute("aria-activedescendant") !== id,
-      before,
-    );
+    await list.locator(`[id="${before}"][aria-selected="true"]`).waitFor({ state: "detached" });
     const next = await selected.innerText();
     assert.equal(
       await field.getAttribute("aria-activedescendant"),
@@ -39,7 +33,7 @@ const cases = {
     await list.waitFor({ state: "hidden" });
     assert.match(await field.inputValue(), new RegExp("^@" + next.trim().split("\n")[0]));
   },
-  "agent-fleet": async (panel) => {
+  "agent/active-agent-overview": async (panel) => {
     const button = panel.locator('[data-slot="agent-fleet-sub"][role="button"]').first();
     await button.press("Enter");
     const panelDialog = panel.getByRole("dialog");
@@ -63,7 +57,7 @@ const cases = {
     assert.equal(await folder.getAttribute("aria-expanded"), "true");
     await folder.getByRole("treeitem", { name: /system.md/ }).waitFor();
   },
-  "case-model": async (panel) => {
+  "case-plan": async (panel) => {
     const button = panel.getByRole("button", { name: "Restart", exact: true });
     await button.waitFor();
     await button.evaluate(async (element) => {

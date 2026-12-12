@@ -1,22 +1,21 @@
-import { useEffect, useState } from "react";
+"use client";
 
-const QUERY = "(prefers-reduced-motion: reduce)";
+import { useSyncExternalStore } from "react";
+
+const query = "(prefers-reduced-motion: reduce)";
+let media: MediaQueryList | undefined;
+const getMedia = () =>
+  (media ??= typeof window === "undefined" ? undefined : window.matchMedia?.(query));
+
+function subscribe(update: () => void) {
+  const list = getMedia();
+  list?.addEventListener("change", update);
+  return () => list?.removeEventListener("change", update);
+}
+
+const snapshot = () => getMedia()?.matches ?? false;
+const serverSnapshot = () => false;
 
 export function useReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(() =>
-    typeof window !== "undefined" && typeof window.matchMedia === "function"
-      ? window.matchMedia(QUERY).matches
-      : false,
-  );
-
-  useEffect(() => {
-    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
-    const mq = window.matchMedia(QUERY);
-    setReduced(mq.matches);
-    const onChange = (event: MediaQueryListEvent) => setReduced(event.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
-
-  return reduced;
+  return useSyncExternalStore(subscribe, snapshot, serverSnapshot);
 }

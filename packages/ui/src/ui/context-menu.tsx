@@ -22,7 +22,7 @@ import {
   type RefObject,
   type SyntheticEvent,
 } from "react";
-import { getActiveElement } from "../lib/dom";
+import { getActiveElement, getEventTarget } from "../lib/dom";
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "../lib/use-isomorphic-layout-effect";
 import { cn } from "../lib/utils";
 import { usePortalContainer } from "./overlay-container";
@@ -141,7 +141,8 @@ export function StyledContextMenu({
     if (!open || !invocation) return;
     const close = () => hide(false);
     const scroll = (event: Event) => {
-      if (event.target instanceof Node && event.target.contains(invocation.target)) close();
+      const target = getEventTarget(event);
+      if (target instanceof Node && target.contains(invocation.target)) close();
     };
     window.addEventListener("scroll", scroll, true);
     window.addEventListener("resize", close);
@@ -190,7 +191,7 @@ export function StyledContextMenu({
         "[-webkit-touch-callout:none] [&_input]:[-webkit-touch-callout:default] [&_textarea]:[-webkit-touch-callout:default] [&_[contenteditable]]:[-webkit-touch-callout:default]",
     ),
     onContextMenu: merge<MouseEvent<HTMLElement>>(own.onContextMenu, (event) => {
-      const target = htmlTarget(event.target);
+      const target = htmlTarget(getEventTarget(event.nativeEvent));
       if (disabled || !target || target.closest(editable)) return;
       if (Date.now() - recentOpen.current < 600) {
         event.preventDefault();
@@ -205,7 +206,7 @@ export function StyledContextMenu({
     }),
     onKeyDown: merge<KeyboardEvent<HTMLElement>>(own.onKeyDown, (event) => {
       if (event.key !== "ContextMenu" && !(event.shiftKey && event.key === "F10")) return;
-      const target = htmlTarget(event.target);
+      const target = htmlTarget(getEventTarget(event.nativeEvent));
       if (disabled || !target || target.closest(editable)) return;
       const rect = target.getBoundingClientRect();
       const offset = Math.min(12, rect.width / 2);
@@ -218,7 +219,7 @@ export function StyledContextMenu({
     }),
     onPointerDown: merge<PointerEvent<HTMLElement>>(own.onPointerDown, (event) => {
       cancelPress();
-      const target = htmlTarget(event.target);
+      const target = htmlTarget(getEventTarget(event.nativeEvent));
       if (disabled || event.pointerType !== "touch" || !target || target.closest(editable)) return;
       const { clientX: x, clientY: y } = event;
       press.current = {

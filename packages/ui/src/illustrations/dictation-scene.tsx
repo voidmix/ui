@@ -1,3 +1,5 @@
+"use client";
+
 import "./dictation-scene.css";
 import { useEffect, useRef, useState } from "react";
 

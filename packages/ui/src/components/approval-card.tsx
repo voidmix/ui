@@ -1,5 +1,7 @@
 "use client";
 
+import { createUseNow } from "../internal/use-now";
+
 import { cva } from "class-variance-authority";
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { getActiveElement } from "../lib/dom";
@@ -72,6 +74,8 @@ const actionButtonVariants = cva(
     },
   },
 );
+
+const useNow = createUseNow(30000);
 
 export function ApprovalCard({
   title,
@@ -151,15 +155,16 @@ export function ApprovalCard({
 
   const approve = async () => {
     if (resolved || busy) return;
-    const result = onApprove?.({ always });
-    if (result && typeof (result as Promise<unknown>).then === "function") {
-      setBusy(true);
-      try {
+    try {
+      const result = onApprove?.({ always: allowAlways && always });
+      if (result && typeof result.then === "function") {
+        setBusy(true);
         await result;
-      } catch {
-        setBusy(false);
-        return;
       }
+    } catch {
+      setAnnounce("Approval failed. Try again.");
+      return;
+    } finally {
       setBusy(false);
     }
     if (statusProp === undefined) setInner("approved");
@@ -174,7 +179,15 @@ export function ApprovalCard({
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (resolved || busy || e.defaultPrevented) return;
+    if (
+      !shortcuts ||
+      resolved ||
+      busy ||
+      e.defaultPrevented ||
+      e.nativeEvent.isComposing ||
+      e.repeat
+    )
+      return;
     if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
       e.preventDefault();
       void approve();
@@ -203,21 +216,25 @@ export function ApprovalCard({
 
   const paused = hover || focusIn || busy;
   useEffect(() => {
-    if (!total || resolved || paused) return;
-    let last = performance.now();
-    let raf = 0;
-    const tick = (now: number) => {
-      left.current -= now - last;
-      last = now;
-      setSecondsLeft(Math.max(0, Math.ceil(left.current / 1000)));
-      if (left.current <= 0) {
+    if (!total || resolved || paused || left.current <= 0) return;
+    const deadline = performance.now() + left.current;
+    let timer: number;
+    const tick = () => {
+      left.current = Math.max(0, deadline - performance.now());
+      const seconds = Math.ceil(left.current / 1000);
+      setSecondsLeft(seconds);
+      if (!seconds) {
         expire.current();
         return;
       }
-      raf = requestAnimationFrame(tick);
+      // Update at display boundaries, retaining sub-second time across pauses.
+      timer = window.setTimeout(tick, Math.ceil(left.current - (seconds - 1) * 1000));
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    tick();
+    return () => {
+      window.clearTimeout(timer);
+      left.current = Math.max(0, deadline - performance.now());
+    };
   }, [total, resolved, paused]);
 
   const lastH = useRef(0);
@@ -268,12 +285,7 @@ export function ApprovalCard({
     };
   }, [resolved]);
 
-  const [, setNow] = useState(0);
-  useEffect(() => {
-    if (!resolved) return;
-    const t = window.setInterval(() => setNow((n) => n + 1), 30000);
-    return () => window.clearInterval(t);
-  }, [resolved]);
+  const now = useNow(resolved);
 
   const titleId = `${id}-title`;
   const rowTitleId = `${id}-row`;
@@ -364,7 +376,7 @@ export function ApprovalCard({
           type="button"
           data-slot="approval-card-deny"
           className={cn(actionButtonVariants({ variant: "quiet" }), busy && "opacity-50")}
-          aria-keyshortcuts="Escape"
+          aria-keyshortcuts={shortcuts ? "Escape" : undefined}
           aria-disabled={busy || undefined}
           onClick={() => deny("user")}
         >
@@ -383,7 +395,7 @@ export function ApprovalCard({
           type="button"
           data-slot="approval-card-approve"
           className={cn(actionButtonVariants({ variant: "primary" }), busy && "cursor-progress")}
-          aria-keyshortcuts="Meta+Enter Control+Enter"
+          aria-keyshortcuts={shortcuts ? "Meta+Enter Control+Enter" : undefined}
           aria-disabled={busy || undefined}
           onClick={() => void approve()}
         >
@@ -644,8 +656,10 @@ export function ApprovalCard({
             className="flex-none whitespace-nowrap text-muted-foreground"
           >
             {resolvedLabel}
-            {status === "approved" && always && <span> · Always</span>}
-            {decidedAt !== null && <span className="@max-[340px]:hidden"> · {ago(decidedAt)}</span>}
+            {status === "approved" && allowAlways && always && <span> · Always</span>}
+            {decidedAt !== null && (
+              <span className="@max-[340px]:hidden"> · {ago(decidedAt, now)}</span>
+            )}
           </span>
         </div>
       )}
@@ -673,8 +687,8 @@ function spoken(s: number) {
   return `${n} ${unit}${n === 1 ? "" : "s"}`;
 }
 
-function ago(t: number) {
-  const s = Math.floor((Date.now() - t) / 1000);
+function ago(t: number, now: number) {
+  const s = Math.floor((now - t) / 1000);
   if (s < 60) return "just now";
   if (s < 3600) return `${Math.floor(s / 60)} min ago`;
   if (s < 86400) return `${Math.floor(s / 3600)} h ago`;

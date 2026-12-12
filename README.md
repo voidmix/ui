@@ -85,12 +85,12 @@ bun add @voidmix/ui
 npm install @voidmix/ui
 ```
 
-Add Voidmix UI tokens and Tailwind CSS v4 source scanning in your CSS entry (no `../node_modules/` paths needed):
+For Vite, add `voidmix()` from `@voidmix/ui/vite` to [your Vite config](./examples/vite-starter/vite.config.ts) alongside `@tailwindcss/vite`. Import Tailwind and the theme in your CSS entry. Include the third line for projects without the plugin.
 
 ```css
 @import "tailwindcss";
 @import "@voidmix/ui/theme.css";
-@import "@voidmix/ui/source.css";
+@import "@voidmix/ui/source.css"; /* Without the Vite plugin */
 ```
 
 _(Or use `@import "@voidmix/ui/styles.css";` as a single all-in-one entry.)_

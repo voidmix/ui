@@ -11,7 +11,7 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react";
-import { getEventTarget } from "../lib/dom";
+import { useOutsidePointerDown } from "../hooks/use-outside-pointer-down";
 import { cn } from "../lib/utils";
 
 export type ProjectTask = {
@@ -330,14 +330,7 @@ export function ProjectCard({
     if (hover && e.pointerType === "mouse") later(false, 220);
   };
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const down = (e: globalThis.PointerEvent) => {
-      if (!rootRef.current?.contains(getEventTarget(e) as Node)) change(false);
-    };
-    document.addEventListener("pointerdown", down);
-    return () => document.removeEventListener("pointerdown", down);
-  });
+  useOutsidePointerDown(rootRef, () => change(false), isOpen);
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key !== "Escape" || !isOpen) return;

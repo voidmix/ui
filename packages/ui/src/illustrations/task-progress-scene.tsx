@@ -1,3 +1,5 @@
+"use client";
+
 import "./task-progress-scene.css";
 import { useEffect, useState, type CSSProperties } from "react";
 import { pixelPattern, WAVE } from "../internal/pixel-pattern";

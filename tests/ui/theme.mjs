@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { chromium, webkit } from "playwright";
-import { createServer } from "vite";
+import { createServer, defaultClientConditions } from "vite";
 import tailwind from "@tailwindcss/vite";
 
 const fixture = "tests/ui/theme.html";
 const server = await createServer({
   configFile: false,
+  resolve: { conditions: ["source", ...defaultClientConditions] },
   cacheDir: "node_modules/.vite-theme-test",
   plugins: [tailwind()],
   optimizeDeps: { entries: [fixture] },
