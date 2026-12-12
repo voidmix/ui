@@ -1,5 +1,11 @@
 # @voidmix/ui
 
+## 0.2.0
+
+### Minor Changes
+
+- ee11348: Add VoidmixProvider for workflow localization, request-aware agent decisions, and server-backed API key creation. Preserve chat drafts when sending fails and reduce rendering work on large tool-call timelines and long recap intervals.
+
 ## 0.1.4
 
 ### Patch Changes

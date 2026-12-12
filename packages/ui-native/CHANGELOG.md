@@ -1,5 +1,11 @@
 # @voidmix/ui-native
 
+## 0.1.1
+
+### Patch Changes
+
+- ee11348: Prevent duplicate approval decisions, handle rejected callbacks and let users retry failed actions.
+
 ## 0.1.0
 
 ### Minor Changes
