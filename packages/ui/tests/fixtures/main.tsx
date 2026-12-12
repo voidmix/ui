@@ -9,8 +9,7 @@ import { RunOperationsPanel, type MissionStatus } from "../../src/blocks/run-ope
 import { ToolCallNetwork, type NetworkCall } from "../../src/components/tool-call-network";
 import { VoidmixProvider } from "../../src/ui/voidmix-provider";
 import { Sparkline } from "../../../charts/src/components/sparkline";
-import "../../src/styles/foundation.css";
-import "../../src/styles/palettes.css";
+import "./fixture.css";
 
 const query = new URLSearchParams(location.search);
 const calls: NetworkCall[] = Array.from({ length: 10000 }, (_, i) => ({
@@ -83,7 +82,6 @@ function Fixture() {
           <div id="chart" style={{ width: "80%" }}>
             <Sparkline data={[1, 5, 2, 8, 4]} />
           </div>
-          <ToolCallNetwork calls={calls} rows={8} />
         </>
       )}
     </>
@@ -91,4 +89,6 @@ function Fixture() {
 }
 document.documentElement.dataset.theme = query.get("theme") ?? "light";
 document.documentElement.dataset.palette = query.get("palette") ?? "default";
-createRoot(document.getElementById("root")!).render(<Fixture />);
+createRoot(document.getElementById("root")!).render(
+  query.has("timeline") ? <ToolCallNetwork calls={calls} rows={8} /> : <Fixture />,
+);
