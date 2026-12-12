@@ -1,0 +1,71 @@
+apps/docs/content/components/combobox.mdx
+  s_e55190b31b2b4c::t_7253a780a2e452 17-22
+apps/docs/src/docs/tanstack-form.css
+  s_e55190b31b2b4c::t_693db05cf1ec7d 7
+  s_e55190b31b2b4c::t_b657734f92b9c0 1-6,8
+packages/ui/src/integrations/tanstack-form.tsx
+  s_e55190b31b2b4c::t_81e17d85272378 3,27,86
+  s_e55190b31b2b4c::t_7253a780a2e452 18-25,67,69,74,84-85
+.changeset/extended-form-fields.md
+  s_e55190b31b2b4c::t_7253a780a2e452 1-5
+packages/ui/src/components/switch.tsx
+  s_e55190b31b2b4c::t_7253a780a2e452 85-87,119-123
+  s_e55190b31b2b4c::t_3e1d9e55ba35e8 5,13,21,45-46,53,82
+packages/ui/tests/fixtures/tanstack.tsx
+  s_e55190b31b2b4c::t_22d51c34ea25ac 2,57,71,79
+  s_e55190b31b2b4c::t_7253a780a2e452 8-16,22-28,52-56,58-70,72-78
+packages/ui/src/components/date-picker.tsx
+  s_e55190b31b2b4c::t_3e1d9e55ba35e8 11,25-26,126-127,215,219,349
+tests/ui/docs.mjs
+  s_e55190b31b2b4c::t_7253a780a2e452 282-312
+packages/ui/src/integrations/tanstack-form/extended.tsx
+  s_e55190b31b2b4c::t_81e17d85272378 1-20,22-50,57-61
+  s_e55190b31b2b4c::t_7253a780a2e452 21,51-56
+packages/ui/tests/fixtures/fixture.css
+  s_e55190b31b2b4c::t_22d51c34ea25ac 8,11
+apps/docs/content/tanstack-form.mdx
+  s_e55190b31b2b4c::t_b657734f92b9c0 6-7,30-41,53-54,62-63
+  s_e55190b31b2b4c::t_7253a780a2e452 55-61
+  s_e55190b31b2b4c::t_1f86c674aab8d2 64
+apps/docs/src/docs/workspace-settings-form.tsx
+  s_e55190b31b2b4c::t_b657734f92b9c0 1-52,56-68,99-101,105-111
+  s_e55190b31b2b4c::t_7253a780a2e452 53-55,69-98,102-104
+apps/docs/content/components/date-picker.mdx
+  s_e55190b31b2b4c::t_7253a780a2e452 20-46
+packages/ui/src/ui/combobox.tsx
+  s_e55190b31b2b4c::t_3e1d9e55ba35e8 22,42-45,136-139,155-156,254,274,337,388-390,480
+  s_e55190b31b2b4c::t_7253a780a2e452 13-21,50,144,275-278,427-431
+packages/ui/package.json
+  s_e55190b31b2b4c::t_3e1d9e55ba35e8 53-57
+apps/docs/content/components/switch.mdx
+  s_e55190b31b2b4c::t_7253a780a2e452 20-26
+packages/ui/tests/browser.mjs
+  s_e55190b31b2b4c::t_7253a780a2e452 85,87-88,103-104,109-110,112-115,132-134,136-137,139,143-145
+  s_e55190b31b2b4c::t_ed47c8e74eae3b 86
+  s_e55190b31b2b4c::t_22d51c34ea25ac 77-84,101-102,105-108,111
+packages/ui/README.md
+  s_e55190b31b2b4c::t_7253a780a2e452 123
+packages/ui/tests/web-consumer.mjs
+  s_e55190b31b2b4c::t_7253a780a2e452 161-165
+  s_e55190b31b2b4c::t_b657734f92b9c0 117
+  s_e55190b31b2b4c::t_b8acb68404bfb4 45-57,159-160,166
+packages/ui/src/integrations/tanstack-form/controls.ts
+  s_e55190b31b2b4c::t_81e17d85272378 1-41,46-60,66-69,71-78,80
+  s_e55190b31b2b4c::t_7253a780a2e452 42-45,61-65,70,79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "bd6f3d939a8a06acab5ccdbcb41e908332e02ea1",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
