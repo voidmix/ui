@@ -1,0 +1,18 @@
+packages/uikit/src/components/decision-table.tsx
+  h_f0766e80fd3864 726,1054-1057
+packages/uikit/src/components/reasoning-summary.tsx
+  h_f0766e80fd3864 337,537,550
+tests/ui/component-previews.mjs
+  h_f0766e80fd3864 145-182
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "f290130d032493e05a4281e51eb33f12a147b44c",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
