@@ -88,6 +88,8 @@ try {
       try {
         await page.goto(new URL("/docs/components/" + slug, origin).href, { waitUntil: "load" });
         const panel = page.locator("main [role=tabpanel].not-prose").first();
+        // Hydration can replace the server panel. Scroll only once the live preview is mounted.
+        await panel.locator("[data-shadow-preview] [data-theme]").first().waitFor();
         await panel.scrollIntoViewIfNeeded();
         await verify(panel, page);
         console.log("Passed", slug);
