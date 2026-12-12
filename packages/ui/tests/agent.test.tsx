@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
+import { RunRecap } from "../src/components/run-recap";
 import { VoidmixProvider, useVoidmix } from "../src/ui/voidmix-provider";
 import { decisionStatus, requestRevision } from "../src/lib/agent-run";
 import { measure, timelineDensity } from "../src/internal/network-timing";
@@ -61,4 +62,17 @@ test("dense timelines count overlap, failed calls and zero-length events", () =>
   );
   expect(density.peak).toBe(2);
   expect(density.paths[2]).toContain("M1 1h1v1");
+});
+
+test("recap keeps hourly detail and bounds long-range grid lines", () => {
+  const count = (since: number, until: number) => {
+    const html = renderToStaticMarkup(<RunRecap events={[]} since={since} until={until} />);
+    return (html.match(/<line /g) ?? []).length;
+  };
+  // Three horizontal guides, with two hour boundaries on a three-hour run.
+  expect(count(0, 3 * 3_600_000)).toBe(5);
+  const historical = count(0, Date.UTC(2026, 11, 12));
+  expect(historical).toBeGreaterThan(3);
+  expect(historical).toBeLessThanOrEqual(27);
+  expect(count(Number.NaN, Date.UTC(2026, 11, 12))).toBe(3);
 });

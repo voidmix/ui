@@ -68,11 +68,7 @@ try {
   }
   await page.goto(url);
   await page.locator("#chart .recharts-area-curve, #chart .recharts-line-curve").first().waitFor();
-  await page.locator("[data-slot=tool-calls-network-row]").first().waitFor();
-  await slot("tool-call-density").waitFor();
-  assert.ok((await slot("tool-calls-network-strip").locator("*").count()) < 100);
-  const rows = await slot("tool-calls-network-row").count();
-  assert(rows > 0 && rows <= 22, "Virtualized rows: " + rows);
+  assert.ok((await slot("agent-recap").locator("svg line").count()) <= 27);
   await page.locator("#sample").getByRole("button", { name: /^Deny/ }).click();
   await page.locator("#sample [role=alert]").waitFor();
   const draft = page.getByLabel("快捷对话输入框");
@@ -106,6 +102,12 @@ try {
   await slot("api-key-manager").locator("[type=submit]").click();
   await slot("api-key-manager").getByRole("alert").waitFor();
   assert.equal(await page.getByLabel("Key label").inputValue(), "Worker");
+  await page.goto(url + "?timeline");
+  await page.locator("[data-slot=tool-calls-network-row]").first().waitFor();
+  await slot("tool-call-density").waitFor();
+  assert.ok((await slot("tool-calls-network-strip").locator("*").count()) < 100);
+  const rows = await slot("tool-calls-network-row").count();
+  assert(rows > 0 && rows <= 22, "Virtualized rows: " + rows);
   assert.deepEqual(errors, []);
   console.log(engine, "passed workflow, axe, chart and 10k-row virtualization checks");
 } finally {

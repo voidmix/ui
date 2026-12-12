@@ -1,0 +1,17 @@
+@import "tailwindcss" source(none);
+@import "../../src/styles/theme.css";
+@import "../../src/styles/palettes.css";
+
+@source "./main.tsx";
+@source "../../src/components/{approval-card,button,badge,quick-chat,run-recap,active-agent-overview,run-review-queue,tool-call-network}.tsx";
+@source "../../src/blocks/{api-key-manager,run-operations-panel}.tsx";
+@source "../../src/ui/{control-button.tsx,control-styles.ts}";
+@source "../../src/internal/{inline-icons,network-icons}.tsx";
+@source "../../../charts/src/chart.tsx";
+@source "../../../charts/src/components/sparkline.tsx";
+
+@layer base {
+  html {
+    @apply bg-background text-foreground font-sans;
+  }
+}

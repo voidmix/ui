@@ -1,9 +1,8 @@
 "use client";
 
 import { LocaleContext } from "../internal/locale";
-import { useContext } from "react";
 import { cva } from "class-variance-authority";
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { getActiveElement } from "../lib/dom";
 import { cn } from "../lib/utils";
 
@@ -127,10 +126,11 @@ export function RunRecap({
   const settings = useContext(LocaleContext);
   const locale = customLocale ?? settings.locale;
   const timeZone = settings.timeZone;
-  const start = Number.isFinite(ms(since)) ? ms(since) : 0;
-
   const [opened] = useState(() => Date.now());
-  const end = until !== undefined && Number.isFinite(ms(until)) ? ms(until) : opened;
+  const startTime = ms(since);
+  const endTime = until === undefined ? opened : ms(until);
+  const end = Number.isFinite(new Date(endTime).getTime()) ? endTime : opened;
+  const start = Number.isFinite(new Date(startTime).getTime()) ? startTime : end;
   const total = Math.max(1, end - start);
   const time = useMemo(
     () => new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit", timeZone }),
@@ -253,13 +253,14 @@ export function RunRecap({
         : undefined
     : undefined;
 
-  const hours = useMemo(() => {
-    const out: number[] = [];
-    const d = new Date(start);
-    d.setMinutes(0, 0, 0);
-    for (d.setHours(d.getHours() + 1); d.getTime() < end; d.setHours(d.getHours() + 1))
-      out.push((d.getTime() - start) / total);
-    return out;
+  // Keep hourly divisions for short runs and bound the SVG size for historical ranges.
+  const gridLines = useMemo(() => {
+    const hour = 3_600_000;
+    const step = Math.ceil(total / (24 * hour)) * hour;
+    const first = (Math.floor(start / step) + 1) * step;
+    const lines: number[] = [];
+    for (let tick = first; tick < end; tick += step) lines.push((tick - start) / total);
+    return lines;
   }, [start, end, total]);
 
   return (
@@ -351,7 +352,7 @@ export function RunRecap({
             {[0.25, 0.5, 0.75].map((y) => (
               <line key={y} x1="0" x2={W} y1={y * H} y2={y * H} vectorEffect="non-scaling-stroke" />
             ))}
-            {hours.map((x) => (
+            {gridLines.map((x) => (
               <line key={x} x1={x * W} x2={x * W} y1="0" y2={H} vectorEffect="non-scaling-stroke" />
             ))}
           </g>
