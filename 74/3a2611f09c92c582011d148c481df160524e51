@@ -1,0 +1,22 @@
+tests/ui/preview.mjs
+  s_789c6865b73381::t_e86bc7822d1e68 20-21,39-41
+  s_789c6865b73381::t_deddda87c71fc1 18-19,22-38,42
+src/app.css
+  s_789c6865b73381::t_e86bc7822d1e68 6,8-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "743a2611f09c92c582011d148c481df160524e51",
+  "prompts": {},
+  "sessions": {
+    "s_789c6865b73381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2472a-af00-7422-829a-3e82e89b3de3",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "heixing <heixing@xiaohongshu.com>"
+    }
+  }
+}
