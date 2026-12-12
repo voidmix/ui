@@ -68,6 +68,7 @@ try {
   }
   await page.goto(url);
   await page.locator("#chart .recharts-area-curve, #chart .recharts-line-curve").first().waitFor();
+  assert.ok((await slot("agent-recap").locator("svg line").count()) <= 27);
   await page.locator("#sample").getByRole("button", { name: /^Deny/ }).click();
   await page.locator("#sample [role=alert]").waitFor();
   const draft = page.getByLabel("快捷对话输入框");
