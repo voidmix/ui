@@ -51,6 +51,11 @@ const guides = [
     description: "Light/dark tokens, scoped theme overrides, and OverlayContainer.",
   },
   {
+    slug: "tanstack-form",
+    title: "TanStack Form",
+    description: "Bind Voidmix controls to typed fields and validate related values.",
+  },
+  {
     slug: "icons",
     title: "Animated Icons",
     description: "Motion-powered icon components and MotionRoot tempo control.",

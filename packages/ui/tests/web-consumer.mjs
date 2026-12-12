@@ -41,6 +41,19 @@ writeFileSync(
   "types.tsx",
   [...entries].map((spec) => 'import "' + spec + '";').join("\n") +
     `
+      import { AppForm, useAppForm } from "@voidmix/ui/integrations/tanstack-form";
+      function Profile() {
+        const form = useAppForm({
+          defaultValues: { email: "" },
+          onSubmit: ({value}) => { value.email.toUpperCase(); },
+        });
+        // @ts-expect-error only declared field paths are valid
+        <form.AppField name="missing">{() => null}</form.AppField>;
+        return <AppForm form={form}>
+          <form.AppField name="email">{field => <field.TextField label="Email" />}</form.AppField>
+          <form.SubmitButton>Save</form.SubmitButton>
+        </AppForm>;
+      }
       import { defineConfig } from "vite";
       import { voidmix } from "@voidmix/ui/vite";
       import { AnimateIcon, Check } from "@voidmix/ui/icons";
@@ -87,6 +100,7 @@ writeFileSync(
 );
 writeFileSync("app/main.css", '@import "tailwindcss";\n@import "@voidmix/ui/theme.css";');
 const cases = [
+  ["tanstack-form", ["integrations/tanstack-form"], 8300],
   ["button", ["components/button"], 6144],
   ["overlays", ["components/dialog", "components/select", "components/tooltip"], 7500],
   ["commands", ["components/command-menu", "icons"], 8000],
@@ -127,6 +141,11 @@ for (const [name, imports, limit] of cases) {
     assert.match(css, /--button-height:1.75rem/);
     assert.match(css, /\.focus-visible/);
     assert.match(scan, /ui\/control-styles\.js/);
+  }
+  if (name === "tanstack-form") {
+    for (const control of ["button", "select", "checkbox", "text-field", "text-area"]) {
+      assert.ok(scan.includes("components/" + control + ".js"), control);
+    }
   }
   if (name === "styles") {
     assert.match(css, /\.ui-warped-gradient-canvas/);

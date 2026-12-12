@@ -25,6 +25,7 @@ description: Use when building React 19 + Tailwind CSS v4 interfaces with @voidm
 Prefer subpath imports so bundlers tree-shake unused sections:
 
 - Components: `@voidmix/ui/components/<slug>` (for example `button`, `dialog`, `select`, `combobox`, `command-menu`, `data-table`, `approval-card`, `tree-view`, `drawer`)
+- Use `@voidmix/ui/components/form` for native FormData. For typed fields, install `@tanstack/react-form@^1.33.6` and import `AppForm` and `useAppForm` from `@voidmix/ui/integrations/tanstack-form`. Render `<AppForm form={form}>` around `form.AppField` and `form.SubmitButton`. See [TanStack Form](https://ui.voidmix.com/docs/tanstack-form).
 - Blocks: `@voidmix/ui/blocks/<slug>`
 - Editable blocks and screens are available at `https://ui.voidmix.com/downloads/blocks/<slug>.zip` and `https://ui.voidmix.com/downloads/screens/<slug>.zip`. Extract separately, inspect source.json, review dependencies, and preview with `node add-source.mjs <src-directory>`. Use `--write` to add missing files. Preserve local edits on conflict.
 - For standalone projects see [React UI](https://ui.voidmix.com/docs/react) and [Agent UI](https://ui.voidmix.com/docs/agent). Both use `@voidmix/ui`. For a general React project, call `plan_workflow` with `settings` or `product-page`. The product demo uses the local HeroSection preview slot, which is unavailable in `@voidmix/ui@0.2.0`.

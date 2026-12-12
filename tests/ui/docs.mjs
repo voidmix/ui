@@ -256,6 +256,31 @@ try {
   await upload.waitFor();
   assert.equal(await shadowHost.evaluate((host) => host.isConnected), false);
 
+  const formViewport = page.viewportSize();
+  await page.setViewportSize({ width: 320, height: 800 });
+  await go("/docs/tanstack-form");
+  await page.waitForLoadState("networkidle");
+  const contact = page.getByRole("textbox", { name: "Contact email" });
+  const confirmEmail = page.getByRole("textbox", { name: "Confirm email" });
+  await contact.fill("jo@example.org");
+  await confirmEmail.fill("jo@example.org");
+  await contact.fill("ana@example.org");
+  await page.getByText("The addresses must match.", { exact: true }).waitFor();
+  assert.ok(
+    await contact.evaluate(
+      ({ form }) =>
+        form.scrollWidth <= form.clientWidth + 1 &&
+        form.getBoundingClientRect().right <= innerWidth,
+    ),
+  );
+  await confirmEmail.fill("ana@example.org");
+  await confirmEmail.press("Enter");
+  await page.getByText("Saved ana@example.org.", { exact: true }).waitFor();
+  await page.getByRole("button", { name: "Reset", exact: true }).click();
+  assert.equal(await contact.inputValue(), "");
+  assert.equal(await confirmEmail.inputValue(), "");
+  await page.setViewportSize(formViewport);
+
   await go("/docs/components/form");
   const address = page.getByRole("textbox", { name: "Workspace address", exact: true });
   const saveDraft = page.getByRole("button", { name: "Save draft", exact: true });

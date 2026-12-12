@@ -69,6 +69,47 @@ try {
     assert.deepEqual(issues, []);
   }
   await testFoundations(page, url, axePath);
+  await page.goto(url + "?tanstack");
+  const role = page.getByRole("combobox", { name: "Role" });
+  const nameInput = page.getByRole("textbox", { name: "Name" });
+  const note = page.getByRole("textbox", { name: "Note" });
+  const notify = page.getByRole("checkbox", { name: "Notify" });
+  await role.click();
+  const editor = page.getByRole("option", { name: "Editor" });
+  await editor.waitFor();
+  assert.equal(await page.getByText("Choose a role").count(), 0);
+  await page.keyboard.press("Escape");
+  await page.getByText("Choose a role").waitFor();
+  await role.click();
+  await editor.click();
+  await page.getByText("Choose a role").waitFor({ state: "hidden" });
+  await button("Save").click();
+  await page.getByText("Enter a name").waitFor();
+  await page.locator('input[name="name"]:focus').waitFor();
+  await nameInput.fill("reject");
+  await nameInput.press("Enter");
+  await page.getByText("Save failed").waitFor();
+  await nameInput.fill("Jo");
+  await note.fill("Hi");
+  await notify.click();
+  await nameInput.press("Enter");
+  await page.locator('button[type="submit"][aria-busy="true"]').waitFor();
+  assert.equal(await page.getByText("Save failed").count(), 0);
+  await button("Resolve").click();
+  await page.locator("output:not(:empty)").waitFor();
+  assert.deepEqual(JSON.parse(await page.locator("output").textContent()), {
+    name: "Jo",
+    note: "Hi",
+    role: "editor",
+    notify: false,
+  });
+  await button("Reset").click();
+  assert.equal(await nameInput.inputValue(), "");
+  assert.equal(await note.inputValue(), "");
+  assert.equal(await notify.isChecked(), true);
+  assert.equal(await page.locator('input[name="role"]').inputValue(), "");
+  assert.equal(await page.locator('[aria-invalid="true"]').count(), 0);
+
   await page.goto(url + "?history");
   const history = slot("quick-chat-history");
   await history.waitFor();

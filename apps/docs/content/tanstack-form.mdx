@@ -1,0 +1,45 @@
+---
+title: TanStack Form
+description: Bind Voidmix controls to typed fields, validate related values and submit a form asynchronously.
+---
+
+import { TanStackFormDemo } from "@/docs/tanstack-form-demo";
+
+Use [Form](/docs/components/form) for native `FormData` submissions. For typed values, field subscriptions or validation across fields, import the optional TanStack Form integration.
+
+## Install
+
+[Set up Voidmix UI](/docs/installation#add-voidmix-ui-to-an-existing-app) and install the optional peer in the app that uses the integration.
+
+```bash
+bun add @tanstack/react-form@^1.33.6
+```
+
+## Match two fields
+
+Enter the same address twice, then edit the first address. The confirmation field rechecks its value because `onChangeListenTo` includes `email`. This demo keeps the saved address in memory.
+
+<TanStackFormDemo />
+
+<include cwd lang="tsx" meta='title="contact-form.tsx"'>
+  src/docs/tanstack-form-demo.tsx
+</include>
+
+## Bind controls
+
+Set initial values in `defaultValues`. Each `form.AppField` supplies the name, value, change and blur handlers to its control. You can still pass your own event callbacks.
+
+| Control           | Value                                | Example default          |
+| ----------------- | ------------------------------------ | ------------------------ |
+| `field.TextField` | string, including numeric input text | `""`                     |
+| `field.TextArea`  | string                               | `""`                     |
+| `field.Select`    | option value or null                 | `null as string \| null` |
+| `field.Checkbox`  | boolean                              | `false`                  |
+
+A touched field displays the first error string or issue with a string `message`. Pass `error` to customize the message. Use TanStack validators for field and form rules. The wrapper sets `noValidate` by default so browser prompts do not interrupt those rules.
+
+## Submit and reset
+
+`AppForm` renders the HTML form and provides TanStack context. It calls `form.handleSubmit()` on submit, focuses the first invalid control and calls `form.reset()` on reset. Return the save promise from `onSubmit` to show progress on `form.SubmitButton`. Set `submitError` on `AppForm` to customize the alert for a rejected promise. Reset restores defaults and does not cancel your network request.
+
+If you already render a form element, use `form.AppForm` as the context provider and connect your own submit and reset handlers. Keep a single HTML form. For custom controls, import `useFieldContext`, `useFormContext` and `extendForm` from the same integration. See [TanStack form composition](https://tanstack.com/form/latest/docs/framework/react/guides/form-composition).

@@ -51,7 +51,14 @@ const loadDocPage = createServerFn({ method: "GET" })
     };
   });
 
-const proseGuideSlugs = new Set(["react", "agent", "installation", "theming", "mcp"]);
+const proseGuideSlugs = new Set([
+  "react",
+  "agent",
+  "installation",
+  "theming",
+  "tanstack-form",
+  "mcp",
+]);
 
 const clientLoader = browserCollections.docs.createClientLoader<{
   markdownUrl: string;

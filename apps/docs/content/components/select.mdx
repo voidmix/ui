@@ -25,6 +25,8 @@ Give the select a `name` to include the selected option’s value in `FormData`.
 | `value`            | `string \| null`                                | —           | —                                                                  |
 | `defaultValue`     | `string \| null`                                | `null`      | —                                                                  |
 | `onChange`         | `(value: string, option: SelectOption) => void` | —           | —                                                                  |
+| `onBlur`           | `FocusEventHandler<HTMLButtonElement>`          | —           | Fires when focus leaves the trigger, including into the list.      |
+| `onOpenChange`     | `(open: boolean) => void`                       | —           | Reports when the list opens or closes.                             |
 | `placeholder`      | `string`                                        | `"Choose…"` | —                                                                  |
 | `label`            | `ReactNode`                                     | —           | —                                                                  |
 | `hint`             | `ReactNode`                                     | —           | —                                                                  |

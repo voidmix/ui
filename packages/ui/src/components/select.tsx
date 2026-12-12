@@ -5,7 +5,7 @@ import { hasText } from "../internal/text";
 import { Select as BaseSelect } from "@animate-ui/react/primitives/base-ui/select";
 import { ArrowDown01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { useContext, useId, useRef, type ReactNode, type Ref } from "react";
+import { useContext, useId, useRef, type FocusEventHandler, type ReactNode, type Ref } from "react";
 import { cn } from "../lib/utils";
 import { disabled, field, focus, sizes, type Size } from "../ui/control-styles";
 import { usePortalContainer } from "../ui/overlay-container";
@@ -23,6 +23,8 @@ export type SelectProps = {
   value?: string | null;
   defaultValue?: string | null;
   onChange?: (value: string, option: SelectOption) => void;
+  onBlur?: FocusEventHandler<HTMLButtonElement>;
+  onOpenChange?: (open: boolean) => void;
   placeholder?: string;
   label?: ReactNode;
   hint?: ReactNode;
@@ -48,6 +50,8 @@ export function Select({
   value,
   defaultValue = null,
   onChange,
+  onBlur,
+  onOpenChange,
   placeholder = "Choose…",
   label,
   hint,
@@ -107,6 +111,7 @@ export function Select({
         name={name}
         required={required}
         disabled={isDisabled}
+        onOpenChange={onOpenChange}
         onValueChange={(next) => {
           const option = options.find((item) => item.value === next);
           if (option) onChange?.(option.value, option);
@@ -115,6 +120,7 @@ export function Select({
       >
         <BaseSelect.Trigger
           ref={ref}
+          onBlur={onBlur}
           data-slot="select-trigger"
           className={cn(
             "flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 text-start text-sm",

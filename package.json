@@ -67,6 +67,7 @@
     "@fontsource-variable/geist": "5.3.1",
     "@fumadocs/base-ui": "16.20.2",
     "@tailwindcss/vite": "4.3.5",
+    "@tanstack/react-form": "1.33.6",
     "@types/node": "^24.0.0",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",

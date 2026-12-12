@@ -96,6 +96,10 @@ for (const id of ["react", "agent"]) {
   const guide = await get("/llms/" + id + ".md");
   assert.match(await guide.text(), /downloads\/.*\.zip/);
 }
+assert.ok(llmsText.includes("/llms/tanstack-form.md"));
+const formGuide = await get("/llms/tanstack-form.md");
+assert.equal(formGuide.status, 200);
+assert.ok((await formGuide.text()).includes("@voidmix/ui/integrations/tanstack-form"));
 const screenMd = await get("/llms/screens/action-history.md");
 assert.equal(screenMd.status, 200, "/llms/screens/action-history.md");
 assert.match(

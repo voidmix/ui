@@ -118,6 +118,10 @@ All components and blocks are pure Tailwind CSS v4 (zero component `.css` files)
 | `@voidmix/ui/hooks`           | Shared hooks (`useControllableState`, `useElementSize`, `useReducedMotion`, `useOutsidePointerDown`, `useCopyFeedback`, `useIsomorphicLayoutEffect`)                             |
 | `@voidmix/ui/*.css`           | Stylesheets: `styles.css` (all-in-one), `theme.css` (tokens), `source.css` (Tailwind v4 `@source`), `palettes.css` (Lagoon & Iris)                                               |
 
+### Optional TanStack Form integration
+
+Install `@tanstack/react-form@^1.33.6` and import `AppForm` and `useAppForm` from `@voidmix/ui/integrations/tanstack-form` for typed fields and cross-field validation. The native `@voidmix/ui/components/form` entry works without this peer.
+
 ## Scoped Theming & Shadow DOM
 
 - Light and dark themes are controlled via `.light` / `.dark` classes or `data-theme="light"` / `data-theme="dark"` attributes, powered by [`@voidmix/themes`](https://github.com/voidmix/themes).

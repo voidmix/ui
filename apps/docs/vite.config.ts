@@ -199,7 +199,7 @@ export default defineConfig(({ command }) => ({
     react(),
   ],
   optimizeDeps: {
-    include: ["@fumadocs/base-ui > lucide-react"],
+    include: ["@fumadocs/base-ui > lucide-react", "@tanstack/react-form"],
   },
   server: {
     host: "127.0.0.1",

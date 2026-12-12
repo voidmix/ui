@@ -4,7 +4,8 @@
 
 @source "./main.tsx";
 @source "./foundations.tsx";
-@source "../../src/components/{form,form-field,text-field,select,dialog,breadcrumb,data-table,pagination}.tsx";
+@source "./tanstack.tsx";
+@source "../../src/components/{form,form-field,text-field,text-area,checkbox,select,dialog,breadcrumb,data-table,pagination}.tsx";
 @source "../../src/components/{approval-card,button,badge,quick-chat,run-recap,active-agent-overview,run-review-queue,tool-call-network}.tsx";
 @source "../../src/blocks/{api-key-manager,run-operations-panel}.tsx";
 @source "../../src/ui/{control-button.tsx,control-styles.ts}";

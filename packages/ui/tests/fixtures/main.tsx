@@ -1,4 +1,5 @@
 import "./font.css";
+import { TanStackFixture } from "./tanstack";
 import { Foundations } from "./foundations";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -105,7 +106,9 @@ function Fixture() {
 document.documentElement.dataset.theme = query.get("theme") ?? "light";
 document.documentElement.dataset.palette = query.get("palette") ?? "default";
 createRoot(document.getElementById("root")!).render(
-  query.has("foundations") ? (
+  query.has("tanstack") ? (
+    <TanStackFixture />
+  ) : query.has("foundations") ? (
     <Foundations />
   ) : query.has("timeline") ? (
     <ToolCallNetwork calls={calls} rows={8} />
