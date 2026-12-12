@@ -1,0 +1,55 @@
+---
+title: "Form"
+description: "Validate fields, handle a rejected workspace name and retry without losing your draft."
+---
+
+<ComponentPreview id="components/form">
+  <include cwd lang="tsx" meta='title="examples/form.tsx"'>
+    src/examples/form.tsx
+  </include>
+</ComponentPreview>
+
+## Usage
+
+```tsx title="usage/contact-form.tsx"
+import { Form, FormField, FormSubmit } from "@voidmix/ui/components/form";
+import { TextField } from "@voidmix/ui/components/text-field";
+
+export function ContactForm() {
+  return (
+    <Form
+      onSubmitData={async (data, signal) => {
+        const response = await fetch("/api/contacts", { method: "POST", body: data, signal });
+        if (response.status === 409) return { email: "This email is already registered." };
+        if (!response.ok) throw new Error("Contact request failed");
+      }}
+      submitError="Could not add this contact. Try again."
+    >
+      <FormField label="Email" name="email" required>
+        <TextField type="email" autoComplete="email" />
+      </FormField>
+      <FormSubmit>Add contact</FormSubmit>
+    </Form>
+  );
+}
+```
+
+Give each [Form Field](/docs/components/form-field) or its child a name. Use the same names in your validation results. After submission the form focuses the first invalid control in document order. Editing rechecks the form and clears the edited field’s server error. Messages without a matching field appear below the controls.
+
+## Saving and resetting
+
+`onSubmitData` receives native `FormData`, including the submit button’s name and value. Use `getAll` for repeated names. Return a map of field names to messages for a rejected save. Throw for a general failure.
+
+`FormSubmit` accepts [Button](/docs/components/button) props and displays progress while a request is pending. Edits, reset and unmount abort the signal. Pass it to `fetch` and check it before updating your own state. A reset button restores uncontrolled defaults. Reset controlled values in your `onReset` handler.
+
+## Props
+
+| Prop           | Type                                                                                         | Behavior                                                                               |
+| -------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `validate`     | `(data: FormData) => FormErrors \| void`                                                     | Synchronous checks. Custom messages take precedence over built-in validation messages. |
+| `onSubmitData` | `(data: FormData, signal: AbortSignal) => FormErrors \| void \| Promise<FormErrors \| void>` | Handles a valid submission without navigating.                                         |
+| `submitError`  | `ReactNode`                                                                                  | Message shown when saving throws or rejects.                                           |
+| `noValidate`   | `boolean`                                                                                    | Skip browser constraints and keep custom validation.                                   |
+| `onSubmit`     | `SubmitEventHandler<HTMLFormElement>`                                                        | Runs after validation. Calling `preventDefault()` here also skips `onSubmitData`.      |
+
+`FormErrors` is a record of field names to strings or `undefined`. Omit `onSubmitData` to keep native form submission or use a React form action.

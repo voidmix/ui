@@ -4,15 +4,18 @@ import {
   cloneElement,
   isValidElement,
   useId,
+  useContext,
   type ComponentPropsWithRef,
   type ReactElement,
   type ReactNode,
 } from "react";
+import { FormContext } from "../internal/form-context";
 import { hasText } from "../internal/text";
 import { cn } from "../lib/utils";
 
 export type FormFieldControlProps = {
   id: string;
+  name?: string;
   "aria-describedby"?: string;
   "aria-invalid"?: true;
   "aria-required"?: true;
@@ -24,6 +27,7 @@ export type FormFieldControlProps = {
 
 export type FormFieldProps = Omit<ComponentPropsWithRef<"div">, "children"> & {
   label?: ReactNode;
+  name?: string;
   hint?: ReactNode;
   error?: ReactNode;
   required?: boolean;
@@ -38,7 +42,8 @@ export type FormFieldProps = Omit<ComponentPropsWithRef<"div">, "children"> & {
 export function FormField({
   label,
   hint,
-  error,
+  error: explicitError,
+  name: fieldName,
   required = false,
   optional = false,
   optionalLabel = "Optional",
@@ -50,6 +55,7 @@ export function FormField({
   ...rest
 }: FormFieldProps) {
   const autoId = useId();
+  const form = useContext(FormContext);
   const child =
     typeof children === "function"
       ? null
@@ -58,6 +64,8 @@ export function FormField({
         : null;
   const childProps = (child?.props ?? {}) as Record<string, unknown>;
 
+  const name = typeof childProps.name === "string" ? childProps.name : fieldName;
+  const error = explicitError ?? (name ? form?.errors.get(name) : undefined);
   const controlId =
     (typeof childProps.id === "string" && childProps.id) || htmlFor || `${autoId}-control`;
   const labelId = `${autoId}-label`;
@@ -78,6 +86,7 @@ export function FormField({
 
   const control: FormFieldControlProps = {
     id: controlId,
+    ...(name ? { name } : null),
     "aria-describedby": describedBy,
     "aria-invalid": invalid || undefined,
     "aria-required": required || undefined,
@@ -98,6 +107,7 @@ export function FormField({
       childProps["aria-labelledby"] != null;
     body = cloneElement(child, {
       id: controlId,
+      ...(name ? { name } : null),
       "aria-describedby": describedBy,
       "aria-invalid": invalid || childProps["aria-invalid"] || undefined,
       "aria-required": required || childProps["aria-required"] || undefined,
@@ -111,6 +121,7 @@ export function FormField({
     <div
       {...rest}
       data-slot="form-field"
+      data-field-name={name}
       data-invalid={invalid || undefined}
       data-disabled={disabled || undefined}
       className={cn(

@@ -152,6 +152,18 @@ assert.ok(
   "registry component installs under components/voidmix/",
 );
 
+const formRegistry = await get("/r/form.json");
+assert.equal(formRegistry.status, 200);
+const formFiles = (await formRegistry.json()).files.map((file) => file.path);
+for (const path of [
+  "components/form.tsx",
+  "components/form-field.tsx",
+  "components/button.tsx",
+  "internal/form-context.ts",
+]) {
+  assert.ok(formFiles.includes("voidmix/" + path), "form registry includes " + path);
+}
+
 const registryIllustration = await get("/r/illustrations/model-ecosystem.json");
 assert.equal(registryIllustration.status, 200, "/r/illustrations/model-ecosystem.json");
 const illustrationItem = await registryIllustration.json();

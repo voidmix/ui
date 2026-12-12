@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { Form, FormSubmit, type FormErrors } from "../../src/components/form";
 import { FormField } from "../../src/components/form-field";
 import { TextField } from "../../src/components/text-field";
 import { Select } from "../../src/components/select";
@@ -43,20 +44,17 @@ export function Foundations() {
         />
         <h2>Team settings</h2>
         <Dialog title="Edit member" trigger={<button>Edit member</button>} initialFocus={input}>
-          <form
+          <Form
             className="grid gap-3"
-            onSubmit={(e) => {
-              e.preventDefault();
-              setSubmitted(JSON.stringify(Object.fromEntries(new FormData(e.currentTarget))));
-            }}
+            validate={(data) => ({ role: data.get("role") ? undefined : "Choose a role" })}
+            onSubmitData={(data) => setSubmitted(JSON.stringify(Object.fromEntries(data)))}
           >
             <p id="note">Members only</p>
             <FormField label="Full name" required hint="Enter your full name">
               <TextField ref={input} clearable name="name" placeholder="Example" />
             </FormField>
-            <FormField label="Team role" required error={role ? undefined : "Choose a role"}>
+            <FormField label="Team role" name="role" required>
               <Select
-                name="role"
                 value={role}
                 onChange={setRole}
                 aria-describedby="note"
@@ -67,9 +65,12 @@ export function Foundations() {
                 ]}
               />
             </FormField>
-            <button type="submit">Apply</button>
+            <input type="hidden" name="ignored" value="skip" disabled />
+            <FormSubmit name="intent" value="apply">
+              Apply
+            </FormSubmit>
             <output>{submitted}</output>
-          </form>
+          </Form>
         </Dialog>
         <AlertDialog
           title="Confirm change"
@@ -85,6 +86,7 @@ export function Foundations() {
           <button onClick={() => setOpen(false)}>Close externally</button>
           <button onClick={() => finish.current()}>Finish old save</button>
         </AlertDialog>
+        <ProfileForm />
         <DataTable title="Members" rows={rows} columns={columns} />
         <button>After table</button>
         <Pagination
@@ -97,5 +99,52 @@ export function Foundations() {
         />
       </OverlayContainer>
     </section>
+  );
+}
+
+function ProfileForm() {
+  const [count, setCount] = useState(0);
+  const [aborts, setAborts] = useState(0);
+  const finish = useRef<() => void>(() => {});
+  return (
+    <>
+      <Form
+        aria-label="Profile"
+        className="grid gap-2"
+        submitError="Save failed"
+        validate={(data) => ({
+          confirm: data.get("confirm") !== data.get("handle") ? "Must match" : undefined,
+        })}
+        onSubmitData={(data, signal) => {
+          setCount((n) => n + 1);
+          if (data.get("handle") === "fail") return Promise.reject(new Error("Private error"));
+          signal.addEventListener("abort", () => setAborts((n) => n + 1));
+          return new Promise<FormErrors>((resolve) => {
+            finish.current = () => resolve({ handle: "Handle already used" });
+          });
+        }}
+      >
+        <FormField label="Handle" name="handle" required>
+          <TextField />
+        </FormField>
+        <FormField label="Repeat handle" name="confirm">
+          {({ id, name, labelId, "aria-invalid": invalid, "aria-describedby": describedBy }) => (
+            <input
+              id={id}
+              name={name}
+              aria-labelledby={labelId}
+              aria-invalid={invalid}
+              aria-describedby={describedBy}
+            />
+          )}
+        </FormField>
+        <FormSubmit>Save profile</FormSubmit>
+        <button type="reset">Reset profile</button>
+        <output>
+          {count} attempts, {aborts} aborted
+        </output>
+      </Form>
+      <button onClick={() => finish.current()}>Complete request</button>
+    </>
   );
 }

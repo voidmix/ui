@@ -1,10 +1,11 @@
 "use client";
 
+import { FormContext } from "../internal/form-context";
 import { hasText } from "../internal/text";
 import { Select as BaseSelect } from "@animate-ui/react/primitives/base-ui/select";
 import { ArrowDown01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { useId, useRef, type ReactNode, type Ref } from "react";
+import { useContext, useId, useRef, type ReactNode, type Ref } from "react";
 import { cn } from "../lib/utils";
 import { disabled, field, focus, sizes, type Size } from "../ui/control-styles";
 import { usePortalContainer } from "../ui/overlay-container";
@@ -66,6 +67,7 @@ export function Select({
   ref,
   triggerClassName,
 }: SelectProps) {
+  const form = useContext(FormContext);
   const container = usePortalContainer();
   const initialValue = useRef(defaultValue);
   const generatedId = useId();
@@ -108,6 +110,7 @@ export function Select({
         onValueChange={(next) => {
           const option = options.find((item) => item.value === next);
           if (option) onChange?.(option.value, option);
+          if (name) form?.changed(name);
         }}
       >
         <BaseSelect.Trigger

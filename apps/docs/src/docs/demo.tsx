@@ -17,6 +17,7 @@ const compactSlugs = new Set([
   "date-picker",
   "dialog",
   "dropdown-menu",
+  "form",
   "form-field",
   "icon-button",
   "kbd",

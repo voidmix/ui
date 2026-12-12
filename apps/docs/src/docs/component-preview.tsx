@@ -152,6 +152,7 @@ const loadingHeights: Record<string, string> = {
   dialog: "min-h-[320px]",
   "trace-waterfall": "min-h-[440px]",
   "reasoning-summary": "min-h-[490px] sm:min-h-[444px]",
+  form: "min-h-[364px]",
   "form-field": "min-h-[438px]",
   "text-field": "min-h-[420px]",
   pagination: "min-h-[338px] sm:min-h-[294px]",

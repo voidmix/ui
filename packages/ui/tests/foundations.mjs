@@ -27,6 +27,10 @@ export async function testFoundations(page, url, axePath) {
   assert.equal(await dialog.getByRole("textbox", { name: "Full name" }).count(), 1);
   assert.equal(await dialog.getByRole("combobox", { name: "Team role" }).count(), 1);
   assert.equal(await role.getAttribute("aria-required"), "true");
+  assert.notEqual(await role.getAttribute("aria-invalid"), "true");
+  await button("Apply").click();
+  assert.ok(await focused(field));
+  assert.equal(await field.getAttribute("aria-invalid"), "true");
   assert.equal(await role.getAttribute("aria-invalid"), "true");
   assert.deepEqual(await descriptions(role), [
     "Members only",
@@ -45,6 +49,8 @@ export async function testFoundations(page, url, axePath) {
   assert.ok(await dialog.isVisible());
   await field.fill("Li");
   assert.equal(await dialog.locator("form").evaluate((form) => form.checkValidity()), false);
+  await button("Apply").click();
+  assert.ok(await focused(role));
   await role.click();
   await page.getByTestId("workspace").getByRole("option", { name: "Editor" }).click();
   await page.getByRole("listbox").waitFor({ state: "hidden" });
@@ -54,7 +60,7 @@ export async function testFoundations(page, url, axePath) {
   await button("Apply").click();
   await dialog
     .locator("output")
-    .getByText('{"name":"Li","role":"editor"}', { exact: true })
+    .getByText('{"name":"Li","role":"editor","intent":"apply"}', { exact: true })
     .waitFor();
   await page.keyboard.press("Escape");
   await dialog.waitFor({ state: "hidden" });
@@ -70,6 +76,46 @@ export async function testFoundations(page, url, axePath) {
   assert.ok(await page.getByRole("alertdialog").isVisible());
   await button("Cancel").click();
   await page.getByRole("alertdialog").waitFor({ state: "hidden" });
+
+  const profile = page.getByRole("form", { name: "Profile" });
+  const handle = profile.getByRole("textbox", { name: "Handle", exact: true });
+  const confirm = profile.getByRole("textbox", { name: "Repeat handle" });
+  const save = button("Save profile");
+  await handle.fill("test");
+  await save.click();
+  await profile.getByText("Must match").waitFor();
+  assert.ok(await focused(confirm));
+  await confirm.fill("test");
+  await save.click();
+  await profile.evaluate((form) => form.requestSubmit());
+  assert.equal(await save.getAttribute("aria-busy"), "true");
+  await profile.getByText("1 attempts, 0 aborted").waitFor();
+  await button("Complete request").click();
+  await profile.getByText("Handle already used").waitFor();
+  assert.ok(await focused(handle));
+  await confirm.fill("other");
+  assert.equal(await handle.getAttribute("aria-invalid"), "true");
+  await handle.fill("other");
+  await save.click();
+  await handle.fill("updated");
+  await button("Complete request").click();
+  await frames();
+  assert.notEqual(await handle.getAttribute("aria-invalid"), "true");
+  await profile.getByText("2 attempts, 1 aborted").waitFor();
+  await confirm.fill("updated");
+  await save.click();
+  await button("Reset profile").click();
+  await button("Complete request").click();
+  await frames();
+  assert.equal(await handle.inputValue(), "");
+  assert.equal(await profile.locator('[aria-invalid="true"]').count(), 0);
+  await profile.getByText("3 attempts, 2 aborted").waitFor();
+  await handle.fill("fail");
+  await confirm.fill("fail");
+  await save.click();
+  await profile.getByRole("alert").getByText("Save failed").waitFor();
+  await button("Reset profile").click();
+  assert.equal(await profile.getByRole("alert").count(), 0);
 
   const grid = page.getByRole("grid");
   await grid.focus();

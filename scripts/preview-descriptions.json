@@ -91,6 +91,7 @@
     "filter-menu": "Narrow a list with multiple conditions and clear filters to restore the full set.",
     "floating-action-bar": "Select multiple rows to trigger a floating bulk-action toolbar with keyboard shortcuts.",
     "flow-builder": "Inspect the steps of an automated workflow and run a test to follow the result.",
+    "form": "Validate fields, handle a rejected workspace name and retry without losing your draft.",
     "form-field": "Pair labels and hints with required fields, validation feedback and character limits.",
     "guardrail-funnel": "See how many requests pass each safety check and where the others stop.",
     "handoff-sequence": "Follow a brief as it moves from one agent to the next.",

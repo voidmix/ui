@@ -256,6 +256,22 @@ try {
   await upload.waitFor();
   assert.equal(await shadowHost.evaluate((host) => host.isConnected), false);
 
+  await go("/docs/components/form");
+  const address = page.getByRole("textbox", { name: "Workspace address", exact: true });
+  const saveDraft = page.getByRole("button", { name: "Save draft", exact: true });
+  await saveDraft.click();
+  await page.getByText("That address is taken. Try studio-team.", { exact: true }).waitFor();
+  assert.ok(await address.evaluate((el) => el.getRootNode().activeElement === el));
+  await address.fill("My Studio");
+  await page
+    .getByText("Use lowercase letters, digits and single hyphens.", { exact: true })
+    .waitFor();
+  await address.fill("studio-team");
+  await saveDraft.click();
+  await page.getByText("Draft saved for /studio-team.", { exact: true }).waitFor();
+  await address.evaluate((el) => el.form.reset());
+  assert.equal(await address.inputValue(), "studio");
+
   await go("/docs/components/form-field");
   const prepare = page.getByRole("button", { name: "Prepare invite" });
   const workspaceRole = page.getByRole("combobox", { name: "Workspace role" });

@@ -63,7 +63,7 @@ For a Block or Screen, extract the archive separately. Review `source.json` and 
 
 ## Highlights
 
-- **319 Web catalog entries** — 190 components, 28 product blocks, 56 [editable screen examples](./apps/docs/src/screens) (agent activity, workflow builders, chat threads, approvals, inbox, kanban, settings, onboarding), 31 animated illustrations, and 14 motion primitives.
+- **320 Web catalog entries** — 191 components, 28 product blocks, 56 [editable screen examples](./apps/docs/src/screens) (agent activity, workflow builders, chat threads, approvals, inbox, kanban, settings, onboarding), 31 animated illustrations, and 14 motion primitives.
 - **Cross-platform token parity** — `@voidmix/ui` (Web / Base UI), `@voidmix/ui-native` (21 React Native components on Uniwind + Tailwind CSS v4), and `@voidmix/charts` (9 Recharts v3 visualizations + composable primitives) share one semantic token system across Light/Dark and Default/Lagoon/Iris palettes.
 - **Precompiled ESM + zero-path Tailwind v4** — All three packages ship precompiled ESM (`dist/*.js`) and TypeScript declarations (`dist/*.d.ts`) with zero Vite `optimizeDeps` or Radix UI dependencies, plus `@voidmix/ui/source.css` and `@voidmix/charts/source.css` for zero-path Tailwind v4 scanning across single-repo and monorepo setups.
 - **Live Theme Studio & Registry** — Customize tokens, fonts, radii, shadows, and WCAG contrast live at [ui.voidmix.com/create](https://ui.voidmix.com/create), publish shareable `/r/theme/<id>.json` registry URLs backed by Cloudflare KV, or install any component via the shadcn CLI.
@@ -258,7 +258,7 @@ Run `npm run build` and `npm start` in the same directory to serve the productio
 
 | Path                                                                   | Description                                                                                                                   |
 | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| [`packages/ui`](./packages/ui)                                         | `@voidmix/ui` package source (190 components, 28 blocks, 31 illustrations, 14 motion primitives, icons, hooks, styles)        |
+| [`packages/ui`](./packages/ui)                                         | `@voidmix/ui` package source (191 components, 28 blocks, 31 illustrations, 14 motion primitives, icons, hooks, styles)        |
 | [`packages/ui-native`](./packages/ui-native)                           | `@voidmix/ui-native` React Native package (21 Uniwind components, 6-dimension token system, haptics/theme provider)           |
 | [`packages/charts`](./packages/charts)                                 | `@voidmix/charts` Recharts v3 package (core primitives, 9 chart components, `@voidmix/charts/recharts`, `source.css`)         |
 | [`apps/docs`](./apps/docs)                                             | TanStack Start + Fumadocs + Nitro docs site on Cloudflare Workers (Shadow DOM previews, Theme Studio, Twoslash, `/llms.txt`)  |
