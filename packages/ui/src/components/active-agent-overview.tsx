@@ -21,9 +21,14 @@ import { createUseNow } from "../internal/use-now";
 import { prefersReducedMotion as reduced } from "../internal/reduced-motion";
 import { SparkOutlineIcon as Spark } from "../internal/inline-icons";
 
-export type FleetAgentStatus = "queued" | "running" | "waiting" | "done" | "failed" | "stopped";
+import { type AgentDecision, type AgentStatus } from "../lib/agent-run";
+import { useRequestActions } from "../internal/use-request-actions";
+import { useMessages } from "../internal/locale";
+
+export type FleetAgentStatus = AgentStatus | "stopped";
 
 export type FleetAgent = {
+  requestId?: string;
   id: string;
   name: string;
   task: string;
@@ -47,7 +52,7 @@ export type FleetStep = {
   took?: number;
 };
 
-export type FleetAction = "approve" | "reject" | "retry" | "dismiss";
+export type FleetAction = AgentDecision;
 
 export type ActiveAgentOverviewProps = {
   agents: FleetAgent[];
@@ -314,6 +319,16 @@ export function ActiveAgentOverview({
   highlight,
   className,
 }: ActiveAgentOverviewProps) {
+  const everyone = agents.flatMap(walk);
+  const messages = useMessages();
+  const actions = useRequestActions<void>(
+    new Map(
+      everyone.map((a) => [
+        a.id,
+        JSON.stringify([a.requestId, a.status, a.started, a.task, a.ask, a.error]),
+      ]),
+    ),
+  );
   const uid = useId();
   const [innerOpen, setInnerOpen] = useState<string | null>(() =>
     defaultOpen === undefined ? (agents[0]?.id ?? null) : defaultOpen,
@@ -877,17 +892,23 @@ export function ActiveAgentOverview({
                   <button
                     type="button"
                     className={popButtonVariants({ tone: "secondary" })}
-                    onClick={() => onResolve!(a, asks ? "reject" : "dismiss")}
+                    disabled={actions.get(a.id)?.pending}
+                    onClick={() =>
+                      void actions.run(a.id, () => onResolve?.(a, asks ? "reject" : "dismiss"))
+                    }
                   >
-                    {asks ? "Reject" : "Dismiss"}
+                    {asks ? (messages.reject ?? "Reject") : (messages.dismiss ?? "Dismiss")}
                   </button>
                   <button
                     type="button"
                     className={popButtonVariants({ tone: "primary" })}
                     autoFocus={byKey.current}
-                    onClick={() => onResolve!(a, asks ? "approve" : "retry")}
+                    disabled={actions.get(a.id)?.pending}
+                    onClick={() =>
+                      void actions.run(a.id, () => onResolve?.(a, asks ? "approve" : "retry"))
+                    }
                   >
-                    {asks ? "Approve" : "Retry"}
+                    {asks ? (messages.approve ?? "Approve") : (messages.retry ?? "Retry")}
                   </button>
                 </span>
               </div>
@@ -1041,7 +1062,6 @@ export function ActiveAgentOverview({
     </div>
   );
 
-  const everyone = agents.flatMap(walk);
   const running = everyone.filter((a) => a.status === "running").length;
   const waiting = everyone.filter((a) => a.status === "waiting").length;
   const total = agents.reduce((sum, a) => sum + costOf(a), 0);
@@ -1060,6 +1080,7 @@ export function ActiveAgentOverview({
       data-wide={wide ? "" : undefined}
       style={{ "--ui-agfc-depth": deepest } as CSSProperties}
     >
+      {actions.failed && <p role="alert">{messages.failure ?? "Action failed. Try again."}</p>}
       <header
         data-slot="agent-fleet-bar"
         className="mb-4 flex min-w-0 flex-wrap items-center gap-2"

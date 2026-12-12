@@ -22,7 +22,7 @@ jobs:
   release:
     environment: npm
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v6
         with:
@@ -57,14 +57,16 @@ jobs:
       - name: Install dependencies
         if: steps.check.outputs.should_release == 'true'
         run: bun install --frozen-lockfile
-      - name: Verify package types and tarball
+      - uses: ./.github/actions/quality
         if: steps.check.outputs.should_release == 'true'
-        run: bun run compile && bun run typecheck && bun run test:pkg
       - name: Publish @voidmix/ui to npm
         if: steps.check.outputs.should_release == 'true'
         run: bun run release
+      - name: Verify public registry installation
+        if: steps.check.outputs.should_release == 'true' || github.run_attempt > 1
+        run: node scripts/verify-release.mjs ui
       - name: Create Git tag and GitHub Release
-        if: steps.check.outputs.should_release == 'true'
+        if: steps.check.outputs.should_release == 'true' || github.run_attempt > 1
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.check.outputs.tag }}

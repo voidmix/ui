@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import {
   useEffect,
@@ -80,6 +81,8 @@ export function OtpInput({
   label = "Verification code",
   className,
 }: OtpInputProps) {
+  const schedule = useSchedule();
+
   const length = Number.isFinite(lengthProp)
     ? Math.min(MAX_LENGTH, Math.max(1, Math.floor(lengthProp)))
     : 6;
@@ -196,7 +199,7 @@ export function OtpInput({
     let i = boxes.current.findIndex((b) => b && x < b.getBoundingClientRect().right + 4);
     if (i < 0) i = length - 1;
     setIdx(Math.min(i, code.length, length - 1));
-    requestAnimationFrame(syncSelection);
+    schedule.frame(syncSelection);
   };
 
   const syncSelection = () => {
@@ -480,7 +483,7 @@ export function OtpInput({
             onKeyDown={onKeyDown}
             onFocus={() => {
               setFocused(true);
-              requestAnimationFrame(syncSelection);
+              schedule.frame(syncSelection);
             }}
             onBlur={() => setFocused(false)}
             onPointerUp={(e) => pick(e.clientX)}

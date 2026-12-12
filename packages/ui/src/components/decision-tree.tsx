@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import { cva } from "class-variance-authority";
 import {
@@ -252,6 +253,8 @@ export function DecisionTree({
   ref,
   className,
 }: DecisionTreeProps) {
+  const schedule = useSchedule();
+
   const tipId = `${useId()}-tip`;
   const rootRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -333,7 +336,7 @@ export function DecisionTree({
     later(() => {
       setDone((x) => ({ ...x, [keyOf(d)]: true }));
       const keep = rootRef.current?.contains(getActiveElement());
-      if (keep) requestAnimationFrame(() => rootRef.current?.focus({ preventScroll: true }));
+      if (keep) schedule.frame(() => rootRef.current?.focus({ preventScroll: true }));
     }, hold + fade);
   };
 
@@ -365,7 +368,7 @@ export function DecisionTree({
       flash("other");
       setOtherOpen(true);
       setHover(i);
-      requestAnimationFrame(() => otherRef.current?.focus({ preventScroll: true }));
+      schedule.frame(() => otherRef.current?.focus({ preventScroll: true }));
       return;
     }
     const o = d.options[i];
@@ -584,7 +587,7 @@ export function DecisionTree({
     const h = Math.min(Math.max(m.offsetHeight, 2 * line + pad), 3 * line + pad);
 
     if (!box.style.height) box.style.height = `${line + pad}px`;
-    requestAnimationFrame(() => {
+    schedule.frame(() => {
       box.style.height = `${h}px`;
     });
     const over = m.offsetHeight > 3 * line + pad;
@@ -1198,7 +1201,7 @@ export function DecisionTree({
       onKeyDown={onKeyDown}
       onMouseDown={(e) => {
         if (!(e.target as HTMLElement).closest("button, a, input, textarea, mark"))
-          requestAnimationFrame(() => rootRef.current?.focus({ preventScroll: true }));
+          schedule.frame(() => rootRef.current?.focus({ preventScroll: true }));
       }}
     >
       <header data-slot="decision-tree-head" className="flex items-center gap-2 min-w-0 mb-4">

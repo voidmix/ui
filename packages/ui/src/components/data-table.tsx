@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import {
   memo,
@@ -115,6 +116,8 @@ export function DataTable({
   onSelectionChange,
   className,
 }: DataTableProps) {
+  const schedule = useSchedule();
+
   const [rows, setRowsState] = useState(initialRows);
   const history = useRef<{ past: DataRow[][]; future: DataRow[][] }>({ past: [], future: [] });
   const [checked, setChecked] = useState<Set<string>>(new Set());
@@ -253,7 +256,7 @@ export function DataTable({
     }
     setEditing(null);
     if (move) select(move);
-    requestAnimationFrame(() => gridRef.current?.focus({ preventScroll: true }));
+    schedule.frame(() => gridRef.current?.focus({ preventScroll: true }));
   };
 
   useEffect(() => {

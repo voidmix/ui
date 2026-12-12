@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import { useState } from "react";
 import { copyText } from "../internal/copy-text";
@@ -28,6 +29,8 @@ export function HeroSection({
   onSecondaryClick,
   className,
 }: HeroSectionProps) {
+  const schedule = useSchedule();
+
   const [copied, setCopied] = useState(false);
   const [activeTab, setActiveTab] = useState<"approvals" | "traces" | "sandbox">("approvals");
 
@@ -35,7 +38,7 @@ export function HeroSection({
     void copyText(installCommand).then((ok) => {
       if (!ok) return;
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
+      schedule.delay(() => setCopied(false), 1600);
     });
   }
 

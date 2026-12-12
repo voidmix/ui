@@ -86,14 +86,15 @@ Add to `~/.gemini/config/mcp_config.json` (global) or `.agents/mcp_config.json` 
 
 ### Remote MCP tools
 
-| Tool                  | What it does                                                                                                                                         |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `list_catalog`        | Lists Web (`components`, `blocks`, `screens`, `illustrations`, `motion`, `theme`) and React Native (`@voidmix/ui-native`) catalog entries.           |
-| `search_components`   | Searches Web and React Native components, screens, and guides by keyword or alias (for example `"approval"`, `"command palette"`, `"bottom sheet"`). |
-| `get_component`       | Returns component documentation Markdown, dependencies, install commands, and optionally full registry source files.                                 |
-| `get_install_command` | Generates `bun` / `npx` / `pnpm` / `npm` commands for Web registry items (optionally bundled with a custom `themeId`) or `@voidmix/ui-native`.       |
-| `get_doc`             | Reads any documentation page in Markdown (such as `installation`, `theming`, `native/tokens`, or `native/components/approval-card`).                 |
-| `create_custom_theme` | Publishes a custom light/dark palette + radius + density theme to `/r/theme/<id>.json` and returns the install command and live preview link.        |
+| Tool                  | What it does                                                                                                                                                     |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `list_catalog`        | Lists Web (`components`, `blocks`, `screens`, `illustrations`, `motion`, `theme`) and React Native (`@voidmix/ui-native`) catalog entries.                       |
+| `search_components`   | Searches Web and React Native components, screens, and guides by keyword or alias (for example `"approval"`, `"command palette"`, `"bottom sheet"`).             |
+| `plan_workflow`       | Returns components, shared state guidance and a typed example for `chat`, `dashboard`, `approval` or `workspace`.                                                |
+| `get_component`       | Returns component documentation, declared props, defaults, controlled inputs, events, dependencies, install commands, and optionally full registry source files. |
+| `get_install_command` | Generates `bun` / `npx` / `pnpm` / `npm` commands for Web registry items (optionally bundled with a custom `themeId`) or `@voidmix/ui-native`.                   |
+| `get_doc`             | Reads any documentation page in Markdown (such as `installation`, `theming`, `native/tokens`, or `native/components/approval-card`).                             |
+| `create_custom_theme` | Publishes a custom light/dark palette + radius + density theme to `/r/theme/<id>.json` and returns the install command and live preview link.                    |
 
 ---
 

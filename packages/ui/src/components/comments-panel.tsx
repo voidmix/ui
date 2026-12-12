@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getEventTarget } from "../lib/dom";
@@ -57,6 +58,8 @@ export function CommentsPanel({
   onClose,
   className,
 }: CommentsPanelProps) {
+  const schedule = useSchedule();
+
   const [comments, setComments] = useState(initial);
   const [tab, setTab] = useState<Tab>("all");
   const [newest, setNewest] = useState(true);
@@ -105,7 +108,7 @@ export function CommentsPanel({
   const run = async (c: PanelComment) => {
     setEdits((e) => ({ ...e, [c.id]: "running" }));
     try {
-      await (onRunEdit ? onRunEdit(c) : new Promise((r) => setTimeout(r, 1100)));
+      await (onRunEdit ? onRunEdit(c) : new Promise<void>((r) => schedule.delay(r, 1100)));
       setEdits((e) => ({ ...e, [c.id]: "done" }));
     } catch {
       setEdits((e) => ({ ...e, [c.id]: "idle" }));
@@ -127,7 +130,7 @@ export function CommentsPanel({
     setNewest(true);
     setNow(Date.now());
     onAdd?.(comment);
-    requestAnimationFrame(() => listRef.current?.scrollTo({ top: 0, behavior: "smooth" }));
+    schedule.frame(() => listRef.current?.scrollTo({ top: 0, behavior: "smooth" }));
   };
 
   return (

@@ -6,8 +6,8 @@ import {
   formatBadgeCount,
   formatElapsedSeconds,
   resolveEffectiveMode,
-} from "../../packages/ui-native/src/lib/format";
-import { cn } from "../../packages/ui-native/src/lib/utils";
+} from "../src/lib/format";
+import { cn } from "../src/lib/utils";
 import {
   AGENT_RISK_TOKENS,
   AGENT_RUN_STATUS_TOKENS,
@@ -21,9 +21,9 @@ import {
   resolveElevation,
   resolveUiTheme,
   resolveUniwindThemeName,
-} from "../../packages/ui-native/src/tokens";
+} from "../src/tokens";
 
-const root = resolve(import.meta.dir, "../..");
+const root = resolve(import.meta.dir, "../../..");
 const nativePkgDir = join(root, "packages/ui-native");
 
 describe("@voidmix/ui-native tokens", () => {

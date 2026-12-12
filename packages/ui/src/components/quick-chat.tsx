@@ -1,5 +1,7 @@
 "use client";
 
+import { useTransaction } from "../internal/use-transaction";
+import { useMessages } from "../internal/locale";
 import {
   LayoutRightIcon,
   Maximize01Icon,
@@ -47,7 +49,7 @@ export function QuickChat({
   defaultMessages = [],
   onSend,
   suggestions = [],
-  placeholder = "Ask anything about this page…",
+  placeholder: customPlaceholder,
   className,
   ...props
 }: QuickChatProps) {
@@ -62,29 +64,35 @@ export function QuickChat({
     defaultValue: defaultMessages,
   });
 
+  const labels = useMessages();
+  const send = useTransaction(contextLabel);
+  const placeholder = customPlaceholder ?? labels.placeholder ?? "Ask anything about this page…";
   const [draft, setDraft] = useState("");
 
   const submitPrompt = (text: string) => {
     const clean = text.trim();
     if (!clean) return;
     if (onSend) {
-      onSend(clean);
-    } else {
+      return send.run(
+        () => onSend(clean),
+        () => setDraft((value) => (value === text ? "" : value)),
+      );
+    } else if (!controlledMessages) {
       const nextUser: QuickChatMessage = {
         id: `u-${Date.now()}`,
         role: "user",
         content: clean,
-        timestamp: "Just now",
+        timestamp: labels.justNow ?? "Just now",
       };
       const nextReply: QuickChatMessage = {
         id: `a-${Date.now() + 1}`,
         role: "assistant",
         content: `Demo · Checking "${clean}" in ${contextLabel}. Ready to draft the next action or inspect linked records.`,
-        timestamp: "Just now",
+        timestamp: labels.justNow ?? "Just now",
       };
       setMessages((previous) => [...previous, nextUser, nextReply]);
+      setDraft("");
     }
-    setDraft("");
   };
 
   const handleSubmit = (event: FormEvent) => {
@@ -222,6 +230,7 @@ export function QuickChat({
             <button
               key={item}
               type="button"
+              disabled={send.pending || (!onSend && !!controlledMessages)}
               onClick={() => submitPrompt(item)}
               className={cn(
                 "cursor-pointer rounded-full border border-border bg-background px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
@@ -234,16 +243,18 @@ export function QuickChat({
         </div>
       )}
 
+      {send.failed && <p role="alert">{labels.failure ?? "Action failed. Try again."}</p>}
       <form
+        aria-busy={send.pending}
         onSubmit={handleSubmit}
         className="flex items-center gap-1.5 border-t border-border bg-card p-2.5"
       >
         <input
           type="text"
           value={draft}
-          onChange={(event) => setDraft(event.target.value)}
+          onChange={(event) => setDraft(event.currentTarget.value)}
           placeholder={placeholder}
-          aria-label="Quick chat prompt"
+          aria-label={labels.prompt ?? "Quick chat prompt"}
           className={cn(
             "h-8 min-w-0 flex-1 rounded-control border border-border bg-background px-2.5 text-xs text-foreground outline-none placeholder:text-muted-foreground",
             focus,
@@ -251,8 +262,8 @@ export function QuickChat({
         />
         <button
           type="submit"
-          disabled={!draft.trim()}
-          aria-label="Send message"
+          disabled={send.pending || (!onSend && !!controlledMessages) || !draft.trim()}
+          aria-label={labels.send ?? "Send message"}
           className={cn(
             "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-control bg-primary text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40",
             focus,

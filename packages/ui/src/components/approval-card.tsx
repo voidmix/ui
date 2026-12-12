@@ -1,10 +1,11 @@
 "use client";
 
+import { useTransaction } from "../internal/use-transaction";
+import { useMessages } from "../internal/locale";
 import { createUseNow } from "../internal/use-now";
 
-import { cva } from "class-variance-authority";
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { getActiveElement } from "../lib/dom";
+import { getActiveElement, getEventTarget } from "../lib/dom";
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "../lib/use-isomorphic-layout-effect";
 import { cn } from "../lib/utils";
 
@@ -41,39 +42,22 @@ export type ApprovalCardProps = {
 
 const RISK_LABEL: Record<ApprovalRisk, string> = { low: "Low", medium: "Medium", high: "High" };
 
-const riskBadgeVariants = cva(
-  "mt-px inline-flex h-[22px] items-center gap-1.5 rounded-sm px-[7px] text-xs leading-none font-medium whitespace-nowrap forced-colors:border forced-colors:border-[CanvasText]",
-  {
-    variants: {
-      risk: {
-        low: "bg-muted text-muted-foreground",
-        medium: "bg-warning-soft text-warning",
-        high: "bg-destructive-soft text-destructive",
-      },
-    },
-    defaultVariants: {
-      risk: "low",
-    },
-  },
-);
+const riskBadgeBase =
+  "mt-px inline-flex h-[22px] items-center gap-1.5 rounded-sm px-[7px] text-xs leading-none font-medium whitespace-nowrap forced-colors:border forced-colors:border-[CanvasText]";
+const riskBadgeVariants = {
+  low: "bg-muted text-muted-foreground",
+  medium: "bg-warning-soft text-warning",
+  high: "bg-destructive-soft text-destructive",
+};
 
-const actionButtonVariants = cva(
-  "inline-flex h-[34px] cursor-pointer items-center justify-center gap-2 rounded-lg border-0 px-3 font-[inherit] text-[13px] leading-none font-medium whitespace-nowrap [-webkit-tap-highlight-color:transparent] transition-[background-color,box-shadow,transform,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none @max-[400px]:flex-[1_1_0] @max-[400px]:px-2.5 [@media(pointer:coarse)]:min-h-[38px] forced-colors:border forced-colors:border-[ButtonText]",
-  {
-    variants: {
-      variant: {
-        primary: "bg-primary pe-2 text-primary-foreground shadow-xs hover:bg-primary/90",
-        quiet:
-          "bg-transparent pe-2 text-foreground hover:bg-foreground/8 dark:hover:bg-foreground/10",
-        ghost:
-          "bg-transparent text-muted-foreground hover:bg-foreground/8 hover:text-foreground dark:hover:bg-foreground/10",
-      },
-    },
-    defaultVariants: {
-      variant: "quiet",
-    },
-  },
-);
+const actionButtonBase =
+  "inline-flex h-[34px] cursor-pointer items-center justify-center gap-2 rounded-lg border-0 px-3 font-[inherit] text-[13px] leading-none font-medium whitespace-nowrap [-webkit-tap-highlight-color:transparent] transition-[background-color,box-shadow,transform,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none @max-[400px]:flex-[1_1_0] @max-[400px]:px-2.5 [@media(pointer:coarse)]:min-h-[38px] forced-colors:border forced-colors:border-[ButtonText]";
+const actionButtonVariants = {
+  primary: "bg-primary pe-2 text-primary-foreground shadow-xs hover:bg-primary/90",
+  quiet: "bg-transparent pe-2 text-foreground hover:bg-foreground/8 dark:hover:bg-foreground/10",
+  ghost:
+    "bg-transparent text-muted-foreground hover:bg-foreground/8 hover:text-foreground dark:hover:bg-foreground/10",
+};
 
 const useNow = createUseNow(30000);
 
@@ -94,8 +78,8 @@ export function ApprovalCard({
   onExpire,
   allowAlways = true,
   alwaysLabel = "Always allow this action",
-  approveLabel = "Approve",
-  denyLabel = "Deny",
+  approveLabel: approveText,
+  denyLabel: denyText,
   editLabel = "Edit",
   shortcuts = true,
   label,
@@ -108,34 +92,37 @@ export function ApprovalCard({
   const resolved = status !== "pending";
 
   const [always, setAlways] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const labels = useMessages();
+  const approveLabel = approveText ?? labels.approve ?? "Approve";
+  const denyLabel = denyText ?? labels.deny ?? "Deny";
+  const { pending: busy, run, failed } = useTransaction(status);
   const [reason, setReason] = useState<DenyReason>("user");
   const [decidedAt, setDecidedAt] = useState<number | null>(() => (resolved ? Date.now() : null));
-  const [announce, setAnnounce] = useState("");
+  const resolvedLabel =
+    status === "approved"
+      ? (labels.approved ?? "Approved")
+      : reason === "timeout"
+        ? (labels.expired ?? "Expired")
+        : (labels.denied ?? "Denied");
   const [hover, setHover] = useState(false);
   const [focusIn, setFocusIn] = useState(false);
   const [mod, setMod] = useState("⌘");
 
   const [prev, setPrev] = useState(status);
-  const [leaving, setLeaving] = useState(false);
-  const [entering, setEntering] = useState(false);
+  const [phase, setPhase] = useState<"enter" | "leave">();
+  const leaving = phase === "leave";
+  const entering = phase === "enter";
   if (prev !== status) {
     setPrev(status);
     if (status === "pending") {
-      setLeaving(false);
-      setEntering(true);
+      setPhase("enter");
       setAlways(false);
-      setBusy(false);
+
       setReason("user");
       setDecidedAt(null);
-      setAnnounce("");
     } else {
-      setLeaving(prev === "pending");
-      setEntering(false);
+      setPhase(prev === "pending" ? "leave" : undefined);
       setDecidedAt(Date.now());
-      setAnnounce(
-        `${status === "approved" ? "Approved" : reason === "timeout" ? "Expired" : "Denied"}: ${title}`,
-      );
     }
   }
 
@@ -153,29 +140,27 @@ export function ApprovalCard({
     if (!/mac|iphone|ipad|ipod/i.test(p || navigator.userAgent)) setMod("Ctrl");
   }, []);
 
-  const approve = async () => {
-    if (resolved || busy) return;
-    try {
-      const result = onApprove?.({ always: allowAlways && always });
-      if (result && typeof result.then === "function") {
-        setBusy(true);
-        await result;
-      }
-    } catch {
-      setAnnounce("Approval failed. Try again.");
-      return;
-    } finally {
-      setBusy(false);
-    }
-    if (statusProp === undefined) setInner("approved");
+  const approve = () => {
+    if (!resolved)
+      void run(
+        () => onApprove?.({ always: allowAlways && always }),
+        () => {
+          if (statusProp === undefined) setInner("approved");
+        },
+      );
   };
-
   const deny = (why: DenyReason = "user") => {
-    if (resolved || (busy && why === "user")) return;
-    setReason(why);
-    if (why === "timeout") onExpire?.();
-    onDeny?.({ reason: why });
-    if (statusProp === undefined) setInner("denied");
+    if (!resolved)
+      void run(
+        async () => {
+          if (why === "timeout") await onExpire?.();
+          await onDeny?.({ reason: why });
+        },
+        () => {
+          setReason(why);
+          if (statusProp === undefined) setInner("denied");
+        },
+      );
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -292,8 +277,6 @@ export function ApprovalCard({
   const descId = `${id}-desc`;
   const timerId = `${id}-timer`;
   const body = preview ?? children;
-  const resolvedLabel =
-    status === "approved" ? "Approved" : reason === "timeout" ? "Expired" : "Denied";
   const describedBy = [description ? descId : null, total && !resolved ? timerId : null]
     .filter(Boolean)
     .join(" ");
@@ -313,7 +296,7 @@ export function ApprovalCard({
           type="checkbox"
           checked={always}
           disabled={busy}
-          onChange={(e) => setAlways(e.target.checked)}
+          onChange={(e) => setAlways(e.currentTarget.checked)}
           className="peer m-0 size-4 cursor-pointer appearance-none rounded-[5px] bg-card ring-1 ring-inset ring-input transition-[background-color,box-shadow] duration-150 ease-out hover:ring-foreground/40 checked:bg-primary checked:ring-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none forced-colors:appearance-auto"
         />
         <svg
@@ -365,7 +348,7 @@ export function ApprovalCard({
           <button
             type="button"
             data-slot="approval-card-edit"
-            className={cn(actionButtonVariants({ variant: "ghost" }), busy && "opacity-50")}
+            className={cn(actionButtonBase, actionButtonVariants.ghost, busy && "opacity-50")}
             aria-disabled={busy || undefined}
             onClick={() => !busy && onEdit()}
           >
@@ -375,7 +358,7 @@ export function ApprovalCard({
         <button
           type="button"
           data-slot="approval-card-deny"
-          className={cn(actionButtonVariants({ variant: "quiet" }), busy && "opacity-50")}
+          className={cn(actionButtonBase, actionButtonVariants.quiet, busy && "opacity-50")}
           aria-keyshortcuts={shortcuts ? "Escape" : undefined}
           aria-disabled={busy || undefined}
           onClick={() => deny("user")}
@@ -394,7 +377,7 @@ export function ApprovalCard({
           ref={approveBtn}
           type="button"
           data-slot="approval-card-approve"
-          className={cn(actionButtonVariants({ variant: "primary" }), busy && "cursor-progress")}
+          className={cn(actionButtonBase, actionButtonVariants.primary, busy && "cursor-progress")}
           aria-keyshortcuts={shortcuts ? "Meta+Enter Control+Enter" : undefined}
           aria-disabled={busy || undefined}
           onClick={() => void approve()}
@@ -485,9 +468,8 @@ export function ApprovalCard({
               "animate-in fade-in-0 slide-in-from-bottom-1 blur-in-2 animation-duration-[420ms] delay-[80ms] ease-[cubic-bezier(0.22,1,0.36,1)] fill-mode-both motion-reduce:animation-duration-[1ms] motion-reduce:delay-0",
           )}
           onAnimationEnd={(e) => {
-            if (e.target !== e.currentTarget) return;
-            if (leaving) setLeaving(false);
-            if (entering) setEntering(false);
+            if (getEventTarget(e.nativeEvent) !== e.currentTarget) return;
+            setPhase(undefined);
           }}
         >
           <div
@@ -538,7 +520,7 @@ export function ApprovalCard({
               {risk && (
                 <span
                   data-slot="approval-card-risk"
-                  className={riskBadgeVariants({ risk })}
+                  className={cn(riskBadgeBase, riskBadgeVariants[risk])}
                   data-risk={risk}
                 >
                   <span className="hidden" aria-hidden="true" />
@@ -664,8 +646,9 @@ export function ApprovalCard({
         </div>
       )}
 
+      {failed && <span role="alert">{labels.failure ?? "Approval failed. Try again."}</span>}
       <span className="sr-only" role="status" aria-live="polite">
-        {announce}
+        {resolved && resolvedLabel + ": " + title}
       </span>
     </div>
   );

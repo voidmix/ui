@@ -7,10 +7,17 @@ import { ActiveAgentOverview, type FleetAgent } from "../components/active-agent
 import { RunReviewQueue, type AgentTask } from "../components/run-review-queue";
 import { cn } from "../lib/utils";
 
-export type MissionStatus = "queued" | "running" | "waiting" | "done" | "failed";
-
-export type MissionAgent = {
-  id: string;
+import {
+  decisionStatus,
+  requestRevision,
+  type AgentStatus,
+  type AgentDecision,
+  type AgentRequest,
+} from "../lib/agent-run";
+import { useRequestActions } from "../internal/use-request-actions";
+import { useMessages } from "../internal/locale";
+export type MissionStatus = AgentStatus;
+export type MissionAgent = AgentRequest & {
   name: string;
   model?: string;
 
@@ -70,14 +77,6 @@ const keep = (a: MissionAgent, filter: MissionFilter): MissionAgent | null => {
   return matches(a, filter) || kids.length ? { ...a, children: kids } : null;
 };
 
-type Answer = "approve" | "reject" | "retry" | "dismiss";
-const AFTER: Record<Answer, MissionStatus> = {
-  approve: "running",
-  reject: "failed",
-  retry: "running",
-  dismiss: "done",
-};
-
 export function RunOperationsPanel({
   agents: given,
   events: givenEvents = [],
@@ -90,7 +89,7 @@ export function RunOperationsPanel({
   onReject,
   onRetry,
   onDismiss,
-  title = "Mission control",
+  title: customTitle,
   className,
 }: RunOperationsPanelProps) {
   const [innerFilter, setInnerFilter] = useState(defaultFilter);
@@ -112,12 +111,18 @@ export function RunOperationsPanel({
 
   const [pointed, setPointed] = useState<string | null>(null);
 
-  const [answers, setAnswers] = useState<
-    Record<string, { from: MissionStatus; to: MissionStatus }>
-  >({});
+  const messages = useMessages();
+  const title = customTitle ?? messages.mission ?? "Mission control";
+  const rawById = new Map(given.flatMap(walk).map((a) => [a.id, a]));
+  const actions = useRequestActions<MissionStatus>(
+    new Map(
+      Array.from(rawById, ([id, a]) => [id, requestRevision(a, a.started, a.task, a.ask, a.error)]),
+    ),
+  );
+  const settledIds = new Set<string>();
   const apply = (a: MissionAgent): MissionAgent => {
-    const done = answers[a.id];
-    const status = done && done.from === a.status ? done.to : a.status;
+    const status = actions.get(a.id)?.value ?? a.status;
+    if (status !== a.status && status !== "waiting" && status !== "failed") settledIds.add(a.id);
     const changed = status !== a.status;
     return {
       ...a,
@@ -128,21 +133,14 @@ export function RunOperationsPanel({
     };
   };
   const agents = given.map(apply);
-  const rawById = new Map(given.flatMap(walk).map((a) => [a.id, a]));
-  const answer = (id: string, action: Answer) => {
+  const answer = (id: string, action: AgentDecision) => {
     const a = rawById.get(id);
     if (!a) return;
-    setAnswers((all) => ({ ...all, [id]: { from: a.status, to: AFTER[action] } }));
-    ({ approve: onApprove, reject: onReject, retry: onRetry, dismiss: onDismiss })[action]?.(a);
+    const handler = { approve: onApprove, reject: onReject, retry: onRetry, dismiss: onDismiss }[
+      action
+    ];
+    return actions.run(id, () => handler?.(a), decisionStatus[action]);
   };
-
-  const settledIds = new Set(
-    Object.keys(answers).filter((id) =>
-      agents
-        .flatMap(walk)
-        .some((a) => a.id === id && a.status !== "waiting" && a.status !== "failed"),
-    ),
-  );
   const events = givenEvents.map((e) =>
     settledIds.has(e.agent) && (e.kind === "needs" || e.kind === "failed")
       ? { ...e, kind: "done" as const }
@@ -184,6 +182,7 @@ export function RunOperationsPanel({
 
   const toFleet = (a: MissionAgent): FleetAgent => ({
     id: a.id,
+    requestId: a.requestId,
     name: a.name,
     task: a.task,
     model: a.model,
@@ -202,6 +201,7 @@ export function RunOperationsPanel({
     .filter((a) => ids.has(a.id) && (a.status === "waiting" || a.status === "failed"))
     .map((a) => ({
       id: a.id,
+      requestId: a.requestId,
       title: a.task,
       description: a.ask ?? a.error,
       agent: a.status === "waiting" ? `Asked by ${a.name}` : `Stopped in ${a.name}`,
@@ -219,6 +219,7 @@ export function RunOperationsPanel({
       )}
       aria-label={title}
     >
+      {actions.failed && <p role="alert">{messages.failure ?? "Action failed. Try again."}</p>}
       <header
         data-slot="mission-control-bar"
         className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2"
@@ -234,7 +235,7 @@ export function RunOperationsPanel({
           data-slot="mission-control-filter"
           className="no-scrollbar flex max-w-full gap-0.5 overflow-x-auto rounded-[9px] bg-muted p-0.5 [&::-webkit-scrollbar]:hidden"
           role="radiogroup"
-          aria-label="Show agents"
+          aria-label={messages.showAgents ?? "Show agents"}
           onKeyDown={onFilterKey}
         >
           {FILTERS.map((f) => {
@@ -252,7 +253,7 @@ export function RunOperationsPanel({
                 disabled={n === 0 && f.id !== "all"}
                 onClick={() => pick(f.id)}
               >
-                {f.label}
+                {messages[f.id] ?? f.label}
                 <span
                   data-slot="mission-control-count"
                   className="tabular-nums text-muted-foreground/80"
@@ -271,7 +272,7 @@ export function RunOperationsPanel({
         since={since}
         until={now}
         board={false}
-        title="Since you looked"
+        title={messages.recap ?? "Since you looked"}
         replay={0}
         onHover={(e) => setPointed(e ? (e as MissionEvent).agent : null)}
       />
@@ -291,7 +292,7 @@ export function RunOperationsPanel({
               className="[--ui-agfc-card-w:272px] [--ui-agfc-gap:48px] [--ui-agfc-main-w:312px] [&_[data-slot=agent-fleet-bar]]:-mx-4 [&_[data-slot=agent-fleet-bar]]:mt-0 [&_[data-slot=agent-fleet-bar]]:mb-4 [&_[data-slot=agent-fleet-bar]]:border-b [&_[data-slot=agent-fleet-bar]]:border-border/70 [&_[data-slot=agent-fleet-bar]]:px-4 [&_[data-slot=agent-fleet-bar]]:py-3.5 [&_[data-slot=agent-fleet-title]]:text-[13px] [&_[data-slot=agent-fleet-title]]:leading-5"
               agents={shown.map(toFleet)}
               now={now}
-              title="Agents"
+              title={messages.agents ?? "Agents"}
               highlight={pointed}
               onResolve={(a, action) => answer(a.id, action)}
             />
@@ -322,7 +323,7 @@ export function RunOperationsPanel({
             view="list"
             lanes={["needs"]}
             highlight={pointed && needs.some((t) => t.id === pointed) ? pointed : null}
-            title="Inbox"
+            title={messages.inbox ?? "Inbox"}
             onApprove={(t) => answer(agentOf(t).id, "approve")}
             onReject={(t) => answer(agentOf(t).id, "reject")}
             onRetry={(t) => answer(agentOf(t).id, "retry")}

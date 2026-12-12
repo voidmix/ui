@@ -9,7 +9,10 @@ import { createUseNow } from "../internal/use-now";
 import { prefersReducedMotion as reduced } from "../internal/reduced-motion";
 import { SparkIcon as Spark } from "../internal/inline-icons";
 
-export type AgentTaskStatus = "running" | "waiting" | "done" | "failed";
+import { requestRevision, type AgentStatus } from "../lib/agent-run";
+import { useRequestActions } from "../internal/use-request-actions";
+import { useMessages } from "../internal/locale";
+export type AgentTaskStatus = Exclude<AgentStatus, "queued">;
 
 export type AgentTaskStep = {
   label: string;
@@ -18,6 +21,7 @@ export type AgentTaskStep = {
 };
 
 export type AgentTask = {
+  requestId?: string;
   id: string;
   title: string;
 
@@ -250,36 +254,45 @@ export function RunReviewQueue({
   const layout = view ?? innerView;
   const [opened, setOpened] = useState<string | null>(null);
 
-  const [local, setLocal] = useState<
-    Record<string, { status: AgentTaskStatus; startedAt?: number; steps?: AgentTaskStep[] }>
-  >({});
-
+  const messages = useMessages();
   const ids = new Map<string, number>();
-  const list: Item[] = (Array.isArray(tasks) ? tasks : [])
+  const requests = (Array.isArray(tasks) ? tasks : [])
     .filter((t): t is AgentTask => !!t && typeof t === "object")
     .map((src) => {
       const id = String(src.id ?? "");
       const n = ids.get(id) ?? 0;
       ids.set(id, n + 1);
-      const key = n ? `${id}#${n}` : id;
-      const t = local[key] ? { ...src, ...local[key] } : src;
-      const steps = (Array.isArray(t.steps) ? t.steps : [])
-        .filter(
-          (x): x is AgentTaskStep =>
-            !!x && typeof x === "object" && String(x.label ?? "").trim() !== "",
-        )
-        .map((x) => ({ label: String(x.label), time: x.time ? String(x.time) : undefined }));
-      return {
-        ...t,
-        key,
-        src,
-        status: toStatus(t.status),
-        title: String(t.title ?? "").trim() || "Untitled task",
-        steps,
-      };
+      return { src, key: JSON.stringify([id, n]) };
     });
+  const actions = useRequestActions<Partial<AgentTask>>(
+    new Map(
+      requests.map(({ key, src }) => [
+        key,
+        requestRevision(src, src.startedAt, src.title, src.description),
+      ]),
+    ),
+  );
+  const list: Item[] = requests.map(({ key, src }) => {
+    const t = { ...src, ...actions.get(key)?.value };
+    const steps = (Array.isArray(t.steps) ? t.steps : [])
+      .filter(
+        (x): x is AgentTaskStep =>
+          !!x && typeof x === "object" && String(x.label ?? "").trim() !== "",
+      )
+      .map((x) => ({ label: String(x.label), time: x.time ? String(x.time) : undefined }));
+    return {
+      ...t,
+      key,
+      src,
+      status: toStatus(t.status),
+      title: String(t.title ?? "").trim() || "Untitled task",
+      steps,
+    };
+  });
 
   const seen = useRef<Record<string, number>>({});
+  const keys = new Set(list.map((t) => t.key));
+  for (const key of Object.keys(seen.current)) if (!keys.has(key)) delete seen.current[key];
   for (const t of list) seen.current[t.key] ??= Date.now();
   const sinceOf = (t: Item) => {
     if (!live(t.status)) return undefined;
@@ -348,15 +361,17 @@ export function RunReviewQueue({
     note: string,
     handler?: (t: AgentTask) => void,
   ) => {
-    if (handler) return handler(task.src);
-    setLocal((l) => ({
-      ...l,
-      [task.key]: {
-        status: next,
-        startedAt: Date.now(),
-        steps: [...(task.steps ?? []), { label: note, time: "now" }],
-      },
-    }));
+    void actions.run(
+      task.key,
+      () => handler?.(task.src),
+      handler
+        ? undefined
+        : {
+            status: next,
+            startedAt: Date.now(),
+            steps: [...(task.steps ?? []), { label: note, time: "now" }],
+          },
+    );
   };
   const toggle = (id: string) => setOpened((o) => (o === id ? null : id));
   const onKeyDown = (e: KeyboardEvent) => {
@@ -544,16 +559,18 @@ export function RunReviewQueue({
                     <button
                       type="button"
                       className={actionBtnVariants({ intent: "secondary" })}
+                      disabled={actions.get(t.key)?.pending}
                       onClick={() => decide(t, "failed", "You rejected the request", onReject)}
                     >
-                      Reject
+                      {messages.reject ?? "Reject"}
                     </button>
                     <button
                       type="button"
                       className={actionBtnVariants({ intent: "primary" })}
+                      disabled={actions.get(t.key)?.pending}
                       onClick={() => decide(t, "running", "You approved – continuing", onApprove)}
                     >
-                      Approve
+                      {messages.approve ?? "Approve"}
                     </button>
                   </>
                 )}
@@ -561,9 +578,10 @@ export function RunReviewQueue({
                   <button
                     type="button"
                     className={actionBtnVariants({ intent: "primary" })}
+                    disabled={actions.get(t.key)?.pending}
                     onClick={() => decide(t, "running", "Retrying", onRetry)}
                   >
-                    Retry
+                    {messages.retry ?? "Retry"}
                   </button>
                 )}
                 {(t.status === "running" || t.status === "done") && onOpen && (
@@ -601,6 +619,7 @@ export function RunReviewQueue({
       data-view={layout}
       onKeyDown={onKeyDown}
     >
+      {actions.failed && <p role="alert">{messages.failure ?? "Action failed. Try again."}</p>}
       <div
         data-slot="agent-inbox-bar"
         className="flex items-center justify-between gap-3 mb-3 px-0.5"

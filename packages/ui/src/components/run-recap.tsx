@@ -1,5 +1,7 @@
 "use client";
 
+import { LocaleContext } from "../internal/locale";
+import { useContext } from "react";
 import { cva } from "class-variance-authority";
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { getActiveElement } from "../lib/dom";
@@ -117,19 +119,22 @@ export function RunRecap({
   limit = 3,
   board = true,
   replay = 1800,
-  locale,
+  locale: customLocale,
   onHover,
   className,
 }: RunRecapProps) {
   const id = "rcp-" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const start = ms(since);
+  const settings = useContext(LocaleContext);
+  const locale = customLocale ?? settings.locale;
+  const timeZone = settings.timeZone;
+  const start = Number.isFinite(ms(since)) ? ms(since) : 0;
 
   const [opened] = useState(() => Date.now());
-  const end = until !== undefined ? ms(until) : opened;
+  const end = until !== undefined && Number.isFinite(ms(until)) ? ms(until) : opened;
   const total = Math.max(1, end - start);
   const time = useMemo(
-    () => new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" }),
-    [locale],
+    () => new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit", timeZone }),
+    [locale, timeZone],
   );
 
   const list = useMemo(

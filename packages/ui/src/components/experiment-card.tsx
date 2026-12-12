@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import {
   useEffect,
@@ -142,6 +143,8 @@ export function ExperimentCard({
   onOpenChange,
   className,
 }: ExperimentCardProps) {
+  const schedule = useSchedule();
+
   const uid = useId();
   const [innerOpen, setInnerOpen] = useState(defaultOpen);
   const isOpen = open ?? innerOpen;
@@ -257,7 +260,7 @@ export function ExperimentCard({
     e.preventDefault();
     const next = metrics[(to + metrics.length) % metrics.length];
     setMetric(next.id);
-    requestAnimationFrame(() =>
+    schedule.frame(() =>
       switchRef.current?.querySelector<HTMLElement>('[aria-checked="true"]')?.focus(),
     );
   };

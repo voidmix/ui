@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import {
   useEffect,
@@ -452,6 +453,8 @@ export function CriticalPath({
   formatDuration = seconds,
   className,
 }: CriticalPathProps) {
+  const jobs = useSchedule();
+
   const fmt = formatDuration;
   const rootRef = useRef<HTMLDivElement>(null);
   const plotRef = useRef<HTMLDivElement>(null);
@@ -878,7 +881,7 @@ export function CriticalPath({
       }
       // The click the browser sends after a drag counts for nothing
       dragged.current = true;
-      window.setTimeout(() => (dragged.current = false), 0);
+      jobs.delay(() => (dragged.current = false), 0);
       if (cd.mode === "lane") {
         // It glides from where it was let go into its lane – no jump, no replayed animation
         const tw = tweens.current.get(cd.id);

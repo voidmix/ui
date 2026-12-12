@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import { formatElapsed as took } from "../internal/duration";
 import { cva } from "class-variance-authority";
@@ -788,6 +789,8 @@ export function ExecutionSequence({
   formatTime = clock,
   className,
 }: ExecutionSequenceProps) {
+  const schedule = useSchedule();
+
   const n = Math.max(1, participants.length);
   const col = useMemo(() => new Map(participants.map((p, i) => [p.id, i])), [participants]);
   const colorOf = useMemo(() => {
@@ -974,7 +977,7 @@ export function ExecutionSequence({
           o.kind === "agent"
             ? heads.current.get(o.id)
             : items.current[rowsRef.current.findIndex((r) => r.m.id === o.id)];
-        window.requestAnimationFrame(() => el?.focus());
+        schedule.frame(() => el?.focus());
       }
       return null;
     });

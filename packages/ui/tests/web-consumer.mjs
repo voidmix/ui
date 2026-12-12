@@ -154,3 +154,36 @@ plugin.watchChange(linked, { event: "update" });
 assert.match(readSources(), /components\/dialog\.js/);
 plugin.watchChange(linked, { event: "delete" });
 assert.doesNotMatch(readSources(), /components\/dialog\.js/);
+
+// Consumer bundles include transitive JS and tree-shake named imports. Only the host React runtime is external.
+for (const [entry, names, limit] of [
+  ["components/button", "Button", 14000],
+  ["components/approval-card", "ApprovalCard", 16000],
+  ["components/chat-composer", "ChatComposer", 23500],
+  ["blocks/run-operations-panel", "RunOperationsPanel", 30500],
+  ["components/command-menu", "CommandMenu", 43000],
+  ["icons", "StaticIcon, Tick02IconData", 700],
+  ["icons/check", "Check", 53000],
+]) {
+  writeFileSync(
+    "probe.js",
+    `import {${names}} from "@voidmix/ui/${entry}";globalThis.probe=[${names}];`,
+  );
+  const { output } = await build({
+    configFile: false,
+    logLevel: "error",
+    build: {
+      write: false,
+      rolldownOptions: { input: "probe.js", external: [/^react(?:-dom)?(?:$|\/)/] },
+    },
+  });
+  const bytes = output.reduce(
+    (total, f) => total + (f.type === "chunk" ? gzipSync(f.code, { level: 9 }).byteLength : 0),
+    0,
+  );
+  console.log(entry, names, "JS gzip", bytes, "B");
+  assert.ok(
+    bytes > 0 && bytes <= limit,
+    entry + " JS gzip budget " + limit + " B, got " + bytes + " B",
+  );
+}

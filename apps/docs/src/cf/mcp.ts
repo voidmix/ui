@@ -46,6 +46,18 @@ interface JsonRpcRequest {
 
 const TOOLS = [
   {
+    name: "plan_workflow",
+    description:
+      "Recommend compatible components, state ownership and a typed React example for an agent workflow.",
+    inputSchema: {
+      type: "object",
+      required: ["scenario"],
+      properties: {
+        scenario: { type: "string", enum: ["chat", "approval", "dashboard", "workspace"] },
+      },
+    },
+  },
+  {
     name: "list_catalog",
     description:
       "List available Voidmix UI catalog items for Web (@voidmix/ui) and/or React Native (@voidmix/ui-native).",
@@ -454,6 +466,19 @@ async function executeTool(
     };
   }
 
+  if (name === "plan_workflow") {
+    const scenario = args.scenario;
+    if (
+      typeof scenario !== "string" ||
+      !["chat", "approval", "dashboard", "workspace"].includes(scenario)
+    )
+      return { text: "Unknown workflow.", isError: true };
+    return {
+      text: JSON.stringify(
+        await fetchAssetJson(env, origin, "/r/contracts/workflow-" + scenario + ".json"),
+      ),
+    };
+  }
   if (name === "get_component") {
     const rawSlug =
       typeof args.slug === "string" ? args.slug.trim().replace(/^@voidmix\//, "") : "";
@@ -471,6 +496,7 @@ async function executeTool(
       if (!markdown) return null;
       return {
         platform: "native",
+        contract: await fetchAssetJson(env, origin, "/r/contracts/native/" + leaf + ".json"),
         slug: leaf,
         package: "@voidmix/ui-native",
         importPath: `@voidmix/ui-native/components/${leaf}`,
@@ -504,6 +530,9 @@ async function executeTool(
         title: item.title,
         description: item.description,
         dependencies: item.dependencies ?? [],
+        contract: ["components", "blocks"].includes(section)
+          ? await fetchAssetJson(env, origin, "/r/contracts/" + item.name + ".json")
+          : undefined,
         registryUrl: `${origin}/r/${item.name}.json`,
         shadcnInstallCommand: `bunx shadcn@latest add ${origin}/r/${item.name}.json`,
         npmImportPath:
@@ -688,7 +717,7 @@ async function handleRpcMessage(
         },
         serverInfo: SERVER_INFO,
         instructions:
-          "Voidmix UI remote MCP server for React 19 (@voidmix/ui) and React Native (@voidmix/ui-native). Use search_components to find components/blocks/screens, get_component or get_doc for props and examples, get_install_command for CLI commands, and create_custom_theme to publish custom shadcn theme registries.",
+          "Voidmix UI remote MCP server for React 19 (@voidmix/ui) and React Native (@voidmix/ui-native). Use plan_workflow for composition, search_components to find components/blocks/screens, get_component or get_doc for props and examples, get_install_command for CLI commands, and create_custom_theme to publish custom shadcn theme registries.",
       },
     };
   }

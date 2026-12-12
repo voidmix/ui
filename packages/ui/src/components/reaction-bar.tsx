@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import { useRef, useState, type ReactNode } from "react";
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "../lib/use-isomorphic-layout-effect";
@@ -113,6 +114,8 @@ export function ReactionBar({
 }
 
 function Count({ value }: { value: number }) {
+  const schedule = useSchedule();
+
   const text = value > 0 ? short(value) : "";
   const outer = useRef<HTMLSpanElement>(null);
   const inner = useRef<HTMLSpanElement>(null);
@@ -125,7 +128,7 @@ function Count({ value }: { value: number }) {
     o.style.width = `${i.offsetWidth}px`;
     if (first.current) {
       first.current = false;
-      requestAnimationFrame(() => o.setAttribute("data-smooth", ""));
+      schedule.frame(() => o.setAttribute("data-smooth", ""));
     }
   }, [text]);
 

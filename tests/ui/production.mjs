@@ -57,6 +57,7 @@ try {
   const smokeArgs = revision ? [origin, revision] : [origin];
   for (const [file, ...args] of [
     ["tests/smoke/site.mjs", ...smokeArgs],
+    ["tests/smoke/mcp.mjs", origin],
     ["tests/ui/first-paint.mjs", origin],
     ["tests/ui/docs.mjs", origin],
     ["tests/ui/accessibility.mjs", origin],

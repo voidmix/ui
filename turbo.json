@@ -1,0 +1,88 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": ["tsconfig.json"],
+  "globalPassThroughEnv": [
+    "PLAYWRIGHT_BROWSERS_PATH",
+    "CI",
+    "GITHUB_ACTIONS",
+    "HTTPS_PROXY",
+    "HTTP_PROXY",
+    "NO_PROXY",
+    "NODE_EXTRA_CA_CERTS",
+    "BUN_INSTALL_CACHE_DIR"
+  ],
+  "tasks": {
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck"]
+    },
+    "test": {
+      "dependsOn": ["^typecheck"]
+    },
+    "docs#test": {
+      "dependsOn": ["compile", "^typecheck"]
+    },
+    "docs#build": {
+      "dependsOn": ["compile", "^typecheck"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/scripts/**",
+        "$TURBO_ROOT$/examples/agent-workflows/src/workspace.tsx"
+      ],
+      "env": ["VOIDMIX_GIT_COMMIT_SHA", "GITHUB_SHA"],
+      "outputs": [".output/**", ".wrangler/deploy/**"]
+    },
+    "test:ui": {
+      "cache": false,
+      "dependsOn": ["docs#compile"]
+    },
+    "test:e2e": {
+      "cache": false,
+      "dependsOn": ["build"],
+      "env": ["VOIDMIX_GIT_COMMIT_SHA"]
+    },
+    "test:pkg": {
+      "cache": false
+    },
+    "test:tanstack-start": {
+      "cache": false
+    },
+    "test:matrix": {
+      "cache": false
+    },
+    "test:visual": {
+      "cache": false
+    },
+    "test:perf": {
+      "cache": false
+    },
+    "docs#typecheck": {
+      "dependsOn": ["^typecheck", "compile"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/scripts/**", "$TURBO_ROOT$/tests/ui/**"]
+    },
+    "@voidmix/ui-native#test": {
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/apps/docs/content/**"]
+    },
+    "voidmix-agent-workflows#build": {
+      "dependsOn": ["^typecheck"],
+      "outputs": ["dist/**"]
+    },
+    "voidmix-agent-workflows#test:ui": {
+      "dependsOn": ["build"],
+      "cache": false
+    },
+    "test:vite": {
+      "cache": false
+    },
+    "docs#compile": {
+      "outputs": [".source/**"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/scripts/**"]
+    },
+    "@voidmix/ui#typecheck": {
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/charts/src/**"]
+    }
+  }
+}

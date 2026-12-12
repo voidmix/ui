@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import { useRef, useState } from "react";
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "../lib/use-isomorphic-layout-effect";
@@ -32,6 +33,8 @@ const actionBtnClass = cn(
 );
 
 export function NotificationStack({ notices, onDismiss, className }: NotificationStackProps) {
+  const schedule = useSchedule();
+
   const [items, setItems] = useState(notices);
   const [leaving, setLeaving] = useState<Set<string>>(new Set());
   const removed = useRef(new Set<string>());
@@ -63,7 +66,7 @@ export function NotificationStack({ notices, onDismiss, className }: Notificatio
   const dismiss = (notice: Notice) => {
     setLeaving((s) => new Set(s).add(notice.id));
     onDismiss?.(notice);
-    window.setTimeout(() => {
+    schedule.delay(() => {
       removed.current.add(notice.id);
       setItems((list) => list.filter((n) => n.id !== notice.id));
       setLeaving((s) => {

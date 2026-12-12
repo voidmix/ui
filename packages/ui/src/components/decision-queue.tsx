@@ -1,10 +1,14 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import { cva } from "class-variance-authority";
-import { useState } from "react";
+import { useRequestActions } from "../internal/use-request-actions";
+import { useIsomorphicLayoutEffect } from "../lib/use-isomorphic-layout-effect";
+import { useState, useRef } from "react";
 import { cn } from "../lib/utils";
 
 export type Decision = {
+  requestId?: string;
   id: string;
   title: string;
   detail?: string;
@@ -39,9 +43,36 @@ const decisionButtonVariants = cva(
 );
 
 export function DecisionQueue({ decisions, onDecide, className }: DecisionQueueProps) {
+  const schedule = useSchedule();
+
+  const revisions = new Map(
+    decisions.map((d) => [
+      d.id,
+      JSON.stringify([d.requestId, d.title, d.detail, d.primary, d.secondary]),
+    ]),
+  );
+  const actions = useRequestActions<void>(revisions);
   const [state, setState] = useState<Record<string, State>>(() =>
     Object.fromEntries(decisions.map((d) => [d.id, { open: !d.collapsed }])),
   );
+  const current = useRef(revisions);
+  useIsomorphicLayoutEffect(() => {
+    const prev = current.current;
+    current.current = revisions;
+    if (
+      prev.size !== revisions.size ||
+      decisions.some((d) => prev.get(d.id) !== revisions.get(d.id))
+    ) {
+      setState((old) =>
+        Object.fromEntries(
+          decisions.map((d) => [
+            d.id,
+            prev.get(d.id) === revisions.get(d.id) ? old[d.id] : { open: !d.collapsed },
+          ]),
+        ),
+      );
+    }
+  });
   const patch = (id: string, next: Partial<State>) =>
     setState((s) => ({ ...s, [id]: { ...s[id], ...next } }));
 
@@ -49,19 +80,27 @@ export function DecisionQueue({ decisions, onDecide, className }: DecisionQueueP
   const count = new Intl.NumberFormat("en").format(open);
 
   const decide = (d: Decision, answer: "primary" | "secondary") => {
-    patch(d.id, { answered: answer === "primary" ? d.primary : d.secondary });
-    onDecide?.(d, answer);
+    void actions.run(
+      d.id,
+      () => onDecide?.(d, answer),
+      undefined,
+      () => {
+        patch(d.id, { answered: answer === "primary" ? d.primary : d.secondary });
 
-    window.setTimeout(() => {
-      setState((s) => {
-        const next = { ...s, [d.id]: { ...s[d.id], gone: true } };
-        const folded = decisions.find(
-          (x) => x.id !== d.id && !next[x.id]?.open && !next[x.id]?.answered,
-        );
-        if (folded) next[folded.id] = { ...next[folded.id], open: true };
-        return next;
-      });
-    }, 1100);
+        schedule.delay(() => {
+          if (current.current.get(d.id) !== revisions.get(d.id)) return;
+          setState((s) => {
+            if (!s[d.id]?.answered) return s;
+            const next = { ...s, [d.id]: { ...s[d.id], gone: true } };
+            const folded = decisions.find(
+              (x) => x.id !== d.id && !next[x.id]?.open && !next[x.id]?.answered,
+            );
+            if (folded) next[folded.id] = { ...next[folded.id], open: true };
+            return next;
+          });
+        }, 1100);
+      },
+    );
   };
 
   return (
@@ -73,6 +112,7 @@ export function DecisionQueue({ decisions, onDecide, className }: DecisionQueueP
         className,
       )}
     >
+      {actions.failed && <p role="alert">Decision failed. Try again.</p>}
       <header
         data-slot="decision-inbox-head"
         aria-live="polite"
@@ -183,6 +223,7 @@ export function DecisionQueue({ decisions, onDecide, className }: DecisionQueueP
                               data-slot="decision-inbox-primary"
                               dir="auto"
                               className={decisionButtonVariants({ variant: "primary" })}
+                              disabled={actions.get(d.id)?.pending}
                               onClick={() => decide(d, "primary")}
                             >
                               {d.primary}
@@ -192,6 +233,7 @@ export function DecisionQueue({ decisions, onDecide, className }: DecisionQueueP
                               data-slot="decision-inbox-secondary"
                               dir="auto"
                               className={decisionButtonVariants({ variant: "secondary" })}
+                              disabled={actions.get(d.id)?.pending}
                               onClick={() => decide(d, "secondary")}
                             >
                               {d.secondary}

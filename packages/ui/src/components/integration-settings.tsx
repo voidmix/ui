@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import { cva } from "class-variance-authority";
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
@@ -91,6 +92,8 @@ export function IntegrationSettings({
   onToggle,
   className,
 }: IntegrationSettingsProps) {
+  const schedule = useSchedule();
+
   const start: IntegrationValues = {
     enabled: true,
     siteUrl: "",
@@ -103,6 +106,7 @@ export function IntegrationSettings({
   const [keyState, setKeyState] = useState<"idle" | "busy">("idle");
   const [revealed, setRevealed] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [saving, setSaving] = useState(false);
   const [logoFailed, setLogoFailed] = useState(false);
   const urlId = useId();
@@ -119,21 +123,24 @@ export function IntegrationSettings({
 
   const generate = async () => {
     if (keyState === "busy") return;
+    setFailed(false);
     setKeyState("busy");
     try {
       const key = await (onGenerateKey
         ? onGenerateKey()
         : new Promise<string>((r) =>
-            setTimeout(
+            schedule.delay(
               () =>
                 r(
-                  `sk_live_${Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("")}`,
+                  `sk_demo_${Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("")}`,
                 ),
               700,
             ),
           ));
       set({ apiKey: key });
       setRevealed(true);
+    } catch {
+      setFailed(true);
     } finally {
       setKeyState("idle");
     }
@@ -144,7 +151,7 @@ export function IntegrationSettings({
     try {
       await navigator.clipboard.writeText(values.apiKey);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1400);
+      schedule.delay(() => setCopied(false), 1400);
     } catch {
       // Clipboard access can be denied in restricted contexts.
     }
@@ -152,12 +159,15 @@ export function IntegrationSettings({
 
   const save = async () => {
     if (!urlValid || saving) return;
+    setFailed(false);
     setSaving(true);
     const next = { ...values, siteUrl: url };
     try {
       await onSave?.(next);
-      setValues(next);
+      setValues((current) => (current === values ? next : current));
       setSaved(next);
+    } catch {
+      setFailed(true);
     } finally {
       setSaving(false);
     }
@@ -179,6 +189,7 @@ export function IntegrationSettings({
       aria-label={`${name} settings`}
       data-off={!values.enabled || undefined}
     >
+      {failed && <p role="alert">Action failed. Try again.</p>}
       <header
         data-slot="integration-settings-head"
         className="flex items-center gap-3 p-4 @max-[400px]:gap-2.5 @max-[400px]:py-3.5 @max-[400px]:ps-3 @max-[400px]:pe-3.5"

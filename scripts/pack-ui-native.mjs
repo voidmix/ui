@@ -94,6 +94,7 @@ function rewriteManifestForDist(stage) {
     nextExports[subpath] = target;
   }
   pkg.exports = nextExports;
+  delete pkg.scripts;
 
   writeFileSync(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`);
 }

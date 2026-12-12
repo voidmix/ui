@@ -1,0 +1,16 @@
+import tailwindcss from "@tailwindcss/vite";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import react from "@vitejs/plugin-react";
+import { voidmix } from "@voidmix/ui/vite";
+import { nitro } from "nitro/vite";
+import { defineConfig } from "vite";
+
+export default defineConfig(({ command }) => ({
+  plugins: [
+    voidmix(),
+    tailwindcss(),
+    tanstackStart(),
+    react(),
+    command === "build" && nitro({ preset: "node-server" }),
+  ],
+}));

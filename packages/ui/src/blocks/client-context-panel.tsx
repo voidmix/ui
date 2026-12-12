@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import {
   useEffect,
@@ -350,6 +351,8 @@ export function ClientContextPanel({
   onCreateClient,
   className,
 }: ClientContextPanelProps) {
+  const schedule = useSchedule();
+
   const uid = "ui-cxc" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const [clients, setClients] = useState(initialClients);
   const [clientId, setClientId] = useState(initialClients[0]?.id);
@@ -508,7 +511,7 @@ export function ClientContextPanel({
     if (sync === "syncing") return;
     const id = client.id;
     setSynced((s) => ({ ...s, [id]: "syncing" }));
-    setTimeout(() => setSynced((s) => ({ ...s, [id]: "just now" })), 900);
+    schedule.delay(() => setSynced((s) => ({ ...s, [id]: "just now" })), 900);
   };
 
   const add = () => {
@@ -531,7 +534,7 @@ export function ClientContextPanel({
   const remove = (id: string, byKeyboard: boolean) => {
     setTimeline((t) => ({ ...t, [client.id]: (t[client.id] ?? []).filter((e) => e.id !== id) }));
 
-    if (byKeyboard) requestAnimationFrame(() => textarea.current?.focus());
+    if (byKeyboard) schedule.frame(() => textarea.current?.focus());
   };
 
   const attach = () => {
@@ -562,7 +565,7 @@ export function ClientContextPanel({
     setDraft(next);
     setCaret(at);
     setMentionAt(null);
-    requestAnimationFrame(() => {
+    schedule.frame(() => {
       textarea.current?.focus();
       textarea.current?.setSelectionRange(at, at);
     });
@@ -576,13 +579,13 @@ export function ClientContextPanel({
   const mentionInContext = (name: string) => {
     setTab("context");
     setDraft((d) => `${d}${d && !d.endsWith(" ") ? " " : ""}@${name} `);
-    requestAnimationFrame(() => textarea.current?.focus());
+    schedule.frame(() => textarea.current?.focus());
   };
 
   const regenerate = (name: string) => {
     if (regenerating) return;
     setRegenerating(name);
-    setTimeout(() => {
+    schedule.delay(() => {
       setRegenerating(null);
       setReportTimes((t) => ({ ...t, [`${client.id}:${name}`]: "just now" }));
       push({ id: `rep-${Date.now()}`, kind: "report", author: me, when: "just now", report: name });

@@ -191,6 +191,7 @@ function rewriteManifestForDist(stage) {
     nextExports[subpath] = target;
   }
   pkg.exports = nextExports;
+  delete pkg.scripts;
   pkg.imports = {
     ...pkg.imports,
     "#voidmix-css/*.css": {

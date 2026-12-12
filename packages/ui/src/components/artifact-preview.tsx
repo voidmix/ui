@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import { useState, type ReactNode } from "react";
 import { copyText } from "../internal/copy-text";
@@ -89,6 +90,8 @@ export function ArtifactPreview({
   versions = defaultVersions,
   className,
 }: ArtifactPreviewProps) {
+  const schedule = useSchedule();
+
   const [mode, setMode] = useState<"preview" | "code" | "diff">("preview");
   const [versionId, setVersionId] = useState(versions[0]?.id ?? "v1");
   const [copied, setCopied] = useState(false);
@@ -100,7 +103,7 @@ export function ArtifactPreview({
     void copyText(current.code).then((ok) => {
       if (!ok) return;
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 1500);
+      schedule.delay(() => setCopied(false), 1500);
     });
   }
 

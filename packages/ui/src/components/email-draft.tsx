@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import { initials } from "../internal/identity";
 import { cva } from "class-variance-authority";
@@ -108,6 +109,8 @@ export function EmailDraft({
   onDiscard,
   className,
 }: EmailDraftProps) {
+  const schedule = useSchedule();
+
   const [to, setTo] = useState<DraftContact>(contacts[0] ?? NO_ONE);
   const [file, setFile] = useState<string | null>(attachment);
   const [tone, setTone] = useState(tones[0]?.id ?? "");
@@ -151,7 +154,7 @@ export function EmailDraft({
   const startEditing = () => {
     setEdited(body);
     setEditing(true);
-    requestAnimationFrame(() => {
+    schedule.frame(() => {
       const el = textRef.current;
       if (el) {
         el.focus();

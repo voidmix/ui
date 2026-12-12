@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import { cva } from "class-variance-authority";
 import { useId, useState } from "react";
@@ -68,6 +69,8 @@ export function SetupGuide({
   onChange,
   className,
 }: SetupGuideProps) {
+  const schedule = useSchedule();
+
   const idPrefix = useId();
   const [done, setDone] = useState(
     () => new Set(groups.flatMap((g) => g.tasks.filter((t) => t.done).map((t) => t.id))),
@@ -89,7 +92,7 @@ export function SetupGuide({
 
     if (group.tasks.every((t) => next.has(t.id))) {
       const following = groups.find((g) => g.tasks.some((t) => !next.has(t.id)));
-      window.setTimeout(() => setOpen(following?.id ?? null), 420);
+      schedule.delay(() => setOpen(following?.id ?? null), 420);
     }
   };
 

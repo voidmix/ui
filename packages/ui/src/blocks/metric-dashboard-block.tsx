@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import { PRODUCTS, CHANNELS, sampleDays } from "../internal/metric-dashboard-sample";
 
@@ -238,6 +239,8 @@ export function MetricDashboardBlock({
   currency = "USD",
   className,
 }: MetricDashboardBlockProps) {
+  const schedule = useSchedule();
+
   const uid = "ui-mdc" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const all = useMemo(() => data ?? sampleDays(), [data]);
   const [range, setRange] = useState<RangeKey>(defaultRange);
@@ -340,7 +343,7 @@ export function MetricDashboardBlock({
             onClick={() => {
               onExport?.(range, metric);
               setExported(true);
-              window.setTimeout(() => setExported(false), 1600);
+              schedule.delay(() => setExported(false), 1600);
             }}
           >
             <svg

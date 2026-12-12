@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import { cva } from "class-variance-authority";
 import {
@@ -474,6 +475,8 @@ export function ApprovalReviewStack({
   title = "Approvals",
   className,
 }: ApprovalReviewStackProps) {
+  const schedule = useSchedule();
+
   const [decided, setDecided] = useState<
     Record<string, { status: GateDecision; note?: string; order: number }>
   >({});
@@ -561,7 +564,7 @@ export function ApprovalReviewStack({
     setAnnounce(
       `${DONE[decision]}: ${g.action}. ${rest ? `${plural(rest, "request")} left` : "Nothing waits any more"}`,
     );
-    requestAnimationFrame(() =>
+    schedule.frame(() =>
       (stackRef.current?.querySelector<HTMLElement>("[data-approve]") ?? stackRef.current)?.focus({
         preventScroll: true,
       }),
@@ -570,7 +573,7 @@ export function ApprovalReviewStack({
 
   const stopEditing = () => {
     setEditing(false);
-    requestAnimationFrame(() =>
+    schedule.frame(() =>
       stackRef.current?.querySelector<HTMLElement>("[data-edit]")?.focus({ preventScroll: true }),
     );
   };
@@ -579,7 +582,7 @@ export function ApprovalReviewStack({
     const inside = !!stackRef.current?.contains(getActiveElement());
     setFrontId(open[(index + step + open.length) % open.length].id);
     if (inside)
-      requestAnimationFrame(() =>
+      schedule.frame(() =>
         stackRef.current
           ?.querySelector<HTMLElement>("[data-approve]")
           ?.focus({ preventScroll: true }),

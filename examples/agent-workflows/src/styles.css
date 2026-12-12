@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@import "@voidmix/ui/theme.css";
+@source "../../../packages/ui/src/components/{quick-chat,badge,approval-card,run-recap,active-agent-overview,run-review-queue}.tsx";
+@source "../../../packages/ui/src/blocks/run-operations-panel.tsx";
+@source "../../../packages/ui/src/ui/control-styles.ts";
+@source "../../../packages/ui/src/internal/inline-icons.tsx";

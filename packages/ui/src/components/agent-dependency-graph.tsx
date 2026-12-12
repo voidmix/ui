@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import { finiteNumber as num } from "../internal/values";
 import { cva } from "class-variance-authority";
@@ -650,6 +651,8 @@ export function AgentDependencyGraph({
   title = "Agent graph",
   className,
 }: AgentDependencyGraphProps) {
+  const schedule = useSchedule();
+
   const stageRef = useRef<HTMLDivElement>(null);
   const pulseRef = useRef<SVGGElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -694,7 +697,7 @@ export function AgentDependencyGraph({
     if (!gone.length) return;
     const goneIds = new Set(gone.map((g) => g.id));
     setGhosts((gs) => [...gs.filter((g) => !goneIds.has(g.id)), ...gone]);
-    window.setTimeout(() => setGhosts((gs) => gs.filter((g) => !goneIds.has(g.id))), EXIT + 40);
+    schedule.delay(() => setGhosts((gs) => gs.filter((g) => !goneIds.has(g.id))), EXIT + 40);
   });
   const shownNodes = [...nodes, ...leaving];
   const byId = new Map(shownNodes.map((n) => [n.id, n]));
@@ -1113,7 +1116,7 @@ export function AgentDependencyGraph({
         const el = edgeEls.current.get(k);
         flash(el, "data-live", t + 900);
         if (st === "error") flash(el, "data-error", t + 1500);
-        window.setTimeout(() => stepRef.current(performance.now(), 0), 1600);
+        schedule.delay(() => stepRef.current(performance.now(), 0), 1600);
         continue;
       }
       if (prev === undefined) {

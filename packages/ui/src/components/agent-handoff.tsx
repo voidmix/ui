@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import { letters } from "../internal/text";
 import { cva } from "class-variance-authority";
@@ -386,6 +387,8 @@ export function AgentHandoff({
   onRestore,
   className,
 }: AgentHandoffProps) {
+  const schedule = useSchedule();
+
   const agents: Agent[] = keyed<HandoffAgent>(agentsIn).map((a) => ({
     ...a,
     name: String(a.name ?? "").trim() || a.id || "Agent",
@@ -435,7 +438,7 @@ export function AgentHandoff({
     if (!fresh.length) return;
     fresh.forEach((id) => known.current.add(id));
     setLanding((l) => [...l, ...fresh]);
-    window.setTimeout(() => setLanding((l) => l.filter((id) => !fresh.includes(id))), LAND);
+    schedule.delay(() => setLanding((l) => l.filter((id) => !fresh.includes(id))), LAND);
   });
 
   const latest = agents

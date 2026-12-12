@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import { firstInitial as initial } from "../internal/identity";
 import {
@@ -555,6 +556,8 @@ export function ReviewCenter({
   ref,
   className,
 }: ReviewCenterProps) {
+  const schedule = useSchedule();
+
   const uid = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -799,7 +802,7 @@ export function ReviewCenter({
     setMode("edit");
     setPeek(null);
     if (focus)
-      requestAnimationFrame(() =>
+      schedule.frame(() =>
         (
           editorRef.current ??
           rootRef.current?.querySelector<HTMLInputElement>('[data-slot="review-center-input"]')
@@ -1554,7 +1557,7 @@ export function ReviewCenter({
       onKeyDown={onKeyDown}
       onMouseDown={(e) => {
         if (!(e.target as HTMLElement).closest("button, a, input, textarea, mark"))
-          requestAnimationFrame(() => rootRef.current?.focus({ preventScroll: true }));
+          schedule.frame(() => rootRef.current?.focus({ preventScroll: true }));
       }}
     >
       <header

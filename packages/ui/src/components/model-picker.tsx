@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import {
   memo,
@@ -361,6 +362,8 @@ export function ModelPicker({
   side = "bottom",
   className,
 }: ModelPickerProps) {
+  const schedule = useSchedule();
+
   const uid = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -400,8 +403,7 @@ export function ModelPicker({
       onOpenChange?.(next);
     }
 
-    if (focus === "list")
-      requestAnimationFrame(() => listRef.current?.focus({ preventScroll: true }));
+    if (focus === "list") schedule.frame(() => listRef.current?.focus({ preventScroll: true }));
     if (focus === "trigger") triggerRef.current?.focus({ preventScroll: true });
   };
 

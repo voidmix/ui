@@ -79,6 +79,8 @@
 
 ### 1. Web UI (`@voidmix/ui`)
 
+For a server-rendered app, try the [TanStack Start starter](./examples/tanstack-start-starter). It includes a working approval inbox, cookie-based themes and a Nitro production server.
+
 ```bash
 bun add @voidmix/ui
 # or
@@ -215,34 +217,65 @@ bun run pack:starter
 
 See [`examples/vite-starter/README.md`](./examples/vite-starter/README.md).
 
+### Agent workflows
+
+Run `bun --filter voidmix-agent-workflows dev` from this checkout. The [integration guide](./examples/agent-workflows/README.md) covers controlled data, retries, localization and the MCP tools.
+
+### TanStack Start
+
+Run the standalone example with Node.js 22.22 or later from a repository checkout.
+
+```bash
+cd examples/tanstack-start-starter
+npm install
+npm run dev
+```
+
+Run `npm run build` and `npm start` in the same directory to serve the production build. See the [starter guide](./examples/tanstack-start-starter/README.md) for the route loader and theme setup.
+
 ---
 
 ## Repository Structure
 
-| Path                                               | Description                                                                                                                   |
-| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| [`packages/ui`](./packages/ui)                     | `@voidmix/ui` package source (190 components, 28 blocks, 31 illustrations, 14 motion primitives, icons, hooks, styles)        |
-| [`packages/ui-native`](./packages/ui-native)       | `@voidmix/ui-native` React Native package (21 Uniwind components, 6-dimension token system, haptics/theme provider)           |
-| [`packages/charts`](./packages/charts)             | `@voidmix/charts` Recharts v3 package (core primitives, 9 chart components, `@voidmix/charts/recharts`, `source.css`)         |
-| [`apps/docs`](./apps/docs)                         | TanStack Start + Fumadocs + Nitro docs site on Cloudflare Workers (Shadow DOM previews, Theme Studio, Twoslash, `/llms.txt`)  |
-| [`examples/vite-starter`](./examples/vite-starter) | Standalone zero-`optimizeDeps` React 19 + Vite + Tailwind CSS v4 + `@voidmix/themes` starter template                         |
-| `scripts/`                                         | Catalog MDX generator, doc example typechecker, structure/CSS/native auditors, size budgets, precompiled pack & release tools |
-| `tests/`                                           | Unit tests (`native`, `charts`), Playwright Chromium E2E suites (`ui`), and isolated tarball/Node ESM consumer tests (`pkg`)  |
+| Path                                                                   | Description                                                                                                                   |
+| ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| [`packages/ui`](./packages/ui)                                         | `@voidmix/ui` package source (190 components, 28 blocks, 31 illustrations, 14 motion primitives, icons, hooks, styles)        |
+| [`packages/ui-native`](./packages/ui-native)                           | `@voidmix/ui-native` React Native package (21 Uniwind components, 6-dimension token system, haptics/theme provider)           |
+| [`packages/charts`](./packages/charts)                                 | `@voidmix/charts` Recharts v3 package (core primitives, 9 chart components, `@voidmix/charts/recharts`, `source.css`)         |
+| [`apps/docs`](./apps/docs)                                             | TanStack Start + Fumadocs + Nitro docs site on Cloudflare Workers (Shadow DOM previews, Theme Studio, Twoslash, `/llms.txt`)  |
+| [`examples/vite-starter`](./examples/vite-starter)                     | Standalone zero-`optimizeDeps` React 19 + Vite + Tailwind CSS v4 + `@voidmix/themes` starter template                         |
+| [`examples/tanstack-start-starter`](./examples/tanstack-start-starter) | TanStack Start approval inbox with SSR, cookie-based themes and Nitro                                                         |
+| `scripts/`                                                             | Catalog MDX generator, doc example typechecker, structure/CSS/native auditors, size budgets, precompiled pack & release tools |
+| [`examples/agent-workflows`](./examples/agent-workflows)               | Vite workspace with shared chat, dashboard and approval state                                                                 |
+| `packages/*/tests`                                                     | Package unit tests, isolated installations, Native renderer and Web browser fixtures                                          |
+| `tests/`                                                               | Cross-package browser fixtures, docs and production smoke tests                                                               |
 
 ---
 
 ## Verification & Releases
 
-| Command                    | What it runs                                                                                                                                                                                                                                          |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `bun run check`            | MDX compile, `oxfmt`, `oxlint`, `tsc` (all workspaces + doc examples), unit tests, Nitro build, audits, 15 size budgets, and all 3 isolated tarball tests                                                                                             |
-| `bun run test:ui`          | Playwright Chromium regression, drawer, theme scope, and docs tests (run `bunx playwright install chromium` once)                                                                                                                                     |
-| `bun run test:e2e`         | Cold-cache production E2E against `wrangler dev` (first-paint CSS, search, previews, layouts)                                                                                                                                                         |
-| `bun run preview`          | Serve the production Cloudflare Workers bundle locally at `http://127.0.0.1:3000`                                                                                                                                                                     |
-| `bun run changeset`        | Record a Changeset entry for `@voidmix/ui`, `@voidmix/ui-native`, and/or `@voidmix/charts`                                                                                                                                                            |
-| `bun run version-packages` | Apply pending changesets, bump versions, update `CHANGELOG.md` and `bun.lock` (automated via `Version Packages` PR on `canary`; merging the PR automatically publishes to npm via OIDC and creates `@voidmix/<pkg>@<version>` tags & GitHub Releases) |
-| `bun run release:tag`      | Run `changeset git-tag` locally if manually tagging releases outside the automated PR merge flow                                                                                                                                                      |
-| `bun run release:dry-run`  | Dry-run precompiled publish for `@voidmix/ui` (also `release:native:dry-run` and `release:charts:dry-run`)                                                                                                                                            |
+Turborepo runs package tasks with Bun. Run `bun run test` for all unit tests or `bunx --no-install turbo run test --filter=@voidmix/ui` for one package. From `packages/ui`, use `bun run test` and `bun run test:pkg` directly. Browser, performance and isolated installation tests always run. Builds and type checks can reuse matching local results.
+
+Install test engines once with `bunx --no-install playwright install chromium firefox webkit`. To review a visual change, run `node packages/ui/tests/browser.mjs chromium --update` and inspect the two PNG diffs before committing.
+
+| Command                         | What it runs                                                                                                                                                                                                                                          |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bun run check`                 | MDX compile, `oxfmt`, `oxlint`, `tsc` (all workspaces + doc examples), unit tests, Nitro build, audits, 15 size budgets, and all 3 isolated tarball tests                                                                                             |
+| `bun run test`                  | Unit and SSR checks, including the Native renderer                                                                                                                                                                                                    |
+| `bun run test:vite`             | Isolated Vite starter build, dialog and edit flow                                                                                                                                                                                                     |
+| `bun run test:visual`           | Chromium comparisons in light and dark mode, axe and interaction checks                                                                                                                                                                               |
+| `bun run test:matrix`           | Firefox and WebKit workflows, charts, axe and virtualized rows                                                                                                                                                                                        |
+| `bun run test:perf`             | p95 of 50,000 tool timing and overview calculations                                                                                                                                                                                                   |
+| `bun run tokens:generate`       | Regenerate Native colors and Uniwind themes from Web CSS                                                                                                                                                                                              |
+| `bun run audit:state -- --json` | Print the static inventory of declared props, controlled pairs, hooks and resource usage                                                                                                                                                              |
+| `bun run test:ui`               | Playwright Chromium regression, drawer, theme scope, and docs tests (run `bunx playwright install chromium` once)                                                                                                                                     |
+| `bun run test:e2e`              | Cold-cache production E2E against `wrangler dev` (first-paint CSS, search, previews, layouts)                                                                                                                                                         |
+| `bun run test:tanstack-start`   | Build an isolated TanStack Start consumer and verify SSR, hydration, approvals and cookie themes against the local UI package                                                                                                                         |
+| `bun run preview`               | Serve the production Cloudflare Workers bundle locally at `http://127.0.0.1:3000`                                                                                                                                                                     |
+| `bun run changeset`             | Record a Changeset entry for `@voidmix/ui`, `@voidmix/ui-native`, and/or `@voidmix/charts`                                                                                                                                                            |
+| `bun run version-packages`      | Apply pending changesets, bump versions, update `CHANGELOG.md` and `bun.lock` (automated via `Version Packages` PR on `canary`; merging the PR automatically publishes to npm via OIDC and creates `@voidmix/<pkg>@<version>` tags & GitHub Releases) |
+| `bun run release:tag`           | Run `changeset git-tag` locally if manually tagging releases outside the automated PR merge flow                                                                                                                                                      |
+| `bun run release:dry-run`       | Dry-run precompiled publish for `@voidmix/ui` (also `release:native:dry-run` and `release:charts:dry-run`)                                                                                                                                            |
 
 Cloudflare Workers deploys `https://ui.voidmix.com` via [`apps/docs/wrangler.jsonc`](./apps/docs/wrangler.jsonc) and [`.github/workflows/deploy-cloudflare.yml`](./.github/workflows/deploy-cloudflare.yml) (prerendered static assets + Worker for `/healthz`, `/mcp`, and KV-backed `/r/theme/<id>.json`).
 

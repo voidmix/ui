@@ -25,3 +25,11 @@ export { OverlayContainer } from "./ui/overlay-container";
 export { TooltipProvider } from "./ui/tooltip-provider";
 export { OnboardingProvider, type OnboardingConfig } from "./ui/onboarding-provider";
 export { WorkspaceCommands } from "./ui/workspace-commands";
+export {
+  VoidmixProvider,
+  useVoidmix,
+  type VoidmixProviderProps,
+  type VoidmixMessages,
+  type VoidmixSettings,
+} from "./ui/voidmix-provider";
+export * from "./lib/agent-run";

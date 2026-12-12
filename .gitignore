@@ -6,3 +6,5 @@ dist/
 .wrangler/
 *.tsbuildinfo
 .DS_Store
+
+.turbo/

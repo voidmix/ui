@@ -6,9 +6,10 @@
 - Local docs dev: `bun run dev`
 - Full quality gate: `bun run check` (`compile`, `format:check`, `lint`, `typecheck` + doc examples check, Nitro `build`, `audit`, `size`, `test:pkg`)
 - Browser UI tests: `bun run test:ui` (Playwright Chromium: `regressions`, `drawer`, `theme`, `docs`)
+- Additional checks: `bun run test:visual`, `bun run test:matrix`, `bun run test:perf`, `bun run test:vite`, `bun run test:tanstack-start`.
 - Production E2E tests: `bun run test:e2e` (`smoke`, `first-paint`, `docs`, `preview` against Nitro output)
 - Update bundle size budgets intentionally: `bun run size -- --update`
-- Record a release note for `packages/ui` or `packages/ui-native` changes: `bun run changeset`; to release `@voidmix/ui`, run `bun run version-packages`, commit, and push tag `v<version>` (triggers OIDC npm publish via `.github/workflows/release.yml`; dry-run locally with `bun run release:dry-run`). To release `@voidmix/ui-native`, push tag `ui-native-v<version>` (triggers `.github/workflows/release-native.yml`; dry-run locally with `bun run release:native:dry-run`).
+- Record a release note for `packages/ui` or `packages/ui-native` changes: `bun run changeset`; to release `@voidmix/ui`, run `bun run version-packages`, commit, and push tag `@voidmix/ui@<version>` (triggers OIDC npm publish via `.github/workflows/release.yml`; dry-run locally with `bun run release:dry-run`). To release `@voidmix/ui-native`, push tag `@voidmix/ui-native@<version>` (triggers `.github/workflows/release-native.yml`; dry-run locally with `bun run release:native:dry-run`).
 
 ## Workspace Structure
 
@@ -17,7 +18,8 @@
 - `apps/docs`: TanStack Start + Fumadocs + Nitro documentation site, full-page examples in `src/screens`, Shadow DOM previews, and `/llms.txt` + `/llms/*.md` endpoints.
 - `examples/vite-starter`: Minimal standalone Vite consumer starter.
 - `scripts/`: Audit, doc generation, example typecheck, size budget, and tarball packaging scripts.
-- `tests/`: Browser regression (`tests/ui`), production smoke (`tests/smoke`), and isolated npm pack/install (`tests/pkg`) tests.
+- `packages/*/tests`: Package unit, browser fixture and isolated installation tests. Run `bun run test` through Turbo or use package-local scripts.
+- `tests/`: Shared browser regression (`tests/ui`) and production smoke (`tests/smoke`) tests.
 
 ## Engineering Rules
 

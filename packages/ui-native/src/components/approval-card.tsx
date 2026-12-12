@@ -75,6 +75,8 @@ export function ApprovalCard({
 
   const [always, setAlways] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const action = useRef<symbol | null>(null);
   const [denyReason, setDenyReason] = useState<DenyReason>("user");
   const [remaining, setRemaining] = useState<number | null>(() =>
     typeof expiresIn === "number" && expiresIn > 0 ? expiresIn : null,
@@ -89,9 +91,13 @@ export function ApprovalCard({
     if (status === "pending") {
       setAlways(false);
       setBusy(false);
+      setFailed(false);
       setDenyReason("user");
       setRemaining(typeof expiresIn === "number" && expiresIn > 0 ? expiresIn : null);
     }
+    return () => {
+      action.current = null;
+    };
   }, [status, expiresIn]);
 
   useEffect(() => {
@@ -99,14 +105,22 @@ export function ApprovalCard({
 
     const deadline = Date.now() + expiresIn * 1000;
     const timer = setInterval(() => {
+      if (action.current) return;
       const left = Math.max(0, (deadline - Date.now()) / 1000);
       setRemaining(left);
       if (left <= 0) {
         clearInterval(timer);
         setDenyReason("timeout");
         setStatus("denied");
-        onExpireRef.current?.();
-        onDenyRef.current?.({ reason: "timeout" });
+        // Expiration is final even if the notification transport is offline.
+        const token = Symbol();
+        action.current = token;
+        void Promise.allSettled([
+          Promise.resolve().then(() => onExpireRef.current?.()),
+          Promise.resolve().then(() => onDenyRef.current?.({ reason: "timeout" })),
+        ]).then(() => {
+          if (action.current === token) action.current = null;
+        });
       }
     }, 250);
 
@@ -120,27 +134,28 @@ export function ApprovalCard({
       ? Math.max(0, Math.min(1, remaining / expiresIn))
       : null;
 
-  const handleApprove = async () => {
-    if (resolved || busy) return;
-    triggerHaptic(riskMeta?.haptic ?? "approve");
+  const decide = async (approve: boolean) => {
+    if (resolved || action.current || remaining === 0) return;
+    const token = Symbol();
+    action.current = token;
+    setFailed(false);
+    setBusy(true);
     try {
-      const result = onApprove?.({ always });
-      if (result && typeof (result as Promise<unknown>).then === "function") {
-        setBusy(true);
-        await result;
+      triggerHaptic(approve ? (riskMeta?.haptic ?? "approve") : "destructive");
+      if (approve) await onApprove?.({ always: allowAlways && always });
+      else await onDeny?.({ reason: "user" });
+      if (action.current === token) {
+        setDenyReason("user");
+        setStatus(approve ? "approved" : "denied");
       }
-      setStatus("approved");
+    } catch {
+      if (action.current === token) setFailed(true);
     } finally {
-      setBusy(false);
+      if (action.current === token) {
+        action.current = null;
+        setBusy(false);
+      }
     }
-  };
-
-  const handleDeny = () => {
-    if (resolved || busy) return;
-    triggerHaptic("destructive");
-    setDenyReason("user");
-    setStatus("denied");
-    onDeny?.({ reason: "user" });
   };
 
   return (
@@ -250,6 +265,7 @@ export function ApprovalCard({
       {!resolved && (
         <>
           <Separator />
+          {failed && <Text accessibilityRole="alert">Action failed. Try again.</Text>}
           {allowAlways && (
             <Checkbox
               checked={always}
@@ -270,7 +286,7 @@ export function ApprovalCard({
                 variant={risk === "high" ? "destructive" : "secondary"}
                 size="md"
                 disabled={busy}
-                onPress={handleDeny}
+                onPress={() => void decide(false)}
                 className="flex-1"
               >
                 {denyLabel}
@@ -280,7 +296,7 @@ export function ApprovalCard({
                 size="md"
                 loading={busy}
                 onPress={() => {
-                  void handleApprove();
+                  void decide(true);
                 }}
                 className="flex-1"
               >

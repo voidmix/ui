@@ -4,7 +4,7 @@ import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-const root = resolve(import.meta.dir, "../..");
+const root = resolve(import.meta.dir, "../../..");
 const temp = mkdtempSync(join(tmpdir(), "voidmix-ui-consumer-"));
 try {
   execFileSync("node", [join(root, "scripts/pack-ui.mjs"), temp], { stdio: "inherit" });
@@ -189,7 +189,7 @@ assert.match(html, /<svg[^>]*data-static-icon/);
     cwd: temp,
     stdio: "inherit",
   });
-  copyFileSync(join(root, "tests/pkg/web-consumer.mjs"), join(temp, "web-consumer.mjs"));
+  copyFileSync(join(import.meta.dir, "web-consumer.mjs"), join(temp, "web-consumer.mjs"));
   execFileSync("node", ["web-consumer.mjs", join(root, "node_modules/.bin/tsc")], {
     cwd: temp,
     stdio: "inherit",

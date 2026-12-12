@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 
-// One visual clock per component family. Resume from wall time after a hidden tab returns.
+const clocks = new Map<number, (active: boolean) => number>();
+// Share each cadence across component families. Resume from wall time after a hidden tab returns.
 export function createUseNow(interval: number) {
+  const existing = clocks.get(interval);
+  if (existing) return existing;
   const subscribers = new Set<(time: number) => void>();
   let timer: number | undefined;
   const publish = () => {
@@ -14,7 +17,7 @@ export function createUseNow(interval: number) {
     publish();
     timer = window.setInterval(publish, interval);
   };
-  return function useNow(active: boolean) {
+  function useNow(active: boolean) {
     const [now, setNow] = useState(() => Date.now());
     useEffect(() => {
       if (!active) return;
@@ -32,5 +35,7 @@ export function createUseNow(interval: number) {
       };
     }, [active]);
     return now;
-  };
+  }
+  clocks.set(interval, useNow);
+  return useNow;
 }

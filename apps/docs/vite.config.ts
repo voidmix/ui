@@ -1,3 +1,4 @@
+import { writeContracts } from "../../scripts/component-contracts.ts";
 import { isCatalogFolder } from "../../scripts/catalog-identity.ts";
 import { readdirSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -138,6 +139,10 @@ export default defineConfig(({ command }) => ({
             await writeShadcnRegistryFiles(
               appDir,
               join(nitroInstance.options.output.publicDir, "r"),
+            );
+            writeContracts(
+              resolve(appDir, "../.."),
+              join(nitroInstance.options.output.publicDir, "r", "contracts"),
             );
             await writeCloudflareWorkerOutput(
               appDir,

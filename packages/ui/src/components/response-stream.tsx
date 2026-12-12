@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import { cva } from "class-variance-authority";
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
@@ -258,6 +259,8 @@ export function ResponseStream({
   escToStop = true,
   className,
 }: ResponseStreamProps) {
+  const schedule = useSchedule();
+
   const shown = wholeWords(String(text ?? ""), status);
   const streaming = status === "streaming";
 
@@ -350,7 +353,7 @@ export function ResponseStream({
       typeof window !== "undefined" &&
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     setLeaving(true);
-    window.setTimeout(() => onDismiss?.(), reduce ? 0 : 260);
+    schedule.delay(() => onDismiss?.(), reduce ? 0 : 260);
   };
   useEffect(() => {
     if (status !== "stopped") setLeaving(false);

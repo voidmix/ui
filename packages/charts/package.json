@@ -60,6 +60,11 @@
   "publishConfig": {
     "access": "public"
   },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "bun --conditions=source test tests",
+    "test:pkg": "bun tests/package.mjs"
+  },
   "dependencies": {
     "clsx": "2.1.1",
     "react-is": "19.3.1",

@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import { cva } from "class-variance-authority";
 import {
@@ -163,6 +164,8 @@ export function RunPlanEditor({
   estimate,
   className,
 }: RunPlanEditorProps) {
+  const schedule = useSchedule();
+
   const [inner, setInner] = useState(defaultSteps);
   const steps = controlled ?? inner;
   const draft = status === "draft";
@@ -461,7 +464,7 @@ export function RunPlanEditor({
     const list = latest.current;
     const moved = list.find((s) => s.id === d.id);
     commit(move(list, d.from, d.to));
-    requestAnimationFrame(() => rows.current.forEach((el) => (el.style.transition = "")));
+    schedule.frame(() => rows.current.forEach((el) => (el.style.transition = "")));
     if (moved) announce(`Moved “${moved.title}” to position ${d.to + 1} of ${list.length}`);
   };
 

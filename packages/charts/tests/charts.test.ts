@@ -17,9 +17,9 @@ import {
   Sparkline,
   cn,
   paletteColor,
-} from "../../packages/charts/src";
+} from "../src";
 
-const root = resolve(import.meta.dir, "../..");
+const root = resolve(import.meta.dir, "../../..");
 const chartsPkgDir = join(root, "packages/charts");
 
 const sampleSeries = [

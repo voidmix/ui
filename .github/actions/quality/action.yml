@@ -1,0 +1,28 @@
+name: Workspace quality checks
+description: Verify the checkout before deployment or publication
+runs:
+  using: composite
+  steps:
+    - name: Install browser engines
+      shell: bash
+      run: bunx --no-install playwright install --with-deps chromium firefox webkit
+    - name: Check types, build, budgets and package consumers
+      shell: bash
+      env:
+        VOIDMIX_GIT_COMMIT_SHA: ${{ github.sha }}
+      run: bun run check
+    - name: Run browser regressions, screenshots and accessibility checks
+      shell: bash
+      run: |
+        bun run test:ui
+        bun run test:visual
+        bun run test:matrix
+        bun run test:perf
+    - name: Test production output and TanStack Start
+      shell: bash
+      env:
+        VOIDMIX_GIT_COMMIT_SHA: ${{ github.sha }}
+      run: |
+        bun run test:e2e
+        bun run test:vite
+        bun run test:tanstack-start

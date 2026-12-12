@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import {
   useEffect,
@@ -106,6 +107,8 @@ export function RunningNow({
   labels: labelsProp,
   className,
 }: RunningNowProps) {
+  const schedule = useSchedule();
+
   const labels: RunningNowLabels = {
     ...defaults,
     ...(labelsProp?.needsYou && !labelsProp.needsYouOne
@@ -196,7 +199,7 @@ export function RunningNow({
   ];
 
   const focusIn = (last = false) =>
-    requestAnimationFrame(() => {
+    schedule.frame(() => {
       const all = rows();
       (
         all[last ? all.length - 1 : 0] ??

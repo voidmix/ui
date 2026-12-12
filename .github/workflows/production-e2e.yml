@@ -13,7 +13,7 @@ permissions:
 jobs:
   e2e:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v6
         with:
@@ -72,16 +72,5 @@ jobs:
       - name: Install dependencies
         if: steps.changes.outputs.run_e2e == 'true'
         run: bun install --frozen-lockfile
-      - name: Install Chromium
+      - uses: ./.github/actions/quality
         if: steps.changes.outputs.run_e2e == 'true'
-        run: bunx --no-install playwright install --with-deps chromium
-      - name: Check and build Cloudflare Workers
-        if: steps.changes.outputs.run_e2e == 'true'
-        env:
-          VOIDMIX_GIT_COMMIT_SHA: ${{ github.sha }}
-        run: bun run check
-      - name: Test the production build
-        if: steps.changes.outputs.run_e2e == 'true'
-        env:
-          VOIDMIX_GIT_COMMIT_SHA: ${{ github.sha }}
-        run: bun run test:e2e

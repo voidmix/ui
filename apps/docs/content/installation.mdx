@@ -3,6 +3,34 @@ title: Installation
 description: Add @voidmix/ui to a React 19 and Tailwind CSS v4 project.
 ---
 
+## Run the TanStack Start starter
+
+The [TanStack Start starter](https://github.com/voidmix/ui/tree/canary/examples/tanstack-start-starter) renders an approval inbox on the server. It uses React 19, Tailwind CSS v4 and Nitro. With Node.js 22.22 or later, run the following from a repository checkout.
+
+```bash
+cd examples/tanstack-start-starter
+npm install
+npm run dev
+```
+
+Approve or deny a sample request, then select **Dark** and reload. The inbox resets on reload. The server reads your theme cookie and returns the new page in dark mode.
+
+For production, run `npm run build` followed by `npm start`. The Vite plugin generates the route tree before TypeScript checks the application.
+
+### Configure an existing TanStack Start app
+
+Install `@voidmix/ui` and `@voidmix/themes`. Register `voidmix()` alongside Tailwind and the TanStack Start plugin. This example uses the Nitro Node server preset for production.
+
+<include cwd lang="ts" meta='title="vite.config.ts"'>
+  ../../examples/tanstack-start-starter/vite.config.ts
+</include>
+
+Use the [theme stylesheet](#choose-a-stylesheet) and import it once in the root route. The root loader reads the cookie for each request. Pass the same value to the HTML element and the TanStack theme provider so the initial markup and the hydrated controls agree.
+
+<include cwd lang="tsx" meta='title="src/routes/__root.tsx"'>
+  ../../examples/tanstack-start-starter/src/routes/__root.tsx
+</include>
+
 ## Run the Vite starter
 
 The starter includes React 19, TypeScript, Tailwind CSS v4, `@voidmix/themes`, and a local `voidmix-ui.tgz`. Use Node.js 22.12 or later. Extract the starter archive and run these commands in the extracted directory.
@@ -48,7 +76,7 @@ Put this stylesheet in `src/styles.css` and import it once from your app entry. 
   ../../examples/vite-starter/src/styles.css
 </include>
 
-If you are not using Vite (for example in Next.js or standalone PostCSS), add `@import "@voidmix/ui/source.css";` after `@voidmix/ui/theme.css` (or import `@voidmix/ui/styles.css` as a single one-line entry).
+For standalone PostCSS or other setups without the Vite plugin, add `@import "@voidmix/ui/source.css";` after `@voidmix/ui/theme.css` (or import `@voidmix/ui/styles.css` as a single one-line entry).
 
 Use literal import paths for automatic scanning. For shared code outside the Vite root, pass its directory to `voidmix({ include: ["../shared"] })`. For computed imports, use the full stylesheet or source scan without the plugin.
 

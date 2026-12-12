@@ -7,5 +7,5 @@
   "access": "public",
   "baseBranch": "canary",
   "updateInternalDependencies": "patch",
-  "ignore": ["docs"]
+  "ignore": ["docs", "voidmix-agent-workflows"]
 }

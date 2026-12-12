@@ -46,7 +46,7 @@ export function PlanCards({
   className,
   ...props
 }: PlanCardsProps) {
-  const [interval, setInterval] = useControllableState<BillingInterval>({
+  const [interval, setBillingInterval] = useControllableState<BillingInterval>({
     value: controlledInterval,
     defaultValue: defaultInterval,
     onChange: onIntervalChange,
@@ -71,7 +71,7 @@ export function PlanCards({
                 key={key}
                 type="button"
                 aria-pressed={interval === key}
-                onClick={() => setInterval(key)}
+                onClick={() => setBillingInterval(key)}
                 className={cn(
                   "cursor-pointer rounded-[calc(var(--radius-control)-2px)] px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-xs",
                   focus,

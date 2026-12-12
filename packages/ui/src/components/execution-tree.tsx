@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import { formatDuration as took } from "../internal/duration";
 import { wordInitials as initials } from "../internal/identity";
@@ -333,6 +334,8 @@ export function ExecutionTree({
   title = "Agents",
   className,
 }: ExecutionTreeProps) {
+  const schedule = useSchedule();
+
   const boxRef = useRef<HTMLDivElement>(null);
   const [innerCollapsed, setInnerCollapsed] = useState<string[]>(defaultCollapsed);
   const folded = collapsed ?? innerCollapsed;
@@ -599,7 +602,7 @@ export function ExecutionTree({
     const ids = new Set(batch.map((g) => g.shown.agent.id));
     setGhosts((gs) => [...gs.filter((g) => !ids.has(g.shown.agent.id)), ...batch]);
     const total = EXIT + (order.length - 1) * STAGGER;
-    window.setTimeout(
+    schedule.delay(
       () => setGhosts((gs) => gs.filter((g) => !ids.has(g.shown.agent.id))),
       total + 30,
     );

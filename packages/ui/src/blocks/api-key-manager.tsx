@@ -5,6 +5,10 @@ import { copyText } from "../internal/copy-text";
 import { cn } from "../lib/utils";
 import { focus } from "../ui/control-styles";
 
+import { useTransaction } from "../internal/use-transaction";
+import { useMessages } from "../internal/locale";
+import { defaultKeys, defaultScopes, demoKey } from "../internal/demo-keys";
+
 export type ApiKeyRecord = {
   id: string;
   name: string;
@@ -18,6 +22,8 @@ export type ApiKeyRecord = {
 export type ApiKeyManagerProps = {
   title?: string;
   description?: string;
+  keys?: ApiKeyRecord[];
+  createKey?: (input: { name: string; scopes: string[] }) => Promise<ApiKeyRecord>;
   initialKeys?: ApiKeyRecord[];
   availableScopes?: string[];
   onCreate?: (record: ApiKeyRecord) => void;
@@ -25,49 +31,22 @@ export type ApiKeyManagerProps = {
   className?: string;
 };
 
-const defaultScopes = ["runs:read", "runs:write", "approvals:decide", "webhooks:manage"];
-
-const defaultKeys: ApiKeyRecord[] = [
-  {
-    id: "key_prod",
-    name: "Production CI Runner",
-    prefix: "vmx_live_8a9f",
-    secret: "vmx_live_8a9f3d21c0e44b79a120f5d8c219a30e",
-    scopes: ["runs:read", "runs:write"],
-    lastUsed: "2m ago",
-    status: "active",
-  },
-  {
-    id: "key_eval",
-    name: "Nightly Eval Harness",
-    prefix: "vmx_live_4c12",
-    secret: "vmx_live_4c127b0e918a44fe8831ab92014c9d11",
-    scopes: ["runs:read"],
-    lastUsed: "6h ago",
-    status: "active",
-  },
-  {
-    id: "key_legacy",
-    name: "Staging Webhook Relay",
-    prefix: "vmx_test_1e09",
-    secret: "vmx_test_1e096a442d1f49a0b33e77c9a80412fa",
-    scopes: ["webhooks:manage"],
-    lastUsed: "14d ago",
-    status: "revoked",
-  },
-];
-
 export function ApiKeyManager({
   title = "API keys",
   description = "Issue scoped tokens for CI runners, agent workers, and webhook integrations.",
-  initialKeys = defaultKeys,
+  keys: controlled,
+  createKey,
+  initialKeys = createKey ? [] : defaultKeys,
   availableScopes = defaultScopes,
   onCreate,
   onRevoke,
   className,
 }: ApiKeyManagerProps) {
   const nameId = useId();
-  const [keys, setKeys] = useState<ApiKeyRecord[]>(initialKeys);
+  const labels = useMessages();
+  const operation = useTransaction(undefined);
+  const [local, setKeys] = useState<ApiKeyRecord[]>(initialKeys);
+  const keys = controlled ?? local;
   const [creating, setCreating] = useState(false);
   const [newName, setNewName] = useState("");
   const [selectedScopes, setSelectedScopes] = useState(() =>
@@ -97,25 +76,21 @@ export function ApiKeyManager({
     event.preventDefault();
     const label = newName.trim();
     if (!label || scopes.length === 0) return;
-    // The local preview never issues a server credential.
-    const token = Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) =>
-      byte.toString(16).padStart(2, "0"),
-    ).join("");
-    const tokenSuffix = token.slice(0, 8);
-    const created: ApiKeyRecord = {
-      id: `key_${tokenSuffix}`,
-      name: label,
-      prefix: `vmx_demo_${tokenSuffix.slice(0, 4)}`,
-      secret: `vmx_demo_${token}`,
-      scopes,
-      lastUsed: "Never",
-      status: "active",
-    };
-    setKeys((prev) => [created, ...prev]);
-    setRevealedId(created.id);
-    setNewName("");
-    setCreating(false);
-    onCreate?.(created);
+    void operation.run(
+      async () => {
+        const record = createKey
+          ? await createKey({ name: label, scopes })
+          : demoKey(label, scopes);
+        await onCreate?.(record);
+        return record;
+      },
+      (created) => {
+        if (!controlled) setKeys((prev) => [created, ...prev]);
+        setRevealedId(created.id);
+        setNewName("");
+        setCreating(false);
+      },
+    );
   }
 
   function handleCopy(record: ApiKeyRecord) {
@@ -132,13 +107,19 @@ export function ApiKeyManager({
   }
 
   function handleRevoke(id: string) {
-    setKeys((prev) => prev.map((k) => (k.id === id ? { ...k, status: "revoked" } : k)));
-    setConfirmRevokeId(null);
-    onRevoke?.(id);
+    void operation.run(
+      () => onRevoke?.(id),
+      () => {
+        if (!controlled)
+          setKeys((prev) => prev.map((k) => (k.id === id ? { ...k, status: "revoked" } : k)));
+        setConfirmRevokeId(null);
+      },
+    );
   }
 
   return (
     <section
+      aria-busy={operation.pending}
       data-slot="api-key-manager"
       className={cn(
         "@container/keys mx-auto w-full max-w-[840px] overflow-hidden rounded-panel border border-border bg-card text-foreground shadow-card",
@@ -152,6 +133,7 @@ export function ApiKeyManager({
         </div>
         <button
           type="button"
+          disabled={operation.pending}
           onClick={() => setCreating((v) => !v)}
           className={cn(
             "inline-flex h-8 cursor-pointer items-center rounded-control bg-primary px-3 text-xs font-medium text-primary-foreground shadow-xs transition-opacity hover:opacity-92",
@@ -162,6 +144,7 @@ export function ApiKeyManager({
         </button>
       </div>
 
+      {operation.failed && <p role="alert">{labels.failure ?? "Action failed. Try again."}</p>}
       {creating && (
         <form
           onSubmit={handleCreate}
@@ -172,11 +155,12 @@ export function ApiKeyManager({
               Key label
             </label>
             <input
+              disabled={operation.pending}
               id={nameId}
               type="text"
               placeholder="e.g. GitHub Actions Deploy"
               value={newName}
-              onChange={(e) => setNewName(e.target.value)}
+              onChange={(e) => setNewName(e.currentTarget.value)}
               className={cn(
                 "h-9 w-full max-w-[360px] rounded-control border border-input bg-background px-3 text-xs text-foreground placeholder:text-muted-foreground/70",
                 focus,
@@ -193,6 +177,7 @@ export function ApiKeyManager({
                   <button
                     key={scope}
                     type="button"
+                    disabled={operation.pending}
                     onClick={() => toggleScope(scope)}
                     aria-pressed={active}
                     data-active={active || undefined}
@@ -210,7 +195,7 @@ export function ApiKeyManager({
 
           <button
             type="submit"
-            disabled={!newName.trim() || scopes.length === 0}
+            disabled={operation.pending || !newName.trim() || scopes.length === 0}
             className={cn(
               "inline-flex h-8 cursor-pointer items-center rounded-control bg-primary px-3 text-xs font-medium text-primary-foreground shadow-xs disabled:cursor-not-allowed disabled:opacity-50",
               focus,
@@ -272,6 +257,7 @@ export function ApiKeyManager({
                   <>
                     <button
                       type="button"
+                      disabled={operation.pending}
                       onClick={() => setRevealedId(revealed ? null : record.id)}
                       className={cn(
                         "h-7 cursor-pointer rounded-control border border-border bg-background px-2.5 text-[11px] font-medium text-foreground transition-colors hover:bg-muted",
@@ -282,6 +268,7 @@ export function ApiKeyManager({
                     </button>
                     <button
                       type="button"
+                      disabled={operation.pending}
                       onClick={() => handleCopy(record)}
                       className={cn(
                         "h-7 cursor-pointer rounded-control border border-border bg-background px-2.5 text-[11px] font-medium text-foreground transition-colors hover:bg-muted",
@@ -293,6 +280,7 @@ export function ApiKeyManager({
                     {confirming ? (
                       <button
                         type="button"
+                        disabled={operation.pending}
                         onClick={() => handleRevoke(record.id)}
                         className={cn(
                           "h-7 cursor-pointer rounded-control bg-destructive px-2.5 text-[11px] font-medium text-destructive-foreground",
@@ -304,6 +292,7 @@ export function ApiKeyManager({
                     ) : (
                       <button
                         type="button"
+                        disabled={operation.pending}
                         onClick={() => setConfirmRevokeId(record.id)}
                         className={cn(
                           "h-7 cursor-pointer rounded-control border border-border bg-background px-2.5 text-[11px] font-medium text-destructive transition-colors hover:bg-destructive-soft",

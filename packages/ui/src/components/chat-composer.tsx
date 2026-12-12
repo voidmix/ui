@@ -1,4 +1,6 @@
 "use client";
+import { useTransaction } from "../internal/use-transaction";
+import { useSchedule } from "../internal/use-schedule";
 
 import {
   useEffect,
@@ -136,28 +138,38 @@ export function ChatComposer({
 
   const modelWidth = useRef(0);
   const [modelMorph, setModelMorph] = useState(false);
-  const timers = useRef<number[]>([]);
+  const schedule = useSchedule();
+  const delivery = useTransaction(undefined);
+  const later = (fn: () => void) => schedule.delay(fn, loadMs);
 
-  useEffect(() => () => timers.current.forEach(clearTimeout), []);
-
-  const later = (fn: () => void) => timers.current.push(window.setTimeout(fn, loadMs));
-
-  const connect = () => {
+  const connect = async () => {
     if (apps !== "idle") return;
     setApps("loading");
     setStatus("Connecting apps…");
-    onConnectApps?.();
+    try {
+      await onConnectApps?.();
+    } catch {
+      setApps("idle");
+      setStatus("Action failed. Try again.");
+      return;
+    }
     later(() => {
       setApps("done");
       setStatus("Apps connected. Select a project.");
     });
   };
 
-  const requestApproval = () => {
+  const requestApproval = async () => {
     if (approval !== "idle") return;
     setApproval("loading");
     setStatus("Requesting approval…");
-    onRequestApproval?.();
+    try {
+      await onRequestApproval?.();
+    } catch {
+      setApproval("idle");
+      setStatus("Action failed. Try again.");
+      return;
+    }
     later(() => {
       setApproval("done");
       setStatus("Unrestricted access granted.");
@@ -226,13 +238,18 @@ export function ChatComposer({
     textarea.current?.focus();
   };
 
-  const canSend = !sendDisabled && (allowEmpty || message.trim().length > 0);
+  const canSend = !delivery.pending && !sendDisabled && (allowEmpty || message.trim().length > 0);
   const send = () => {
     if (!canSend) return;
-    if (onSend?.(message.trim(), { model: model?.id ?? "" }) === false) return;
-    setMessage("");
-    setStatus("Message sent.");
-    textarea.current?.focus();
+    void delivery.run(
+      () => onSend?.(message.trim(), { model: model?.id ?? "" }),
+      (result) => {
+        if (result === false) return;
+        setMessage((current) => (current === message ? "" : current));
+        setStatus("Message sent.");
+        textarea.current?.focus();
+      },
+    );
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
@@ -265,6 +282,7 @@ export function ChatComposer({
 
   return (
     <div data-slot="chat-composer" className="@container relative box-border w-full max-w-[560px]">
+      {delivery.failed && <p role="alert">Message failed. Try again.</p>}
       <section
         ref={body}
         data-slot="chat-composer-body"

@@ -137,6 +137,17 @@
   "publishConfig": {
     "access": "public"
   },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "bun --conditions=source test tests",
+    "test:pkg": "bun tests/package.mjs",
+    "test:ui": "cd ../.. && bun --conditions=source tests/ui/regressions.mjs && node tests/ui/drawer.mjs && node tests/ui/theme.mjs",
+    "test:tanstack-start": "node ../../tests/ui/tanstack-start.mjs",
+    "test:visual": "node tests/browser.mjs chromium",
+    "test:matrix": "node tests/browser.mjs firefox && node tests/browser.mjs webkit",
+    "test:perf": "bun tests/performance.mjs",
+    "test:vite": "node tests/vite-starter.mjs"
+  },
   "dependencies": {
     "@animate-ui/react": "2.4.6",
     "@base-ui/react": "1.9.0",

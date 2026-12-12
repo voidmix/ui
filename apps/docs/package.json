@@ -9,7 +9,10 @@
     "build": "NODE_ENV=production vite build",
     "preview": "wrangler dev --ip 127.0.0.1 --port 3000",
     "deploy": "wrangler deploy",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "cd ../.. && tsc --noEmit && node scripts/check-doc-examples.mjs",
+    "test": "bun --conditions=source ../../tests/ui/onboarding.tsx",
+    "test:ui": "node ../../tests/ui/docs.mjs",
+    "test:e2e": "cd ../.. && node tests/ui/production.mjs"
   },
   "dependencies": {
     "@animate-ui/react": "2.4.6",

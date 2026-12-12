@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import {
   useEffect,
@@ -307,6 +308,8 @@ export function CollaborationStream({
   title = "Agent chat",
   className,
 }: CollaborationStreamProps) {
+  const schedule = useSchedule();
+
   const byId = new Map<string, StreamAgent>([
     ...agents.map((a) => [a.id, a] as const),
     [YOU, { id: YOU, name: "You" }],
@@ -480,7 +483,7 @@ export function CollaborationStream({
     el.scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" });
     setActive(id);
     setFlash(id);
-    window.setTimeout(() => setFlash((f) => (f === id ? null : f)), 1400);
+    schedule.delay(() => setFlash((f) => (f === id ? null : f)), 1400);
   };
 
   const seen = useRef(new Set<string>());
@@ -582,7 +585,7 @@ export function CollaborationStream({
   const replyTo = (m: StreamMessage) => {
     setReply(m);
     setSelected(null);
-    requestAnimationFrame(() => fieldRef.current?.focus());
+    schedule.frame(() => fieldRef.current?.focus());
   };
 
   const readQuery = (el: HTMLTextAreaElement) => {
@@ -611,7 +614,7 @@ export function CollaborationStream({
     setDraft(next);
     setQuery(null);
     setPick(false);
-    requestAnimationFrame(() => {
+    schedule.frame(() => {
       el.focus();
       el.setSelectionRange(before.length, before.length);
     });
@@ -801,7 +804,7 @@ export function CollaborationStream({
                     const opening = selected !== m.id;
                     setSelected(opening ? m.id : null);
                     if (opening && m.details)
-                      window.setTimeout(
+                      schedule.delay(
                         () =>
                           rowEls.current
                             .get(m.id)

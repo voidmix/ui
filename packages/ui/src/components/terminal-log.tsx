@@ -1,4 +1,5 @@
 "use client";
+import { useSchedule } from "../internal/use-schedule";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { copyText } from "../internal/copy-text";
@@ -103,6 +104,8 @@ export function TerminalLog({
   maxHeight = 320,
   className,
 }: TerminalLogProps) {
+  const schedule = useSchedule();
+
   const [filter, setFilter] = useState<"all" | "info" | "warn" | "error">("all");
   const [query, setQuery] = useState("");
   const [timestamps, setTimestamps] = useState(initialTimestamps);
@@ -143,7 +146,7 @@ export function TerminalLog({
     void copyText(text).then((ok) => {
       if (!ok) return;
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 1500);
+      schedule.delay(() => setCopied(false), 1500);
     });
   }
 
