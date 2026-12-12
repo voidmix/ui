@@ -1,5 +1,11 @@
 # @voidmix/ui
 
+## 0.1.4
+
+### Patch Changes
+
+- a279630: Update `@voidmix/themes` to `>=0.2.1 <1` so applications can use newer 0.x themes without dependency overrides. Keep dark styles inside their nearest theme scope, including utilities on portal roots.
+
 ## 0.1.3
 
 ### Patch Changes
