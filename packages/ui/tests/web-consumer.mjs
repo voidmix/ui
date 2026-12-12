@@ -42,6 +42,19 @@ writeFileSync(
   [...entries].map((spec) => 'import "' + spec + '";').join("\n") +
     `
       import { AppForm, useAppForm } from "@voidmix/ui/integrations/tanstack-form";
+      import { AppForm as SettingsForm, useAppForm as useSettingsForm } from "@voidmix/ui/integrations/tanstack-form/extended";
+      function Settings() {
+        const form = useSettingsForm({
+          defaultValues: { active: false, owners: [] as string[], date: null as Date | null },
+          onSubmit: ({value}) => { value.date?.getFullYear(); value.owners.map(id => id.trim()); },
+        });
+        return <SettingsForm form={form}>
+          <form.AppField name="active">{field => <field.Switch label="Active" />}</form.AppField>
+          <form.AppField name="owners">{field => <field.Combobox options={[]} onChange={ids => ids.join(",")} />}</form.AppField>
+          <form.AppField name="date">{field => <field.DatePicker onChange={day => day.getDate()} />}</form.AppField>
+          <form.SubmitButton>Save</form.SubmitButton>
+        </SettingsForm>;
+      }
       function Profile() {
         const form = useAppForm({
           defaultValues: { email: "" },
@@ -101,6 +114,7 @@ writeFileSync(
 writeFileSync("app/main.css", '@import "tailwindcss";\n@import "@voidmix/ui/theme.css";');
 const cases = [
   ["tanstack-form", ["integrations/tanstack-form"], 8300],
+  ["extended-form", ["integrations/tanstack-form/extended"], 10000],
   ["button", ["components/button"], 6144],
   ["overlays", ["components/dialog", "components/select", "components/tooltip"], 7500],
   ["commands", ["components/command-menu", "icons"], 8000],
@@ -142,7 +156,14 @@ for (const [name, imports, limit] of cases) {
     assert.match(css, /\.focus-visible/);
     assert.match(scan, /ui\/control-styles\.js/);
   }
-  if (name === "tanstack-form") {
+  if (name === "tanstack-form" || name === "extended-form") {
+    for (const control of ["combobox", "date-picker", "switch"]) {
+      assert.equal(
+        scan.includes("components/" + control + ".js"),
+        name === "extended-form",
+        control,
+      );
+    }
     for (const control of ["button", "select", "checkbox", "text-field", "text-area"]) {
       assert.ok(scan.includes("components/" + control + ".js"), control);
     }

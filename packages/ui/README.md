@@ -120,7 +120,7 @@ All components and blocks are pure Tailwind CSS v4 (zero component `.css` files)
 
 ### Optional TanStack Form integration
 
-Install `@tanstack/react-form@^1.33.6` and import `AppForm` and `useAppForm` from `@voidmix/ui/integrations/tanstack-form` for typed fields and cross-field validation. The native `@voidmix/ui/components/form` entry works without this peer.
+Install `@tanstack/react-form@^1.33.6` and import `AppForm` and `useAppForm` from `@voidmix/ui/integrations/tanstack-form` for typed fields and cross-field validation. For Switch, Combobox and DatePicker, use the same imports from `@voidmix/ui/integrations/tanstack-form/extended`. The native `@voidmix/ui/components/form` entry works without this peer.
 
 ## Scoped Theming & Shadow DOM
 

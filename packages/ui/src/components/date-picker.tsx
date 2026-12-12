@@ -8,6 +8,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type FocusEventHandler,
   type KeyboardEvent,
   type ReactNode,
   type Ref,
@@ -21,6 +22,8 @@ export type DatePickerProps = {
   value?: Date | null;
   defaultValue?: Date | null;
   onChange?: (date: Date) => void;
+  onBlur?: FocusEventHandler<HTMLButtonElement>;
+  onOpenChange?: (open: boolean) => void;
   min?: Date;
   max?: Date;
   isDateDisabled?: (date: Date) => boolean;
@@ -120,6 +123,8 @@ export function DatePicker({
   value: valueProp,
   defaultValue = null,
   onChange,
+  onBlur,
+  onOpenChange,
   min,
   max,
   isDateDisabled,
@@ -207,9 +212,11 @@ export function DatePicker({
     setMonth(startOfMonth(d));
     moveFocus.current = true;
     setOpen(true);
+    if (!open) onOpenChange?.(true);
   };
   const hide = (focusBack = true) => {
     setOpen(false);
+    if (open) onOpenChange?.(false);
     moveFocus.current = false;
     if (focusBack) trigger.current?.focus({ preventScroll: true });
   };
@@ -339,6 +346,7 @@ export function DatePicker({
         }}
       >
         <Popover.Trigger
+          onBlur={onBlur}
           ref={(el: HTMLElement | null) => {
             const btn = el as HTMLButtonElement | null;
             trigger.current = btn;

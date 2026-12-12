@@ -74,6 +74,18 @@ try {
   const nameInput = page.getByRole("textbox", { name: "Name" });
   const note = page.getByRole("textbox", { name: "Note" });
   const notify = page.getByRole("checkbox", { name: "Notify" });
+  const access = page.getByRole("switch", { name: "Access" });
+  const owners = page.getByRole("combobox", { name: "Owners" });
+  const starts = page.getByRole("button", { name: /Starts/ });
+  await starts.click();
+  await page.getByRole("grid").waitFor();
+  assert.equal(await page.getByText("Choose a day").count(), 0);
+  await page.keyboard.press("Escape");
+  await page.getByText("Choose a day").waitFor();
+  assert.equal(await starts.getAttribute("aria-invalid"), "true");
+  await starts.click();
+  await page.getByRole("button", { name: /January 12, 2027/ }).click();
+  await page.getByText("Choose a day").waitFor({ state: "hidden" });
   await role.click();
   const editor = page.getByRole("option", { name: "Editor" });
   await editor.waitFor();
@@ -86,6 +98,21 @@ try {
   await button("Save").click();
   await page.getByText("Enter a name").waitFor();
   await page.locator('input[name="name"]:focus').waitFor();
+  await page.getByText("Enable access").waitFor();
+  await page.getByText("Choose an owner").waitFor();
+  for (const control of [access, owners]) {
+    assert.equal(await control.getAttribute("aria-invalid"), "true");
+    assert.ok(await control.getAttribute("aria-describedby"));
+  }
+  await access.click();
+  await owners.fill("jo");
+  await page.getByRole("option", { name: "Jo" }).click();
+  await page.getByRole("option", { name: "Kai" }).click();
+  await owners.press("Escape");
+  assert.deepEqual(await owners.evaluate((input) => new FormData(input.form).getAll("owners")), [
+    "jo",
+    "kai",
+  ]);
   await nameInput.fill("reject");
   await nameInput.press("Enter");
   await page.getByText("Save failed").waitFor();
@@ -102,11 +129,20 @@ try {
     note: "Hi",
     role: "editor",
     notify: false,
+    active: true,
+    owners: ["jo", "kai"],
+    start: [2027, 1, 12],
   });
+  await owners.fill("unfinished");
+  await owners.press("Escape");
   await button("Reset").click();
+  assert.equal(await owners.inputValue(), "");
   assert.equal(await nameInput.inputValue(), "");
   assert.equal(await note.inputValue(), "");
   assert.equal(await notify.isChecked(), true);
+  assert.equal(await access.isChecked(), false);
+  assert.equal(await page.locator('input[name="owners"]').count(), 0);
+  assert.match(await starts.innerText(), /Pick a date/);
   assert.equal(await page.locator('input[name="role"]').inputValue(), "");
   assert.equal(await page.locator('[aria-invalid="true"]').count(), 0);
 

@@ -50,6 +50,11 @@
       "types": "./dist/integrations/tanstack-form.d.ts",
       "default": "./dist/integrations/tanstack-form.js"
     },
+    "./integrations/tanstack-form/extended": {
+      "source": "./src/integrations/tanstack-form/extended.tsx",
+      "types": "./dist/integrations/tanstack-form/extended.d.ts",
+      "default": "./dist/integrations/tanstack-form/extended.js"
+    },
     "./components/*": {
       "source": "./src/components/*.tsx",
       "types": "./dist/components/*.d.ts",

@@ -1,0 +1,8 @@
+@reference "tailwindcss" source(none);
+@reference "@voidmix/ui/theme.css";
+
+@source "../../../../packages/ui/src/components/date-picker.tsx";
+
+@layer utilities {
+  @tailwind utilities source(none);
+}

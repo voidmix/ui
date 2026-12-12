@@ -14,3 +14,9 @@ description: "Search grouped reviewers by name or role and add several people wi
 ```tsx
 import { Combobox } from "@voidmix/ui/components/combobox";
 ```
+
+## Form values
+
+Controlled values are arrays of option keys. Set `multiple={false}` for one key at a time. Pass `name` to include selections in native form submissions. Read them with `FormData.getAll(name)`.
+
+Use `error` for a validation message linked to the search input. `onBlur` receives the input focus event and `onOpenChange` receives a boolean. Set `clearOnClose` to clear unfinished searches when the list closes. The [TanStack Form binding](/docs/tanstack-form#workspace-settings) enables this by default.

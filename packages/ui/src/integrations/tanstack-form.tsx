@@ -1,6 +1,6 @@
 "use client";
 
-import { createFormHook, createFormHookContexts, useStore } from "@tanstack/react-form";
+import { createFormHook, useStore } from "@tanstack/react-form";
 import {
   useRef,
   useState,
@@ -15,35 +15,16 @@ import { Select, type SelectProps } from "../components/select";
 import { TextArea, type TextAreaProps } from "../components/text-area";
 import { TextField, type TextFieldProps } from "../components/text-field";
 
-type Contexts = ReturnType<typeof createFormHookContexts>;
-const contexts = createFormHookContexts();
-export const useFieldContext: Contexts["useFieldContext"] = contexts.useFieldContext;
-export const useFormContext: Contexts["useFormContext"] = contexts.useFormContext;
+import {
+  contexts,
+  useControl,
+  useFormContext,
+  usePopupEvents,
+  useToggle,
+  type ValueProps,
+} from "./tanstack-form/controls";
 
-function message(error: unknown): string | undefined {
-  if (typeof error === "string") return error || undefined;
-  if (Array.isArray(error)) {
-    for (const issue of error) {
-      const text = message(issue);
-      if (text) return text;
-    }
-  } else if (
-    error &&
-    typeof error === "object" &&
-    "message" in error &&
-    typeof error.message === "string"
-  ) {
-    return error.message;
-  }
-}
-
-function useControl<T>(error: ReactNode) {
-  const field = useFieldContext<T>();
-  const { isTouched, errors } = field.state.meta;
-  return { field, name: field.name, error: error ?? (isTouched ? message(errors) : undefined) };
-}
-
-type ValueProps<P> = Omit<P, "name" | "value" | "defaultValue">;
+export { useFieldContext, useFormContext } from "./tanstack-form/controls";
 
 function BoundTextField({ error, onChange, onBlur, ...props }: ValueProps<TextFieldProps>) {
   const { field, ...control } = useControl<string>(error);
@@ -83,54 +64,26 @@ function BoundTextArea({ error, onChange, onBlur, ...props }: ValueProps<TextAre
   );
 }
 
-function BoundSelect({ error, onChange, onBlur, onOpenChange, ...props }: ValueProps<SelectProps>) {
+function BoundSelect({ error, onChange, ...props }: ValueProps<SelectProps>) {
   const { field, ...control } = useControl<string | null>(error);
-  const open = useRef(false);
+  const events = usePopupEvents(field.handleBlur, props);
   return (
     <Select
       {...props}
       {...control}
+      {...events}
       value={field.state.value ?? null}
       onChange={(value, option) => {
         field.handleChange(value);
         onChange?.(value, option);
       }}
-      onOpenChange={(next) => {
-        open.current = next;
-        if (!next) field.handleBlur();
-        onOpenChange?.(next);
-      }}
-      onBlur={(event) => {
-        // Moving focus into the portaled list is still part of editing this field.
-        if (!open.current) field.handleBlur();
-        onBlur?.(event);
-      }}
     />
   );
 }
 
-function BoundCheckbox({
-  error,
-  onChange,
-  onBlur,
-  ...props
-}: Omit<CheckboxProps, "name" | "checked" | "defaultChecked">) {
-  const { field, ...control } = useControl<boolean>(error);
-  return (
-    <Checkbox
-      {...props}
-      {...control}
-      checked={field.state.value ?? false}
-      onChange={(event) => {
-        field.handleChange(event.currentTarget.checked);
-        onChange?.(event);
-      }}
-      onBlur={(event) => {
-        field.handleBlur();
-        onBlur?.(event);
-      }}
-    />
-  );
+function BoundCheckbox(props: Omit<CheckboxProps, "name" | "checked" | "defaultChecked">) {
+  const control = useToggle(props);
+  return <Checkbox {...props} {...control} />;
 }
 
 function SubmitButton({ loading, ...props }: Omit<ButtonProps, "type">) {

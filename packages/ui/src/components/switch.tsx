@@ -2,6 +2,7 @@
 
 import { Switch as BaseSwitch } from "@animate-ui/react/primitives/base-ui/switch";
 import { useId, type ComponentPropsWithRef, type ReactNode } from "react";
+import { hasText } from "../internal/text";
 import { cn } from "../lib/utils";
 import { focus } from "../ui/control-styles";
 import { forwardInputChange } from "../ui/input-change";
@@ -9,6 +10,7 @@ import { forwardInputChange } from "../ui/input-change";
 export type SwitchProps = Omit<ComponentPropsWithRef<"input">, "type" | "size" | "role"> & {
   label?: ReactNode;
   description?: ReactNode;
+  error?: ReactNode;
   placement?: "start" | "end";
   size?: "sm" | "md";
 };
@@ -16,6 +18,7 @@ export type SwitchProps = Omit<ComponentPropsWithRef<"input">, "type" | "size" |
 export function Switch({
   label,
   description,
+  error,
   placement = "start",
   size = "md",
   className,
@@ -39,12 +42,15 @@ export function Switch({
   const controlId = id ?? `${generatedId}-input`;
   const descriptionId = `${generatedId}-description`;
   const labelId = `${generatedId}-label`;
+  const errorId = `${generatedId}-error`;
+  const invalid = hasText(error);
   const small = size === "sm";
 
   return (
     <div
       className={cn("inline-block min-w-0", className)}
       data-slot="switch-field"
+      data-invalid={invalid || undefined}
       data-placement={placement}
       data-size={size}
       data-disabled={disabled || undefined}
@@ -73,10 +79,12 @@ export function Switch({
           nativeButton
           data-slot="switch"
           aria-label={ariaLabel}
+          aria-invalid={invalid || props["aria-invalid"]}
           aria-labelledby={labelledBy ?? (label != null && !ariaLabel ? labelId : undefined)}
           aria-describedby={
-            [describedBy, description != null && descriptionId].filter(Boolean).join(" ") ||
-            undefined
+            [describedBy, description != null && descriptionId, invalid && errorId]
+              .filter(Boolean)
+              .join(" ") || undefined
           }
           className={cn(
             "inline-flex shrink-0 cursor-inherit items-center rounded-full border border-transparent bg-input p-0.5 motion-safe:transition-colors data-checked:bg-primary",
@@ -108,6 +116,11 @@ export function Switch({
           </span>
         )}
       </label>
+      {invalid && (
+        <p className="mt-1.5 text-xs text-destructive" id={errorId} aria-live="polite">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

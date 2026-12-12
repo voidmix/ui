@@ -3,6 +3,8 @@ title: TanStack Form
 description: Bind Voidmix controls to typed fields, validate related values and submit a form asynchronously.
 ---
 
+import "@/docs/tanstack-form.css";
+import { WorkspaceSettingsForm } from "@/docs/workspace-settings-form";
 import { TanStackFormDemo } from "@/docs/tanstack-form-demo";
 
 Use [Form](/docs/components/form) for native `FormData` submissions. For typed values, field subscriptions or validation across fields, import the optional TanStack Form integration.
@@ -25,6 +27,18 @@ Enter the same address twice, then edit the first address. The confirmation fiel
   src/docs/tanstack-form-demo.tsx
 </include>
 
+## Workspace settings
+
+Use `@voidmix/ui/integrations/tanstack-form/extended` to add Switch, Combobox and DatePicker to the same form API. The base entry keeps these controls out of smaller forms.
+
+Choose a team and the first delivery date, then save. **Discard changes** restores the last saved values. Turning off the weekly digest hides the scheduling fields and keeps their values for later. This example stores settings in memory until you reload.
+
+<WorkspaceSettingsForm />
+
+<include cwd lang="tsx" meta='title="workspace-settings-form.tsx"'>
+  src/docs/workspace-settings-form.tsx
+</include>
+
 ## Bind controls
 
 Set initial values in `defaultValues`. Each `form.AppField` supplies the name, value, change and blur handlers to its control. You can still pass your own event callbacks.
@@ -35,6 +49,18 @@ Set initial values in `defaultValues`. Each `form.AppField` supplies the name, v
 | `field.TextArea`  | string                               | `""`                     |
 | `field.Select`    | option value or null                 | `null as string \| null` |
 | `field.Checkbox`  | boolean                              | `false`                  |
+
+The extended entry includes the four controls above and the following fields.
+
+| Control            | Value                                                 | Example default        |
+| ------------------ | ----------------------------------------------------- | ---------------------- |
+| `field.Switch`     | boolean                                               | `false`                |
+| `field.Combobox`   | array of option values, even in single selection mode | `[] as string[]`       |
+| `field.DatePicker` | local calendar date or null                           | `null as Date \| null` |
+
+The bound Combobox clears search text when its list closes. Set `clearOnClose={false}` to keep an unfinished search.
+
+Use the local year, month and day when your API expects a date without a time zone. Converting local midnight to UTC can change the day.
 
 A touched field displays the first error string or issue with a string `message`. Pass `error` to customize the message. Use TanStack validators for field and form rules. The wrapper sets `noValidate` by default so browser prompts do not interrupt those rules.
 

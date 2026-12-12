@@ -10,7 +10,16 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FocusEventHandler,
+  type ReactNode,
+} from "react";
+import { hasText } from "../internal/text";
 import { cn } from "../lib/utils";
 import { usePortalContainer } from "./overlay-container";
 import { field, focus } from "./control-styles";
@@ -30,10 +39,15 @@ export type ComboboxOption = {
 export type ComboboxProps = {
   options: ComboboxOption[];
   multiple?: boolean;
+  name?: string;
+  error?: ReactNode;
+  onBlur?: FocusEventHandler<HTMLInputElement>;
+  onOpenChange?: (open: boolean) => void;
   value?: string[];
   defaultValue?: string[];
   onChange?: (value: string[], options: ComboboxOption[]) => void;
   placeholder?: string;
+  clearOnClose?: boolean;
   creatable?: boolean;
   onCreate?: (text: string) => ComboboxOption | void;
   createLabel?: (text: string) => string;
@@ -119,10 +133,15 @@ function OptionVisual({ option }: { option: ComboboxOption }) {
 export function StyledCombobox({
   options,
   multiple = true,
+  name,
+  error,
+  onBlur,
+  onOpenChange,
   value,
   defaultValue = [],
   onChange,
   placeholder = "Search…",
+  clearOnClose = false,
   creatable = false,
   onCreate,
   createLabel = (text) => `Create “${text}”`,
@@ -133,6 +152,8 @@ export function StyledCombobox({
   className,
 }: ComboboxProps) {
   const id = useId();
+  const invalid = hasText(error);
+  const errorId = `${id}-error`;
   const overlay = usePortalContainer();
   const reduce = useReducedMotion();
   const input = useRef<HTMLInputElement>(null);
@@ -230,6 +251,7 @@ export function StyledCombobox({
   }
 
   const common = {
+    name,
     items: suggestion ? [...items, suggestion] : items,
     filteredItems: suggestion ? [...filtered, suggestion] : filtered,
     autoHighlight: true,
@@ -249,7 +271,11 @@ export function StyledCombobox({
         return;
       }
       setOpen(next);
-      if (!next) setArmed(undefined);
+      onOpenChange?.(next);
+      if (!next) {
+        setArmed(undefined);
+        if (clearOnClose) setQuery("");
+      }
     },
   };
 
@@ -308,6 +334,7 @@ export function StyledCombobox({
           "flex min-w-0 cursor-text flex-wrap items-center gap-1 px-2 py-1.5 focus-within:ring-2 focus-within:ring-ring/30",
           field,
           "min-h-9 bg-background",
+          invalid && "border-destructive",
         )}
       >
         <AnimatePresence initial={false}>
@@ -358,6 +385,9 @@ export function StyledCombobox({
         )}
         <BaseCombobox.Input
           ref={input}
+          onBlur={onBlur}
+          aria-invalid={invalid || undefined}
+          aria-describedby={invalid ? errorId : undefined}
           id={`${id}-input`}
           aria-labelledby={label ? `${id}-label` : undefined}
           aria-label={label ? undefined : placeholder}
@@ -394,6 +424,11 @@ export function StyledCombobox({
           <HugeiconsIcon icon={ArrowDown01Icon} size={16} aria-hidden />
         </BaseCombobox.Trigger>
       </BaseCombobox.InputGroup>
+      {invalid && (
+        <p id={errorId} className="text-xs text-destructive" aria-live="polite">
+          {error}
+        </p>
+      )}
       <BaseCombobox.Status className="sr-only">{announcement}</BaseCombobox.Status>
       <BaseCombobox.Portal container={overlay}>
         <BaseCombobox.Positioner
@@ -442,6 +477,7 @@ export function StyledCombobox({
     <div
       className={cn("grid w-full max-w-[440px] min-w-0 gap-1.5", className)}
       data-slot="combobox"
+      data-invalid={invalid || undefined}
     >
       {multiple ? (
         <BaseCombobox.Root<Item, true>

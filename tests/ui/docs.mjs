@@ -279,6 +279,37 @@ try {
   await page.getByRole("button", { name: "Reset", exact: true }).click();
   assert.equal(await contact.inputValue(), "");
   assert.equal(await confirmEmail.inputValue(), "");
+  const settingsForm = page.getByRole("form", { name: "Workspace settings" });
+  const digest = settingsForm.getByRole("switch", { name: "Weekly digest" });
+  const teamsInput = settingsForm.getByRole("combobox", { name: "Recipient teams" });
+  const firstDelivery = settingsForm.getByRole("button", { name: /First delivery/ });
+  const saveSettings = settingsForm.getByRole("button", { name: "Save settings" });
+  await saveSettings.click();
+  await settingsForm.getByText("Choose a first delivery date.").waitFor();
+  await digest.click();
+  await saveSettings.click();
+  await settingsForm.getByText("Saved for Studio. Weekly digest is off.").waitFor();
+  await digest.click();
+  await teamsInput.fill("eng");
+  await page.getByRole("option", { name: "Engineering" }).click();
+  await teamsInput.press("Escape");
+  await firstDelivery.click();
+  const calendar = page.getByRole("grid");
+  await calendar.waitFor();
+  assert.ok(
+    await calendar.evaluate((grid) => {
+      const { left, right } = grid.getBoundingClientRect();
+      return left >= 0 && right <= innerWidth;
+    }),
+  );
+  await calendar.locator('button[data-day]:not([aria-disabled="true"])').first().click();
+  await saveSettings.click();
+  await settingsForm.getByText(/Saved for Studio. First delivery on/).waitFor();
+  await settingsForm.getByRole("button", { name: "Remove Engineering" }).click();
+  await settingsForm.getByRole("button", { name: "Discard changes" }).click();
+  await settingsForm.getByRole("button", { name: "Remove Engineering" }).waitFor();
+  assert.doesNotMatch(await firstDelivery.innerText(), /Pick a date/);
+  assert.ok(await settingsForm.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
   await page.setViewportSize(formViewport);
 
   await go("/docs/components/form");
