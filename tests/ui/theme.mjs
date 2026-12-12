@@ -54,8 +54,16 @@ try {
     assert.equal(snapshot.utility, dark ? "block" : "none");
   }
   await check("dark");
+  await page.locator("#outer").evaluate((el) => (el.dataset.theme = "light"));
+  await check("light");
+  await page.locator("#outer").evaluate((el) => delete el.dataset.theme);
   await page.emulateMedia({ colorScheme: "light" });
   await check("light");
+  // Portals can carry the theme and the utility on the very same element.
+  const utility = page.locator("#utility");
+  await utility.evaluate((el) => (el.dataset.theme = "dark"));
+  assert.equal(await utility.evaluate((el) => getComputedStyle(el).display), "block");
+  await utility.evaluate((el) => delete el.dataset.theme);
   await page.locator("html").evaluate((el) => (el.className = "dark"));
   await check("dark");
   await page.locator("#outer").evaluate((el) => (el.className = "light"));

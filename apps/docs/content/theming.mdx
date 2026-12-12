@@ -26,7 +26,7 @@ The shared palette lives in `packages/ui/src/styles/theme.css`. Components use s
 
 ## Light and dark mode
 
-Voidmix UI uses [`@voidmix/themes`](https://github.com/voidmix/themes) for `@scope`-aware Tailwind CSS v4 dark variants and runtime theme synchronization (`ThemeProvider`, `ThemeScope`, `useTheme`, `observeTheme` are also re-exported from `@voidmix/ui`).
+Voidmix UI uses [`@voidmix/themes`](https://github.com/voidmix/themes) for runtime theme synchronization. You can import `ThemeProvider`, `ThemeScope`, `useTheme`, and `observeTheme` from `@voidmix/ui`. The UI stylesheet uses CSS `@scope` for Tailwind CSS v4 dark variants, including utilities on the theme container itself.
 
 Set `data-theme="light"` or `data-theme="dark"` on `<html>` (or mount `<ThemeProvider attribute="data-theme" defaultTheme="system">`) to theme the document. Wrap any subtree in `<ThemeScope theme="light">` or set `data-theme` / `.light` / `.dark` on a section to give it its own isolated palette.
 

@@ -87,7 +87,7 @@
         "@base-ui/react": "1.9.0",
         "@hugeicons/core-free-icons": "4.4.0",
         "@hugeicons/react": "1.1.10",
-        "@voidmix/themes": "^0.1.2",
+        "@voidmix/themes": ">=0.2.1 <1",
         "base-cmdk": "^1.0.0",
         "class-variance-authority": "0.7.1",
         "clsx": "2.1.1",
@@ -733,7 +733,7 @@
 
     "@voidmix/charts": ["@voidmix/charts@workspace:packages/charts"],
 
-    "@voidmix/themes": ["@voidmix/themes@0.1.2", "", { "peerDependencies": { "@tanstack/react-router": "^1.0.0", "react": ">=18.0.0", "react-dom": ">=18.0.0" }, "optionalPeers": ["@tanstack/react-router", "react-dom"] }, "sha512-DODjstivhA8oynev1CvkixBtBpmsM9pbAxesf6YKpZaJbr7UiliPMZyxRcE+Pei7cvE9hl6ExID37cfOCY10+Q=="],
+    "@voidmix/themes": ["@voidmix/themes@0.2.1", "", { "peerDependencies": { "@tanstack/react-router": "^1.0.0", "react": ">=18.0.0", "react-dom": ">=18.0.0" }, "optionalPeers": ["@tanstack/react-router", "react-dom"] }, "sha512-2bV2ASDb8IPVZ8a8rh9leanqZ2BMzVoCxMqvFGLRW0P2aHsBI6EY6lIPQC6RfOMfoBIROZiNLBRyjD9CafU15w=="],
 
     "@voidmix/ui": ["@voidmix/ui@workspace:packages/ui"],
 

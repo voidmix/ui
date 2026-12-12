@@ -1,2 +1,16 @@
-/* Stop at the next light scope; a nested dark scope starts its own palette. */
-@import "@voidmix/themes/tailwind.css";
+/* Keep the selector inside @scope: a top-level @variant dark block must stop
+   at a nested light scope. Include :scope itself for utilities on portal roots. */
+@custom-variant dark {
+  @scope (.dark:not([data-theme="light"]), [data-theme="dark"]) to (.light:not([data-theme="dark"]), [data-theme="light"]) {
+    &:where(:scope, :scope *) {
+      @slot;
+    }
+  }
+  @media (prefers-color-scheme: dark) {
+    @scope (:root:not(.light, .dark, [data-theme="light"], [data-theme="dark"])) to (.light, .dark, [data-theme="light"], [data-theme="dark"]) {
+      &:where(:scope, :scope *) {
+        @slot;
+      }
+    }
+  }
+}
