@@ -1,9 +1,9 @@
 "use client";
-import { useSchedule } from "../internal/use-schedule";
 
 import {
   memo,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -116,7 +116,7 @@ export function DataTable({
   onSelectionChange,
   className,
 }: DataTableProps) {
-  const schedule = useSchedule();
+  const gridId = useId();
 
   const [rows, setRowsState] = useState(initialRows);
   const history = useRef<{ past: DataRow[][]; future: DataRow[][] }>({ past: [], future: [] });
@@ -248,6 +248,14 @@ export function DataTable({
     if (!canEdit(cell.c) || !view[cell.r]) return;
     setEditing({ cell, value: initial ?? text(view[cell.r][columns[cell.c].key]) });
   };
+  const restoreFocus = useRef(false);
+  useLayoutEffect(() => {
+    if (!editing && restoreFocus.current) {
+      restoreFocus.current = false;
+      gridRef.current?.focus({ preventScroll: true });
+    }
+  }, [editing]);
+
   const finishEdit = (save: boolean, move?: Cell, picked?: string) => {
     if (editing && save && canEdit(editing.cell.c) && view[editing.cell.r]) {
       const value = picked ?? editing.value;
@@ -256,7 +264,6 @@ export function DataTable({
     }
     setEditing(null);
     if (move) select(move);
-    schedule.frame(() => gridRef.current?.focus({ preventScroll: true }));
   };
 
   useEffect(() => {
@@ -274,7 +281,14 @@ export function DataTable({
   }, [dragging]);
 
   const onKeyDown = (e: KeyboardEvent) => {
-    if (editing || e.target !== e.currentTarget || !view.length || !columns.length) return;
+    if (
+      editing ||
+      e.nativeEvent.isComposing ||
+      getEventTarget(e.nativeEvent) !== e.currentTarget ||
+      !view.length ||
+      !columns.length
+    )
+      return;
     const mod = isMac() ? e.metaKey : e.ctrlKey;
     if (mod && e.key.toLowerCase() === "z") {
       e.preventDefault();
@@ -322,7 +336,9 @@ export function DataTable({
       e.preventDefault();
       return startEdit(current);
     }
-    if (e.key === "Escape") {
+    if (e.key === "Escape" && active) {
+      e.preventDefault();
+      e.stopPropagation();
       setActive(null);
       return setAnchor(null);
     }
@@ -445,10 +461,10 @@ export function DataTable({
   api.current = {
     down: (e, r, c, isEditing) => {
       if (isEditing || e.button !== 0) return;
-      if ((e.target as HTMLElement).closest("a")) return;
+      const target = getEventTarget(e.nativeEvent);
+      if (target instanceof Element && target.closest("a")) return;
       e.preventDefault();
       gridRef.current?.focus({ preventScroll: true });
-      if (editing) finishEdit(true);
       select({ r, c }, e.shiftKey);
       setDragging(true);
     },
@@ -465,19 +481,22 @@ export function DataTable({
       updateChecked(next);
     },
     change: (value) => editing && setEditing({ cell: editing.cell, value }),
-    done: (r, c, save, move, picked) =>
+    done: (r, c, save, move, picked) => {
+      restoreFocus.current = move !== "blur";
       finishEdit(
         save,
-        move
+        move && move !== "blur"
           ? {
               r: r + (move === "down" ? 1 : 0),
               c: c + (move === "right" ? 1 : move === "left" ? -1 : 0),
             }
           : undefined,
         picked,
-      ),
+      );
+    },
     options: tagOptions,
   };
+  const activeId = active && !editing ? [gridId, active.r, active.c].join("-") : undefined;
   const mod = isMac() ? "⌘" : "Ctrl";
 
   return (
@@ -551,8 +570,9 @@ export function DataTable({
           <div
             ref={gridRef}
             data-slot="data-table-scroll"
-            className="group/grid overflow-x-auto outline-none [scrollbar-width:thin] data-[dragging]:cursor-cell data-[dragging]:select-none"
+            className="group/grid overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [scrollbar-width:thin] data-[dragging]:cursor-cell data-[dragging]:select-none"
             role="grid"
+            aria-activedescendant={activeId}
             aria-label={title}
             aria-rowcount={view.length + 1}
             aria-multiselectable="true"
@@ -641,6 +661,7 @@ export function DataTable({
                       tones={tagTones}
                       editable={editable}
                       checked={checked.has(row.id)}
+                      activeId={active?.r === r ? activeId : undefined}
                       activeC={active?.r === r ? active.c : -1}
                       c1={inRows ? range.c1 : -1}
                       c2={inRows ? range.c2 : -1}
@@ -723,19 +744,15 @@ export function DataTable({
   );
 }
 
+type EditExit = "down" | "right" | "left" | "blur";
+
 type RowApi = {
   down: (e: ReactPointerEvent, r: number, c: number, isEditing: boolean) => void;
   enter: (r: number, c: number) => void;
   edit: (r: number, c: number) => void;
   toggle: (id: string) => void;
   change: (value: string) => void;
-  done: (
-    r: number,
-    c: number,
-    save: boolean,
-    move?: "down" | "right" | "left",
-    picked?: string,
-  ) => void;
+  done: (r: number, c: number, save: boolean, move?: EditExit, picked?: string) => void;
   options: (col: DataColumn) => string[];
 };
 
@@ -746,6 +763,7 @@ const Row = memo(function Row({
   tones,
   editable,
   checked,
+  activeId,
   activeC,
   c1,
   c2,
@@ -759,6 +777,7 @@ const Row = memo(function Row({
   tones: Record<string, TagTone>;
   editable: boolean;
   checked: boolean;
+  activeId?: string;
   activeC: number;
   c1: number;
   c2: number;
@@ -791,6 +810,7 @@ const Row = memo(function Row({
           <td
             key={col.key}
             role="gridcell"
+            id={isActive ? activeId : undefined}
             data-cell={`${r}-${c}`}
             data-type={col.type}
             data-active={isActive || undefined}
@@ -919,7 +939,7 @@ function Editor({
   options?: string[];
   tones?: Record<string, TagTone>;
   onChange: (value: string) => void;
-  onDone: (save: boolean, move?: "down" | "right" | "left", picked?: string) => void;
+  onDone: (save: boolean, move?: EditExit, picked?: string) => void;
 }) {
   const ref = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -952,9 +972,10 @@ function Editor({
       value={value}
       inputMode={column.type === "number" ? "decimal" : undefined}
       aria-label={column.label}
-      onChange={(e) => onChange(e.target.value)}
-      onBlur={() => onDone(true)}
+      onChange={(e) => onChange(e.currentTarget.value)}
+      onBlur={() => onDone(true, "blur")}
       onKeyDown={(e) => {
+        if (e.nativeEvent.isComposing) return;
         if (e.key === "Enter") {
           e.preventDefault();
           onDone(true, "down");
@@ -963,6 +984,7 @@ function Editor({
           onDone(true, e.shiftKey ? "left" : "right");
         } else if (e.key === "Escape") {
           e.preventDefault();
+          e.stopPropagation();
           onDone(false);
         }
       }}
@@ -983,7 +1005,7 @@ function TagPicker({
   options: string[];
   tones: Record<string, TagTone>;
   onChange: (value: string) => void;
-  onDone: (save: boolean, move?: "down" | "right" | "left", picked?: string) => void;
+  onDone: (save: boolean, move?: EditExit, picked?: string) => void;
 }) {
   const anchorRef = useRef<HTMLSpanElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -1017,7 +1039,7 @@ function TagPicker({
 
   useEffect(() => {
     const away = (e: PointerEvent) => {
-      if (!menuRef.current?.contains(getEventTarget(e) as Node)) onDone(false);
+      if (!menuRef.current?.contains(getEventTarget(e) as Node)) onDone(false, "blur");
     };
     window.addEventListener("pointerdown", away, true);
     return () => window.removeEventListener("pointerdown", away, true);
@@ -1057,7 +1079,11 @@ function TagPicker({
                 onDone(true, undefined, o);
               }}
               onKeyDown={(e) => {
-                if (e.key === "Escape") onDone(false);
+                if (e.key === "Escape") {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  onDone(false);
+                }
                 const items = [
                   ...(e.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
                     "button",

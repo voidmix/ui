@@ -74,6 +74,8 @@ export function DeleteProjectDialog({ onDelete }: { onDelete: () => Promise<void
 
 If `onConfirm` returns a promise, the dialog waits for it to resolve before closing. If it rejects, the dialog shows an error and lets the user retry.
 
+Pass an input ref to `initialFocus` to start editing as soon as a [form](/docs/components/form-field) opens. A controlled `AlertDialog` can also close from its parent. If you reopen it while a previous confirmation is pending, that earlier result cannot close the new dialog or show an error in it. Cancel the underlying request in your app if needed.
+
 ## Props
 
 | Prop                                    | Description                                                     |

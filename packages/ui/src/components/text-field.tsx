@@ -8,6 +8,9 @@ import {
   type ComponentPropsWithRef,
   type ReactNode,
 } from "react";
+import { hasText } from "../internal/text";
+import { getEventTarget } from "../lib/dom";
+import { sizes } from "../ui/control-styles";
 import { cn } from "../lib/utils";
 
 export type TextFieldProps = Omit<ComponentPropsWithRef<"input">, "size" | "prefix"> & {
@@ -27,25 +30,16 @@ export type TextFieldProps = Omit<ComponentPropsWithRef<"input">, "size" | "pref
 
 const FIELD_SIZES = {
   sm: {
-    box: "h-7 [@media(pointer:coarse)]:h-[34px] rounded-[6px]",
-    pxStart: "ps-2",
-    pxEnd: "pe-2",
     pxEndAction: "pe-1",
     text: "text-[13px] [@media(pointer:coarse)]:text-base",
     action: "size-5 [@media(pointer:coarse)]:size-8",
   },
   md: {
-    box: "h-8 [@media(pointer:coarse)]:h-[38px] rounded-[7px]",
-    pxStart: "ps-2.5",
-    pxEnd: "pe-2.5",
     pxEndAction: "pe-1.5",
     text: "text-[13px] [@media(pointer:coarse)]:text-base",
     action: "size-6 [@media(pointer:coarse)]:size-8",
   },
   lg: {
-    box: "h-9 [@media(pointer:coarse)]:h-10 rounded-md",
-    pxStart: "ps-3",
-    pxEnd: "pe-3",
     pxEndAction: "pe-2",
     text: "text-sm [@media(pointer:coarse)]:text-base",
     action: "size-[26px] [@media(pointer:coarse)]:size-8",
@@ -95,8 +89,8 @@ export function TextField({
   useEffect(() => () => window.clearTimeout(copyTimer.current), []);
 
   const invalid =
-    Boolean(error) || rest["aria-invalid"] === true || rest["aria-invalid"] === "true";
-  const message = shows(error) ? error : shows(hint) ? hint : null;
+    hasText(error) || rest["aria-invalid"] === true || rest["aria-invalid"] === "true";
+  const message = hasText(error) ? error : hasText(hint) ? hint : null;
   const showCount = counter && typeof maxLength === "number";
   const fallbackName =
     label == null &&
@@ -109,7 +103,10 @@ export function TextField({
   useEffect(() => {
     const form = input.current?.form;
     if (!form || value !== undefined) return;
-    const onReset = () => window.setTimeout(() => setOwn(input.current?.value ?? ""));
+    const onReset = () =>
+      queueMicrotask(() => {
+        if (input.current) setOwn(input.current.value);
+      });
     form.addEventListener("reset", onReset);
     return () => form.removeEventListener("reset", onReset);
   }, [value]);
@@ -168,7 +165,7 @@ export function TextField({
           >
             {label}
           </label>
-          {optional && (
+          {optional && !rest.required && (
             <span className="flex-none text-xs leading-4 text-muted-foreground">Optional</span>
           )}
         </div>
@@ -176,15 +173,17 @@ export function TextField({
       <div
         data-slot="text-field-box"
         onPointerDown={(e) => {
-          if (e.target === input.current || (e.target as HTMLElement).closest("button")) return;
+          const target = getEventTarget(e.nativeEvent);
+          if (target === input.current || (target instanceof Element && target.closest("button")))
+            return;
           e.preventDefault();
           input.current?.focus();
         }}
         className={cn(
           "flex min-w-0 items-center gap-1.5 transition-[border-color,box-shadow,background-color] duration-140 motion-reduce:transition-none",
-          metrics.box,
-          metrics.pxStart,
-          hasAction ? metrics.pxEndAction : metrics.pxEnd,
+          sizes[scale],
+          "rounded-control has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-ring",
+          hasAction && metrics.pxEndAction,
           disabled
             ? "cursor-not-allowed border border-border/60 bg-muted/40 shadow-none"
             : readOnly
@@ -230,27 +229,34 @@ export function TextField({
           aria-label={rest["aria-label"] ?? fallbackName}
           aria-invalid={invalid || undefined}
           aria-describedby={
-            [describedBy, message ? messageId : null, showCount ? counterId : null]
+            [describedBy, message != null ? messageId : null, showCount ? counterId : null]
               .filter(Boolean)
               .join(" ") || undefined
           }
           dir={rest.dir ?? "auto"}
           data-revealed={isPassword ? (revealed ? "true" : "false") : undefined}
           onKeyDown={(e) => {
-            if (e.key === "Escape" && showClear) {
+            onKeyDown?.(e);
+            if (
+              e.key === "Escape" &&
+              showClear &&
+              !e.defaultPrevented &&
+              !e.nativeEvent.isComposing &&
+              !e.repeat
+            ) {
+              e.stopPropagation();
               e.preventDefault();
               clear();
             }
-            onKeyDown?.(e);
           }}
           onChange={(e) => {
-            if (value === undefined) setOwn(e.target.value);
+            if (value === undefined) setOwn(e.currentTarget.value);
             onChange?.(e);
           }}
           className={cn(
             "m-0 h-full appearance-none border-0 bg-transparent p-0 text-ellipsis text-foreground outline-none placeholder:text-muted-foreground/60 placeholder:opacity-100 disabled:cursor-not-allowed [&::-webkit-inner-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-search-cancel-button]:hidden",
             type === "number" && "tabular-nums [appearance:textfield]",
-            hasAffix ? "min-w-[6em] flex-[1_0_6em]" : "min-w-0 flex-1",
+            hasAffix ? "min-w-0 flex-[1_1_6em]" : "min-w-0 flex-1",
             metrics.text,
             inputClassName,
           )}
@@ -321,16 +327,16 @@ export function TextField({
           </span>
         )}
       </div>
-      {(message || showCount) && (
+      {(message != null || showCount) && (
         <div className="flex min-w-0 items-start gap-3">
           <p
             id={messageId}
-            key={shows(error) ? "error" : "hint"}
+            key={hasText(error) ? "error" : "hint"}
             dir="auto"
-            aria-live={shows(error) ? "polite" : undefined}
+            aria-live={hasText(error) ? "polite" : undefined}
             className={cn(
               "m-0 min-w-0 flex-1 text-xs leading-4 [overflow-wrap:anywhere] motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-1 motion-safe:blur-in-2 motion-safe:duration-250 motion-safe:fill-mode-both",
-              invalid ? "text-destructive" : "text-muted-foreground",
+              hasText(error) ? "text-destructive" : "text-muted-foreground",
             )}
           >
             {message}
@@ -357,8 +363,6 @@ export function TextField({
     </div>
   );
 }
-
-const shows = (v: ReactNode) => v != null && typeof v !== "boolean" && v !== "";
 
 function ClearIcon() {
   return (

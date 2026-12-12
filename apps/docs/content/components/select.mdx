@@ -15,25 +15,31 @@ description: "Choose a role, model or time zone from a list of options."
 import { Select } from "@voidmix/ui/components/select";
 ```
 
+Give the select a `name` to include the selected option’s value in `FormData`. Use `null` for an empty controlled selection. Wrap it in [FormField](/docs/components/form-field) to share a label and validation message with the rest of the form. The trigger keeps any additional description IDs you provide.
+
 ## Props
 
-| Prop               | Type                                            | Default     | Description |
-| ------------------ | ----------------------------------------------- | ----------- | ----------- |
-| `options`\*        | `SelectOption[]`                                | —           | —           |
-| `value`            | `string \| null`                                | —           | —           |
-| `defaultValue`     | `string \| null`                                | `null`      | —           |
-| `onChange`         | `(value: string, option: SelectOption) => void` | —           | —           |
-| `placeholder`      | `string`                                        | `"Choose…"` | —           |
-| `label`            | `ReactNode`                                     | —           | —           |
-| `hint`             | `ReactNode`                                     | —           | —           |
-| `error`            | `ReactNode`                                     | —           | —           |
-| `optional`         | `boolean`                                       | `false`     | —           |
-| `size`             | `Size`                                          | `"md"`      | —           |
-| `disabled`         | `boolean`                                       | `false`     | —           |
-| `name`             | `string`                                        | —           | —           |
-| `required`         | `boolean`                                       | —           | —           |
-| `id`               | `string`                                        | —           | —           |
-| `className`        | `string`                                        | —           | —           |
-| `triggerClassName` | `string`                                        | —           | —           |
-| `aria-label`       | `string`                                        | —           | —           |
-| `ref`              | `Ref<HTMLButtonElement>`                        | —           | —           |
+| Prop               | Type                                            | Default     | Description                                                        |
+| ------------------ | ----------------------------------------------- | ----------- | ------------------------------------------------------------------ |
+| `options`\*        | `SelectOption[]`                                | —           | —                                                                  |
+| `value`            | `string \| null`                                | —           | —                                                                  |
+| `defaultValue`     | `string \| null`                                | `null`      | —                                                                  |
+| `onChange`         | `(value: string, option: SelectOption) => void` | —           | —                                                                  |
+| `placeholder`      | `string`                                        | `"Choose…"` | —                                                                  |
+| `label`            | `ReactNode`                                     | —           | —                                                                  |
+| `hint`             | `ReactNode`                                     | —           | —                                                                  |
+| `error`            | `ReactNode`                                     | —           | —                                                                  |
+| `optional`         | `boolean`                                       | `false`     | —                                                                  |
+| `size`             | `Size`                                          | `"md"`      | —                                                                  |
+| `disabled`         | `boolean`                                       | `false`     | —                                                                  |
+| `name`             | `string`                                        | —           | —                                                                  |
+| `required`         | `boolean`                                       | —           | —                                                                  |
+| `id`               | `string`                                        | —           | —                                                                  |
+| `className`        | `string`                                        | —           | —                                                                  |
+| `triggerClassName` | `string`                                        | —           | —                                                                  |
+| `aria-label`       | `string`                                        | —           | —                                                                  |
+| `aria-labelledby`  | `string`                                        | —           | IDs of elements that label the trigger and list.                   |
+| `aria-describedby` | `string`                                        | —           | Additional description IDs.                                        |
+| `aria-invalid`     | `boolean \| "true" \| "false"`                  | —           | Marks an externally validated selection.                           |
+| `aria-required`    | `boolean \| "true" \| "false"`                  | —           | Announces a required field. Use `required` for browser validation. |
+| `ref`              | `Ref<HTMLButtonElement>`                        | —           | —                                                                  |

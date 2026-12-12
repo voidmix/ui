@@ -8,6 +8,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
+import { hasText } from "../internal/text";
 import { cn } from "../lib/utils";
 
 export type FormFieldControlProps = {
@@ -16,6 +17,8 @@ export type FormFieldControlProps = {
   "aria-invalid"?: true;
   "aria-required"?: true;
   labelId: string;
+  "aria-labelledby"?: string;
+  required?: boolean;
   disabled?: boolean;
 };
 
@@ -61,13 +64,13 @@ export function FormField({
   const messageId = `${autoId}-message`;
   const counterId = `${autoId}-count`;
 
-  const invalid = Boolean(error);
-  const message = shows(error) ? error : shows(hint) ? hint : null;
-  const hasCounter = shows(counter);
+  const invalid = hasText(error);
+  const message = hasText(error) ? error : hasText(hint) ? hint : null;
+  const hasCounter = hasText(counter);
   const describedBy =
     [
       typeof childProps["aria-describedby"] === "string" ? childProps["aria-describedby"] : null,
-      message ? messageId : null,
+      message != null ? messageId : null,
       hasCounter ? counterId : null,
     ]
       .filter(Boolean)
@@ -79,6 +82,8 @@ export function FormField({
     "aria-invalid": invalid || undefined,
     "aria-required": required || undefined,
     labelId,
+    "aria-labelledby": label != null ? labelId : undefined,
+    required: required || undefined,
     disabled: disabled || undefined,
   };
 
@@ -87,16 +92,17 @@ export function FormField({
   else if (child) {
     const tag = typeof child.type === "string" ? child.type : null;
     const native = tag !== null && NATIVE.includes(tag);
-    const named = childProps["aria-label"] != null || childProps["aria-labelledby"] != null;
+    const named =
+      childProps.label != null ||
+      childProps["aria-label"] != null ||
+      childProps["aria-labelledby"] != null;
     body = cloneElement(child, {
       id: controlId,
       "aria-describedby": describedBy,
       "aria-invalid": invalid || childProps["aria-invalid"] || undefined,
       "aria-required": required || childProps["aria-required"] || undefined,
-      ...(native && required ? { required: true } : null),
-      ...(tag !== null && !native && !named && label != null
-        ? { "aria-labelledby": labelId }
-        : null),
+      ...((native || tag === null) && required ? { required: true } : null),
+      ...(!native && !named && label != null ? { "aria-labelledby": labelId } : null),
       ...(disabled ? { disabled: true } : null),
     });
   }
@@ -138,7 +144,7 @@ export function FormField({
         </div>
       )}
       {body}
-      {(message || hasCounter) && (
+      {(message != null || hasCounter) && (
         <div className="flex items-start gap-3 min-w-0">
           <p
             data-slot="form-field-message"
@@ -147,9 +153,9 @@ export function FormField({
               invalid ? "text-destructive" : "text-muted-foreground",
             )}
             id={messageId}
-            key={shows(error) ? "error" : "hint"}
+            key={hasText(error) ? "error" : "hint"}
             dir="auto"
-            aria-live={shows(error) ? "polite" : undefined}
+            aria-live={hasText(error) ? "polite" : undefined}
           >
             {message}
           </p>
@@ -169,4 +175,3 @@ export function FormField({
 }
 
 const NATIVE = ["input", "select", "textarea"];
-const shows = (v: ReactNode) => v != null && typeof v !== "boolean" && v !== "";

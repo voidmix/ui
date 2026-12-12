@@ -256,6 +256,24 @@ try {
   await upload.waitFor();
   assert.equal(await shadowHost.evaluate((host) => host.isConnected), false);
 
+  await go("/docs/components/form-field");
+  const prepare = page.getByRole("button", { name: "Prepare invite" });
+  const workspaceRole = page.getByRole("combobox", { name: "Workspace role" });
+  await prepare.click();
+  await page.getByText("Choose a workspace role.", { exact: true }).waitFor();
+  assert.ok(await workspaceRole.evaluate((el) => el.getRootNode().activeElement === el));
+  assert.equal(await workspaceRole.getAttribute("aria-invalid"), "true");
+  await workspaceRole.press("ArrowDown");
+  await page.getByRole("option", { name: /Editor/ }).click();
+  await page.getByText("You can change this later.", { exact: true }).waitFor();
+  await prepare.click();
+  await page.getByText("Draft ready for Alex Morgan as editor.", { exact: true }).waitFor();
+  const fullName = page.getByRole("textbox", { name: "Full name" });
+  await fullName.press("Escape");
+  await prepare.click();
+  await page.getByText("Enter a full name.", { exact: true }).waitFor();
+  assert.ok(await fullName.evaluate((el) => el.getRootNode().activeElement === el));
+
   await go("/docs/components/dialog");
   const edit = page.getByRole("button", { name: "Edit", exact: true }).first();
   await edit.click();

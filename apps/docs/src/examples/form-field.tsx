@@ -1,67 +1,91 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { Button } from "@voidmix/ui/components/button";
 import { FormField } from "@voidmix/ui/components/form-field";
 import { Select } from "@voidmix/ui/components/select";
+import { TextField } from "@voidmix/ui/components/text-field";
 
-const control =
-  "min-h-9 w-full rounded-control border border-input bg-card px-3 py-1.5 text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive";
+const roles = [
+  { label: "Viewer", value: "viewer", description: "Can read shared projects." },
+  { label: "Editor", value: "editor", description: "Can edit shared projects." },
+];
+
 export default function Example() {
-  const [name, setName] = useState("Release notes writer");
-  const [budget, setBudget] = useState("140");
-  const [brief, setBrief] = useState("Summarise merged pull requests for the changelog.");
+  const [name, setName] = useState("Alex Morgan");
+  const [role, setRole] = useState<string | null>(null);
+  const [note, setNote] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState("");
+  const nameInput = useRef<HTMLInputElement>(null);
+  const roleButton = useRef<HTMLButtonElement>(null);
+
   return (
-    <div className="mx-auto grid w-full max-w-[360px] gap-4">
+    <form
+      className="mx-auto grid w-full max-w-sm gap-4"
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault();
+        setSubmitted(true);
+        if (!name.trim()) return nameInput.current?.focus();
+        if (!role) return roleButton.current?.focus();
+        const member = new FormData(event.currentTarget);
+        setStatus(`Draft ready for ${name.trim()} as ${member.get("role")}.`);
+      }}
+    >
       <FormField
-        label="Agent name"
+        label="Full name"
         required
-        counter={`${name.length}/40`}
-        error={name.trim() ? undefined : "Enter an agent name."}
+        error={submitted && !name.trim() ? "Enter a full name." : undefined}
       >
-        <input
-          className={control}
+        <TextField
+          ref={nameInput}
+          name="name"
+          autoComplete="name"
+          maxLength={60}
           value={name}
-          onChange={(e) => setName(e.currentTarget.value)}
-          maxLength={40}
-          required
+          clearable
+          onChange={(event) => {
+            setName(event.currentTarget.value);
+            setStatus("");
+          }}
         />
-      </FormField>
-      <FormField label="Model" hint="Opus allows more time for reasoning and costs more.">
-        {({ id }) => (
-          <Select
-            id={id}
-            aria-label="Model"
-            defaultValue="sonnet"
-            options={[
-              { label: "Claude Sonnet", value: "sonnet" },
-              { label: "Claude Opus", value: "opus" },
-              { label: "Claude Haiku", value: "haiku" },
-            ]}
-          />
-        )}
       </FormField>
       <FormField
-        label="Budget per run"
-        error={
-          Number(budget) > 100 || Number(budget) < 0 ? "Enter a budget from $0 to $100." : undefined
-        }
+        label="Workspace role"
+        required
+        hint="You can change this later."
+        error={submitted && !role ? "Choose a workspace role." : undefined}
       >
-        <input
-          type="number"
-          min={0}
-          max={100}
-          className={control}
-          value={budget}
-          onChange={(e) => setBudget(e.currentTarget.value)}
+        <Select
+          ref={roleButton}
+          name="role"
+          placeholder="Choose a role"
+          options={roles}
+          value={role}
+          onChange={(value) => {
+            setRole(value);
+            setStatus("");
+          }}
         />
       </FormField>
-      <FormField label="Brief" optional counter={`${brief.length}/280`}>
+      <FormField label="Welcome note" optional counter={`${note.length}/160`}>
         <textarea
-          className={control}
-          rows={3}
-          value={brief}
-          onChange={(e) => setBrief(e.currentTarget.value)}
-          maxLength={280}
+          name="note"
+          rows={2}
+          className="w-full rounded-control border border-input bg-card px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring"
+          value={note}
+          onChange={(event) => {
+            setNote(event.currentTarget.value);
+            setStatus("");
+          }}
+          maxLength={160}
         />
       </FormField>
-    </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button type="submit">Prepare invite</Button>
+        <output className="min-w-0 flex-1 text-xs wrap-anywhere text-muted-foreground">
+          {status}
+        </output>
+      </div>
+    </form>
   );
 }

@@ -43,7 +43,7 @@ export function Breadcrumb({
 }: BreadcrumbProps) {
   const list = useRef<HTMLOListElement>(null);
   const n = items.length;
-  const limit = Math.max(2, maxItems);
+  const limit = Math.max(2, Math.floor(maxItems) || 2);
   const byCount = n > limit ? n - limit : 0;
 
   const [extra, setExtra] = useState(0);
@@ -110,7 +110,10 @@ export function Breadcrumb({
       <li
         key={`${index}-${item.label}`}
         data-current={last || undefined}
-        className={cn("flex min-w-0 items-center", last ? "flex-[0_1_auto]" : "flex-none")}
+        className={cn(
+          "flex min-w-0 items-center",
+          last || index === 0 ? "flex-[0_1_auto]" : "flex-none",
+        )}
       >
         <Crumb item={item} current={last} />
       </li>,

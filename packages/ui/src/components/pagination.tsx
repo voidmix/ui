@@ -45,14 +45,18 @@ export function Pagination({
   ...rest
 }: PaginationProps) {
   const uid = useId();
-  const size = Math.max(1, Math.floor(pageSize) || 1);
+  const size = Number.isFinite(pageSize) ? Math.max(1, Math.floor(pageSize)) : 1;
   const rows = total != null && Number.isFinite(total) ? Math.max(0, Math.floor(total)) : null;
   const count = Math.max(
     1,
-    rows != null ? Math.ceil(rows / size) : Math.floor(pageCount ?? 1) || 1,
+    rows != null
+      ? Math.ceil(rows / size)
+      : Number.isFinite(pageCount)
+        ? Math.floor(pageCount ?? 1)
+        : 1,
   );
   const page = Math.min(count, Math.max(1, Math.floor(pageProp) || 1));
-  const sib = Math.max(0, Math.floor(siblings) || 0);
+  const sib = Number.isFinite(siblings) ? Math.max(0, Math.floor(siblings)) : 0;
 
   const nav = useRef<HTMLElement | null>(null);
   const [tight, setTight] = useState(false);
@@ -110,7 +114,9 @@ export function Pagination({
   const last = rows == null ? 0 : Math.min(page * size, rows);
   const numbers = !compact && !tight;
   const sizes = pageSizes?.length
-    ? [...new Set([...pageSizes, size])].filter((s) => s > 0).sort((a, b) => a - b)
+    ? [...new Set([...pageSizes, size])]
+        .filter((s) => Number.isSafeInteger(s) && s > 0)
+        .sort((a, b) => a - b)
     : null;
   const digits = fmt.format(count).length;
 
@@ -160,13 +166,13 @@ export function Pagination({
                 label: fmt.format(number),
               }))}
               aria-label="Rows per page"
-              disabled={disabled}
+              disabled={disabled || !onPageSizeChange}
               size="sm"
               triggerClassName="h-7 w-auto gap-1.5 rounded-control px-2 text-xs tabular-nums"
               onChange={(value) => {
                 const next = Number(value);
                 onPageSizeChange?.(next);
-                const keep = Math.floor(((page - 1) * size) / next) + 1;
+                const keep = rows == null ? 1 : Math.floor(((page - 1) * size) / next) + 1;
                 if (keep !== page) onPageChange(keep);
               }}
             />
@@ -202,6 +208,7 @@ export function Pagination({
             type="button"
             className={stepClass}
             aria-label="Previous page"
+            disabled={disabled}
             aria-disabled={disabled || page <= 1 || undefined}
             onClick={() => go(page - 1)}
           >
@@ -232,6 +239,7 @@ export function Pagination({
                   data-page={p}
                   aria-label={`Page ${fmt.format(p)}`}
                   aria-current={p === page ? "page" : undefined}
+                  disabled={disabled}
                   aria-disabled={disabled || undefined}
                   onClick={() => go(p, true)}
                 >
@@ -245,6 +253,7 @@ export function Pagination({
             type="button"
             className={stepClass}
             aria-label="Next page"
+            disabled={disabled}
             aria-disabled={disabled || page >= count || undefined}
             onClick={() => go(page + 1)}
           >

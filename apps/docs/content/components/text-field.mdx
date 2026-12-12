@@ -15,6 +15,10 @@ description: "Try clearing a field, correcting an email address, revealing a pas
 import { TextField } from "@voidmix/ui/components/text-field";
 ```
 
+Match the `size` of a neighboring [Select](/docs/components/select) to align the controls. Both use the theme’s small, medium and large control heights of 2rem, 2.5rem and 3rem.
+
+With `clearable`, Escape clears a nonempty editable field and keeps the surrounding dialog open. A second Escape can dismiss the dialog. Call `event.preventDefault()` in `onKeyDown` to handle the key yourself.
+
 ## Props
 
 | Prop             | Type                   | Default | Description |

@@ -1,4 +1,5 @@
 "use client";
+import { useTransaction } from "../internal/use-transaction";
 
 import { hasText } from "../internal/text";
 import { AlertDialog as BaseAlertDialog } from "@animate-ui/react/primitives/base-ui/alert-dialog";
@@ -113,9 +114,8 @@ export function AlertDialog({
   ...props
 }: AlertDialogProps) {
   const [localOpen, setLocalOpen] = useState(defaultOpen ?? false);
-  const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const pending = useRef(false);
+  const visible = open ?? localOpen;
+  const { run, pending: busy, failed } = useTransaction(visible);
   const cancelButton = useRef<HTMLButtonElement>(null);
 
   function updateOpen(next: boolean) {
@@ -123,34 +123,21 @@ export function AlertDialog({
     onOpenChange?.(next);
   }
 
-  async function confirm() {
-    if (pending.current) return;
-    pending.current = true;
-    setFailed(false);
-    try {
-      const result = onConfirm?.();
-      if (result) {
-        setBusy(true);
-        await result;
-      }
-      updateOpen(false);
-    } catch {
-      setFailed(true);
-    } finally {
-      pending.current = false;
-      setBusy(false);
-    }
+  function confirm() {
+    void run(
+      () => onConfirm?.(),
+      () => updateOpen(false),
+    );
   }
 
   return (
     <BaseAlertDialog.Root
-      open={open ?? localOpen}
+      open={visible}
       onOpenChange={(next, details) => {
-        if (pending.current && !next) {
+        if (busy && !next) {
           details.cancel();
           return;
         }
-        setFailed(false);
         if (!next) onCancel?.();
         updateOpen(next);
       }}
@@ -237,9 +224,11 @@ function DialogLayer({
           <OverlayContainer.Provider value={scope}>
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
-                <Primitive.Title className="text-lg font-semibold">{title}</Primitive.Title>
+                <Primitive.Title className="wrap-anywhere text-lg font-semibold">
+                  {title}
+                </Primitive.Title>
                 {hasText(description) && (
-                  <Primitive.Description className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <Primitive.Description className="mt-2 wrap-anywhere text-sm leading-relaxed text-muted-foreground">
                     {description}
                   </Primitive.Description>
                 )}

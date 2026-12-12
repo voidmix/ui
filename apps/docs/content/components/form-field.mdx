@@ -15,6 +15,10 @@ description: "Pair labels and hints with required fields, validation feedback an
 import { FormField } from "@voidmix/ui/components/form-field";
 ```
 
+Wrap a single control in `FormField`. The label, hint, counter and error are connected to the same control. Set `required` and `disabled` on the field. Both [TextField](/docs/components/text-field) and [Select](/docs/components/select) forward these settings to the form.
+
+The example uses `noValidate` to display custom errors and moves focus to the first incomplete field. Remove `noValidate` to use browser validation. For a custom control, pass a render function and forward the supplied ID and accessibility attributes to its focusable element.
+
 ## Props
 
 | Prop            | Type                                                              | Default      | Description |

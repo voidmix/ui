@@ -15,6 +15,10 @@ description: "Move between pages of run history and choose how many rows to show
 import { Pagination } from "@voidmix/ui/components/pagination";
 ```
 
+Keep `page` and `pageSize` in state. Page numbers start at 1. When you pass `total`, changing the page size keeps the first visible row on screen. For example, row 21 moves from page 3 at 10 rows per page to page 1 at 25. With only `pageCount`, a size change starts at page 1.
+
+Pass `onPageSizeChange` to enable the size picker. The control hides page numbers when space is tight, keeping Previous and Next available.
+
 ## Props
 
 | Prop               | Type                         | Default | Description |

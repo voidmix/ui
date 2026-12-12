@@ -15,6 +15,8 @@ description: "Navigate back through a long workspace path and reveal levels hidd
 import { Breadcrumb } from "@voidmix/ui/components/breadcrumb";
 ```
 
+List items from the root to the current page. Give each ancestor an `href` or an `onClick` handler. The last item identifies the current page. The middle items move into the overflow menu when the list exceeds `maxItems` or the available width. Long labels truncate to leave room for the current page.
+
 ## Props
 
 | Prop        | Type                                | Default   | Description |

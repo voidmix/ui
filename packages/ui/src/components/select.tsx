@@ -35,6 +35,10 @@ export type SelectProps = {
   className?: string;
   triggerClassName?: string;
   "aria-label"?: string;
+  "aria-labelledby"?: string;
+  "aria-describedby"?: string;
+  "aria-invalid"?: boolean | "true" | "false";
+  "aria-required"?: boolean | "true" | "false";
   ref?: Ref<HTMLButtonElement>;
 };
 
@@ -55,6 +59,10 @@ export function Select({
   id,
   className,
   "aria-label": ariaLabel,
+  "aria-labelledby": labelledBy,
+  "aria-describedby": describedBy,
+  "aria-invalid": ariaInvalid,
+  "aria-required": ariaRequired,
   ref,
   triggerClassName,
 }: SelectProps) {
@@ -64,8 +72,10 @@ export function Select({
   const triggerId = id ?? generatedId;
   const messageId = `${generatedId}-message`;
   const labelId = `${generatedId}-label`;
-  const invalid = hasText(error);
-  const message = invalid ? error : hint;
+  const hasError = hasText(error);
+  const invalid = hasError || ariaInvalid === true || ariaInvalid === "true";
+  const message = hasError ? error : hint;
+  const labelRef = labelledBy ?? (!ariaLabel && label != null ? labelId : undefined);
 
   return (
     <div
@@ -77,10 +87,14 @@ export function Select({
     >
       {label != null && (
         <div className="flex flex-wrap items-baseline justify-between gap-x-2">
-          <label id={labelId} htmlFor={triggerId} className="text-xs font-semibold text-foreground">
+          <label
+            id={labelId}
+            htmlFor={triggerId}
+            className="wrap-anywhere text-[13px] font-medium text-foreground"
+          >
             {label}
           </label>
-          {optional && <span className="text-xs text-muted-foreground">Optional</span>}
+          {optional && !required && <span className="text-xs text-muted-foreground">Optional</span>}
         </div>
       )}
       <BaseSelect.Root<string>
@@ -100,7 +114,7 @@ export function Select({
           ref={ref}
           data-slot="select-trigger"
           className={cn(
-            "flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 text-left text-sm",
+            "flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 text-start text-sm",
             sizes[size],
             field,
             focus,
@@ -108,11 +122,13 @@ export function Select({
             "bg-background",
             triggerClassName,
           )}
-          aria-label={ariaLabel ?? (label == null ? placeholder : undefined)}
-          aria-labelledby={!ariaLabel && label != null ? labelId : undefined}
-          aria-describedby={hasText(message) ? messageId : undefined}
+          aria-label={ariaLabel ?? (!labelRef ? placeholder : undefined)}
+          aria-labelledby={labelRef}
+          aria-describedby={
+            [describedBy, hasText(message) && messageId].filter(Boolean).join(" ") || undefined
+          }
           aria-invalid={invalid || undefined}
-          aria-required={required || undefined}
+          aria-required={required || ariaRequired || undefined}
         >
           <BaseSelect.Value className="flex min-w-0 items-center gap-2 data-placeholder:text-muted-foreground">
             {(selectedValue) => {
@@ -143,7 +159,7 @@ export function Select({
             className="z-60"
           >
             <BaseSelect.Popup className="pointer-events-auto max-h-[min(var(--available-height),18rem)] max-w-(--available-width) min-w-[min(var(--anchor-width),var(--available-width))] origin-(--transform-origin) overflow-auto rounded-control border border-border bg-popover p-1 text-sm text-popover-foreground shadow-card">
-              <BaseSelect.List aria-labelledby={label != null ? labelId : undefined}>
+              <BaseSelect.List aria-labelledby={labelRef} aria-label={ariaLabel}>
                 {options.map((option) => (
                   <BaseSelect.Item
                     key={option.value}
@@ -180,8 +196,11 @@ export function Select({
       {hasText(message) && (
         <p
           id={messageId}
-          className={cn("text-xs", invalid ? "text-destructive" : "text-muted-foreground")}
-          aria-live={invalid ? "polite" : undefined}
+          className={cn(
+            "wrap-anywhere text-xs",
+            hasError ? "text-destructive" : "text-muted-foreground",
+          )}
+          aria-live={hasError ? "polite" : undefined}
         >
           {message}
         </p>

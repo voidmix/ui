@@ -1,4 +1,5 @@
 import "./font.css";
+import { Foundations } from "./foundations";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button } from "../../src/components/button";
@@ -104,5 +105,11 @@ function Fixture() {
 document.documentElement.dataset.theme = query.get("theme") ?? "light";
 document.documentElement.dataset.palette = query.get("palette") ?? "default";
 createRoot(document.getElementById("root")!).render(
-  query.has("timeline") ? <ToolCallNetwork calls={calls} rows={8} /> : <Fixture />,
+  query.has("foundations") ? (
+    <Foundations />
+  ) : query.has("timeline") ? (
+    <ToolCallNetwork calls={calls} rows={8} />
+  ) : (
+    <Fixture />
+  ),
 );

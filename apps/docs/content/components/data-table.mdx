@@ -15,6 +15,10 @@ description: "Sort archived reels by format or readiness, select rows, and edit 
 import { DataTable } from "@voidmix/ui/components/data-table";
 ```
 
+Focus the grid and press an arrow key to select the first cell. Use the arrows to move and Shift with an arrow to extend the selection. Press Enter or F2 to start editing.
+
+In a text cell, Enter saves and moves down. Escape cancels and returns focus to the grid. Moving focus to another control saves the edit and leaves focus on that control. To page through a dataset, pass the current slice as `rows` and merge edits by row ID before changing [pages](/docs/components/pagination).
+
 ## Props
 
 | Prop                | Type                        | Default    | Description |

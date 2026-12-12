@@ -1,3 +1,4 @@
+import { testFoundations } from "./foundations.mjs";
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -8,6 +9,7 @@ import tailwind from "@tailwindcss/vite";
 import { chromium, firefox, webkit } from "playwright";
 import { PNG } from "pngjs";
 import pixelmatch from "pixelmatch";
+const axePath = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
 const engine = process.argv[2] ?? "chromium";
 const dist = mkdtempSync(join(tmpdir(), "voidmix-browser-"));
 let server, browser;
@@ -57,7 +59,7 @@ try {
       assert(diff / (a.width * a.height) < 0.015, theme + " changed " + diff + " pixels");
     }
     await page.addScriptTag({
-      path: createRequire(import.meta.url).resolve("axe-core/axe.min.js"),
+      path: axePath,
     });
     const issues = await page.evaluate(async () =>
       (await window.axe.run({ include: ["#sample", "[data-slot=quick-chat]"] })).violations.map(
@@ -66,6 +68,7 @@ try {
     );
     assert.deepEqual(issues, []);
   }
+  await testFoundations(page, url, axePath);
   await page.goto(url + "?history");
   const history = slot("quick-chat-history");
   await history.waitFor();
