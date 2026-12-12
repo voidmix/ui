@@ -1,6 +1,6 @@
 {
   "name": "@voidmix/ui",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "description": "React 19 UI components and AI agent blocks built with Base UI, Tailwind CSS v4, and Motion.",
   "keywords": [
     "agents",
