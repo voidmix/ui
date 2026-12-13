@@ -1,0 +1,22 @@
+packages/ui/tests/boundaries.test.ts
+  s_e55190b31b2b4c::t_af259b0cc3c5e6 1-21
+  s_e55190b31b2b4c::t_5f092b35bcaa4f 22-31
+.changeset/ui-shared-composer-and-agent-views.md
+  s_e55190b31b2b4c::t_7af7d29f56f19b 1-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "55fd6e907d665a037cbab4315fb64355772c7427",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
