@@ -1,0 +1,29 @@
+.changeset/composer-delivery-retries.md
+  s_e55190b31b2b4c::t_dcb370db5aec2a 1-5
+packages/ui/src/agent/workspace.tsx
+  s_e55190b31b2b4c::t_8c3314594cf3a2 7,324-328,334-336,352-354,358,363,457,462
+packages/ui/src/components/chat-composer.tsx
+  s_e55190b31b2b4c::t_78b67413e0b7c0 22,113-114,117,261,266,303
+packages/ui/src/internal/use-composer-draft.ts
+  s_e55190b31b2b4c::t_dfe0b58fe30d39 1-23
+tests/ui/fixtures.tsx
+  s_e55190b31b2b4c::t_6f6f6c03b03cfe 1,106-135,608
+tests/ui/regressions.mjs
+  s_e55190b31b2b4c::t_9513c71e3eddd3 254-284
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "64f76b423a53157e36cfd6f0defdf9917a7ffd66",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
