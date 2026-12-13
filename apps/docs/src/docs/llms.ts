@@ -28,7 +28,8 @@ const guides = [
   {
     slug: "workspace",
     title: "Workspace starter",
-    description: "Settings, virtual tables and a streaming approval inbox in one application.",
+    description:
+      "Editable app templates, task views, schema forms, agent streams, editors and the source registry.",
   },
   {
     slug: "installation",

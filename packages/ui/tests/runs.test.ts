@@ -66,3 +66,30 @@ test("branches skip unselected tasks and replay events without re-executing", as
   expect(replay(events)).toEqual({ gate: "done", yes: "done", no: "skipped" });
   expect(called).toEqual(["gate", "yes"]);
 });
+import { createApprovalQueue, runPool } from "../src/agent/queue";
+test("parallel runs stop scheduling and keep the original order", async () => {
+  const ctrl = new AbortController();
+  const calls: number[] = [];
+  const result = await runPool(
+    [1, 2, 3],
+    async (value) => {
+      calls.push(value);
+      if (value === 2) ctrl.abort();
+      return value;
+    },
+    { signal: ctrl.signal, concurrency: 1 },
+  );
+  expect(calls).toEqual([1, 2]);
+  expect(result.map((r) => r.status)).toEqual(["done", "stopped", "stopped"]);
+});
+test("batch reviews reject duplicates before submission and report expired requests separately", async () => {
+  const sent: string[] = [];
+  const decide = createApprovalQueue(async (d) => {
+    sent.push(d.requestId);
+  });
+  const request = { type: "approval" as const, requestId: "r", title: "Test" };
+  await expect(decide([request, request], true)).rejects.toThrow();
+  const result = await decide([{ ...request, requestId: "old", expiresAt: 1 }, request], true);
+  expect(sent).toEqual(["r"]);
+  expect(result.map((r) => r.status)).toEqual(["failed", "done"]);
+});

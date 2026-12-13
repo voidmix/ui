@@ -50,3 +50,9 @@ When connected to the Voidmix UI docs site:
 
 - Fetch `/llms.txt` for the complete index of all components, blocks, screens, illustrations, and motion primitives.
 - Fetch `/llms/<section>/<slug>.md` (for example `/llms/components/dialog.md`) for full usage code and props tables.
+
+## Application workflows
+
+- Check the installed package exports first. The workspace preview adds controls, layout, calendar, data-view, integrations/sheet and integrations/tanstack-form/schema.
+- Use agent/conversation for message branches, agent/transport for SSE or WebSocket clients, agent/workflow for event replay and agent/queue for bounded parallel tasks. Keep decisions and credentials in the host.
+- Read /llms/workspace.md for template downloads and optional peers. With the Voidmix stdio MCP server, request list_sources and get_source to inspect a source item before installation. Keep local changes in version control, preview updates, and review any merge conflict manually.

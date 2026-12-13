@@ -70,7 +70,7 @@ try {
   assert.throws(() => cli(scratch, "create", "app", "--write"), /already exists/);
   assert.equal(
     Object.keys(JSON.parse(readFileSync(join(app, "voidmix.lock.json"), "utf8")).items).length,
-    6,
+    10,
   );
   execFileSync("bun", ["install", "--ignore-scripts", "--prefer-offline"], {
     cwd: app,
@@ -99,6 +99,22 @@ try {
     await visible("Changes saved");
   };
   await p.goto(server.resolvedUrls.local[0]);
+  await click("Conversations");
+  await field("Message").fill("Draft the plan");
+  await click("Send");
+  await click("Regenerate");
+  await role("combobox", "Branch").waitFor();
+  await click("Developer tools");
+  await click("Validate JSON");
+  await visible("Valid JSON");
+  await role("tab", "Notes").click();
+  await field("Notes").fill("Test notes");
+  await role("tab", "Markdown").click();
+  await visible("Orbit");
+  await click("Workflows");
+  await visible("New request");
+  await click("Run test");
+  await p.getByRole("slider", { name: /Replay/ }).waitFor();
   await click("Projects");
   await click("New task");
   await click("Next");
@@ -116,6 +132,16 @@ try {
   await role("tab", "Board").waitFor();
   await role("tab", "Calendar").click();
   await visible("Review sprint");
+  await click("Bulk edit");
+  const cell = p.getByRole("gridcell", { name: "Review sprint" });
+  await cell.click();
+  await p.keyboard.press("Enter");
+  const editing = p.getByRole("grid").getByRole("textbox");
+  await editing.fill("Review quarter");
+  await editing.press("Enter");
+  await visible("Review quarter");
+  await click("Exit bulk edit");
+  await visible("Review quarter");
   await click("General");
   await field("Workspace address").fill("admin");
   await click("Save changes");

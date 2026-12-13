@@ -32,7 +32,7 @@ export const workflows = {
     source: "apps/docs/src/examples/hero-section.tsx",
     components: ["hero-section", "feature-bento", "button"],
     steps: [
-      "Start with the product page ZIP. Use its local blocks because @voidmix/ui 0.2.0 predates the preview slot.",
+      "Start with the product page ZIP. Edit its local blocks and supply a custom preview to HeroSection.",
       "Edit the palette data, replace the hero actions and pass your own preview or null.",
       "Pass your own features through items and scope CSS variables to the preview.",
     ],

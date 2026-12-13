@@ -1,4 +1,25 @@
 import "./styles.css";
+import { preset } from "./preset";
+import { Code2, MessagesSquare, Workflow, Wallet } from "lucide-react";
+const Conversations = lazy(() =>
+  import("./screens/conversations").then((m) => ({ default: m.Conversations })),
+);
+const Workflows = lazy(() => import("./screens/workflows").then((m) => ({ default: m.Workflows })));
+const Developer = lazy(() => import("./screens/developer").then((m) => ({ default: m.Developer })));
+const Subscription = lazy(() =>
+  import("./screens/subscription").then((m) => ({ default: m.Subscription })),
+);
+const Login = lazy(() =>
+  import("@voidmix/ui/blocks/auth-card").then((m) => ({ default: m.AuthCard })),
+);
+const presets: Record<string, string[]> = {
+  saas: ["workspace", "members", "billing", "profile", "notifications", "keys", "appearance"],
+  admin: ["members", "projects", "workspace", "keys", "appearance"],
+  agent: ["inbox", "workflow", "chat", "models", "servers", "agent", "appearance"],
+  chat: ["chat", "models", "appearance"],
+  projects: ["projects", "members", "appearance"],
+  developer: ["developer", "keys", "servers", "appearance"],
+};
 import { lazy, Suspense, useEffect, useState, useMemo } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -70,7 +91,7 @@ function Workspace() {
   const personal = t("Personal", "个人"),
     team = t("Workspace", "工作区"),
     automation = t("Automation", "自动化");
-  const items = [
+  const pages = [
     { id: "profile", label: t("Profile", "个人资料"), icon: <User />, group: personal },
     { id: "notifications", label: t("Notifications", "通知"), icon: <Bell />, group: personal },
     { id: "appearance", label: t("Appearance", "外观"), icon: <Palette />, group: personal },
@@ -82,9 +103,20 @@ function Workspace() {
     { id: "servers", label: t("MCP servers", "MCP 服务"), icon: <Boxes />, group: automation },
     { id: "agent", label: t("Agent settings", "智能体设置"), icon: <Bot />, group: automation },
     { id: "inbox", label: t("Approval inbox", "审批收件箱"), icon: <Inbox />, group: automation },
+    { id: "billing", label: t("Subscription", "订阅"), icon: <Wallet />, group: team },
+    { id: "chat", label: t("Conversations", "会话"), icon: <MessagesSquare />, group: automation },
+    { id: "workflow", label: t("Workflows", "工作流"), icon: <Workflow />, group: automation },
+    {
+      id: "developer",
+      label: t("Developer tools", "开发工具"),
+      icon: <Code2 />,
+      group: automation,
+    },
   ];
+  const menu = presets[preset];
+  const items = menu ? menu.map((id) => pages.find((p) => p.id === id)!) : pages;
   const [page, setPage] = useState(
-    () => items.find((i) => i.id === location.hash.slice(1))?.id ?? "workspace",
+    () => items.find((i) => i.id === location.hash.slice(1))?.id ?? menu?.[0] ?? "workspace",
   );
   function go(id: string) {
     setDirty(false);
@@ -208,6 +240,14 @@ function Workspace() {
                 setKeys(next);
               }}
             />
+          ) : page === "chat" ? (
+            <Conversations />
+          ) : page === "workflow" ? (
+            <Workflows />
+          ) : page === "billing" ? (
+            <Subscription />
+          ) : page === "developer" ? (
+            <Developer dark={dark} />
           ) : page === "inbox" ? (
             <AgentInbox name={settings.agent} transport={transport} />
           ) : (
@@ -282,4 +322,21 @@ function Workspace() {
     </VoidmixProvider>
   );
 }
-createRoot(document.getElementById("root")!).render(<Workspace />);
+function Starter() {
+  const [ready, enter] = useState(preset !== "saas");
+  return ready ? (
+    <Workspace />
+  ) : (
+    <Suspense fallback={<p role="status">Loading…</p>}>
+      <p className="p-4 text-center text-sm">Sample sign-in. Use fictional details only.</p>
+      <Login
+        variant="card"
+        providers={[]}
+        brand="Orbit Studio"
+        defaultMode="magic"
+        onSubmit={() => enter(true)}
+      />
+    </Suspense>
+  );
+}
+createRoot(document.getElementById("root")!).render(<Starter />);

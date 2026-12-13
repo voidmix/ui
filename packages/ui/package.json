@@ -227,6 +227,16 @@
       "source": "./src/agent/artifact.tsx",
       "types": "./dist/agent/artifact.d.ts",
       "default": "./dist/agent/artifact.js"
+    },
+    "./agent/queue": {
+      "source": "./src/agent/queue.tsx",
+      "types": "./dist/agent/queue.d.ts",
+      "default": "./dist/agent/queue.js"
+    },
+    "./integrations/sheet": {
+      "source": "./src/integrations/sheet.tsx",
+      "types": "./dist/integrations/sheet.d.ts",
+      "default": "./dist/integrations/sheet.js"
     }
   },
   "publishConfig": {

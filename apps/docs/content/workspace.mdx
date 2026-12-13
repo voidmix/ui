@@ -54,6 +54,59 @@ bun run voidmix doctor --cwd ../my-app
 
 Keep `voidmix.json` and `voidmix.lock.json` in Git. Configure the relative source directory before adding files. Install the reported dependencies yourself. The five workspace-specific items require the preview UI archive. `doctor` checks local declarations, installed packages and missing files. Run `add <id> --update` to preview an upstream change, then append `--write` to update unmodified files. A conflict stops the batch. Removed upstream files stay on disk.
 
+## Application templates
+
+Pick a starting point and run the same install and dev commands. The six workspace presets share a shell and local sample data. Change the visible pages in `src/main.tsx` and the entry preset in `src/preset.ts`. The product page has a separate entry and uses the published package.
+
+| Download                                              | First task                                                                                       |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| [SaaS](/downloads/templates/saas.zip)                 | Enter a fictional address, connect your authentication adapter and preview subscription choices. |
+| [Admin](/downloads/templates/admin.zip)               | Edit member names and select roles across pages.                                                 |
+| [Agent](/downloads/templates/agent.zip)               | Approve a request and replay a workflow.                                                         |
+| [Chat](/downloads/templates/chat.zip)                 | Send a message, edit it and compare the response branches.                                       |
+| [Projects](/downloads/templates/projects.zip)         | Add a task, paste spreadsheet cells and change views.                                            |
+| [Developer tools](/downloads/templates/developer.zip) | Validate JSON, preview HTML and edit a note.                                                     |
+| [Marketing](/downloads/product-page.zip)              | Customize the interactive palette and product copy.                                              |
+
+## Projects and forms
+
+Open **Projects** and choose **New task**. The schema adapter uses the existing TanStack Form peer and accepts an asynchronous schema such as Zod. Each field has a name, label, optional step and visibility predicate. Validate hidden fields conditionally in your schema. Use the render callback for custom controls. For nested arrays, the lower-level TanStack adapter exposes FieldArray.
+
+Drafts are opt-in. Provide a separate storage key per user and record, and allow only non-sensitive fields. A successful submit clears the stored draft. Submit handlers receive an AbortSignal and may return a map of field names to messages. Handle authorization, concurrent edits and persistence in the application service.
+
+**List** supports dragging the handle or pressing the arrow keys, Home and End. **Calendar** uses local calendar dates. **Bulk edit** accepts tab-separated rows. The sample validates every cell before saving, rolls back failed edits and protects the status column. CSV input uses the columns name, status and date. Use todo, doing or done and an ISO calendar date or empty string.
+
+## Conversations and workflows
+
+The chat demo echoes text and attachment names locally. Replace its respond callback with a stream of strings. Use `@voidmix/ui/agent/transport` for a text stream, WebSocket or POST event stream. Send JSON RunEvent records, monotonic unique SSE ids and a final [DONE] frame. Supply Last-Event-ID support on the server for automatic resume. A stream without ids fails on interruption and can be retried explicitly. Save the snapshot returned by useAgentRun only in an appropriate application store. Pass it back on mount and retry an interrupted command with the original command id.
+
+In **Workflows**, change the approval switch, run the test and move the replay slider. The step handler returns the selected path id for a branch. Replay reads recorded events without executing the handler again. The sample simulates the decision. Real decisions require a server check.
+
+## Optional content tools
+
+Install only the dependencies for imported modules. The developer preset includes all three.
+
+| Import under @voidmix/ui/integrations | Required packages                                     |
+| ------------------------------------- | ----------------------------------------------------- |
+| markdown                              | react-markdown                                        |
+| rich-text                             | @tiptap/react and @tiptap/starter-kit                 |
+| code-editor                           | @uiw/react-codemirror and @codemirror/lang-javascript |
+
+The HTML preview runs in a sandbox with scripts disabled. Files stay in the page unless you provide an upload callback. Markdown skips raw HTML and external images by default.
+
+## Remote source and MCP
+
+Save the [Bun CLI](/downloads/voidmix.ts) locally. Review the script and the [source manifest](/downloads/registry.json) before using a registry. In an existing project run the following commands, replacing the registry origin for a self-hosted build.
+
+```sh
+bun voidmix.ts init --write
+bun voidmix.ts list --registry https://ui.voidmix.com/downloads/registry.json
+bun voidmix.ts add blocks/hero-section --registry https://ui.voidmix.com/downloads/registry.json --deps --write
+bun voidmix.ts update --registry https://ui.voidmix.com/downloads/registry.json --merge
+```
+
+Review the preview and repeat with `--write`. The deps option adds missing declarations to package.json. Install them with your package manager. Commit voidmix.lock.json so the next update can use its original sources for a three-way merge. Conflicts stop the batch. Older lockfiles without base content require manual reconciliation. Run `bun voidmix.ts mcp --registry https://ui.voidmix.com/downloads/registry.json` as a stdio server for the read-only list_sources and get_source tools. Use the ZIP links above to create new projects without a repository checkout.
+
 ## Editable examples
 
 <include cwd lang="tsx" meta='title="src/blocks/settings-agent.tsx"'>

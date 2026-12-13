@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { z } from "zod";
 import { useVoidmix } from "@voidmix/ui/ui/voidmix-provider";
+import { Sheet } from "@voidmix/ui/integrations/sheet";
 import { DataView } from "@voidmix/ui/data-view";
 import { SchemaForm } from "@voidmix/ui/integrations/tanstack-form/schema";
 import { Editable, SearchInput } from "@voidmix/ui/controls";
@@ -24,7 +25,19 @@ export function Projects({ save }: { save: (rows: Task[]) => Promise<void> }) {
   const [tasks, set] = useState<Task[]>(() => {
     try {
       const saved = localStorage.getItem("demo.tasks");
-      if (saved) return JSON.parse(saved);
+      if (saved) {
+        const parsed = z
+          .array(
+            z.object({
+              id: z.string(),
+              name: z.string(),
+              date: z.union([z.literal(""), z.iso.date()]),
+              status: z.enum(["todo", "doing", "done"]),
+            }),
+          )
+          .safeParse(JSON.parse(saved));
+        if (parsed.success) return parsed.data;
+      }
     } catch {}
     return [
       t("Prepare design review", "准备设计评审"),
@@ -34,6 +47,7 @@ export function Projects({ save }: { save: (rows: Task[]) => Promise<void> }) {
   });
   const [search, find] = useState(""),
     [filter, choose] = useState("all"),
+    [bulk, toggle] = useState(false),
     [adding, create] = useState(false),
     [error, warn] = useState(""),
     [busy, lock] = useState(false);
@@ -204,42 +218,85 @@ export function Projects({ save }: { save: (rows: Task[]) => Promise<void> }) {
           {error}
         </p>
       )}
-      <DataView
-        label={t("Task views", "任务视图")}
-        data={rows}
-        getId={(r) => r.id}
-        groupBy={status}
-        date={(r) => (r.date ? new Date(r.date + "T12:00:00") : null)}
-        columns={[
-          { id: "name", label: name, cell: title },
-          { id: "status", label: phase, cell: change },
-          {
-            id: "date",
-            label: due,
-            cell: (r) => (
-              <time className="whitespace-nowrap tabular-nums" dateTime={r.date}>
-                {r.date
-                  ? new Intl.DateTimeFormat(zh ? "zh-CN" : "en-US", {
-                      month: "short",
-                      day: "numeric",
-                      year: r.date.startsWith(now.slice(0, 4)) ? undefined : "numeric",
-                    }).format(new Date(r.date + "T12:00:00"))
-                  : "—"}
-              </time>
-            ),
-          },
-        ]}
-        renderItem={(r) => (
-          <div className="grid gap-1">
-            {title(r)}
-            <span className="text-xs text-muted-foreground">
-              {status(r)} · {r.date || t("Unscheduled", "未安排")}
-            </span>
-          </div>
-        )}
-        onReorder={busy || search || filter !== "all" ? undefined : (next) => void commit(next)}
-      />
+      {bulk ? (
+        <div className="grid gap-3 py-4">
+          <p className="text-sm text-muted-foreground">
+            {t(
+              "Enter to edit or save. Escape cancels. Paste names and ISO dates from a spreadsheet.",
+              "按回车编辑或保存，Esc 取消。可以粘贴名称和 ISO 格式日期。",
+            )}
+          </p>
+          <Sheet
+            label={t("Bulk edit", "批量编辑")}
+            rows={rows}
+            getId={(r) => r.id}
+            columns={[
+              {
+                id: "name",
+                label: name,
+                read: (r) => r.name,
+                validate: (v) => (v.trim() ? undefined : t("Enter a task name", "请输入任务名称")),
+              },
+              {
+                id: "date",
+                label: due,
+                read: (r) => r.date,
+                validate: (v) =>
+                  !v || z.iso.date().safeParse(v).success
+                    ? undefined
+                    : t("Use YYYY-MM-DD", "请使用 YYYY-MM-DD"),
+              },
+              { id: "status", label: phase, read: status, readOnly: true },
+            ]}
+            save={async (changes) => {
+              const patch = new Map<string, Partial<Task>>();
+              for (const { row, column, value } of changes)
+                patch.set(row, { ...patch.get(row), [column]: value.trim() });
+              if (!(await commit(tasks.map((r) => ({ ...r, ...patch.get(r.id) }))))) throw Error();
+            }}
+          />
+        </div>
+      ) : (
+        <DataView
+          label={t("Task views", "任务视图")}
+          data={rows}
+          getId={(r) => r.id}
+          groupBy={status}
+          date={(r) => (r.date ? new Date(r.date + "T12:00:00") : null)}
+          columns={[
+            { id: "name", label: name, cell: title },
+            { id: "status", label: phase, cell: change },
+            {
+              id: "date",
+              label: due,
+              cell: (r) => (
+                <time className="whitespace-nowrap tabular-nums" dateTime={r.date}>
+                  {r.date
+                    ? new Intl.DateTimeFormat(zh ? "zh-CN" : "en-US", {
+                        month: "short",
+                        day: "numeric",
+                        year: r.date.startsWith(now.slice(0, 4)) ? undefined : "numeric",
+                      }).format(new Date(r.date + "T12:00:00"))
+                    : "—"}
+                </time>
+              ),
+            },
+          ]}
+          renderItem={(r) => (
+            <div className="grid gap-1">
+              {title(r)}
+              <span className="text-xs text-muted-foreground">
+                {status(r)} · {r.date || t("Unscheduled", "未安排")}
+              </span>
+            </div>
+          )}
+          onReorder={busy || search || filter !== "all" ? undefined : (next) => void commit(next)}
+        />
+      )}
       <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-border pt-3">
+        <Button variant="outline" disabled={busy} onClick={() => toggle(!bulk)}>
+          {bulk ? t("Exit bulk edit", "退出批量编辑") : t("Bulk edit", "批量编辑")}
+        </Button>
         <Button variant="outline" onClick={download}>
           {t("Export CSV", "导出 CSV")}
         </Button>

@@ -8,7 +8,19 @@ import tailwind from "@tailwindcss/vite";
 import { voidmix } from "../../packages/ui/src/vite.ts";
 import { createZipBlob } from "./src/docs/mini-zip.ts";
 
-export async function workspaceArchive(appDir: string) {
+const presets = ["saas", "admin", "agent", "chat", "projects", "developer"] as const;
+async function registryAssets(appDir: string) {
+  const root = resolve(appDir, "../..");
+  const { stdout } = await promisify(execFile)("bun", ["scripts/voidmix.ts", "registry"], {
+    cwd: root,
+    maxBuffer: 32 * 1024 * 1024,
+  });
+  return new Map([
+    ["registry.json", Buffer.from(stdout)],
+    ["voidmix.ts", readFileSync(join(root, "scripts/voidmix.ts"))],
+  ]);
+}
+async function workspaceFiles(appDir: string) {
   const temp = mkdtempSync(join(tmpdir(), "voidmix-archive-"));
   try {
     await promisify(execFile)(
@@ -26,12 +38,27 @@ export async function workspaceArchive(appDir: string) {
           content: readFileSync(path),
         };
       });
-    return Buffer.from(await createZipBlob(entries).arrayBuffer());
+    return entries;
   } finally {
     rmSync(temp, { recursive: true, force: true });
   }
 }
 
+type WorkspaceFiles = Awaited<ReturnType<typeof workspaceFiles>>;
+async function archivePreset(files: WorkspaceFiles, preset: string) {
+  const entries = files.map((file) =>
+    file.path === "src/preset.ts"
+      ? {
+          ...file,
+          content: Buffer.from("export const preset:string=" + JSON.stringify(preset) + ";\n"),
+        }
+      : file,
+  );
+  return Buffer.from(await createZipBlob(entries).arrayBuffer());
+}
+export async function workspaceArchive(appDir: string) {
+  return archivePreset(await workspaceFiles(appDir), "workspace");
+}
 async function compile(appDir: string) {
   const result = await build({
     root: resolve(appDir, "../../examples/workspace"),
@@ -53,19 +80,33 @@ async function compile(appDir: string) {
 }
 
 export async function writeWorkspace(appDir: string, publicDir: string) {
-  const [files, zip] = await Promise.all([compile(appDir), workspaceArchive(appDir)]);
+  const [files, entries, registry] = await Promise.all([
+    compile(appDir),
+    workspaceFiles(appDir),
+    registryAssets(appDir),
+  ]);
   for (const [path, bytes] of files) {
     const dest = join(publicDir, "workspace", path);
     mkdirSync(dirname(dest), { recursive: true });
     writeFileSync(dest, bytes);
   }
   mkdirSync(join(publicDir, "downloads"), { recursive: true });
-  writeFileSync(join(publicDir, "downloads/workspace.zip"), zip);
+  for (const preset of ["workspace", ...presets]) {
+    const file = join(
+      publicDir,
+      "downloads",
+      preset === "workspace" ? "workspace.zip" : "templates/" + preset + ".zip",
+    );
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, await archivePreset(entries, preset));
+  }
+  for (const [name, body] of registry) writeFileSync(join(publicDir, "downloads", name), body);
 }
 
 export function workspacePreview(appDir: string): Plugin {
   let assets: ReturnType<typeof compile> | undefined;
-  let archive: ReturnType<typeof workspaceArchive> | undefined;
+  let archive: ReturnType<typeof workspaceFiles> | undefined;
+  let registry: ReturnType<typeof registryAssets> | undefined;
   return {
     name: "voidmix:workspace",
     apply: "serve",
@@ -78,13 +119,23 @@ export function workspacePreview(appDir: string): Plugin {
         ) {
           assets = undefined;
           archive = undefined;
+          registry = undefined;
         }
       });
       server.middlewares.use(async (req, res, next) => {
         const path = req.url?.split("?")[0];
         try {
-          if (path === "/downloads/workspace.zip") {
-            const file = await (archive ??= workspaceArchive(appDir));
+          if (path === "/downloads/registry.json" || path === "/downloads/voidmix.ts") {
+            const key = path.slice("/downloads/".length);
+            const body = (await (registry ??= registryAssets(appDir))).get(key);
+            res.setHeader("Content-Type", key.endsWith(".ts") ? "text/plain" : "application/json");
+            res.end(body);
+          } else if (
+            path === "/downloads/workspace.zip" ||
+            presets.some((id) => path === "/downloads/templates/" + id + ".zip")
+          ) {
+            const preset = path!.split("/").at(-1)!.slice(0, -4);
+            const file = await archivePreset(await (archive ??= workspaceFiles(appDir)), preset);
             res.setHeader("Content-Type", "application/zip");
             res.end(file);
           } else if (path?.startsWith("/workspace/")) {
@@ -105,6 +156,7 @@ export function workspacePreview(appDir: string): Plugin {
           } else next();
         } catch (error) {
           archive = undefined;
+          registry = undefined;
           assets = undefined;
           next(error);
         }

@@ -11,7 +11,7 @@
   "scripts": {
     "voidmix": "bun scripts/voidmix.ts",
     "pack:workspace": "bun scripts/pack-workspace.ts",
-    "test:workspace": "node scripts/test-workspace.mjs",
+    "test:workspace": "node scripts/test-registry.mjs && node scripts/test-workspace.mjs",
     "compile": "turbo run compile --filter=docs",
     "docs:generate": "node scripts/generate-mdx.mjs --missing",
     "dev": "turbo run dev --filter=docs",

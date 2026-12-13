@@ -64,3 +64,15 @@ test("draft allowlist excludes passwords and readonly fields", () => {
     ),
   ).toEqual({ name: "Anne" });
 });
+import { pasteRange } from "../src/integrations/sheet";
+test("spreadsheet pastes validate the entire range and protect read-only cells", () => {
+  const rows = ["a", "b"],
+    col = { id: "name", label: "Name", read: (s: string) => s },
+    columns = [col, { ...col, id: "id", readOnly: true }];
+  expect(pasteRange(rows, columns, col.read, 0, 0, "A\r\nB\r\n")).toEqual([
+    { row: "a", column: "name", value: "A" },
+    { row: "b", column: "name", value: "B" },
+  ]);
+  expect(() => pasteRange(rows, columns, col.read, 0, 0, "A\tB")).toThrow();
+  expect(() => pasteRange(rows, columns, col.read, 1, 0, "X\nY")).toThrow();
+});

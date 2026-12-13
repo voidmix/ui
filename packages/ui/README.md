@@ -167,3 +167,21 @@ npx skills add voidmix/ui
 ## License
 
 [Apache-2.0](./LICENSE)
+
+### Application entry points
+
+Import only the modules your app needs. The [workspace examples](https://ui.voidmix.com/docs/workspace) include runnable projects.
+
+| Subpath under @voidmix/ui         | Exports                                                                                                                                                 |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| controls                          | Tabs, Accordion, RadioGroup, Slider, Progress, Alert, Editable, InputGroup, SearchInput, PasswordInput, TimeZonePicker, TimeRangePicker, DateTimePicker |
+| layout                            | Container, Stack, Grid, AspectRatio, SplitPane, NavigationMenu, Dock, Sidebar, BottomNavigation, Sortable, useShortcut                                  |
+| calendar, data-view               | Calendar, DataView                                                                                                                                      |
+| integrations/sheet, lib/csv       | Sheet, pasteRange, parseCSV, toCSV                                                                                                                      |
+| integrations/tanstack-form/schema | SchemaForm with the optional TanStack Form peer                                                                                                         |
+| agent/conversation, agent/queue   | Composer, useConversation, runPool, createApprovalQueue                                                                                                 |
+| agent/transport, agent/workflow   | sseTransport, socketTransport, textTransport, executeWorkflow, replay                                                                                   |
+| agent/artifact                    | HtmlPreview, FilePreview, ArtifactPreview, Dropzone                                                                                                     |
+| integrations/markdown             | Markdown with react-markdown                                                                                                                            |
+| integrations/rich-text            | RichTextEditor with @tiptap/react and @tiptap/starter-kit                                                                                               |
+| integrations/code-editor          | CodeEditor with @uiw/react-codemirror and @codemirror/lang-javascript                                                                                   |
