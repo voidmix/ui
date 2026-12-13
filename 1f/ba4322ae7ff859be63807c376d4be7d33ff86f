@@ -1,0 +1,25 @@
+packages/ui/src/components/run-artifact-browser.tsx
+  s_e55190b31b2b4c::t_0a509feb1ed6e2 2-21,588-603,606,609-614,669-672,674-689,697,727-737,841-879,881-926,1588-2288
+packages/ui/src/components/run-artifact-browser/icons.tsx
+  s_e55190b31b2b4c::t_e017590b98e421 1-236
+packages/ui/src/components/run-artifact-browser/layout.ts
+  s_e55190b31b2b4c::t_c4a85bfaef280c 1-58
+packages/ui/tests/artifact-layout.test.ts
+  s_e55190b31b2b4c::t_ae30aef1be4ed9 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "1fba4322ae7ff859be63807c376d4be7d33ff86f",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
