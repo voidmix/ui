@@ -1,0 +1,21 @@
+packages/ui/src/internal/chat-logos.tsx
+  s_e55190b31b2b4c::t_0958b54fef545d 7,11,17,21,27,31,37,41,71,75,79,127
+packages/ui/src/internal/model-logos.tsx
+  s_e55190b31b2b4c::t_0958b54fef545d 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "af2d22e455d37e5797189564bef1ad7b5014d718",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
