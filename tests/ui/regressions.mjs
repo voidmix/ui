@@ -251,6 +251,37 @@ try {
     await button("Confirm task").waitFor({ state: "detached" });
     assert.equal(await page.locator("#deliveries").textContent(), "4");
 
+    await go("chatRetries");
+    const agent = page.locator("#agent textarea");
+    const agentError = page.locator("#agent [role=alert]");
+    await agent.fill("排队");
+    await agent.press("Enter");
+    await agentError.waitFor();
+    assert.equal(await agent.inputValue(), "排队");
+    await button("停止").click();
+    await agent.press("Enter");
+    await agentError.waitFor({ state: "detached" });
+    assert.equal(await agent.inputValue(), "");
+
+    for (const editor of [agent, slot("chat-composer-input")]) {
+      await editor.fill("失败");
+      await editor.press("Enter");
+      const alert = page.getByRole("alert");
+      await alert.waitFor();
+      assert.match(await alert.innerText(), /重试/);
+      assert.equal(await editor.inputValue(), "失败");
+      await editor.fill("保留");
+      await editor.press("Enter");
+      await editor.fill("");
+      await editor.fill("保留");
+      await button("Complete delivery").click();
+      await alert.waitFor({ state: "detached" });
+      assert.equal(await editor.inputValue(), "保留");
+      await editor.fill("成功");
+      await editor.press("Enter");
+      assert.equal(await editor.inputValue(), "");
+    }
+
     await go("chat");
     const input = slot("chat-composer-input");
     await input.fill("Keep this draft");

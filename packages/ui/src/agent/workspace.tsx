@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ComponentProps, type ReactNode, type 
 import { Button } from "../components/button";
 import { Select } from "../components/select";
 import { useVoidmix } from "../ui/voidmix-provider";
-import { useControllableState } from "../hooks/use-controllable-state";
+import { useComposerDraft } from "../internal/use-composer-draft";
 import { useTransaction } from "../internal/use-transaction";
 import { cn } from "../lib/utils";
 
@@ -321,12 +321,19 @@ export function AgentComposer({
   error,
 }: AgentComposerProps) {
   const t = useText(),
-    [text, edit] = useControllableState({ value, defaultValue, onChange: onValueChange });
+    [text, edit, clearOnDelivery] = useComposerDraft({
+      value,
+      defaultValue,
+      onChange: onValueChange,
+    });
   const sending = useTransaction(undefined),
     queue = useTransaction(undefined),
     operation = loading ? queue : sending,
     stop = useTransaction(loading);
   const [rejected, reject] = useState(false);
+  const [lastQueued, setLastQueued] = useState(false);
+  const latest = useRef(0);
+  const failed = rejected || (lastQueued ? queue.failed : sending.failed);
   const stale = models !== undefined && !models.some((m) => m.id === model);
   const blocked =
     disabled ||
@@ -342,14 +349,18 @@ export function AgentComposer({
   function submit() {
     if (blocked) return;
     reject(false);
+    setLastQueued(loading);
+    const attempt = ++latest.current;
+    const clearDraft = clearOnDelivery();
     void operation.run(
       () => (loading ? onQueue?.(text.trim()) : onSend(text.trim(), { model, attachments })),
       (result) => {
+        if (attempt !== latest.current) return;
         if (result === false) {
           reject(true);
           return;
         }
-        edit((current) => (current === text ? "" : current));
+        clearDraft();
       },
     );
   }
@@ -443,16 +454,12 @@ export function AgentComposer({
           )}
           {(!loading || onQueue) && (
             <Button loading={operation.pending} disabled={blocked} onClick={submit}>
-              {loading
-                ? t("Queue", "排队")
-                : rejected || operation.failed
-                  ? t("Retry", "重试")
-                  : t("Send", "发送")}
+              {loading ? t("Queue", "排队") : failed ? t("Retry", "重试") : t("Send", "发送")}
             </Button>
           )}
         </div>
       </div>
-      {(error || sending.failed || queue.failed || stop.failed || rejected) && (
+      {(error || failed || stop.failed) && (
         <div role="alert" className="text-xs text-destructive">
           {error ?? t("Action failed. Try again.", "操作失败，请重试。")}
         </div>

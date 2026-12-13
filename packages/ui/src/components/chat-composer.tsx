@@ -19,7 +19,7 @@ import {
 import { getEventTarget } from "../lib/dom";
 import { useOutsidePointerDown } from "../hooks/use-outside-pointer-down";
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "../lib/use-isomorphic-layout-effect";
-import { useControllableState } from "../hooks/use-controllable-state";
+import { useComposerDraft } from "../internal/use-composer-draft";
 import { cn } from "../lib/utils";
 import { ClaudeLogo } from "../internal/model-logos";
 import { SlackLogo, GmailLogo, ClickUpLogo } from "../internal/chat-logos";
@@ -110,10 +110,11 @@ export function ChatComposer({
   onRequestApproval,
   onSelectProject,
 }: ChatComposerProps) {
-  const zh = useContext(LocaleContext).locale.startsWith("zh");
+  const { locale, messages } = useContext(LocaleContext);
+  const zh = locale.startsWith("zh");
   const [apps, setApps] = useState<Step>("idle");
   const [approval, setApproval] = useState<Step>("idle");
-  const [message, setMessage] = useControllableState({
+  const [message, setMessage, clearOnDelivery] = useComposerDraft({
     value,
     defaultValue: "",
     onChange: onValueChange,
@@ -257,11 +258,12 @@ export function ChatComposer({
     !stale && !delivery.pending && !sendDisabled && (allowEmpty || message.trim().length > 0);
   const send = () => {
     if (!canSend) return;
+    const clearDraft = clearOnDelivery();
     void delivery.run(
       () => onSend?.(message.trim(), { model: model?.id ?? "" }),
       (result) => {
         if (result === false) return;
-        setMessage((current) => (current === message ? "" : current));
+        clearDraft();
         setStatus(zh ? "消息已发送" : "Message sent.");
         textarea.current?.focus();
       },
@@ -298,7 +300,7 @@ export function ChatComposer({
 
   return (
     <div data-slot="chat-composer" className="@container relative box-border w-full max-w-[560px]">
-      {delivery.failed && <p role="alert">Message failed. Try again.</p>}
+      {delivery.failed && <p role="alert">{messages.failure ?? "Message failed. Try again."}</p>}
       <section
         ref={body}
         data-slot="chat-composer-body"

@@ -1,3 +1,4 @@
+import { AgentComposer } from "@voidmix/ui/agent/workspace";
 import { VoidmixProvider } from "@voidmix/ui/ui/voidmix-provider";
 import { HeroSection } from "@voidmix/ui/blocks/hero-section";
 import { QuickChat } from "@voidmix/ui/components/quick-chat";
@@ -99,6 +100,36 @@ function Deliveries() {
         onDecide={hold}
       />
     </>
+  );
+}
+
+function ChatRetries() {
+  const [loading, setLoading] = useState(true);
+  const [draft, edit] = useState("");
+  const release = useRef<() => void>(() => {});
+  function deliver(text: string) {
+    if (text === "失败") throw new Error("offline");
+    if (text === "保留")
+      return new Promise<void>((resolve) => {
+        release.current = resolve;
+      });
+    return true;
+  }
+  return (
+    <VoidmixProvider locale="zh-CN">
+      <button onClick={() => release.current()}>Complete delivery</button>
+      <section id="agent">
+        <AgentComposer
+          loading={loading}
+          onStop={() => setLoading(false)}
+          onQueue={async () => {
+            throw new Error("offline");
+          }}
+          onSend={deliver}
+        />
+      </section>
+      <ChatComposer tools={null} value={draft} onValueChange={edit} onSend={deliver} />
+    </VoidmixProvider>
   );
 }
 
@@ -574,6 +605,7 @@ const scenarios = {
   calendar: Calendar,
   dialog: Dialog,
   combobox: CreateOption,
+  chatRetries: ChatRetries,
   chat: Chat,
   table: Table,
   controls: Controls,
