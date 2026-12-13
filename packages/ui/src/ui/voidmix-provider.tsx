@@ -26,6 +26,16 @@ const zh: Required<VoidmixMessages> = {
   agents: "智能体",
   dismiss: "忽略",
   recap: "最近动态",
+  alwaysAllow: "始终允许此操作",
+  always: "始终允许",
+  edit: "编辑",
+  refresh: "重新获取",
+  expiresIn: "剩余 ",
+  low: "低风险",
+  medium: "中风险",
+  high: "高风险",
+  riskSuffix: "",
+  pauseHint: "。悬停或聚焦时暂停倒计时。",
   justNow: "刚刚",
 };
 export function VoidmixProvider({

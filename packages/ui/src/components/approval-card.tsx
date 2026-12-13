@@ -2,8 +2,7 @@
 
 import { useTransaction } from "../internal/use-transaction";
 import { useContext } from "react";
-import { LocaleContext, useMessages } from "../internal/locale";
-import { createUseNow } from "../internal/use-now";
+import { LocaleContext } from "../internal/locale";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { getActiveElement, getEventTarget } from "../lib/dom";
@@ -63,9 +62,6 @@ const actionButtonVariants = {
     "bg-transparent text-muted-foreground hover:bg-foreground/8 hover:text-foreground dark:hover:bg-foreground/10",
 };
 
-const useDeadline = createUseNow(1000);
-const useNow = createUseNow(30000);
-
 export function ApprovalCard({
   title,
   description,
@@ -99,18 +95,23 @@ export function ApprovalCard({
   const resolved = status !== "pending";
 
   const [always, setAlways] = useState(false);
-  const labels = useMessages();
-  const zh = useContext(LocaleContext).locale.startsWith("zh");
-  const currentTime = useDeadline(!resolved && expiresAt !== undefined);
-  const remaining =
-    expiresAt === undefined
-      ? undefined
-      : Number.isFinite(expiresAt)
-        ? Math.max(0, Math.ceil((expiresAt - currentTime) / 1000))
-        : 0;
-  const expired = remaining === 0;
-  const canDecide = () => !resolved && (expiresAt === undefined || Date.now() < expiresAt);
-  const refresh = useTransaction(expiresAt);
+  const { locale, timeZone, messages: labels } = useContext(LocaleContext);
+  const absolute = expiresAt !== undefined;
+  const deadline = expiresAt && Number.isFinite(expiresAt) ? expiresAt : 0;
+  const [remaining, update] = useState(() => secondsRemaining(deadline));
+  useEffect(() => {
+    if (!absolute || resolved) return;
+    let timer: number;
+    function tick() {
+      const left = secondsRemaining(deadline);
+      update(left);
+      if (left) timer = window.setTimeout(tick, 1000);
+    }
+    tick();
+    return () => window.clearTimeout(timer);
+  }, [deadline, absolute, resolved]);
+  const expired = absolute && !remaining;
+  const canDecide = () => !resolved && (!absolute || secondsRemaining(deadline) > 0);
   const approveLabel = approveText ?? labels.approve ?? "Approve";
   const denyLabel = denyText ?? labels.deny ?? "Deny";
   const { pending: busy, run, failed } = useTransaction(status);
@@ -209,7 +210,11 @@ export function ApprovalCard({
       ? expiresIn * 1000
       : 0;
   const left = useRef(total);
-  const [secondsLeft, setSecondsLeft] = useState(Math.ceil(total / 1000));
+  const [countdown, setSecondsLeft] = useState(Math.ceil(total / 1000));
+  const secondsLeft = absolute ? remaining : countdown;
+  const timerText = expired
+    ? (labels.expired ?? "Expired")
+    : (labels.expiresIn ?? "Expires in ") + clock(secondsLeft);
   const expire = useRef(() => {});
   useLayoutEffect(() => {
     expire.current = () => deny("timeout");
@@ -292,14 +297,15 @@ export function ApprovalCard({
     };
   }, [resolved]);
 
-  const now = useNow(resolved);
-
   const titleId = `${id}-title`;
   const rowTitleId = `${id}-row`;
   const descId = `${id}-desc`;
   const timerId = `${id}-timer`;
   const body = preview ?? children;
-  const describedBy = [description ? descId : null, total && !resolved ? timerId : null]
+  const describedBy = [
+    description ? descId : null,
+    (absolute || total) && !resolved ? timerId : null,
+  ]
     .filter(Boolean)
     .join(" ");
   const isCardMode = actions === "card";
@@ -330,7 +336,7 @@ export function ApprovalCard({
         </svg>
       </span>
       <span className="min-w-0 text-muted-foreground [overflow-wrap:anywhere]">
-        {alwaysLabel ?? (zh ? "始终允许此操作" : "Always allow this action")}
+        {alwaysLabel ?? labels.alwaysAllow ?? "Always allow this action"}
       </span>
     </label>
   );
@@ -346,17 +352,10 @@ export function ApprovalCard({
       )}
     >
       {isCardMode && alwaysBox}
-      {remaining !== undefined && (
-        <span className="text-xs tabular-nums text-muted-foreground" data-slot="approval-deadline">
-          {expired
-            ? (labels.expired ?? "Expired")
-            : (zh ? "剩余 " : "Expires in ") + clock(remaining)}
-        </span>
-      )}
-      {total > 0 && (
+      {(absolute || total > 0) && (
         <span
           data-slot="approval-card-expires"
-          data-paused={paused || undefined}
+          data-paused={(!absolute && paused) || undefined}
           data-low={secondsLeft <= 10 || undefined}
           aria-hidden="true"
           className={cn(
@@ -368,8 +367,7 @@ export function ApprovalCard({
             <circle cx="8" cy="8" r="6" />
             <path d="M8 5v3.2l2 1.3" />
           </svg>
-          {zh ? "剩余 " : "Expires in "}
-          {clock(secondsLeft)}
+          {timerText}
         </span>
       )}
       <div
@@ -385,7 +383,7 @@ export function ApprovalCard({
             aria-disabled={busy || expired || undefined}
             onClick={() => !busy && onEdit()}
           >
-            {editLabel ?? (zh ? "编辑" : "Edit")}
+            {editLabel ?? labels.edit ?? "Edit"}
           </button>
         )}
         <button
@@ -559,10 +557,10 @@ export function ApprovalCard({
                   data-risk={risk}
                 >
                   <span className="hidden" aria-hidden="true" />
-                  {zh
-                    ? { low: "低风险", medium: "中风险", high: "高风险" }[risk]
-                    : RISK_LABEL[risk]}
-                  <span className="whitespace-pre @max-[340px]:hidden">{zh ? "" : " risk"}</span>
+                  {labels[risk] ?? RISK_LABEL[risk]}
+                  <span className="whitespace-pre @max-[340px]:hidden">
+                    {labels.riskSuffix ?? " risk"}
+                  </span>
                 </span>
               )}
             </div>
@@ -609,11 +607,10 @@ export function ApprovalCard({
 
           {!isCardMode && foot}
 
-          {total > 0 && (
+          {(absolute || total > 0) && (
             <span className="sr-only" id={leaving ? undefined : timerId}>
-              {zh
-                ? `剩余 ${secondsLeft} 秒，悬停或聚焦时暂停倒计时。`
-                : `Expires in ${spoken(secondsLeft)} unless approved. The timer pauses while the card is hovered or focused.`}
+              {timerText}
+              {!absolute && (labels.pauseHint ?? ". Pauses on hover or focus.")}
             </span>
           )}
         </div>
@@ -678,12 +675,12 @@ export function ApprovalCard({
           >
             {resolvedLabel}
             {status === "approved" && allowAlways && always && (
-              <span> · {alwaysLabel ?? (zh ? "始终允许" : "Always")}</span>
+              <span> · {alwaysLabel ?? labels.always ?? "Always"}</span>
             )}
             {decidedAt !== null && (
               <span className="@max-[340px]:hidden">
                 {" "}
-                · {zh ? new Date(decidedAt).toLocaleTimeString("zh-CN") : ago(decidedAt, now)}
+                · {new Date(decidedAt).toLocaleTimeString(locale, { timeZone })}
               </span>
             )}
           </span>
@@ -694,15 +691,13 @@ export function ApprovalCard({
         <button
           className="text-xs underline"
           type="button"
-          disabled={refresh.pending || busy}
-          onClick={() => void refresh.run(onRefresh, () => {})}
+          disabled={busy}
+          onClick={() => void run(onRefresh, () => {})}
         >
-          {zh ? "重新获取" : "Refresh request"}
+          {labels.refresh ?? "Refresh request"}
         </button>
       )}
-      {(failed || refresh.failed) && (
-        <span role="alert">{labels.failure ?? "Approval failed. Try again."}</span>
-      )}
+      {failed && <span role="alert">{labels.failure ?? "Approval failed. Try again."}</span>}
       <span className="sr-only" role="status" aria-live="polite">
         {resolved && resolvedLabel + ": " + title}
       </span>
@@ -716,20 +711,6 @@ function clock(s: number) {
   return `${Math.floor(s / 3600)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
 }
 
-function spoken(s: number) {
-  const [n, unit] =
-    s < 120
-      ? [s, "second"]
-      : s < 7200
-        ? [Math.round(s / 60), "minute"]
-        : [Math.round(s / 3600), "hour"];
-  return `${n} ${unit}${n === 1 ? "" : "s"}`;
-}
-
-function ago(t: number, now: number) {
-  const s = Math.floor((now - t) / 1000);
-  if (s < 60) return "just now";
-  if (s < 3600) return `${Math.floor(s / 60)} min ago`;
-  if (s < 86400) return `${Math.floor(s / 3600)} h ago`;
-  return `${Math.floor(s / 86400)} d ago`;
+function secondsRemaining(deadline: number) {
+  return Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
 }
