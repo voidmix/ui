@@ -1,0 +1,25 @@
+packages/ui/src/components/chat-composer.tsx
+  s_e55190b31b2b4c::t_cc837af4cdeaa7 1096
+  s_e55190b31b2b4c::t_9252539fadaaca 3,126-153,948-1095,1097-1108
+tests/ui/regressions.mjs
+  s_e55190b31b2b4c::t_914785261feaa8 324-326,365-376,378
+  s_e55190b31b2b4c::t_b82034ec75235a 377
+packages/ui/src/components/data-table.tsx
+  s_e55190b31b2b4c::t_0855475f552ce5 52-58,132-133,184-189,228-237,317,326-333,378,1111-1286
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "c81f8807e09542360640818872e79b3d3ed58057",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
