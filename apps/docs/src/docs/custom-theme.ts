@@ -929,3 +929,42 @@ export async function hashCustomThemeId(input: CustomThemeInput): Promise<string
     .join("");
   return hex;
 }
+
+export function brandScale(primary: string) {
+  const stops = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+  return Object.fromEntries(
+    stops.map((stop) => [
+      "brand-" + stop,
+      mixHex(primary, stop < 500 ? "#ffffff" : "#000000", 1 - Math.abs(stop - 500) / 500),
+    ]),
+  );
+}
+
+/** One DTCG file per collection mode. Convert rem to px at the default root size. */
+export function designTokens(input: CustomThemeInput, mode: "light" | "dark") {
+  const values = deriveThemeModeTokens(input, mode);
+  const tokens: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries({
+    ...values,
+    ...brandScale(values.primary),
+    ...sharedThemeTokens(input),
+  })) {
+    const hex = normalizeHex(value);
+    if (hex)
+      tokens[key] = {
+        $type: "color",
+        $value: {
+          colorSpace: "srgb",
+          components: hexToRgb(hex).map((v) => v / 255),
+          alpha: 1,
+          hex,
+        },
+      };
+    else if (/^\d+(?:\.\d+)?(?:rem|px)$/.test(value))
+      tokens[key] = {
+        $type: "dimension",
+        $value: { value: parseFloat(value) * (value.endsWith("rem") ? 16 : 1), unit: "px" },
+      };
+  }
+  return tokens;
+}

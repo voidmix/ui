@@ -207,6 +207,26 @@
       "source": "./src/agent/conversation.tsx",
       "types": "./dist/agent/conversation.d.ts",
       "default": "./dist/agent/conversation.js"
+    },
+    "./integrations/markdown": {
+      "source": "./src/integrations/markdown.tsx",
+      "types": "./dist/integrations/markdown.d.ts",
+      "default": "./dist/integrations/markdown.js"
+    },
+    "./integrations/code-editor": {
+      "source": "./src/integrations/code-editor.tsx",
+      "types": "./dist/integrations/code-editor.d.ts",
+      "default": "./dist/integrations/code-editor.js"
+    },
+    "./integrations/rich-text": {
+      "source": "./src/integrations/rich-text.tsx",
+      "types": "./dist/integrations/rich-text.d.ts",
+      "default": "./dist/integrations/rich-text.js"
+    },
+    "./agent/artifact": {
+      "source": "./src/agent/artifact.tsx",
+      "types": "./dist/agent/artifact.d.ts",
+      "default": "./dist/agent/artifact.js"
     }
   },
   "publishConfig": {
@@ -237,11 +257,16 @@
     "tw-animate-css": "1.4.0"
   },
   "peerDependencies": {
+    "@codemirror/lang-javascript": "6",
     "@tanstack/react-form": "^1.33.6",
     "@tanstack/react-table": "^8.21.3",
     "@tanstack/react-virtual": "^3.14.34",
+    "@tiptap/react": "3",
+    "@tiptap/starter-kit": "3",
+    "@uiw/react-codemirror": "4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "react-markdown": "10",
     "tailwindcss": "^4.0.0",
     "vite": ">=6.0.0"
   },
@@ -256,6 +281,21 @@
       "optional": true
     },
     "vite": {
+      "optional": true
+    },
+    "@tiptap/react": {
+      "optional": true
+    },
+    "@tiptap/starter-kit": {
+      "optional": true
+    },
+    "react-markdown": {
+      "optional": true
+    },
+    "@uiw/react-codemirror": {
+      "optional": true
+    },
+    "@codemirror/lang-javascript": {
       "optional": true
     }
   }

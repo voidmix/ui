@@ -32,6 +32,8 @@ import { ContrastCheckerDialog, ImportCssDialog } from "./create-studio-modals";
 import { evaluateContrastPairs, STUDIO_PRESETS } from "./create-studio-utils";
 import {
   buildCustomThemeCssSnippet,
+  brandScale,
+  designTokens,
   buildCustomThemePreviewStyle,
   buildNativeThemeSnippet,
   deriveThemeModeTokens,
@@ -57,7 +59,7 @@ interface PublishedThemeResult {
 }
 
 type RunnerKey = "bun" | "npx" | "pnpm";
-type ExportTab = "shadcn" | "css" | "native";
+type ExportTab = "shadcn" | "css" | "native" | "tokens";
 type InspectorTab = "colors" | "typography" | "other";
 
 const DEFAULT_CONFIG: CustomThemeInput = STUDIO_PRESETS[3].config;
@@ -211,6 +213,11 @@ export default function CreateStudio() {
   );
   const nativeSnippet = useMemo(() => buildNativeThemeSnippet(config), [config]);
 
+  const tokenJson = useMemo(
+    () =>
+      exportTab === "tokens" ? JSON.stringify(designTokens(config, previewMode), null, 2) : "",
+    [config, previewMode, exportTab],
+  );
   const contrastSummary = useMemo(() => {
     const pairs = evaluateContrastPairs(deriveThemeModeTokens(config, previewMode));
     return {
@@ -680,13 +687,14 @@ export default function CreateStudio() {
                 <div
                   role="tablist"
                   aria-label="Export format"
-                  className="flex items-center gap-1 rounded-control border border-border bg-muted/60 p-0.5"
+                  className="flex flex-wrap items-center gap-1 rounded-control border border-border bg-muted/60 p-0.5"
                 >
                   {(
                     [
                       ["shadcn", "shadcn CLI"],
                       ["css", "Web CSS"],
                       ["native", "React Native"],
+                      ["tokens", "Figma tokens"],
                     ] as const
                   ).map(([key, label]) => (
                     <button
@@ -752,6 +760,15 @@ export default function CreateStudio() {
                   </div>
                 )}
 
+                {exportTab === "tokens" && (
+                  <a
+                    download={"voidmix-" + previewMode + ".tokens.json"}
+                    href={"data:application/json;charset=utf-8," + encodeURIComponent(tokenJson)}
+                    className="rounded-control bg-primary px-3 py-2 text-sm text-primary-foreground"
+                  >
+                    Download {previewMode} JSON
+                  </a>
+                )}
                 {exportTab === "native" && (
                   <Button
                     size="sm"
@@ -834,6 +851,36 @@ export default function CreateStudio() {
                 </pre>
               )}
 
+              {exportTab === "tokens" && (
+                <div className="space-y-2">
+                  <p className="text-sm">
+                    Switch preview mode to export each palette separately. Includes color and
+                    dimension tokens at a 16 px root.
+                  </p>
+                  <div className="flex overflow-auto">
+                    {Object.entries(
+                      brandScale(
+                        previewMode === "light" ? config.primaryLight : config.primaryDark,
+                      ),
+                    ).map(([key, color]) => (
+                      <button
+                        type="button"
+                        key={key}
+                        aria-label={"Copy " + key + " " + color}
+                        title={color}
+                        className="flex min-w-12 flex-1 flex-col items-center gap-1 text-xs"
+                        onClick={() => copyText(key, color)}
+                      >
+                        <span className="h-8 w-full" style={{ backgroundColor: color }} />
+                        {copiedKey === key ? "Copied" : key.slice(6)}
+                      </button>
+                    ))}
+                  </div>
+                  <pre className="max-h-40 overflow-auto rounded-control bg-muted p-3 text-xs">
+                    <code>{tokenJson}</code>
+                  </pre>
+                </div>
+              )}
               {exportTab === "native" && (
                 <pre className="m-0 max-h-56 overflow-auto rounded-control border border-border bg-background p-3 font-mono text-xs leading-relaxed text-foreground">
                   <code>{nativeSnippet}</code>

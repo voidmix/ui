@@ -28,7 +28,16 @@ try {
       encoding: "utf8",
     }),
   );
-  for (const peer of ["@tanstack/react-form", "@tanstack/react-table", "@tanstack/react-virtual"]) {
+  for (const peer of [
+    "@tanstack/react-form",
+    "@tanstack/react-table",
+    "@tanstack/react-virtual",
+    "@tiptap/react",
+    "@tiptap/starter-kit",
+    "@uiw/react-codemirror",
+    "@codemirror/lang-javascript",
+    "react-markdown",
+  ]) {
     assert.equal(manifest.peerDependenciesMeta[peer].optional, true);
     assert.equal(manifest.dependencies?.[peer], undefined);
   }
@@ -96,6 +105,15 @@ function Product() {
   return <b>{useOnboardingConfig({}).product}</b>;
 }
 assert.equal(renderToString(<OnboardingProvider product="Shared brand"><Product /></OnboardingProvider>), "<b>Shared brand</b>");
+import { Tabs, PasswordInput } from "@voidmix/ui/controls";
+import { Calendar } from "@voidmix/ui/calendar";
+import { DataView } from "@voidmix/ui/data-view";
+import { replay } from "@voidmix/ui/agent/workflow";
+assert.equal(typeof Tabs,"function");
+assert.equal(typeof DataView,"function");
+assert.equal(typeof replay,"function");
+assert.match(renderToString(<Calendar today={new Date(2024,1,29)}/>),/2024/);
+assert.match(renderToString(<PasswordInput label="Password"/>),/password/);
 import { ConnectionMonitor } from "@voidmix/ui/blocks/connection-monitor";
 import { IntegrationRecipes } from "@voidmix/ui/blocks/integration-recipes";
 import { IntegrationShowcase } from "@voidmix/ui/blocks/integration-showcase";
