@@ -1,4 +1,5 @@
 "use client";
+import { isChineseLocale } from "./internal/locale";
 import { Tabs as T } from "@base-ui/react/tabs";
 import { Accordion as A } from "@base-ui/react/accordion";
 import { DirectionProvider } from "@base-ui/react/direction-provider";
@@ -228,7 +229,7 @@ export function TimeRangePicker({
   end: TextFieldProps;
   label: string;
 }) {
-  const zh = useVoidmix().locale.startsWith("zh");
+  const zh = isChineseLocale(useVoidmix().locale);
   return (
     <InputGroup aria-label={label}>
       <TextField label={zh ? "开始" : "Start"} {...start} type="time" />
@@ -271,7 +272,7 @@ export function Editable({
     [error, setError] = useState(false);
   const current = value ?? own,
     button = useRef<HTMLButtonElement>(null),
-    zh = useVoidmix().locale.startsWith("zh");
+    zh = isChineseLocale(useVoidmix().locale);
   const busy = useRef(false);
   function close() {
     edit(null);

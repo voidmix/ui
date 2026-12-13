@@ -1,4 +1,5 @@
 "use client";
+import { useComposerMessages } from "../i18n/use-messages";
 
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode, type Ref } from "react";
 import { Button } from "../components/button";
@@ -9,11 +10,6 @@ import { useTransaction } from "../internal/use-transaction";
 import { cn } from "../lib/utils";
 
 type Region = { children: ReactNode; className?: string };
-function useText() {
-  const zh = useVoidmix().locale.startsWith("zh");
-  return (en: string, cn: string) => (zh ? cn : en);
-}
-
 export function AgentWorkspace({
   navigation,
   header,
@@ -55,7 +51,7 @@ export function MessageList({
   label,
   follow = true,
 }: Region & { label?: string; follow?: boolean }) {
-  const t = useText(),
+  const t = useComposerMessages(),
     ref = useRef<HTMLDivElement>(null),
     pinned = useRef(true);
   useEffect(() => {
@@ -76,7 +72,7 @@ export function MessageList({
       ref={ref}
       data-slot="message-list"
       role="log"
-      aria-label={label ?? t("Messages", "消息")}
+      aria-label={label ?? t("messages")}
       tabIndex={0}
       onScroll={(e) => {
         const n = e.currentTarget;
@@ -121,11 +117,11 @@ export function MessageBubble({
   );
 }
 export function MessageActions({ children, className, label }: Region & { label?: string }) {
-  const t = useText();
+  const t = useComposerMessages();
   return (
     <div
       role="group"
-      aria-label={label ?? t("Message actions", "消息操作")}
+      aria-label={label ?? t("messageActions")}
       className={cn("ms-auto flex flex-wrap items-center gap-2", className)}
     >
       {children}
@@ -177,7 +173,7 @@ export function ThinkingIndicator({
   target?: string;
   startedAt?: number;
 }) {
-  const t = useText(),
+  const t = useComposerMessages(),
     start = useRef(Date.now());
   const [seconds, set] = useState(0);
   useEffect(() => {
@@ -194,10 +190,10 @@ export function ThinkingIndicator({
         className="size-2 shrink-0 rounded-full bg-primary motion-safe:animate-pulse"
       />
       {target && <span className="min-w-0 truncate">{target}</span>}
-      <span className="shrink-0">{label ?? t("Thinking…", "思考中…")}</span>
+      <span className="shrink-0">{label ?? t("thinking")}</span>
       <span aria-hidden className="tabular-nums">
         {seconds}
-        {t("s", "秒")}
+        {t("seconds")}
       </span>
     </div>
   );
@@ -212,18 +208,14 @@ export function ResponseComparison({
   right: ReactNode;
   label?: string;
 }) {
-  const t = useText();
+  const t = useComposerMessages();
   return (
-    <div
-      role="group"
-      aria-label={label ?? t("Compare responses", "对比回复")}
-      className="@container"
-    >
+    <div role="group" aria-label={label ?? t("compareResponses")} className="@container">
       <div className="grid gap-4 @2xl:grid-cols-2">
         {[left, right].map((item, i) => (
           <section
             key={i}
-            aria-label={i ? t("Current answer", "当前回答") : t("Previous answer", "上次回答")}
+            aria-label={i ? t("currentAnswer") : t("previousAnswer")}
             className="min-w-0 space-y-3 rounded-panel border border-border p-4"
           >
             {item}
@@ -241,12 +233,12 @@ export function ComposerInput({
   onKeyDown,
   ...props
 }: ComponentProps<"textarea"> & { onSubmitText: () => void; ref?: Ref<HTMLTextAreaElement> }) {
-  const t = useText();
+  const t = useComposerMessages();
   return (
     <textarea
       ref={ref}
       rows={2}
-      aria-label={props.placeholder || t("Message", "消息")}
+      aria-label={props.placeholder || t("message")}
       {...props}
       className={cn(
         "block w-full resize-none bg-transparent text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring",
@@ -320,8 +312,7 @@ export function AgentComposer({
   className,
   error,
 }: AgentComposerProps) {
-  const t = useText();
-  const { messages } = useVoidmix();
+  const t = useComposerMessages();
   const sending = useComposerDelivery({
     value,
     defaultValue,
@@ -353,7 +344,7 @@ export function AgentComposer({
   }
   return (
     <section
-      aria-label={t("Message composer", "消息编辑器")}
+      aria-label={t("messageComposer")}
       className={cn(
         "min-w-0 space-y-2 rounded-panel border border-border bg-card p-3 focus-within:border-primary",
         className,
@@ -371,7 +362,7 @@ export function AgentComposer({
                   disabled={disabled || sending.pending || queue.pending}
                   onClick={() => onRetryAttachment(a.id)}
                 >
-                  {messages.retry ?? t("Retry", "重试")}
+                  {t("retry")}
                 </Button>
               )}
             </>
@@ -386,7 +377,7 @@ export function AgentComposer({
               size="sm"
               variant="ghost"
               disabled={disabled || sending.pending || queue.pending}
-              aria-label={t("Remove ", "移除 ") + a.name}
+              aria-label={t("removeAttachment") + a.name}
               onClick={() => onRemove(a.id)}
             >
               ×
@@ -402,12 +393,12 @@ export function AgentComposer({
         onChange={(e) => {
           edit(e.currentTarget.value);
         }}
-        placeholder={placeholder ?? t("Write a message", "输入消息")}
+        placeholder={placeholder ?? t("writeMessage")}
         onSubmitText={submit}
       />
       {stale && (
         <span role="alert" className="text-xs text-destructive">
-          {t("Model unavailable. Choose another.", "模型已失效，请重新选择。")}
+          {t("modelUnavailable")}
         </span>
       )}
       <div className="flex flex-wrap items-center gap-2">
@@ -416,14 +407,14 @@ export function AgentComposer({
           <Select
             className="min-w-0 max-w-full"
             size="sm"
-            aria-label={t("Model", "模型")}
+            aria-label={t("model")}
             disabled={disabled || operation.pending || !onModelChange}
             options={models.map((m) => ({
               value: m.id,
               label: [m.name, m.description].filter(Boolean).join(" · "),
             }))}
             value={stale ? null : model}
-            placeholder={t("Choose model", "选择模型")}
+            placeholder={t("chooseModel")}
             onChange={onModelChange}
           />
         )}
@@ -435,23 +426,19 @@ export function AgentComposer({
               loading={stop.pending}
               onClick={() => void stop.run(onStop, () => {})}
             >
-              {t("Stop", "停止")}
+              {t("stop")}
             </Button>
           )}
           {(!loading || onQueue) && (
             <Button loading={operation.pending} disabled={blocked} onClick={submit}>
-              {loading
-                ? t("Queue", "排队")
-                : failed
-                  ? (messages.retry ?? t("Retry", "重试"))
-                  : t("Send", "发送")}
+              {loading ? t("queue") : failed ? t("retry") : t("sendAction")}
             </Button>
           )}
         </div>
       </div>
       {(error || failed || stop.failed) && (
         <div role="alert" className="text-xs text-destructive">
-          {error ?? messages.failure ?? t("Action failed. Try again.", "操作失败，请重试。")}
+          {error ?? t("failure")}
         </div>
       )}
     </section>
@@ -467,16 +454,12 @@ export function ApprovalPreview({
   text: string;
   label?: string;
 }) {
-  const t = useText();
+  const t = useComposerMessages();
   return (
     <div data-slot="approval-preview" className="min-w-0 rounded-control bg-muted px-3 py-2">
       <p className="text-xs text-muted-foreground">
         {label ??
-          (kind === "command"
-            ? t("Command", "命令")
-            : kind === "diff"
-              ? t("Proposed changes", "拟议更改")
-              : t("Tool", "工具"))}
+          (kind === "command" ? t("command") : kind === "diff" ? t("proposedChanges") : t("tool"))}
       </p>
       <pre
         dir="ltr"

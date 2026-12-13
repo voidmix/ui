@@ -1,5 +1,5 @@
 "use client";
-import { LocaleContext } from "../internal/locale";
+import { useComposerMessages } from "../i18n/use-messages";
 import { useSchedule } from "../internal/use-schedule";
 
 import {
@@ -7,7 +7,6 @@ import {
   useId,
   useRef,
   useState,
-  useContext,
   type ReactNode,
   type ComponentType,
   type CSSProperties,
@@ -109,8 +108,7 @@ export function ChatComposer({
   onRequestApproval,
   onSelectProject,
 }: ChatComposerProps) {
-  const { locale, messages } = useContext(LocaleContext);
-  const zh = locale.startsWith("zh");
+  const t = useComposerMessages();
   const [apps, setApps] = useState<Step>("idle");
   const [approval, setApproval] = useState<Step>("idle");
   const delivery = useComposerDelivery({
@@ -125,9 +123,7 @@ export function ChatComposer({
   const stale = controlledModel !== undefined && !match;
   const model =
     match ??
-    (stale
-      ? ({ id: "", name: zh ? "重新选择模型" : "Reselect model", description: "" } as ChatModel)
-      : models[0]);
+    (stale ? ({ id: "", name: t("modelReselect"), description: "" } as ChatModel) : models[0]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [recording, setRecording] = useState(false);
   const [heard, setHeard] = useState("");
@@ -161,34 +157,34 @@ export function ChatComposer({
   const connect = async () => {
     if (apps !== "idle") return;
     setApps("loading");
-    setStatus("Connecting apps…");
+    setStatus(t("connectingApps"));
     try {
       await onConnectApps?.();
     } catch {
       setApps("idle");
-      setStatus("Action failed. Try again.");
+      setStatus(t("failure"));
       return;
     }
     later(() => {
       setApps("done");
-      setStatus("Apps connected. Select a project.");
+      setStatus(t("appsConnected"));
     });
   };
 
   const requestApproval = async () => {
     if (approval !== "idle") return;
     setApproval("loading");
-    setStatus("Requesting approval…");
+    setStatus(t("requestingApproval"));
     try {
       await onRequestApproval?.();
     } catch {
       setApproval("idle");
-      setStatus("Action failed. Try again.");
+      setStatus(t("failure"));
       return;
     }
     later(() => {
       setApproval("done");
-      setStatus("Unrestricted access granted.");
+      setStatus(t("accessGranted"));
     });
   };
 
@@ -196,7 +192,7 @@ export function ChatComposer({
     if (next.id !== model?.id) setModelMorph(true);
     if (controlledModel === undefined) setModelId(next.id);
     setMenuOpen(false);
-    setStatus(zh ? `已选择 ${next.name}` : `${next.name} selected.`);
+    setStatus(t("modelSelected").replace("{name}", () => next.name));
     onModelChange?.(next);
     modelButton.current?.focus();
   };
@@ -239,16 +235,16 @@ export function ChatComposer({
     setHeard("");
     setTrace(silentTrace());
     setRecording(true);
-    setStatus("Recording. Press Escape to discard.");
+    setStatus(t("recording"));
   };
 
   const stopRecording = (keep: boolean) => {
     setRecording(false);
     if (keep && heard) {
       setMessage((current) => (current.trim() ? `${current.trimEnd()} ${heard}` : heard));
-      setStatus("Recording added to your message.");
+      setStatus(t("recordingAdded"));
     } else {
-      setStatus("Recording discarded.");
+      setStatus(t("recordingDiscarded"));
     }
     setHeard("");
     textarea.current?.focus();
@@ -260,7 +256,7 @@ export function ChatComposer({
     if (!canSend) return;
     void delivery.deliver(() => onSend?.(message.trim(), { model: model?.id ?? "" }), {
       accepted() {
-        setStatus(zh ? "消息已发送" : "Message sent.");
+        setStatus(t("messageSent"));
         textarea.current?.focus();
       },
     });
@@ -296,7 +292,7 @@ export function ChatComposer({
 
   return (
     <div data-slot="chat-composer" className="@container relative box-border w-full max-w-[560px]">
-      {delivery.failed && <p role="alert">{messages.failure ?? "Message failed. Try again."}</p>}
+      {delivery.failed && <p role="alert">{t("failure", "Message failed. Try again.")}</p>}
       <section
         ref={body}
         data-slot="chat-composer-body"
@@ -304,7 +300,7 @@ export function ChatComposer({
         data-apps={apps}
         data-approval={approval}
         data-recording={recording}
-        aria-label={zh ? "消息编辑器" : "Message composer"}
+        aria-label={t("messageComposer")}
         onKeyDown={onBodyKeyDown}
       >
         <div
@@ -326,8 +322,8 @@ export function ChatComposer({
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               onKeyDown={onKeyDown}
-              placeholder={placeholder ?? (zh ? "输入消息…" : "Start by typing...")}
-              aria-label={zh ? "消息" : "Message"}
+              placeholder={placeholder ?? t("composePlaceholder")}
+              aria-label={t("message")}
               spellCheck={false}
               readOnly={recording}
               dir="auto"
@@ -363,7 +359,7 @@ export function ChatComposer({
                     type="button"
                     data-slot="chat-composer-attach"
                     className={ICON_BTN_CLS}
-                    aria-label="Add attachment"
+                    aria-label={t("addAttachment")}
                     onClick={onAttach}
                   >
                     <PlusIcon />
@@ -503,7 +499,7 @@ export function ChatComposer({
                     type="button"
                     data-slot="chat-composer-mic"
                     className={ICON_BTN_CLS}
-                    aria-label="Voice input"
+                    aria-label={t("voiceInput")}
                     onClick={startRecording}
                   >
                     <MicIcon />
@@ -513,7 +509,7 @@ export function ChatComposer({
                   type="button"
                   data-slot="chat-composer-send"
                   className={SEND_BTN_CLS}
-                  aria-label={zh ? "发送消息" : "Send message"}
+                  aria-label={t("send")}
                   disabled={!canSend}
                   onClick={send}
                 >
@@ -544,7 +540,7 @@ export function ChatComposer({
                   type="button"
                   data-slot="chat-composer-voice-discard"
                   className="grid size-7 flex-none cursor-pointer place-items-center rounded-sm border border-border/80 bg-card p-0 text-foreground shadow-xs transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-muted/50 active:scale-[0.94] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring motion-reduce:transition-none [@media(pointer:coarse)]:size-[34px] [&_svg]:block [&_svg]:size-4 forced-colors:border-[ButtonText]"
-                  aria-label="Discard recording"
+                  aria-label={t("discardRecording")}
                   onClick={() => stopRecording(false)}
                 >
                   <CancelIcon />
@@ -553,7 +549,7 @@ export function ChatComposer({
                   type="button"
                   data-slot="chat-composer-voice-confirm"
                   className={SEND_BTN_CLS}
-                  aria-label="Use recording"
+                  aria-label={t("useRecording")}
                   onClick={() => stopRecording(true)}
                 >
                   <TickIcon />
@@ -649,7 +645,7 @@ export function ChatComposer({
 
         {model && (
           <ModelMenu
-            modelLabel={zh ? "选择模型" : "Select a model"}
+            modelLabel={t("selectModel")}
             open={menuOpen}
             models={models}
             selected={model}

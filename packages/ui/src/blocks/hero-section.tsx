@@ -1,4 +1,5 @@
 "use client";
+import { isChineseLocale } from "../internal/locale";
 import { useSchedule } from "../internal/use-schedule";
 
 import { useId, useState, type ReactNode } from "react";
@@ -23,7 +24,7 @@ export type HeroSectionProps = {
 
 export function HeroSection(props: HeroSectionProps) {
   const { locale } = useVoidmix();
-  const zh = /^zh(?:-|$)/i.test(locale);
+  const zh = isChineseLocale(locale);
   const {
     badge = zh ? "v2.4 · shadcn 组件库已上线" : "v2.4 · Full shadcn registry live",
     title = zh ? "为智能体应用打造的组件库。" : "The component kit for autonomous agent products.",

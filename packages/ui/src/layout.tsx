@@ -1,4 +1,5 @@
 "use client";
+import { isChineseLocale } from "./internal/locale";
 import { type ComponentProps, type ReactNode, useEffect, useRef, useState } from "react";
 import { cn } from "./lib/utils";
 import { getEventTarget, getElementFromPoint } from "./lib/dom";
@@ -162,7 +163,7 @@ export function Sortable<T>({
   onChange: (next: T[]) => void;
   children: (item: T) => ReactNode;
 }) {
-  const zh = useVoidmix().locale.startsWith("zh"),
+  const zh = isChineseLocale(useVoidmix().locale),
     list = useRef<HTMLOListElement>(null);
   const [over, mark] = useState(-1),
     [notice, say] = useState("");

@@ -1,4 +1,5 @@
 "use client";
+import { isChineseLocale } from "../internal/locale";
 
 import {
   useEffect,
@@ -75,7 +76,7 @@ export function TextField({
   ...rest
 }: TextFieldProps) {
   const autoId = useId();
-  const zh = useVoidmix().locale.startsWith("zh");
+  const zh = isChineseLocale(useVoidmix().locale);
   const inputId = id ?? `${autoId}-input`;
   const messageId = `${autoId}-message`;
   const counterId = `${autoId}-count`;

@@ -1,4 +1,5 @@
 "use client";
+import { isChineseLocale } from "../../internal/locale";
 import { useForm, useStore } from "@tanstack/react-form";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { TextField } from "../../components/text-field";
@@ -83,7 +84,7 @@ function Session<T extends Record<string, unknown>, Output>({
   const root = useRef<HTMLFormElement>(null),
     active = useRef<AbortController | null>(null),
     timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const zh = useVoidmix().locale.startsWith("zh");
+  const zh = isChineseLocale(useVoidmix().locale);
   const flush = useRef<(() => void) | null>(null);
   const initial = useRef({ draft, fields, defaultValues, form, readOnly });
   useEffect(() => {

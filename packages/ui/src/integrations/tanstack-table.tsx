@@ -1,4 +1,5 @@
 "use client";
+import { isChineseLocale } from "../internal/locale";
 
 import {
   flexRender,
@@ -338,10 +339,10 @@ export function DataGrid<T>({
                               onClick={row.getToggleExpandedHandler()}
                             >
                               {row.getIsExpanded()
-                                ? locale.startsWith("zh")
+                                ? isChineseLocale(locale)
                                   ? "收起"
                                   : "Collapse"
-                                : locale.startsWith("zh")
+                                : isChineseLocale(locale)
                                   ? "展开"
                                   : "Expand"}
                             </Button>
@@ -359,10 +360,10 @@ export function DataGrid<T>({
             <tr>
               <td colSpan={total} className="p-6 text-start text-muted-foreground">
                 {loading
-                  ? locale.startsWith("zh")
+                  ? isChineseLocale(locale)
                     ? "加载中…"
                     : "Loading…"
-                  : (empty ?? (locale.startsWith("zh") ? "没有结果" : "No results"))}
+                  : (empty ?? (isChineseLocale(locale) ? "没有结果" : "No results"))}
               </td>
             </tr>
           )}
@@ -374,7 +375,7 @@ export function DataGrid<T>({
 
 export function TableControls<T>({ table, children }: { table: Table<T>; children?: ReactNode }) {
   const { locale } = useVoidmix(),
-    zh = locale.startsWith("zh");
+    zh = isChineseLocale(locale);
   const [open, setOpen] = useState(false);
   const anchor = useRef<HTMLButtonElement>(null);
   const search = zh ? "搜索" : "Search";
@@ -445,7 +446,7 @@ export function TableControls<T>({ table, children }: { table: Table<T>; childre
 
 export function TablePager<T>({ table }: { table: Table<T> }) {
   const { locale, formatNumber } = useVoidmix(),
-    zh = locale.startsWith("zh");
+    zh = isChineseLocale(locale);
   const { pageIndex } = table.getState().pagination;
   return (
     <div className="mt-4 flex flex-wrap items-center justify-end gap-2 text-sm">

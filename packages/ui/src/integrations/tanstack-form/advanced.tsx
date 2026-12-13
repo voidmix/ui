@@ -1,4 +1,5 @@
 "use client";
+import { isChineseLocale } from "../../internal/locale";
 import { useStore, type DeepKeys } from "@tanstack/react-form";
 import { type ReactNode } from "react";
 import { useFieldContext } from "./controls";
@@ -40,7 +41,7 @@ export function FieldArray<T>({
 }) {
   const field = useFieldContext<T[]>();
   const rows = useStore(field.store, (s) => s.value);
-  const zh = useVoidmix().locale.startsWith("zh");
+  const zh = isChineseLocale(useVoidmix().locale);
   return (
     <fieldset className="grid min-w-0 gap-3" data-slot="field-array">
       <legend className="mb-2 text-sm font-medium">{label}</legend>

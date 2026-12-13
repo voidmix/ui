@@ -2,7 +2,7 @@
 import { useComposerDelivery } from "../internal/use-composer-delivery";
 import { useState, useRef, useEffect } from "react";
 import { useControllableState } from "../hooks/use-controllable-state";
-import { useVoidmix } from "../ui/voidmix-provider";
+import { useComposerMessages } from "../i18n/use-messages";
 import { Button } from "../components/button";
 import { TextArea } from "../components/text-area";
 export type Message = {
@@ -60,7 +60,7 @@ export function Composer({
     deliver,
   } = useComposerDelivery({ value, defaultValue, onChange, reportDecline: true });
   const [files, attach] = useState<File[]>([]);
-  const zh = useVoidmix().locale.startsWith("zh"),
+  const t = useComposerMessages(),
     input = useRef<HTMLTextAreaElement>(null);
   const match = draft.match(/(?:^|\s)([@/][^\s]*)$/)?.[1];
   function send() {
@@ -73,12 +73,12 @@ export function Composer({
     <div className="grid min-w-0 gap-2">
       <TextArea
         ref={input}
-        label={zh ? "消息" : "Message"}
+        label={t("message")}
         value={draft}
         disabled={disabled}
         onChange={(e) => edit(e.currentTarget.value)}
         onSubmitShortcut={() => void send()}
-        error={error ? (zh ? "发送失败，请重试" : "Could not send. Try again.") : undefined}
+        error={error ? t("sendFailure") : undefined}
       />
       {match && (
         <div className="flex flex-wrap gap-2">
@@ -100,12 +100,12 @@ export function Composer({
       )}
       {files.map((f, i) => (
         <Button key={i} variant="ghost" onClick={() => attach(files.filter((file) => file !== f))}>
-          {zh ? "移除" : "Remove"} {f.name}
+          {t("remove")} {f.name}
         </Button>
       ))}
       <div className="flex items-center justify-between gap-2">
         <label className="cursor-pointer rounded-control px-2 py-1 text-sm focus-within:outline">
-          {zh ? "添加附件" : "Attach files"}
+          {t("attachFiles")}
           <input
             type="file"
             className="sr-only"
@@ -124,7 +124,7 @@ export function Composer({
           disabled={disabled || (!draft.trim() && !files.length)}
           onClick={send}
         >
-          {zh ? "发送" : "Send"}
+          {t("sendAction")}
         </Button>
       </div>
     </div>

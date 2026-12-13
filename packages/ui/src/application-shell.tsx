@@ -1,4 +1,5 @@
 "use client";
+import { isChineseLocale } from "./internal/locale";
 import { useState, type ReactNode } from "react";
 import { SettingsNavigation, type SettingsItem } from "./settings";
 import { CommandMenuDialog } from "./components/command-menu";
@@ -36,7 +37,7 @@ export function ApplicationShell({
   const [menu, setMenu] = useState(false);
   const [search, setSearch] = useState(false);
   const { locale, dir } = useVoidmix();
-  const zh = locale.startsWith("zh");
+  const zh = isChineseLocale(locale);
   const label = navigationLabel ?? (zh ? "导航" : "Navigation");
   const find = searchLabel ?? (zh ? "搜索页面" : "Find a page");
   const page = items.find((item) => item.id === value);

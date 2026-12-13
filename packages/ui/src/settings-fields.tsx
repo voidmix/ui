@@ -1,4 +1,5 @@
 "use client";
+import { isChineseLocale } from "./internal/locale";
 import { useState, type ReactNode } from "react";
 import { Button } from "./components/button";
 import { TextField, type TextFieldProps } from "./components/text-field";
@@ -22,7 +23,7 @@ export function SecretField(props: Omit<TextFieldProps, "type" | "copyable" | "d
 }
 
 export function ModelPicker({ options, value, error, ...rest }: SelectProps) {
-  const zh = useVoidmix().locale.startsWith("zh");
+  const zh = isChineseLocale(useVoidmix().locale);
   const stale = value != null && !options.some((m) => m.value === value && !m.disabled);
   return (
     <Select
@@ -56,7 +57,7 @@ export function PathPicker({
   pickLabel?: string;
 }) {
   const tx = useTransaction(value),
-    zh = useVoidmix().locale.startsWith("zh");
+    zh = isChineseLocale(useVoidmix().locale);
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-end gap-2">
       <TextField
@@ -102,7 +103,7 @@ export function KeyValueEditor({
   disabled?: boolean;
   max?: number;
 }) {
-  const zh = useVoidmix().locale.startsWith("zh");
+  const zh = isChineseLocale(useVoidmix().locale);
   const Value = secret ? SecretField : TextField;
   function update(row: SettingEntry, change: Partial<SettingEntry>) {
     onChange(value.map((r) => (r.id === row.id ? { ...r, ...change } : r)));
@@ -198,7 +199,7 @@ export function CronEditor({
   disabled?: boolean;
   presets?: readonly { label: string; value: string }[];
 }) {
-  const zh = useVoidmix().locale.startsWith("zh");
+  const zh = isChineseLocale(useVoidmix().locale);
   const [touched, touch] = useState(false);
   return (
     <div className="grid gap-2">
@@ -259,7 +260,7 @@ export function UnsavedChangesDialog({
   onStay: () => void;
   description?: ReactNode;
 }) {
-  const zh = useVoidmix().locale.startsWith("zh");
+  const zh = isChineseLocale(useVoidmix().locale);
   return (
     <AlertDialog
       open={open}

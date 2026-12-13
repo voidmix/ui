@@ -1,4 +1,5 @@
 "use client";
+import { isChineseLocale } from "../internal/locale";
 import { useState, useEffect } from "react";
 import { CodeBlock } from "../components/code-block";
 import { useVoidmix } from "../ui/voidmix-provider";
@@ -20,7 +21,7 @@ export function HtmlPreview({ source, title }: { source: string; title: string }
 }
 export function FilePreview({ file, maxBytes = 5_000_000 }: { file: File; maxBytes?: number }) {
   const [preview, set] = useState<{ file: File; url?: string; text?: string; failed?: boolean }>();
-  const zh = useVoidmix().locale.startsWith("zh");
+  const zh = isChineseLocale(useVoidmix().locale);
   useEffect(() => {
     if (file.size > maxBytes) return;
     if (/^image\/(png|jpeg|gif|webp|avif)$/.test(file.type)) {

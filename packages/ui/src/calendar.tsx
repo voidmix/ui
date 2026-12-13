@@ -1,4 +1,5 @@
 "use client";
+import { isChineseLocale } from "./internal/locale";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { addDays, clamp, same } from "./internal/calendar";
 import { useControllableState } from "./hooks/use-controllable-state";
@@ -43,7 +44,7 @@ export function Calendar({
     },
   });
   const { locale, dir } = useVoidmix(),
-    zh = locale.startsWith("zh"),
+    zh = isChineseLocale(locale),
     root = useRef<HTMLDivElement>(null);
   const low = min && day(min),
     high = max && day(max);

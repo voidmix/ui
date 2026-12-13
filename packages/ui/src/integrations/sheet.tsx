@@ -1,4 +1,5 @@
 "use client";
+import { isChineseLocale } from "../internal/locale";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useVoidmix } from "../ui/voidmix-provider";
 import { cn } from "../lib/utils";
@@ -52,7 +53,7 @@ export function Sheet<T>({
   const root = useRef<HTMLTableElement>(null),
     active = useRef<AbortController | null>(null),
     { locale, dir } = useVoidmix(),
-    zh = locale.startsWith("zh");
+    zh = isChineseLocale(locale);
   const y = Math.max(0, Math.min(rows.length - 1, cursor[0])),
     x = Math.max(0, Math.min(columns.length - 1, cursor[1]));
   const row = rows[y],

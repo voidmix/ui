@@ -1,4 +1,5 @@
 "use client";
+import { isChineseLocale } from "./internal/locale";
 
 import { useEffect, useId, type ReactNode } from "react";
 import { Button } from "./components/button";
@@ -59,7 +60,7 @@ export function SettingsNavigation({
   const { locale } = useVoidmix();
   return (
     <nav
-      aria-label={label ?? (locale.startsWith("zh") ? "设置" : "Settings")}
+      aria-label={label ?? (isChineseLocale(locale) ? "设置" : "Settings")}
       data-slot="settings-navigation"
       className="grid min-w-0 gap-1"
     >
@@ -193,7 +194,7 @@ export function SettingsSaveBar({
   status?: ReactNode;
   form?: string;
 }) {
-  const zh = useVoidmix().locale.startsWith("zh");
+  const zh = isChineseLocale(useVoidmix().locale);
   return (
     <div
       data-slot="settings-save-bar"

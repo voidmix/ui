@@ -1,4 +1,5 @@
 "use client";
+import { isChineseLocale } from "./internal/locale";
 import { useState, type ReactNode } from "react";
 import { Tabs } from "./controls";
 import { Calendar } from "./calendar";
@@ -41,7 +42,7 @@ export function DataView<T>({
   today = new Date(),
 }: DataViewProps<T>) {
   const { locale } = useVoidmix(),
-    zh = locale.startsWith("zh");
+    zh = isChineseLocale(locale);
   const names = zh
     ? { table: "表格", list: "列表", kanban: "看板", calendar: "日历" }
     : { table: "Table", list: "List", kanban: "Board", calendar: "Calendar" };

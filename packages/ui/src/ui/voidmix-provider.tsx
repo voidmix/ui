@@ -1,10 +1,11 @@
 "use client";
+import { isChineseLocale } from "../internal/locale";
 import { type ReactNode, useContext, useMemo } from "react";
 import { LocaleContext, type VoidmixMessages, type VoidmixSettings } from "../internal/locale";
 export type { VoidmixMessages, VoidmixSettings };
 export type VoidmixProviderProps = Partial<VoidmixSettings> & { children: ReactNode };
 
-const zh: Required<VoidmixMessages> = {
+const zh = {
   all: "全部",
   running: "运行中",
   waiting: "待处理",
@@ -37,7 +38,7 @@ const zh: Required<VoidmixMessages> = {
   riskSuffix: "",
   pauseHint: "。悬停或聚焦时暂停倒计时。",
   justNow: "刚刚",
-};
+} satisfies VoidmixMessages;
 export function VoidmixProvider({
   children,
   locale,
@@ -49,7 +50,7 @@ export function VoidmixProvider({
   const value = useMemo(() => {
     const selected = locale ?? parent.locale;
     const defaults =
-      selected === parent.locale ? parent.messages : /^zh(?:-|$)/i.test(selected) ? zh : {};
+      selected === parent.locale ? parent.messages : isChineseLocale(selected) ? zh : {};
     return {
       locale: selected,
       timeZone: timeZone ?? parent.timeZone,

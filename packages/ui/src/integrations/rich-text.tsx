@@ -1,4 +1,5 @@
 "use client";
+import { isChineseLocale } from "../internal/locale";
 import { useEditor, EditorContent, type JSONContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { useEffect } from "react";
@@ -18,7 +19,7 @@ export function RichTextEditor({
   onChange?: (doc: RichDocument) => void;
   readOnly?: boolean;
 }) {
-  const zh = useVoidmix().locale.startsWith("zh");
+  const zh = isChineseLocale(useVoidmix().locale);
   const editor = useEditor({
     extensions: [StarterKit.configure({ link: false })],
     content: value ?? defaultValue,

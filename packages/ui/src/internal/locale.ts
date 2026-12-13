@@ -1,6 +1,8 @@
+import type { en } from "../i18n/en-US";
 import { createContext, useContext } from "react";
 export type VoidmixMessages = Partial<
   Record<
+    | keyof typeof en
     | "all"
     | "running"
     | "waiting"
@@ -9,10 +11,7 @@ export type VoidmixMessages = Partial<
     | "inbox"
     | "approve"
     | "reject"
-    | "retry"
     | "deny"
-    | "failure"
-    | "send"
     | "prompt"
     | "placeholder"
     | "approved"
@@ -49,3 +48,5 @@ export const LocaleContext = createContext<VoidmixSettings>({
   messages: {},
 });
 export const useMessages = () => useContext(LocaleContext).messages;
+
+export const isChineseLocale = (locale: string) => /^zh(?:-|$)/i.test(locale);
