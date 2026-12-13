@@ -1,4 +1,5 @@
 "use client";
+import { useReducedMotion } from "../hooks/use-reduced-motion";
 
 import { PauseGlyph as Pause, PlayGlyph as Play } from "../internal/inline-icons";
 import {
@@ -630,14 +631,7 @@ export function DecisionLoop({
   const [phase, setPhase] = useState<Phase>("in");
   const [checked, setChecked] = useState(0);
   const [playing, setPlaying] = useState(autoPlay);
-  const [still, setStill] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setStill(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
+  const still = useReducedMotion();
   const event = n ? events[Math.min(at, n - 1)] : undefined;
   // The input card swaps its content once the fill has swept in and covers the card – it wipes the old one away and
   // brings the new one with it

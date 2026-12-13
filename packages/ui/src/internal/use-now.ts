@@ -1,3 +1,4 @@
+import { subscribeVisibility } from "./use-page-visibility";
 import { useEffect, useState } from "react";
 
 const clocks = new Map<number, (active: boolean) => number>();
@@ -6,6 +7,7 @@ export function createUseNow(interval: number) {
   const existing = clocks.get(interval);
   if (existing) return existing;
   const subscribers = new Set<(time: number) => void>();
+  let unsubscribe: (() => void) | undefined;
   let timer: number | undefined;
   const publish = () => {
     const time = Date.now();
@@ -23,13 +25,13 @@ export function createUseNow(interval: number) {
       if (!active) return;
       subscribers.add(setNow);
       if (subscribers.size === 1) {
-        document.addEventListener("visibilitychange", sync);
+        unsubscribe = subscribeVisibility(sync);
         sync();
       } else setNow(Date.now());
       return () => {
         subscribers.delete(setNow);
         if (!subscribers.size) {
-          document.removeEventListener("visibilitychange", sync);
+          unsubscribe?.();
           window.clearInterval(timer);
         }
       };

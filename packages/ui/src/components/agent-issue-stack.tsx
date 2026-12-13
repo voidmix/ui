@@ -1,4 +1,6 @@
 "use client";
+import { usePageVisibility } from "../internal/use-page-visibility";
+import { useReducedMotion } from "../hooks/use-reduced-motion";
 
 import {
   useEffect,
@@ -11,7 +13,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
-import { cancelMotionFrame, scheduleMotionFrame } from "../lib/motion-frame";
+import { afterMotionPaint } from "../lib/motion-frame";
 import { cn } from "../lib/utils";
 import { ControlButton } from "../ui/control-button";
 import { pixelPattern, WAVE } from "../internal/pixel-pattern";
@@ -133,21 +135,8 @@ const num = (n: number) =>
 function useAutoPlay(on: boolean, interval: number, step: () => void, key: number) {
   const [hover, setHover] = useState(false);
   const [focus, setFocus] = useState(false);
-  const [hidden, setHidden] = useState(false);
-  const [still, setStill] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setStill(mq.matches);
-    const vis = () => setHidden(document.hidden);
-    sync();
-    vis();
-    mq.addEventListener("change", sync);
-    document.addEventListener("visibilitychange", vis);
-    return () => {
-      mq.removeEventListener("change", sync);
-      document.removeEventListener("visibilitychange", vis);
-    };
-  }, []);
+  const hidden = !usePageVisibility();
+  const still = useReducedMotion();
   const paused = !on || hover || focus || hidden || still;
   const stepRef = useRef(step);
   stepRef.current = step;
@@ -514,12 +503,7 @@ export function AgentIssueStack({
   const [snap, setSnap] = useState<Set<string>>(() => new Set());
   useEffect(() => {
     if (!snap.size) return;
-    let b = 0;
-    const a = scheduleMotionFrame(() => (b = scheduleMotionFrame(() => setSnap(new Set()))));
-    return () => {
-      cancelMotionFrame(a);
-      cancelMotionFrame(b);
-    };
+    return afterMotionPaint(() => setSnap(new Set()));
   }, [snap]);
 
   // A key per issue, even when two share an id

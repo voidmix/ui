@@ -27,3 +27,11 @@ export function cancelMotionFrame(id: number) {
   scheduled.delete(id);
   cancelFrame(update);
 }
+
+// Allow one paint between resetting an animation and playing it again.
+export function afterMotionPaint(callback: () => void) {
+  let id = scheduleMotionFrame(() => {
+    id = scheduleMotionFrame(callback);
+  });
+  return () => cancelMotionFrame(id);
+}

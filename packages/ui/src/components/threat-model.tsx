@@ -11,7 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import { getActiveElement, getEventTarget } from "../lib/dom";
-import { cancelMotionFrame, scheduleMotionFrame } from "../lib/motion-frame";
+import { afterMotionPaint } from "../lib/motion-frame";
 import { scrollOverflowWithKeys } from "../lib/scroll-overflow";
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "../lib/use-isomorphic-layout-effect";
 import { cn } from "../lib/utils";
@@ -424,12 +424,7 @@ function Wave({ run, dir, risk }: { run: number; dir: Dir; risk?: "high" | "medi
   useEffect(() => {
     if (!run) return;
     setOn(0);
-    let b = 0;
-    const a = scheduleMotionFrame(() => (b = scheduleMotionFrame(() => setOn(run))));
-    return () => {
-      cancelMotionFrame(a);
-      cancelMotionFrame(b);
-    };
+    return afterMotionPaint(() => setOn(run));
   }, [run]);
 
   const fx = dir === "left" ? -1 : dir === "x" ? 1 : 0;

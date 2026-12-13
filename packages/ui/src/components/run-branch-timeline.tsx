@@ -1,4 +1,5 @@
 "use client";
+import { useReducedMotion } from "../hooks/use-reduced-motion";
 
 import { formatSeconds as clock } from "../internal/duration";
 import { PauseIcon as Pause, PlayIcon as Play } from "../internal/inline-icons";
@@ -288,14 +289,7 @@ export function RunBranchTimeline({
 
   // The clock never stops: like Agent Lanes the window slides with it – "now" on the right edge, the past moving left and
   // fading out there. The run plays again and again, a short pause between two, so the lanes are always full
-  const [still, setStill] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setStill(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
+  const still = useReducedMotion();
   const [playing, setPlaying] = useState(autoPlay);
   const span = plan.total + BETWEEN; // one run and the pause after it
   const win = clamp(num(windowS, plan.total * 0.75), 5, plan.total * 2); // how much time the card shows

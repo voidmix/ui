@@ -1,4 +1,5 @@
 "use client";
+import { createUseNow } from "../internal/use-now";
 import { useComposerMessages } from "../i18n/use-messages";
 
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode, type Ref } from "react";
@@ -164,6 +165,7 @@ export function MessageAttribution({
   );
 }
 
+const useThinkingClock = createUseNow(1000);
 export function ThinkingIndicator({
   label,
   target,
@@ -175,14 +177,12 @@ export function ThinkingIndicator({
 }) {
   const t = useComposerMessages(),
     start = useRef(Date.now());
-  const [seconds, set] = useState(0);
-  useEffect(() => {
-    const tick = () =>
-      set(Math.max(0, Math.floor((Date.now() - (startedAt ?? start.current)) / 1000)));
-    tick();
-    const timer = setInterval(tick, 1000);
-    return () => clearInterval(timer);
-  }, [startedAt]);
+  const now = useThinkingClock(true);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const seconds = mounted
+    ? Math.max(0, Math.floor((now - (startedAt ?? start.current)) / 1000))
+    : 0;
   return (
     <div role="status" className="flex items-center gap-2 text-xs text-muted-foreground">
       <span

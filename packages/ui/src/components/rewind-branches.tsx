@@ -1,4 +1,5 @@
 "use client";
+import { useReducedMotion } from "../hooks/use-reduced-motion";
 
 import { formatSeconds as clock } from "../internal/duration";
 import { PauseIcon as Pause, PlayIcon as Play } from "../internal/inline-icons";
@@ -348,14 +349,7 @@ export function RewindBranches({
   }, [plan, sp]);
 
   const cycle = steps.end + HOLD;
-  const [still, setStill] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setStill(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
+  const still = useReducedMotion();
 
   const [playing, setPlaying] = useState(autoPlay);
   // It opens a little into the first attempt, so there's work on the line from the start

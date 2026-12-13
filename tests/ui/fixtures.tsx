@@ -5,7 +5,7 @@ import { ReviewCenter } from "@voidmix/ui/components/review-center";
 import { ToolCallNetwork } from "@voidmix/ui/components/tool-call-network";
 import { Composer as ConversationComposer } from "@voidmix/ui/agent/conversation";
 import { RunArtifactBrowser } from "@voidmix/ui/components/run-artifact-browser";
-import { AgentComposer } from "@voidmix/ui/agent/workspace";
+import { ThinkingIndicator, AgentComposer } from "@voidmix/ui/agent/workspace";
 import { VoidmixProvider } from "@voidmix/ui/ui/voidmix-provider";
 import { HeroSection } from "@voidmix/ui/blocks/hero-section";
 import { QuickChat } from "@voidmix/ui/components/quick-chat";
@@ -106,6 +106,21 @@ function Deliveries() {
         ]}
         onDecide={hold}
       />
+    </>
+  );
+}
+
+function SharedClocks() {
+  const [show, setShow] = useState(true);
+  return (
+    <>
+      <button onClick={() => setShow(false)}>Unmount clocks</button>
+      {show && (
+        <>
+          <ThinkingIndicator />
+          <ThinkingIndicator />
+        </>
+      )}
     </>
   );
 }
@@ -686,6 +701,7 @@ const scenarios = {
   calendar: Calendar,
   dialog: Dialog,
   combobox: CreateOption,
+  sharedClocks: SharedClocks,
   agentViews: AgentViews,
   deliveryEdges: DeliveryEdges,
   chatRetries: ChatRetries,

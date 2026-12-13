@@ -1,4 +1,6 @@
 "use client";
+import { subscribeVisibility } from "../internal/use-page-visibility";
+import { useElementWidth } from "../internal/use-element-width";
 
 import { cva } from "class-variance-authority";
 import {
@@ -649,15 +651,7 @@ export function AgentQueue({
   const shaken = useRef(new Set<string>());
   const gradId = "agqc-" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
 
-  const [W, setW] = useState(0);
-  useLayoutEffect(() => {
-    const el = cardRef.current;
-    if (!el) return;
-    setW(el.clientWidth);
-    const ro = new ResizeObserver(() => setW(el.clientWidth));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
+  const W = useElementWidth(rootRef);
   const width = W || 812;
 
   const [tick, setTick] = useState(() => Date.now());
@@ -2007,12 +2001,12 @@ function useQueueAnimation({
       if (visible) start();
     });
     if (rootRef.current) io.observe(rootRef.current);
-    document.addEventListener("visibilitychange", start);
+    const unsubscribe = subscribeVisibility(start);
     start();
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
-      document.removeEventListener("visibilitychange", start);
+      unsubscribe();
     };
   }, []);
   useEffect(() => wake.current());

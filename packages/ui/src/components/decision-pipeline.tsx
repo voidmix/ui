@@ -1,4 +1,5 @@
 "use client";
+import { useReducedMotion } from "../hooks/use-reduced-motion";
 
 import {
   PageChevron as Chevron,
@@ -470,14 +471,7 @@ export function DecisionPipeline({
   // The cards in order: the input, each step, the action
   const count = steps.length + 2;
   const last = count - 1;
-  const [still, setStill] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setStill(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
+  const still = useReducedMotion();
   const [playing, setPlaying] = useState(autoPlay);
 
   // Info cards: a step or the action, one open at a time – the run waits while one is open

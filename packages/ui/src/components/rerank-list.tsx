@@ -1,4 +1,5 @@
 "use client";
+import { useReducedMotion } from "../hooks/use-reduced-motion";
 
 import { PageChevron as Chevron } from "../internal/inline-icons";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -255,14 +256,7 @@ export function RerankList({
   }, [chunks]);
 
   // Reduced motion: the result shows at once, and the arrows step through the questions
-  const [still, setStill] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setStill(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
+  const still = useReducedMotion();
 
   const [playing, setPlaying] = useState(autoPlay);
   const [hot, setHot] = useState<string | null>(null);

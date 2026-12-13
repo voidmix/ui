@@ -1,4 +1,5 @@
 "use client";
+import { useCopyFeedback } from "../hooks/use-copy-feedback";
 import { isChineseLocale } from "../internal/locale";
 
 import {
@@ -87,9 +88,7 @@ export function TextField({
 
   const isPassword = type === "password";
   const [revealed, setRevealed] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const copyTimer = useRef(0);
-  useEffect(() => () => window.clearTimeout(copyTimer.current), []);
+  const { copied, copy: write } = useCopyFeedback(1600);
 
   const invalid =
     hasText(error) || rest["aria-invalid"] === true || rest["aria-invalid"] === "true";
@@ -131,17 +130,8 @@ export function TextField({
   };
 
   const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      input.current?.select();
-      return;
-    }
-    setCopied(true);
-    window.clearTimeout(copyTimer.current);
-    copyTimer.current = window.setTimeout(() => setCopied(false), 1600);
+    if (!(await write(text))) input.current?.select();
   };
-
   const actionClass = cn(
     "relative m-0 grid flex-none cursor-pointer place-items-center rounded-[5px] border-0 bg-transparent p-0 text-muted-foreground transition-[background-color,color] duration-140 hover:enabled:bg-foreground/4 hover:enabled:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring disabled:cursor-default disabled:opacity-40 motion-reduce:transition-none dark:hover:enabled:bg-foreground/7 [@media(pointer:coarse)]:before:absolute [@media(pointer:coarse)]:before:-inset-1 [@media(pointer:coarse)]:before:content-[''] [&_svg]:block",
     metrics.action,
@@ -334,7 +324,7 @@ export function TextField({
         )}
         {copyable && (
           <span className="sr-only" role="status">
-            {copied ? "Copied" : ""}
+            {copied ? (zh ? "已复制" : "Copied") : ""}
           </span>
         )}
       </div>

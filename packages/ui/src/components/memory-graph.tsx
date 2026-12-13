@@ -1,4 +1,5 @@
 "use client";
+import { useElementWidth } from "../internal/use-element-width";
 import { kindOf, LABEL, LOGOS } from "../internal/memory-artifacts";
 import {
   type Rect,
@@ -809,15 +810,7 @@ export function MemoryGraph({
   const byId = useMemo(() => new Map(shown.map((m) => [m.id, m])), [shown]);
   const toolById = useMemo(() => new Map(tools.map((t) => [t.id, t])), [tools]);
 
-  const [W, setW] = useState(0);
-  useLayoutEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    const ro = new ResizeObserver(() => setW(Math.round(el.clientWidth)));
-    ro.observe(el);
-    setW(Math.round(el.clientWidth));
-    return () => ro.disconnect();
-  }, []);
+  const W = useElementWidth(box);
   const wide = W >= 640;
 
   const { plan, placedBy } = useMemoryLayout({ tools, shown, byId, W, wide });

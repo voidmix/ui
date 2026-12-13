@@ -1,4 +1,5 @@
 "use client";
+import { useElementWidth } from "../internal/use-element-width";
 import {
   ChevronLeft,
   ChevronRight,
@@ -575,15 +576,7 @@ export function RunArtifactBrowser({
   className,
 }: RunArtifactBrowserProps) {
   const root = useRef<HTMLDivElement>(null);
-  const [w, setW] = useState(0);
-  useLayoutEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    const ro = new ResizeObserver(() => setW(el.clientWidth));
-    ro.observe(el);
-    setW(el.clientWidth);
-    return () => ro.disconnect();
-  }, []);
+  const w = useElementWidth(root);
   const wide = w === 0 || w >= 800;
   const {
     byId,
@@ -739,7 +732,11 @@ export function RunArtifactBrowser({
   // Keyboard: arrows move the selection, Enter opens, ⌘↑ or Backspace goes up, ⌘[ ⌘] back and forward, → ← open and close in the list
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     // Nothing selected (after Esc) but an item has focus – that one is the one the keys act on
-    const focused = (e.target as Element).closest<HTMLElement>("[data-item]")?.dataset.item;
+    const target = getEventTarget(e.nativeEvent);
+    const focused =
+      target instanceof Element
+        ? target.closest<HTMLElement>("[data-item]")?.dataset.item
+        : undefined;
     let i = order.findIndex((x) => x.id === selected);
     if (i < 0 && focused) i = order.findIndex((x) => x.id === focused);
     const cur = order[i];
@@ -1658,22 +1655,13 @@ function useArtifactNavigation(agents: FinderAgent[], defaultView: "list" | "ico
 
 function useArtifactLayout(view: "list" | "icons", placeKey: string, items: Entry[]) {
   const grid = useRef<HTMLDivElement>(null);
-  const [gw, setGw] = useState(0);
+  const gw = useElementWidth(grid, JSON.stringify([placeKey, view]));
   const [spots, setSpots] = useState<Record<string, Record<string, FinderPoint>>>({});
   const layout = useMemo(
     () => layoutIcons(items, gw, spots[placeKey]),
     [items, spots, placeKey, gw],
   );
 
-  useLayoutEffect(() => {
-    const el = grid.current;
-    if (!el) return;
-    const ro = new ResizeObserver(() => setGw(el.clientWidth));
-    ro.observe(el);
-    setGw(el.clientWidth);
-    return () => ro.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [placeKey, view]);
   return { grid, setSpots, layout };
 }
 

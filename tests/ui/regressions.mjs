@@ -251,6 +251,39 @@ try {
     await button("Confirm task").waitFor({ state: "detached" });
     assert.equal(await page.locator("#deliveries").textContent(), "4");
 
+    const clocks = await browser.newPage();
+    await clocks.addInitScript(() => {
+      const live = new Set();
+      const start = window.setInterval.bind(window);
+      const stop = window.clearInterval.bind(window);
+      window.setInterval = (fn, ms, ...args) => {
+        const id = start(fn, ms, ...args);
+        if (ms === 1000) live.add(id);
+        return id;
+      };
+      window.clearInterval = (id) => {
+        live.delete(id);
+        stop(id);
+      };
+      window.activeClocks = () => live.size;
+    });
+    await clocks.goto(new URL("sharedClocks", server.url).href);
+    await clocks.waitForFunction(() => window.activeClocks() === 1);
+    assert.equal(await clocks.getByRole("status").count(), 2);
+    await clocks.evaluate(() => {
+      Object.defineProperty(document, "hidden", { configurable: true, value: true });
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    assert.equal(await clocks.evaluate(() => window.activeClocks()), 0);
+    await clocks.evaluate(() => {
+      delete document.hidden;
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    assert.equal(await clocks.evaluate(() => window.activeClocks()), 1);
+    await clocks.getByText("Unmount clocks").click();
+    await clocks.waitForFunction(() => window.activeClocks() === 0);
+    await clocks.close();
+
     await go("agentViews");
     for (const name of ["First run", "Second run"]) {
       if (name === "Second run") await button("Update run").click();

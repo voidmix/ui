@@ -1,4 +1,5 @@
 "use client";
+import { useCopyFeedback } from "../hooks/use-copy-feedback";
 import { useSchedule } from "../internal/use-schedule";
 
 import { cva } from "class-variance-authority";
@@ -105,7 +106,7 @@ export function IntegrationSettings({
   const [values, setValues] = useState(start);
   const [keyState, setKeyState] = useState<"idle" | "busy">("idle");
   const [revealed, setRevealed] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const { copied, copy: write } = useCopyFeedback(1400);
   const [failed, setFailed] = useState(false);
   const [saving, setSaving] = useState(false);
   const [logoFailed, setLogoFailed] = useState(false);
@@ -146,17 +147,9 @@ export function IntegrationSettings({
     }
   };
 
-  const copy = async () => {
-    if (!values.apiKey) return;
-    try {
-      await navigator.clipboard.writeText(values.apiKey);
-      setCopied(true);
-      schedule.delay(() => setCopied(false), 1400);
-    } catch {
-      // Clipboard access can be denied in restricted contexts.
-    }
+  const copy = () => {
+    if (values.apiKey) void write(values.apiKey);
   };
-
   const save = async () => {
     if (!urlValid || saving) return;
     setFailed(false);

@@ -1,4 +1,5 @@
 "use client";
+import { useReducedMotion } from "../hooks/use-reduced-motion";
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { cancelMotionFrame, scheduleMotionFrame } from "../lib/motion-frame";
@@ -338,14 +339,7 @@ export function SourceMap({
   const found = useMemo(() => new Set(ranges.flatMap((r) => r.fields)), [ranges]);
 
   // Reduced motion: every field shows at once, and the arrows step through the documents
-  const [still, setStill] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setStill(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
+  const still = useReducedMotion();
 
   const [playing, setPlaying] = useState(autoPlay);
   // Pointing at a field, or focusing it, lights its words and its line, the others fade – and the document stays
