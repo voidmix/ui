@@ -1,0 +1,31 @@
+packages/ui/src/components/agent-queue.tsx
+  s_e55190b31b2b4c::t_5e35df7091b89e 672-680,682-690,693-701,704-714,716-728,731-735,737-755,758-762,764-768,1573-2023
+packages/ui/src/components/memory-graph.tsx
+  s_e55190b31b2b4c::t_183936fd0f0132 823-824,826-849,851-856,858-874,876-883,885-887,889,891-912,1744-2147
+packages/ui/src/components/review-center.tsx
+  s_e55190b31b2b4c::t_12477640dacb71 2,540,572-573,599-607,634,926,928-933,1635-1919
+packages/ui/src/components/token-flow.tsx
+  s_e55190b31b2b4c::t_c03fc62faab750 3,460,463-465,488-489,491-493,1397-1774
+packages/ui/src/components/token-flow/graph.ts
+  s_e55190b31b2b4c::t_0f51f97a353e42 1-163
+packages/ui/src/components/tool-call-network.tsx
+  s_e55190b31b2b4c::t_12142186908ab4 771-778,793-809,1020-1043,1193,1680-2265
+packages/ui/tests/token-flow.test.ts
+  s_e55190b31b2b4c::t_1278036b8004ed 1-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "631cfca5fdd25f6497cf9a3960228f04c7ecb5d7",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
