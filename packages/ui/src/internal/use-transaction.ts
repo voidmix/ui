@@ -1,11 +1,13 @@
 import { useRef, useState } from "react";
 import { useIsomorphicLayoutEffect } from "../lib/use-isomorphic-layout-effect";
 
+export type ActionStatus = "idle" | "pending" | "success" | "failed";
+
 export function useTransaction(scope: unknown) {
   const active = useRef<symbol | null>(null);
-  const [state, setState] = useState<"pending" | "failed">();
+  const [status, setStatus] = useState<ActionStatus>("idle");
   useIsomorphicLayoutEffect(() => {
-    setState(undefined);
+    setStatus("idle");
     return () => {
       active.current = null;
     };
@@ -18,21 +20,21 @@ export function useTransaction(scope: unknown) {
     if (active.current) return;
     const id = Symbol();
     active.current = id;
-    setState("pending");
+    setStatus("pending");
     try {
       const result = await work();
       if (active.current === id) {
         commit(result);
-        setState(undefined);
+        setStatus("success");
       }
     } catch {
       if (active.current === id) {
-        setState("failed");
+        setStatus("failed");
         onError?.();
       }
     } finally {
       if (active.current === id) active.current = null;
     }
   }
-  return { run, pending: state === "pending", failed: state === "failed" };
+  return { run, status, pending: status === "pending", failed: status === "failed" };
 }

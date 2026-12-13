@@ -892,7 +892,7 @@ export function ActiveAgentOverview({
                   <button
                     type="button"
                     className={popButtonVariants({ tone: "secondary" })}
-                    disabled={actions.get(a.id)?.pending}
+                    disabled={actions.pending(a.id)}
                     onClick={() =>
                       void actions.run(a.id, () => onResolve?.(a, asks ? "reject" : "dismiss"))
                     }
@@ -903,7 +903,7 @@ export function ActiveAgentOverview({
                     type="button"
                     className={popButtonVariants({ tone: "primary" })}
                     autoFocus={byKey.current}
-                    disabled={actions.get(a.id)?.pending}
+                    disabled={actions.pending(a.id)}
                     onClick={() =>
                       void actions.run(a.id, () => onResolve?.(a, asks ? "approve" : "retry"))
                     }

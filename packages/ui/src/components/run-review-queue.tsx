@@ -559,7 +559,7 @@ export function RunReviewQueue({
                     <button
                       type="button"
                       className={actionBtnVariants({ intent: "secondary" })}
-                      disabled={actions.get(t.key)?.pending}
+                      disabled={actions.pending(t.key)}
                       onClick={() => decide(t, "failed", "You rejected the request", onReject)}
                     >
                       {messages.reject ?? "Reject"}
@@ -567,7 +567,7 @@ export function RunReviewQueue({
                     <button
                       type="button"
                       className={actionBtnVariants({ intent: "primary" })}
-                      disabled={actions.get(t.key)?.pending}
+                      disabled={actions.pending(t.key)}
                       onClick={() => decide(t, "running", "You approved – continuing", onApprove)}
                     >
                       {messages.approve ?? "Approve"}
@@ -578,7 +578,7 @@ export function RunReviewQueue({
                   <button
                     type="button"
                     className={actionBtnVariants({ intent: "primary" })}
-                    disabled={actions.get(t.key)?.pending}
+                    disabled={actions.pending(t.key)}
                     onClick={() => decide(t, "running", "Retrying", onRetry)}
                   >
                     {messages.retry ?? "Retry"}

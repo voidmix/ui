@@ -289,6 +289,10 @@ export type AgentComposerProps = {
   className?: string;
   error?: ReactNode;
 };
+function attachmentPending({ error, progress = 100 }: ComposerAttachment) {
+  return !!error || !Number.isFinite(progress) || progress < 100;
+}
+
 export function AgentComposer({
   value,
   defaultValue = "",
@@ -324,17 +328,17 @@ export function AgentComposer({
   const operation = loading ? queue : sending;
   const stop = useTransaction(loading);
   const stale = models !== undefined && !models.some((m) => m.id === model);
+  const hasContent = !!text.trim() || attachments.length > 0;
+  const canQueue = !!onQueue && attachments.length === 0;
   const blocked =
     disabled ||
     sendDisabled ||
     operation.pending ||
     queue.pending ||
     stale ||
-    (!text.trim() && !attachments.length) ||
-    attachments.some(
-      (a) => a.error || !Number.isFinite(a.progress ?? 100) || (a.progress ?? 100) < 100,
-    ) ||
-    (loading && (!onQueue || !!attachments.length));
+    !hasContent ||
+    attachments.some(attachmentPending) ||
+    (loading && !canQueue);
   function submit() {
     if (blocked) return;
     void sending.deliver(

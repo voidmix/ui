@@ -175,6 +175,10 @@ function DeliveryEdges() {
   function send(text: string) {
     if (text === "throw") throw new Error("offline");
     if (text === "false") return false;
+    if (text === "reject later")
+      return new Promise<void>((_, reject) => {
+        release.current = () => reject(new Error("offline"));
+      });
     return new Promise<void>((resolve) => {
       release.current = resolve;
     });

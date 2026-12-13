@@ -323,6 +323,13 @@ try {
       assert.equal(await page.locator("#agent [role=alert]").count(), 0);
       await page.locator("#agent").getByRole("button", { name: "Send" }).waitFor();
     }
+    await retry.fill("reject later");
+    await retry.press("Enter");
+    await retry.fill("keep after stale failure");
+    await button("Finish").click();
+    await page.locator("#agent button:enabled").first().waitFor();
+    assert.equal(await retry.inputValue(), "keep after stale failure");
+    assert.equal(await page.locator("#agent [role=alert]").count(), 0);
     const folder = page.locator('[data-item="team/b"]');
     await folder.dblclick();
     await button("Back").click();

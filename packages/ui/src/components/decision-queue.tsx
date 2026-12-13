@@ -223,7 +223,7 @@ export function DecisionQueue({ decisions, onDecide, className }: DecisionQueueP
                               data-slot="decision-inbox-primary"
                               dir="auto"
                               className={decisionButtonVariants({ variant: "primary" })}
-                              disabled={actions.get(d.id)?.pending}
+                              disabled={actions.pending(d.id)}
                               onClick={() => decide(d, "primary")}
                             >
                               {d.primary}
@@ -233,7 +233,7 @@ export function DecisionQueue({ decisions, onDecide, className }: DecisionQueueP
                               data-slot="decision-inbox-secondary"
                               dir="auto"
                               className={decisionButtonVariants({ variant: "secondary" })}
-                              disabled={actions.get(d.id)?.pending}
+                              disabled={actions.pending(d.id)}
                               onClick={() => decide(d, "secondary")}
                             >
                               {d.secondary}
