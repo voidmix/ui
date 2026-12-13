@@ -237,6 +237,16 @@
       "source": "./src/integrations/sheet.tsx",
       "types": "./dist/integrations/sheet.d.ts",
       "default": "./dist/integrations/sheet.js"
+    },
+    "./agent/workspace": {
+      "source": "./src/agent/workspace.tsx",
+      "types": "./dist/agent/workspace.d.ts",
+      "default": "./dist/agent/workspace.js"
+    },
+    "./settings-fields": {
+      "source": "./src/settings-fields.tsx",
+      "types": "./dist/settings-fields.d.ts",
+      "default": "./dist/settings-fields.js"
     }
   },
   "publishConfig": {

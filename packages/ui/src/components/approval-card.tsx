@@ -1,7 +1,8 @@
 "use client";
 
 import { useTransaction } from "../internal/use-transaction";
-import { useMessages } from "../internal/locale";
+import { useContext } from "react";
+import { LocaleContext, useMessages } from "../internal/locale";
 import { createUseNow } from "../internal/use-now";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
@@ -28,6 +29,9 @@ export type ApprovalCardProps = {
   onDeny?: (decision: { reason: DenyReason }) => void;
   onEdit?: () => void;
   expiresIn?: number;
+  /** Absolute server deadline in epoch milliseconds. Does not auto-submit a decision. */
+  expiresAt?: number;
+  onRefresh?: () => void | Promise<unknown>;
   onExpire?: () => void;
   allowAlways?: boolean;
   alwaysLabel?: string;
@@ -59,6 +63,7 @@ const actionButtonVariants = {
     "bg-transparent text-muted-foreground hover:bg-foreground/8 hover:text-foreground dark:hover:bg-foreground/10",
 };
 
+const useDeadline = createUseNow(1000);
 const useNow = createUseNow(30000);
 
 export function ApprovalCard({
@@ -75,12 +80,14 @@ export function ApprovalCard({
   onDeny,
   onEdit,
   expiresIn,
+  expiresAt,
+  onRefresh,
   onExpire,
   allowAlways = true,
-  alwaysLabel = "Always allow this action",
+  alwaysLabel,
   approveLabel: approveText,
   denyLabel: denyText,
-  editLabel = "Edit",
+  editLabel,
   shortcuts = true,
   label,
   actions = "card",
@@ -93,6 +100,17 @@ export function ApprovalCard({
 
   const [always, setAlways] = useState(false);
   const labels = useMessages();
+  const zh = useContext(LocaleContext).locale.startsWith("zh");
+  const currentTime = useDeadline(!resolved && expiresAt !== undefined);
+  const remaining =
+    expiresAt === undefined
+      ? undefined
+      : Number.isFinite(expiresAt)
+        ? Math.max(0, Math.ceil((expiresAt - currentTime) / 1000))
+        : 0;
+  const expired = remaining === 0;
+  const canDecide = () => !resolved && (expiresAt === undefined || Date.now() < expiresAt);
+  const refresh = useTransaction(expiresAt);
   const approveLabel = approveText ?? labels.approve ?? "Approve";
   const denyLabel = denyText ?? labels.deny ?? "Deny";
   const { pending: busy, run, failed } = useTransaction(status);
@@ -141,7 +159,7 @@ export function ApprovalCard({
   }, []);
 
   const approve = () => {
-    if (!resolved)
+    if (canDecide())
       void run(
         () => onApprove?.({ always: allowAlways && always }),
         () => {
@@ -150,7 +168,7 @@ export function ApprovalCard({
       );
   };
   const deny = (why: DenyReason = "user") => {
-    if (!resolved)
+    if (canDecide())
       void run(
         async () => {
           if (why === "timeout") await onExpire?.();
@@ -167,6 +185,7 @@ export function ApprovalCard({
     if (
       !shortcuts ||
       resolved ||
+      expired ||
       busy ||
       e.defaultPrevented ||
       e.nativeEvent.isComposing ||
@@ -183,7 +202,10 @@ export function ApprovalCard({
   };
 
   const total =
-    typeof expiresIn === "number" && Number.isFinite(expiresIn) && expiresIn > 0
+    expiresAt === undefined &&
+    typeof expiresIn === "number" &&
+    Number.isFinite(expiresIn) &&
+    expiresIn > 0
       ? expiresIn * 1000
       : 0;
   const left = useRef(total);
@@ -295,7 +317,7 @@ export function ApprovalCard({
         <input
           type="checkbox"
           checked={always}
-          disabled={busy}
+          disabled={busy || expired}
           onChange={(e) => setAlways(e.currentTarget.checked)}
           className="peer m-0 size-4 cursor-pointer appearance-none rounded-[5px] bg-card ring-1 ring-inset ring-input transition-[background-color,box-shadow] duration-150 ease-out hover:ring-foreground/40 checked:bg-primary checked:ring-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none forced-colors:appearance-auto"
         />
@@ -307,7 +329,9 @@ export function ApprovalCard({
           <path d="M4 8.3 6.8 11 12 5.2" />
         </svg>
       </span>
-      <span className="min-w-0 text-muted-foreground [overflow-wrap:anywhere]">{alwaysLabel}</span>
+      <span className="min-w-0 text-muted-foreground [overflow-wrap:anywhere]">
+        {alwaysLabel ?? (zh ? "始终允许此操作" : "Always allow this action")}
+      </span>
     </label>
   );
 
@@ -322,6 +346,13 @@ export function ApprovalCard({
       )}
     >
       {isCardMode && alwaysBox}
+      {remaining !== undefined && (
+        <span className="text-xs tabular-nums text-muted-foreground" data-slot="approval-deadline">
+          {expired
+            ? (labels.expired ?? "Expired")
+            : (zh ? "剩余 " : "Expires in ") + clock(remaining)}
+        </span>
+      )}
       {total > 0 && (
         <span
           data-slot="approval-card-expires"
@@ -337,7 +368,8 @@ export function ApprovalCard({
             <circle cx="8" cy="8" r="6" />
             <path d="M8 5v3.2l2 1.3" />
           </svg>
-          Expires in {clock(secondsLeft)}
+          {zh ? "剩余 " : "Expires in "}
+          {clock(secondsLeft)}
         </span>
       )}
       <div
@@ -349,10 +381,11 @@ export function ApprovalCard({
             type="button"
             data-slot="approval-card-edit"
             className={cn(actionButtonBase, actionButtonVariants.ghost, busy && "opacity-50")}
-            aria-disabled={busy || undefined}
+            disabled={expired}
+            aria-disabled={busy || expired || undefined}
             onClick={() => !busy && onEdit()}
           >
-            {editLabel}
+            {editLabel ?? (zh ? "编辑" : "Edit")}
           </button>
         )}
         <button
@@ -360,7 +393,8 @@ export function ApprovalCard({
           data-slot="approval-card-deny"
           className={cn(actionButtonBase, actionButtonVariants.quiet, busy && "opacity-50")}
           aria-keyshortcuts={shortcuts ? "Escape" : undefined}
-          aria-disabled={busy || undefined}
+          disabled={expired}
+          aria-disabled={busy || expired || undefined}
           onClick={() => deny("user")}
         >
           {denyLabel}
@@ -379,7 +413,8 @@ export function ApprovalCard({
           data-slot="approval-card-approve"
           className={cn(actionButtonBase, actionButtonVariants.primary, busy && "cursor-progress")}
           aria-keyshortcuts={shortcuts ? "Meta+Enter Control+Enter" : undefined}
-          aria-disabled={busy || undefined}
+          disabled={expired}
+          aria-disabled={busy || expired || undefined}
           onClick={() => void approve()}
         >
           {approveLabel}
@@ -524,8 +559,10 @@ export function ApprovalCard({
                   data-risk={risk}
                 >
                   <span className="hidden" aria-hidden="true" />
-                  {RISK_LABEL[risk]}
-                  <span className="whitespace-pre @max-[340px]:hidden"> risk</span>
+                  {zh
+                    ? { low: "低风险", medium: "中风险", high: "高风险" }[risk]
+                    : RISK_LABEL[risk]}
+                  <span className="whitespace-pre @max-[340px]:hidden">{zh ? "" : " risk"}</span>
                 </span>
               )}
             </div>
@@ -574,7 +611,9 @@ export function ApprovalCard({
 
           {total > 0 && (
             <span className="sr-only" id={leaving ? undefined : timerId}>
-              {`Expires in ${spoken(secondsLeft)} unless approved. The timer pauses while the card is hovered or focused.`}
+              {zh
+                ? `剩余 ${secondsLeft} 秒，悬停或聚焦时暂停倒计时。`
+                : `Expires in ${spoken(secondsLeft)} unless approved. The timer pauses while the card is hovered or focused.`}
             </span>
           )}
         </div>
@@ -638,15 +677,32 @@ export function ApprovalCard({
             className="flex-none whitespace-nowrap text-muted-foreground"
           >
             {resolvedLabel}
-            {status === "approved" && allowAlways && always && <span> · Always</span>}
+            {status === "approved" && allowAlways && always && (
+              <span> · {alwaysLabel ?? (zh ? "始终允许" : "Always")}</span>
+            )}
             {decidedAt !== null && (
-              <span className="@max-[340px]:hidden"> · {ago(decidedAt, now)}</span>
+              <span className="@max-[340px]:hidden">
+                {" "}
+                · {zh ? new Date(decidedAt).toLocaleTimeString("zh-CN") : ago(decidedAt, now)}
+              </span>
             )}
           </span>
         </div>
       )}
 
-      {failed && <span role="alert">{labels.failure ?? "Approval failed. Try again."}</span>}
+      {!resolved && (expired || failed) && onRefresh && (
+        <button
+          className="text-xs underline"
+          type="button"
+          disabled={refresh.pending || busy}
+          onClick={() => void refresh.run(onRefresh, () => {})}
+        >
+          {zh ? "重新获取" : "Refresh request"}
+        </button>
+      )}
+      {(failed || refresh.failed) && (
+        <span role="alert">{labels.failure ?? "Approval failed. Try again."}</span>
+      )}
       <span className="sr-only" role="status" aria-live="polite">
         {resolved && resolvedLabel + ": " + title}
       </span>
