@@ -1,0 +1,34 @@
+packages/ui/tests/runs.test.ts
+  s_e55190b31b2b4c::t_d815d0884ccb66 1-29
+  s_e55190b31b2b4c::t_ca8c578912de5f 30-68
+packages/ui/src/agent/conversation.tsx
+  s_e55190b31b2b4c::t_d815d0884ccb66 1-67
+  s_e55190b31b2b4c::t_cb6155b74fc36b 68-229
+packages/ui/package.json
+  s_e55190b31b2b4c::t_d815d0884ccb66 195,200,205-209
+  s_e55190b31b2b4c::t_d286965a2bcf05 196-199,201-204
+examples/workspace/src/screens/projects.tsx
+  s_e55190b31b2b4c::t_b2002869b96882 99,147,150,216-230,242
+packages/ui/src/agent/run.tsx
+  s_e55190b31b2b4c::t_ae65f2e488a357 18-24,37-44,46,60-68,132-139
+packages/ui/src/agent/transport.tsx
+  s_e55190b31b2b4c::t_679e2280ff1299 1-181
+packages/ui/src/agent/workflow.tsx
+  s_e55190b31b2b4c::t_069fb9b98f9cec 1-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "7039d132bced937505a07063ec0aad1dc8a73ace",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
