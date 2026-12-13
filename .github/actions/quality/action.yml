@@ -3,9 +3,26 @@ description: Verify the checkout before deployment or publication
 runs:
   using: composite
   steps:
+    - name: Install browser system dependencies
+      shell: bash
+      run: |
+        # Playwright only needs Ubuntu packages. An unrelated runner feed can
+        # fail apt-get update before any browser dependencies are installed.
+        if [[ -s /etc/apt/sources.list.d/ubuntu.sources ]]; then
+          source_list=/etc/apt/sources.list.d/ubuntu.sources
+        elif grep -qsE '^deb[[:space:]]' /etc/apt/sources.list; then
+          source_list=/etc/apt/sources.list
+        fi
+        if [[ -n "${source_list:-}" ]]; then
+          config=$(sudo mktemp /etc/apt/apt.conf.d/99voidmix-playwright-XXXXXXXX)
+          trap 'sudo unlink "$config"' EXIT
+          printf 'Dir::Etc::sourcelist "%s";\nDir::Etc::sourceparts "-";\n' "$source_list" |
+            sudo tee "$config" >/dev/null
+        fi
+        bunx --no-install playwright install-deps chromium firefox webkit
     - name: Install browser engines
       shell: bash
-      run: bunx --no-install playwright install --with-deps chromium firefox webkit
+      run: bunx --no-install playwright install chromium firefox webkit
     - name: Check types, build, budgets and package consumers
       shell: bash
       env:
