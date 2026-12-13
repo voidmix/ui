@@ -1,0 +1,25 @@
+scripts/test-review-desk.mjs
+  s_e55190b31b2b4c::t_5dfc16c1966cdf 11,16,67,75-123,125,128
+SCOPE-0.6.md
+  s_e55190b31b2b4c::t_43ac4ae012c898 123-129
+VERIFICATION-0.6.md
+  s_e55190b31b2b4c::t_939bb2e0127698 40,42-55
+tests/ui/solution-matrix.mjs
+  s_e55190b31b2b4c::t_4ddc779c86e38f 39-41,50-55,61-62,64,66-67,104,112-125,130
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "9769b1124200f0514060030280927146744759a8",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
