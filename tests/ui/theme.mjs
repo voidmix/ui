@@ -19,6 +19,22 @@ try {
   const page = await browser.newPage({ colorScheme: "dark", reducedMotion: "reduce" });
   await page.goto(new URL(fixture, server.resolvedUrls.local[0]).href);
   await page.locator("#utility").waitFor({ state: "attached" });
+  const pane = page.locator("#pane-header");
+  const headerLayout = () =>
+    pane.evaluate((node) => {
+      const title = node.querySelector('[data-slot="card-title"]').getBoundingClientRect();
+      const action = node.querySelector("button").getBoundingClientRect();
+      return {
+        singleLine: title.height <= 21,
+        stacked: action.top >= title.bottom,
+        fits:
+          node.scrollWidth <= node.clientWidth &&
+          action.bottom <= node.getBoundingClientRect().bottom + 1,
+      };
+    });
+  assert.deepEqual(await headerLayout(), { singleLine: true, stacked: true, fits: true });
+  await pane.evaluate((node) => (node.style.width = "520px"));
+  assert.deepEqual(await headerLayout(), { singleLine: true, stacked: false, fits: true });
   async function check(mode) {
     await page.waitForFunction(
       (mode) => {

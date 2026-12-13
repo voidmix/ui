@@ -1,3 +1,4 @@
+import { VoidmixProvider } from "@voidmix/ui/ui/voidmix-provider";
 import { HeroSection } from "@voidmix/ui/blocks/hero-section";
 import { QuickChat } from "@voidmix/ui/components/quick-chat";
 import { DecisionQueue } from "@voidmix/ui/components/decision-queue";
@@ -556,6 +557,11 @@ function Heroes() {
 
 const scenarios = {
   heroes: Heroes,
+  localizedHero: () => (
+    <VoidmixProvider locale="zh-CN">
+      <HeroSection title="Studio" primaryLabel="加入" installCommand="npm install demo" />
+    </VoidmixProvider>
+  ),
   deliveries: Deliveries,
   requests: Requests,
   boundaries: Boundaries,

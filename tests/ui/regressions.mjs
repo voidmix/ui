@@ -211,6 +211,21 @@ try {
       assert.ok(await selected.evaluate((tab) => tab.matches(":focus")));
     }
 
+    await go("localizedHero");
+    await page.getByRole("heading", { name: "Studio" }).waitFor();
+    await button("加入").waitFor();
+    await button("浏览组件").waitFor();
+    await page.getByRole("tablist", { name: "功能预览" }).waitFor();
+    await page.getByText("待审批", { exact: true }).waitFor();
+    await page.getByRole("tab", { name: "调用链" }).click();
+    await page.getByText("工具调用准确率").waitFor();
+    await page.keyboard.press("ArrowRight");
+    await page.getByRole("tabpanel", { name: "沙箱" }).getByText("出站策略").waitFor();
+    const copyCommand = page.getByTitle("复制安装命令");
+    await copyCommand.click();
+    await copyCommand.getByText("已复制").waitFor();
+    assert.ok((await copyCommand.textContent()).includes("npm install demo"));
+
     await go("deliveries");
     const quick = page.getByLabel("Quick chat prompt");
     await quick.fill("decline");

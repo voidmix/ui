@@ -14,6 +14,7 @@
       import { createRoot } from "react-dom/client";
       import { OverlayContainer } from "@voidmix/ui";
       import { Popover } from "@voidmix/ui/components/popover";
+      import { CardHeader } from "@voidmix/ui/components/card";
       import { DictationScene } from "@voidmix/ui/illustrations/dictation-scene";
       import { ProjectBreakdownScene } from "@voidmix/ui/illustrations/project-breakdown-scene";
       import { WorkflowEditorScreen } from "../../apps/docs/src/screens/workflow-editor";
@@ -56,6 +57,12 @@
             h(DictationScene, { playing: false }),
             h("div", { "data-gradient": "iris" }),
             h("span", { className: "ui-aga-mark", "data-tile": "" }),
+            h(CardHeader, {
+              id: "pane-header",
+              style: { width: "310px" },
+              title: "智能体对话",
+              action: h("button", { style: { width: "286px" } }, "工作区操作"),
+            }),
             h(
               Popover,
               { open: true, onClose() {}, focusOnOpen: false, title: "Scoped palette" },

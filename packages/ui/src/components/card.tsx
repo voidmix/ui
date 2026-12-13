@@ -73,7 +73,11 @@ export function CardHeader({
   return (
     <div
       data-slot="card-header"
-      className={cn("flex items-start gap-3 min-w-0", className)}
+      className={cn(
+        "flex items-start gap-3 min-w-0",
+        has(action) && "flex-wrap gap-y-2",
+        className,
+      )}
       {...rest}
     >
       {has(icon) && (
@@ -84,7 +88,12 @@ export function CardHeader({
           {icon}
         </span>
       )}
-      <div className="grid flex-1 gap-0.5 min-w-0">
+      <div
+        className={cn(
+          "grid gap-0.5 min-w-0",
+          has(action) && has(title) ? "flex-[1_1_7rem]" : "flex-1",
+        )}
+      >
         {has(title) && (
           <Title
             data-slot="card-title"
@@ -110,7 +119,10 @@ export function CardHeader({
         {children}
       </div>
       {has(action) && (
-        <div data-slot="card-action" className="flex shrink-0 items-center gap-1 h-5">
+        <div
+          data-slot="card-action"
+          className="ms-auto flex min-h-5 max-w-full shrink-0 flex-wrap items-center gap-1"
+        >
           {action}
         </div>
       )}

@@ -4,6 +4,7 @@ import { useSchedule } from "../internal/use-schedule";
 import { useId, useState, type ReactNode } from "react";
 import { copyText } from "../internal/copy-text";
 import { cn } from "../lib/utils";
+import { useVoidmix } from "../ui/voidmix-provider";
 import { focus } from "../ui/control-styles";
 
 export type HeroSectionProps = {
@@ -20,18 +21,23 @@ export type HeroSectionProps = {
   className?: string;
 };
 
-export function HeroSection({
-  badge = "v2.4 · Full shadcn registry live",
-  title = "The component kit for autonomous agent products.",
-  description = "Ship production approvals, traces, terminals, and full-page workspaces with Base UI primitives and Tailwind CSS v4—zero Radix lock-in.",
-  installCommand = "bunx shadcn@latest add https://ui.voidmix.com/r/approval-card.json",
-  preview,
-  primaryLabel = "Get started",
-  secondaryLabel = "Browse catalog",
-  onPrimaryClick,
-  onSecondaryClick,
-  className,
-}: HeroSectionProps) {
+export function HeroSection(props: HeroSectionProps) {
+  const { locale } = useVoidmix();
+  const zh = /^zh(?:-|$)/i.test(locale);
+  const {
+    badge = zh ? "v2.4 · shadcn 组件库已上线" : "v2.4 · Full shadcn registry live",
+    title = zh ? "为智能体应用打造的组件库。" : "The component kit for autonomous agent products.",
+    description = zh
+      ? "使用 Base UI 和 Tailwind CSS v4 构建审批流程、调用链视图、终端和工作区。"
+      : "Ship production approvals, traces, terminals, and full-page workspaces with Base UI primitives and Tailwind CSS v4—zero Radix lock-in.",
+    installCommand = "bunx shadcn@latest add https://ui.voidmix.com/r/approval-card.json",
+    preview,
+    primaryLabel = zh ? "开始使用" : "Get started",
+    secondaryLabel = zh ? "浏览组件" : "Browse catalog",
+    onPrimaryClick,
+    onSecondaryClick,
+    className,
+  } = props;
   const schedule = useSchedule();
 
   const [copied, setCopied] = useState(false);
@@ -96,7 +102,7 @@ export function HeroSection({
             <button
               type="button"
               onClick={handleCopy}
-              title="Copy install command"
+              title={zh ? "复制安装命令" : "Copy install command"}
               className={cn(
                 "group flex h-9 w-full cursor-pointer items-center justify-between gap-2 rounded-control border border-border bg-muted/35 px-3 text-left font-mono text-xs text-foreground transition-colors hover:bg-muted/65",
                 focus,
@@ -107,20 +113,84 @@ export function HeroSection({
                 {installCommand}
               </span>
               <span className="shrink-0 font-sans text-[11px] font-medium text-muted-foreground group-hover:text-foreground">
-                {copied ? "Copied" : "Copy"}
+                {copied ? (zh ? "已复制" : "Copied") : zh ? "复制" : "Copy"}
               </span>
             </button>
           </div>
         )}
       </div>
 
-      {preview === undefined ? <DefaultPreview /> : preview}
+      {preview === undefined ? <DefaultPreview zh={zh} /> : preview}
     </section>
   );
 }
 
 const tabs = ["approvals", "traces", "sandbox"] as const;
-function DefaultPreview() {
+const samples = {
+  approvals: [
+    {
+      label: ["Pending reviews", "待审批"],
+      metric: ["3", "3"],
+      note: ["1 high-risk deploy", "1 次高风险部署"],
+      tone: "text-warning",
+    },
+    {
+      label: ["Median review time", "审批耗时中位数"],
+      metric: ["14 s", "14 秒"],
+      note: ["-62% this week", "本周下降 62%"],
+      tone: "text-success",
+    },
+    {
+      label: ["Auto-approved reads", "自动批准的读取操作"],
+      metric: ["1,428", "1,428"],
+      note: ["Zero policy violations", "无违规操作"],
+      tone: "text-muted-foreground",
+    },
+  ],
+  traces: [
+    {
+      label: ["Span latency (p95)", "调用耗时 (p95)"],
+      metric: ["41 ms", "41 毫秒"],
+      note: ["3 edge regions", "3 个边缘区域"],
+      tone: "text-info",
+    },
+    {
+      label: ["Tool call accuracy", "工具调用准确率"],
+      metric: ["99.4%", "99.4%"],
+      note: ["Schema validated", "已通过结构校验"],
+      tone: "text-success",
+    },
+    {
+      label: ["Replayable runs", "可回放的运行记录"],
+      metric: ["100%", "100%"],
+      note: ["Deterministic snapshots", "可复现的快照"],
+      tone: "text-muted-foreground",
+    },
+  ],
+  sandbox: [
+    {
+      label: ["Cold boot", "冷启动"],
+      metric: ["180 ms", "180 毫秒"],
+      note: ["Isolated microVM", "独立微型虚拟机"],
+      tone: "text-success",
+    },
+    {
+      label: ["Active runners", "运行中的执行器"],
+      metric: ["12", "12"],
+      note: ["Auto-scaling enabled", "已开启自动扩缩容"],
+      tone: "text-info",
+    },
+    {
+      label: ["Egress policy", "出站策略"],
+      metric: ["Strict", "严格"],
+      note: ["Allowlist enforced", "仅允许访问白名单地址"],
+      tone: "text-muted-foreground",
+    },
+  ],
+} as const;
+
+function DefaultPreview({ zh }: { zh: boolean }) {
+  const language = zh ? 1 : 0;
   const id = useId();
   const [activeTab, setActiveTab] = useState<(typeof tabs)[number]>("approvals");
   return (
@@ -134,12 +204,12 @@ function DefaultPreview() {
           </div>
           <div
             role="tablist"
-            aria-label="Preview showcase tabs"
+            aria-label={zh ? "功能预览" : "Preview showcase tabs"}
             className="inline-flex items-center gap-0.5 rounded-control bg-muted p-0.5"
           >
             {tabs.map((tab, index) => (
               <button
-                key={tab}
+                key={zh ? { approvals: "审批", traces: "调用链", sandbox: "沙箱" }[tab] : tab}
                 type="button"
                 role="tab"
                 id={id + "-" + tab}
@@ -171,12 +241,12 @@ function DefaultPreview() {
                   focus,
                 )}
               >
-                {tab}
+                {zh ? { approvals: "审批", traces: "调用链", sandbox: "沙箱" }[tab] : tab}
               </button>
             ))}
           </div>
-          <span className="hidden font-mono text-[10px] text-success @min-[480px]/hero:inline">
-            ● live
+          <span className="ms-2 shrink-0 text-[10px] text-muted-foreground">
+            {zh ? "示例" : "Demo"}
           </span>
         </div>
 
@@ -187,65 +257,15 @@ function DefaultPreview() {
           tabIndex={0}
           className="grid grid-cols-1 gap-3 p-4 text-left text-xs @min-[540px]/hero:grid-cols-3"
         >
-          {activeTab === "approvals" && (
-            <>
-              <div className="rounded-control border border-border bg-card p-3">
-                <div className="text-[11px] text-muted-foreground">Pending reviews</div>
-                <div className="mt-1 font-mono text-lg font-semibold text-foreground">3</div>
-                <div className="mt-1 text-[11px] text-warning">1 high-risk deploy</div>
+          {samples[activeTab].map(({ label, metric, note, tone }) => (
+            <div key={label[0]} className="rounded-control border border-border bg-card p-3">
+              <div className="text-[11px] text-muted-foreground">{label[language]}</div>
+              <div className="mt-1 font-mono text-lg font-semibold text-foreground">
+                {metric[language]}
               </div>
-              <div className="rounded-control border border-border bg-card p-3">
-                <div className="text-[11px] text-muted-foreground">Median review time</div>
-                <div className="mt-1 font-mono text-lg font-semibold text-foreground">14 s</div>
-                <div className="mt-1 text-[11px] text-success">-62% this week</div>
-              </div>
-              <div className="rounded-control border border-border bg-card p-3">
-                <div className="text-[11px] text-muted-foreground">Auto-approved reads</div>
-                <div className="mt-1 font-mono text-lg font-semibold text-foreground">1,428</div>
-                <div className="mt-1 text-[11px] text-muted-foreground">Zero policy violations</div>
-              </div>
-            </>
-          )}
-          {activeTab === "traces" && (
-            <>
-              <div className="rounded-control border border-border bg-card p-3">
-                <div className="text-[11px] text-muted-foreground">Span latency (p95)</div>
-                <div className="mt-1 font-mono text-lg font-semibold text-foreground">41 ms</div>
-                <div className="mt-1 text-[11px] text-info">3 edge regions</div>
-              </div>
-              <div className="rounded-control border border-border bg-card p-3">
-                <div className="text-[11px] text-muted-foreground">Tool call accuracy</div>
-                <div className="mt-1 font-mono text-lg font-semibold text-foreground">99.4%</div>
-                <div className="mt-1 text-[11px] text-success">Schema validated</div>
-              </div>
-              <div className="rounded-control border border-border bg-card p-3">
-                <div className="text-[11px] text-muted-foreground">Replayable runs</div>
-                <div className="mt-1 font-mono text-lg font-semibold text-foreground">100%</div>
-                <div className="mt-1 text-[11px] text-muted-foreground">
-                  Deterministic snapshots
-                </div>
-              </div>
-            </>
-          )}
-          {activeTab === "sandbox" && (
-            <>
-              <div className="rounded-control border border-border bg-card p-3">
-                <div className="text-[11px] text-muted-foreground">Cold boot</div>
-                <div className="mt-1 font-mono text-lg font-semibold text-foreground">180 ms</div>
-                <div className="mt-1 text-[11px] text-success">Isolated microVM</div>
-              </div>
-              <div className="rounded-control border border-border bg-card p-3">
-                <div className="text-[11px] text-muted-foreground">Active runners</div>
-                <div className="mt-1 font-mono text-lg font-semibold text-foreground">12</div>
-                <div className="mt-1 text-[11px] text-info">Auto-scaling enabled</div>
-              </div>
-              <div className="rounded-control border border-border bg-card p-3">
-                <div className="text-[11px] text-muted-foreground">Egress policy</div>
-                <div className="mt-1 font-mono text-lg font-semibold text-foreground">Strict</div>
-                <div className="mt-1 text-[11px] text-muted-foreground">Allowlist enforced</div>
-              </div>
-            </>
-          )}
+              <div className={cn("mt-1 text-[11px]", tone)}>{note[language]}</div>
+            </div>
+          ))}
         </div>
       </div>
     </div>

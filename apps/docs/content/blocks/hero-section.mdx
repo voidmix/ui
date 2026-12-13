@@ -13,7 +13,7 @@ description: "Editorial SaaS hero block with release badge, copyable CLI bar, an
 
 [Download the complete product page](/downloads/product-page.zip) to edit the palette picker and both blocks. The page uses a local copy of Hero Section with a `preview` slot. For projects on `@voidmix/ui@0.2.0`, use the local block for this prop.
 
-Pass a React element to `preview` to show your product or pass `null` to hide the showcase. Omit it to keep the original tabs. Navigate the tabs with Left, Right, Home and End. Pass an empty string to hide the install command or badge.
+Pass a React element to `preview` to show your product or pass `null` to hide the showcase. Omit it to keep the original tabs. The built-in preview uses sample data. Wrap the block in `VoidmixProvider` with `locale="zh-CN"` for Chinese default labels, copy feedback and preview tabs. Explicit text props and custom previews stay unchanged. Navigate the tabs with Left, Right, Home and End. Pass an empty string to hide the install command or badge.
 
 ```tsx
 import { HeroSection } from "@voidmix/ui/blocks/hero-section";
