@@ -96,6 +96,7 @@ export function Projects({ save }: { save: (rows: Task[]) => Promise<void> }) {
       <Select
         size="sm"
         disabled={busy}
+        className="min-w-32"
         aria-label={phase + " " + r.name}
         options={options}
         value={r.status}
@@ -143,10 +144,10 @@ export function Projects({ save }: { save: (rows: Task[]) => Promise<void> }) {
         "安排任务、设置日期并跟踪进度。",
       )}
     >
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2 pt-4">
         <SearchInput
           size="sm"
-          className="min-w-0 flex-1 basis-44"
+          className="min-w-0 flex-1 basis-full sm:basis-44"
           placeholder={t("Find a task", "查找任务")}
           value={search}
           onChange={(e) => find(e.currentTarget.value)}
@@ -212,7 +213,21 @@ export function Projects({ save }: { save: (rows: Task[]) => Promise<void> }) {
         columns={[
           { id: "name", label: name, cell: title },
           { id: "status", label: phase, cell: change },
-          { id: "date", label: due, cell: (r) => r.date || "—" },
+          {
+            id: "date",
+            label: due,
+            cell: (r) => (
+              <time className="whitespace-nowrap tabular-nums" dateTime={r.date}>
+                {r.date
+                  ? new Intl.DateTimeFormat(zh ? "zh-CN" : "en-US", {
+                      month: "short",
+                      day: "numeric",
+                      year: r.date.startsWith(now.slice(0, 4)) ? undefined : "numeric",
+                    }).format(new Date(r.date + "T12:00:00"))
+                  : "—"}
+              </time>
+            ),
+          },
         ]}
         renderItem={(r) => (
           <div className="grid gap-1">
@@ -224,7 +239,7 @@ export function Projects({ save }: { save: (rows: Task[]) => Promise<void> }) {
         )}
         onReorder={busy || search || filter !== "all" ? undefined : (next) => void commit(next)}
       />
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-border pt-3">
         <Button variant="outline" onClick={download}>
           {t("Export CSV", "导出 CSV")}
         </Button>

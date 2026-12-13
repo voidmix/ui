@@ -15,7 +15,13 @@ export type RunEvent =
       status: "running" | "done" | "failed";
       detail?: string;
     }
-  | { type: "approval"; requestId: string; title: string; description?: string };
+  | {
+      type: "approval";
+      requestId: string;
+      title: string;
+      description?: string;
+      expiresAt?: number;
+    };
 export type RunTransport = (command: RunCommand, signal: AbortSignal) => AsyncIterable<RunEvent>;
 export type RunState = {
   status: "idle" | "running" | "waiting" | "done" | "failed" | "stopped";
@@ -28,11 +34,16 @@ export type RunState = {
 const initial: RunState = { status: "idle", prompt: "", text: "", tools: [] };
 
 /** The transport owns authorization and deduplication by command id. A request ends its current stream. */
-export function useAgentRun(transport: RunTransport) {
-  const [state, setState] = useState(initial);
-  const live = useRef(initial);
+export type RunSnapshot = { state: RunState; last: { command: RunCommand; base: RunState } | null };
+export function useAgentRun(transport: RunTransport, snapshot?: RunSnapshot) {
+  const [state, setState] = useState<RunState>(() =>
+    snapshot?.state.status === "running"
+      ? { ...snapshot.state, status: "failed" }
+      : (snapshot?.state ?? initial),
+  );
+  const live = useRef(state);
   const active = useRef<AbortController | null>(null);
-  const last = useRef<{ command: RunCommand; base: RunState } | null>(null);
+  const last = useRef<{ command: RunCommand; base: RunState } | null>(snapshot?.last ?? null);
   function update(next: RunState) {
     live.current = next;
     setState(next);
@@ -46,6 +57,15 @@ export function useAgentRun(transport: RunTransport) {
   );
   async function run(command: RunCommand, base: RunState) {
     if (active.current) return false;
+    if (
+      command.decision &&
+      base.approval?.expiresAt !== undefined &&
+      Date.now() >= base.approval.expiresAt
+    ) {
+      last.current = null;
+      update({ ...base, status: "stopped", approval: undefined, error: "Approval expired" });
+      return false;
+    }
     const controller = new AbortController();
     active.current = controller;
     last.current = { command, base };
@@ -109,5 +129,12 @@ export function useAgentRun(transport: RunTransport) {
     if (live.current.status === "running" || live.current.status === "waiting")
       update({ ...live.current, status: "stopped", approval: undefined });
   }
-  return { state, send, decide, retry, stop };
+  return {
+    state,
+    send,
+    decide,
+    retry,
+    stop,
+    snapshot: (): RunSnapshot => ({ state: live.current, last: last.current }),
+  };
 }

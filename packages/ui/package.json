@@ -192,6 +192,21 @@
       "source": "./src/data-view.tsx",
       "types": "./dist/data-view.d.ts",
       "default": "./dist/data-view.js"
+    },
+    "./agent/transport": {
+      "source": "./src/agent/transport.tsx",
+      "types": "./dist/agent/transport.d.ts",
+      "default": "./dist/agent/transport.js"
+    },
+    "./agent/workflow": {
+      "source": "./src/agent/workflow.tsx",
+      "types": "./dist/agent/workflow.d.ts",
+      "default": "./dist/agent/workflow.js"
+    },
+    "./agent/conversation": {
+      "source": "./src/agent/conversation.tsx",
+      "types": "./dist/agent/conversation.d.ts",
+      "default": "./dist/agent/conversation.js"
     }
   },
   "publishConfig": {
