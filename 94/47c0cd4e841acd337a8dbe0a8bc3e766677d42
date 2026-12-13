@@ -1,0 +1,29 @@
+apps/docs/content/workspace.mdx
+  s_e55190b31b2b4c::t_04af1ae972debc 55
+apps/docs/source-bundles.ts
+  s_e55190b31b2b4c::t_04af1ae972debc 66,153-154
+scripts/test-registry.mjs
+  s_e55190b31b2b4c::t_04af1ae972debc 39-43
+scripts/voidmix.ts
+  s_e55190b31b2b4c::t_04af1ae972debc 85,108,556,559,588
+RELEASE-0.4.md
+  s_e55190b31b2b4c::t_04af1ae972debc 42
+packages/ui/skills/voidmix-ui/SKILL.md
+  s_e55190b31b2b4c::t_04af1ae972debc 56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "9447c0cd4e841acd337a8dbe0a8bc3e766677d42",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
