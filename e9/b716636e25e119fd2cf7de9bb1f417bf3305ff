@@ -1,0 +1,23 @@
+packages/ui/src/internal/locale.ts
+  s_e55190b31b2b4c::t_cd77abc38e9888 52
+packages/ui/src/blocks/hero-section.tsx
+  s_e55190b31b2b4c::t_cd77abc38e9888 2
+packages/ui/src/internal/is-chinese-locale.ts
+  s_e55190b31b2b4c::t_cd77abc38e9888 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "e9b716636e25e119fd2cf7de9bb1f417bf3305ff",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
