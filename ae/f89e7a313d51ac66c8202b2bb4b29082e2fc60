@@ -1,0 +1,24 @@
+packages/ui/src/internal/locale.ts
+  s_e55190b31b2b4c::t_cf9f5d13d6e81c 25-34
+packages/ui/src/components/approval-card.tsx
+  s_e55190b31b2b4c::t_cf9f5d13d6e81c 5,98-114,213-217,305-308,339,355,358,370,386,560-563,610,612-613,678,683,694,697
+  s_e55190b31b2b4c::t_86cf4337c7a4b8 695,700,714-715
+packages/ui/src/ui/voidmix-provider.tsx
+  s_e55190b31b2b4c::t_cf9f5d13d6e81c 29-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "aef89e7a313d51ac66c8202b2bb4b29082e2fc60",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
