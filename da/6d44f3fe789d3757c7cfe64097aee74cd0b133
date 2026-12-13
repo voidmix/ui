@@ -1,0 +1,63 @@
+packages/ui/src/agent/artifact.tsx
+  s_e55190b31b2b4c::t_a049f2a6356bfa 2,24
+packages/ui/src/agent/conversation.tsx
+  s_e55190b31b2b4c::t_b149ce3344b5ef 5,63,76,81,103,108,127
+packages/ui/src/agent/workspace.tsx
+  s_e55190b31b2b4c::t_37cdf8dd478729 2,54,75,120,124,176,193,196,211,213,218,236,241,315,347,365,380,396,401,410,417,429,434,441,457,462
+packages/ui/src/application-shell.tsx
+  s_e55190b31b2b4c::t_cd9f3b532d5850 2,40
+packages/ui/src/blocks/hero-section.tsx
+  s_e55190b31b2b4c::t_0a7ad61c6b6b22 2,27
+packages/ui/src/calendar.tsx
+  s_e55190b31b2b4c::t_f3cc66f1447c6e 2,47
+packages/ui/src/components/chat-composer.tsx
+  s_e55190b31b2b4c::t_5d526b5af1f4ad 2,111,126,160,165,170,177,182,187,195,238,245,247,259,295,303,325-326,362,502,512,543,552,648
+packages/ui/src/components/text-field.tsx
+  s_e55190b31b2b4c::t_3f45a5c57a018a 2,79
+packages/ui/src/controls.tsx
+  s_e55190b31b2b4c::t_34c7a499709575 2,232,275
+packages/ui/src/data-view.tsx
+  s_e55190b31b2b4c::t_c55ef61f80585c 2,45
+packages/ui/src/i18n/en-US.ts
+  s_e55190b31b2b4c::t_a655b358ccaa4d 1-44
+packages/ui/src/i18n/use-messages.ts
+  s_e55190b31b2b4c::t_b02a30dcc7b432 1-11
+packages/ui/src/i18n/zh-CN.ts
+  s_e55190b31b2b4c::t_cf360109bb6570 1-45
+packages/ui/src/integrations/rich-text.tsx
+  s_e55190b31b2b4c::t_47f623a30826db 2,22
+packages/ui/src/integrations/sheet.tsx
+  s_e55190b31b2b4c::t_e14209c6c4271b 2,56
+packages/ui/src/integrations/tanstack-form/advanced.tsx
+  s_e55190b31b2b4c::t_0155c781ec94ad 2,44
+packages/ui/src/integrations/tanstack-form/schema.tsx
+  s_e55190b31b2b4c::t_c116f299b68aa8 2,87
+packages/ui/src/integrations/tanstack-table.tsx
+  s_e55190b31b2b4c::t_fa1d21a356bca9 2,342,345,363,366,378,449
+packages/ui/src/internal/locale.ts
+  s_e55190b31b2b4c::t_a0888d271b07e6 1,5,51-52
+packages/ui/src/layout.tsx
+  s_e55190b31b2b4c::t_8cadbc9e1cdbbc 2,166
+packages/ui/src/settings-fields.tsx
+  s_e55190b31b2b4c::t_b8554e23368963 2,26,60,106,202,263
+packages/ui/src/settings.tsx
+  s_e55190b31b2b4c::t_228d570db72c7b 2,63,197
+packages/ui/src/ui/voidmix-provider.tsx
+  s_e55190b31b2b4c::t_afe359caf6c51b 2,8,41,53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "da6d44f3fe789d3757c7cfe64097aee74cd0b133",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
