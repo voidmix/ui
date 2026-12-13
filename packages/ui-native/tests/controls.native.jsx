@@ -1,4 +1,5 @@
 import React from "react";
+import { Animated } from "react-native";
 
 import { act, create } from "react-test-renderer";
 import { VoidmixNativeProvider } from "../src/theme";
@@ -8,6 +9,9 @@ import { Button } from "../src/components/button";
 
 jest.mock("uniwind", () => ({ Uniwind: { setTheme: jest.fn() } }));
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+// Load the resolved badge's lazy React Native module before timing approval interactions.
+void Animated.View;
+
 test("native checkbox, disabled actions and haptic feedback", async () => {
   const change = jest.fn();
   const haptic = jest.fn();
