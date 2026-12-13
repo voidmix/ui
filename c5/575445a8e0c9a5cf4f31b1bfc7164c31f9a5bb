@@ -1,0 +1,57 @@
+tests/ui/regressions.mjs
+  s_e55190b31b2b4c::t_21411d824f9680 254-286
+tests/ui/fixtures.tsx
+  s_e55190b31b2b4c::t_21411d824f9680 8,113-127,704
+packages/ui/src/agent/workspace.tsx
+  s_e55190b31b2b4c::t_ce3e0619b2b451 2,168,180-185
+packages/ui/src/components/agent-issue-stack.tsx
+  s_e55190b31b2b4c::t_31d85f5d7f59fe 2-3,16,138-139,506
+packages/ui/src/components/agent-queue.tsx
+  s_e55190b31b2b4c::t_877b22a2a10f84 2-3,654,2004,2009
+packages/ui/src/components/decision-loop.tsx
+  s_e55190b31b2b4c::t_7b4019d4724b2a 2,634
+packages/ui/src/components/decision-pipeline.tsx
+  s_e55190b31b2b4c::t_f375cd4f4b7379 2,474
+packages/ui/src/components/integration-settings.tsx
+  s_e55190b31b2b4c::t_dbcf062b182030 2,109,150-151
+packages/ui/src/components/memory-graph.tsx
+  s_e55190b31b2b4c::t_b49632bc3cac73 2,813
+packages/ui/src/components/rerank-list.tsx
+  s_e55190b31b2b4c::t_33bba4922752a6 2,259
+packages/ui/src/components/rewind-branches.tsx
+  s_e55190b31b2b4c::t_c8f33bdcd4a1f1 2,352
+packages/ui/src/components/run-artifact-browser.tsx
+  s_e55190b31b2b4c::t_7c0a712405900d 2,579,735-739,1658
+packages/ui/src/components/run-branch-timeline.tsx
+  s_e55190b31b2b4c::t_64cff8c552ce23 2,292
+packages/ui/src/components/source-map.tsx
+  s_e55190b31b2b4c::t_af4e9dc826e9de 2,342
+packages/ui/src/components/text-field.tsx
+  s_e55190b31b2b4c::t_0bf7506728e5c5 2,91,133,327
+packages/ui/src/components/threat-model.tsx
+  s_e55190b31b2b4c::t_9d21d374808c81 14,427
+packages/ui/src/internal/use-element-width.ts
+  s_e55190b31b2b4c::t_45c633bbe19778 1-19
+packages/ui/src/internal/use-now.ts
+  s_e55190b31b2b4c::t_75d5fe535689e2 1,10,28,34
+packages/ui/src/internal/use-page-visibility.ts
+  s_e55190b31b2b4c::t_b9520f5aeb945a 1-19
+packages/ui/src/lib/motion-frame.ts
+  s_e55190b31b2b4c::t_76436c614d9e3f 30-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "c5575445a8e0c9a5cf4f31b1bfc7164c31f9a5bb",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
