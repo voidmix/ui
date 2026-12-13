@@ -251,6 +251,20 @@ try {
     await button("Confirm task").waitFor({ state: "detached" });
     assert.equal(await page.locator("#deliveries").textContent(), "4");
 
+    await go("agentViews");
+    for (const name of ["First run", "Second run"]) {
+      if (name === "Second run") await button("Update run").click();
+      for (const view of [
+        "agent-queue-job",
+        "tool-calls-network-panel",
+        "token-flow",
+        "review-center-detail",
+        "memory-graph-mem",
+      ]) {
+        await slot(view).filter({ hasText: name }).first().waitFor({ state: "attached" });
+      }
+    }
+
     await go("deliveryEdges");
     const conversation = page.locator("#conversation");
     const prompt = page.getByLabel("Quick chat prompt");

@@ -1,3 +1,8 @@
+import { TokenFlow } from "@voidmix/ui/components/token-flow";
+import { MemoryGraph } from "@voidmix/ui/components/memory-graph";
+import { AgentQueue } from "@voidmix/ui/components/agent-queue";
+import { ReviewCenter } from "@voidmix/ui/components/review-center";
+import { ToolCallNetwork } from "@voidmix/ui/components/tool-call-network";
 import { Composer as ConversationComposer } from "@voidmix/ui/agent/conversation";
 import { RunArtifactBrowser } from "@voidmix/ui/components/run-artifact-browser";
 import { AgentComposer } from "@voidmix/ui/agent/workspace";
@@ -101,6 +106,51 @@ function Deliveries() {
         ]}
         onDecide={hold}
       />
+    </>
+  );
+}
+
+function AgentViews() {
+  const [updated, update] = useState(false);
+  const name = updated ? "Second run" : "First run";
+  return (
+    <>
+      <button onClick={() => update(true)}>Update run</button>
+      <AgentQueue
+        workers={[{ id: "w", name: "Worker" }]}
+        jobs={[{ id: "job", name, kind: "tool", status: "queued", enqueuedAt: 10 }]}
+        now={500}
+      />
+      <ToolCallNetwork
+        calls={[{ id: "call", name, agent: "w", kind: "tool", status: "done", start: 10, end: 40 }]}
+        now={500}
+        defaultOpenId="call"
+      />
+      <TokenFlow
+        sources={[{ id: "s", label: name }]}
+        models={[{ id: "m", label: "Model" }]}
+        outcomes={[{ id: "o", label: "Response" }]}
+        links={[
+          { from: "s", to: "m", tokens: 35 },
+          { from: "m", to: "o", tokens: 35 },
+        ]}
+      />
+      <ReviewCenter
+        items={[
+          {
+            id: "check",
+            title: name,
+            agent: "Worker",
+            type: "Edit",
+            risk: "low",
+            confidence: 0.9,
+            createdAt: 10,
+            body: "Preview",
+          },
+        ]}
+        now={500}
+      />
+      <MemoryGraph agent={{ id: "w", name: "Worker" }} memories={[{ id: "memo", text: name }]} />
     </>
   );
 }
@@ -636,6 +686,7 @@ const scenarios = {
   calendar: Calendar,
   dialog: Dialog,
   combobox: CreateOption,
+  agentViews: AgentViews,
   deliveryEdges: DeliveryEdges,
   chatRetries: ChatRetries,
   chat: Chat,
