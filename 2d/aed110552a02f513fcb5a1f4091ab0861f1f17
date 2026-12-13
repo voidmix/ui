@@ -1,0 +1,21 @@
+examples/workspace/library.tsx
+  s_e55190b31b2b4c::t_533337b8568c58 530
+tests/ui/candidate.mjs
+  s_e55190b31b2b4c::t_d137a3fe8ab04e 368-386
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "2daed110552a02f513fcb5a1f4091ab0861f1f17",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
