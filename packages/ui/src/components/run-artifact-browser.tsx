@@ -1,4 +1,24 @@
 "use client";
+import {
+  ChevronLeft,
+  ChevronRight,
+  GridIcon,
+  ListIcon,
+  SearchIcon,
+  CloseIcon,
+  Disclosure,
+  FolderOpenIcon,
+  InfoIcon,
+  EyeIcon,
+  PauseIcon,
+  PlayIcon,
+  RetryIcon,
+  DuplicateIcon,
+  CopyIcon,
+  LinkIcon,
+  TrashIcon,
+} from "./run-artifact-browser/icons";
+import { layoutIcons } from "./run-artifact-browser/layout";
 
 import { formatCount as num } from "../internal/values";
 import { Input as BaseInput } from "@base-ui/react/input";
@@ -542,241 +562,6 @@ const Tag = ({
   ) : null;
 
 /* Icons: Hugeicons Free (MIT, © Hugeicons, hugeicons.com), redrawn at 16px */
-const ChevronLeft = () => (
-  <svg
-    width="16"
-    height="16"
-    viewBox="0 0 24 24"
-    fill="none"
-    className="block flex-none [&:dir(rtl)]:scale-x-[-1]"
-    aria-hidden="true"
-  >
-    <path
-      d="M15 6l-6 6 6 6"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
-const ChevronRight = ({ className }: { className?: string }) => (
-  <svg
-    width="16"
-    height="16"
-    viewBox="0 0 24 24"
-    fill="none"
-    className={cn("block flex-none [&:dir(rtl)]:scale-x-[-1]", className)}
-    aria-hidden="true"
-  >
-    <path
-      d="M9 6l6 6-6 6"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
-const GridIcon = () => (
-  <svg
-    width="16"
-    height="16"
-    viewBox="0 0 24 24"
-    fill="none"
-    className="block flex-none"
-    aria-hidden="true"
-  >
-    <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
-    <rect
-      x="13.5"
-      y="4"
-      width="6.5"
-      height="6.5"
-      rx="1.5"
-      stroke="currentColor"
-      strokeWidth="1.8"
-    />
-    <rect
-      x="4"
-      y="13.5"
-      width="6.5"
-      height="6.5"
-      rx="1.5"
-      stroke="currentColor"
-      strokeWidth="1.8"
-    />
-    <rect
-      x="13.5"
-      y="13.5"
-      width="6.5"
-      height="6.5"
-      rx="1.5"
-      stroke="currentColor"
-      strokeWidth="1.8"
-    />
-  </svg>
-);
-
-const ListIcon = () => (
-  <svg
-    width="16"
-    height="16"
-    viewBox="0 0 24 24"
-    fill="none"
-    className="block flex-none"
-    aria-hidden="true"
-  >
-    <path
-      d="M9 6h11M9 12h11M9 18h11"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-    />
-    <circle cx="4.5" cy="6" r="1.2" fill="currentColor" />
-    <circle cx="4.5" cy="12" r="1.2" fill="currentColor" />
-    <circle cx="4.5" cy="18" r="1.2" fill="currentColor" />
-  </svg>
-);
-
-const SearchIcon = () => (
-  <svg
-    width="13"
-    height="13"
-    viewBox="0 0 24 24"
-    fill="none"
-    className="block flex-none"
-    aria-hidden="true"
-  >
-    <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="2" />
-    <path d="M16 16l4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-  </svg>
-);
-
-const CloseIcon = () => (
-  <svg
-    width="16"
-    height="16"
-    viewBox="0 0 24 24"
-    fill="none"
-    className="block flex-none"
-    aria-hidden="true"
-  >
-    <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-  </svg>
-);
-
-const Disclosure = ({ open }: { open: boolean }) => (
-  <svg
-    className="block flex-none transition-transform duration-150 ease-[cubic-bezier(0.32,0.72,0.24,1)] [&:dir(rtl)]:rotate-180 data-[open]:rotate-90 [&:dir(rtl)]:data-[open]:rotate-90 motion-reduce:transition-none"
-    data-open={open ? "" : undefined}
-    width="10"
-    height="10"
-    viewBox="0 0 10 10"
-    aria-hidden="true"
-  >
-    <path
-      d="M3.5 2l3 3-3 3"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
-/* Menu icons: Hugeicons Free (MIT, © Hugeicons, hugeicons.com), redrawn at 16px */
-const MenuSvg = ({ children }: { children: ReactNode }) => (
-  <svg
-    width="16"
-    height="16"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.6"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className="block flex-none"
-    aria-hidden="true"
-  >
-    {children}
-  </svg>
-);
-
-const FolderOpenIcon = () => (
-  <MenuSvg>
-    <path d="M3.5 18V6.5a2 2 0 0 1 2-2h3.4l2 2h6.6a2 2 0 0 1 2 2V10" />
-    <path d="M3.5 18l2.4-6.2a2 2 0 0 1 1.9-1.3h12.4a1.2 1.2 0 0 1 1.1 1.6l-2.1 5.6a2 2 0 0 1-1.9 1.3H5.4A1.9 1.9 0 0 1 3.5 18Z" />
-  </MenuSvg>
-);
-
-const InfoIcon = () => (
-  <MenuSvg>
-    <circle cx="12" cy="12" r="8.5" />
-    <path d="M12 11v5M12 8h.01" />
-  </MenuSvg>
-);
-
-const EyeIcon = () => (
-  <MenuSvg>
-    <path d="M2.8 12.6a1.6 1.6 0 0 1 0-1.2C4.3 7.9 7.9 5.5 12 5.5s7.7 2.4 9.2 5.9a1.6 1.6 0 0 1 0 1.2c-1.5 3.5-5.1 5.9-9.2 5.9s-7.7-2.4-9.2-5.9Z" />
-    <circle cx="12" cy="12" r="3" />
-  </MenuSvg>
-);
-
-const PauseIcon = () => (
-  <MenuSvg>
-    <rect x="6" y="5" width="4" height="14" rx="1.2" />
-    <rect x="14" y="5" width="4" height="14" rx="1.2" />
-  </MenuSvg>
-);
-
-const PlayIcon = () => (
-  <MenuSvg>
-    <path d="M7.5 5.6v12.8a1 1 0 0 0 1.5.9l10.2-6.4a1 1 0 0 0 0-1.8L9 4.7a1 1 0 0 0-1.5.9Z" />
-  </MenuSvg>
-);
-
-const RetryIcon = () => (
-  <MenuSvg>
-    <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" />
-    <path d="M19.5 4.5v4h-4" />
-  </MenuSvg>
-);
-
-const DuplicateIcon = () => (
-  <MenuSvg>
-    <rect x="8.5" y="8.5" width="11" height="11" rx="2.5" />
-    <path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" />
-  </MenuSvg>
-);
-
-const CopyIcon = () => (
-  <MenuSvg>
-    <rect x="8" y="3.5" width="12" height="13" rx="2.5" />
-    <path d="M16 16.5v1.5a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 4 18V9.5A2.5 2.5 0 0 1 6.5 7H8" />
-  </MenuSvg>
-);
-
-const LinkIcon = () => (
-  <MenuSvg>
-    <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" />
-    <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
-  </MenuSvg>
-);
-
-const TrashIcon = () => (
-  <MenuSvg>
-    <path d="M4.5 6.5h15M9.5 6.5V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v1.5" />
-    <path d="M6.5 6.5l.8 12.1a2 2 0 0 0 2 1.9h5.4a2 2 0 0 0 2-1.9l.8-12.1" />
-  </MenuSvg>
-);
-
-/* ---------- The window ---------- */
-
 export function RunArtifactBrowser({
   agents,
   title = "Agents",
@@ -800,159 +585,33 @@ export function RunArtifactBrowser({
     return () => ro.disconnect();
   }, []);
   const wide = w === 0 || w >= 800;
-  const all = useMemo(() => flatten(agents), [agents]);
-  const byId = useMemo(() => new Map(all.map((f) => [f.a.id, f])), [all]);
-
-  // Where you are – a folder (its path of ids) – with Finder's back and forward
-  const [history, setHistory] = useState<{
-    list: Place[];
-    at: number;
-  }>({
-    list: [{ kind: "folder", path: [] }],
-    at: 0,
-  });
-  const place = history.list[history.at];
-  const go = useCallback((p: Place) => {
-    setHistory((h) =>
-      same(h.list[h.at], p)
-        ? h
-        : {
-            list: [...h.list.slice(0, h.at + 1), p],
-            at: h.at + 1,
-          },
-    );
-    setQuery("");
-  }, []);
-  const back = () =>
-    setHistory((h) => ({
-      ...h,
-      at: Math.max(0, h.at - 1),
-    }));
-  const forward = () =>
-    setHistory((h) => ({
-      ...h,
-      at: Math.min(h.list.length - 1, h.at + 1),
-    }));
-
-  // The folder's path, ids that no longer exist dropped
-  const path = place.path.map((id) => byId.get(id)?.a).filter((a): a is FinderAgent => !!a);
-  const here = path[path.length - 1];
-  const [query, setQuery] = useState("");
-  const [view, setView] = useState<"icons" | "list">(defaultView);
-  const placeKey = JSON.stringify(place.path);
-  const items = useMemo(() => {
-    const list: Entry[] = here
-      ? entriesOf(here)
-      : agents.map((a) => ({
-          id: a.id,
-          name: nameOf(a),
-          agent: a,
-        }));
-    const q = query.trim().toLowerCase();
-    return q ? list.filter((e) => matches(e, q)) : list;
-  }, [here, agents, query]);
+  const {
+    byId,
+    history,
+    place,
+    go,
+    back,
+    forward,
+    path,
+    here,
+    query,
+    setQuery,
+    view,
+    setView,
+    placeKey,
+    items,
+  } = useArtifactNavigation(agents, defaultView);
 
   // ----- Icon view: every icon sits where it was put, like Finder's – what was never moved fills the next free place -----
-  const grid = useRef<HTMLDivElement>(null);
-  const [gw, setGw] = useState(0);
-  const [spots, setSpots] = useState<Record<string, Record<string, FinderPoint>>>({});
-  const layout = useMemo(() => {
-    const narrow = gw > 0 && gw < 400;
-    const cw = narrow ? 92 : 104;
-    const ch = narrow ? 112 : 118;
-    const px = narrow ? 8 : 16;
-    const py = narrow ? 14 : 18;
-    const rowH = ch + 6;
-    const width = gw || 600;
-    const cols = Math.max(1, Math.floor((width - 2 * px) / (cw + 4)));
-    const step = (width - 2 * px) / cols;
-    const clamp = (p: FinderPoint) => ({
-      x: Math.round(Math.max(0, Math.min(width - cw, p.x))),
-      y: Math.round(Math.max(0, p.y)),
-    });
-    const slot = (n: number) => ({
-      x: Math.round(px + (n % cols) * step + (step - cw) / 2),
-      y: py + Math.floor(n / cols) * rowH,
-    });
-    const saved = spots[placeKey] ?? {};
-    const at = new Map<string, FinderPoint>();
-    const taken: FinderPoint[] = [];
-    items.forEach((e) => {
-      const p = saved[e.id];
-      if (p && Number.isFinite(p.x) && Number.isFinite(p.y))
-        taken.push(at.set(e.id, clamp(p)).get(e.id)!);
-    });
-    const free = (p: FinderPoint) =>
-      taken.every((t) => Math.abs(t.x - p.x) > cw * 0.6 || Math.abs(t.y - p.y) > ch * 0.6);
-    let k = 0;
-    items.forEach((e) => {
-      if (at.has(e.id)) return;
-      while (!free(slot(k))) k++;
-      taken.push(at.set(e.id, slot(k++)).get(e.id)!);
-    });
-    let height = 0;
-    at.forEach((p) => (height = Math.max(height, p.y + ch)));
-    // Reading order – rows from the top, left to right in each – for Tab, Home, End and screen readers
-    const sorted = [...items].sort((a, b) => {
-      const p = at.get(a.id)!;
-      const q = at.get(b.id)!;
-      return Math.round(p.y / rowH) - Math.round(q.y / rowH) || p.x - q.x;
-    });
-    return {
-      at,
-      cw,
-      ch,
-      rowH,
-      step,
-      height: height + py,
-      sorted,
-      clamp,
-    };
-  }, [items, spots, placeKey, gw]);
-
-  useLayoutEffect(() => {
-    const el = grid.current;
-    if (!el) return;
-    const ro = new ResizeObserver(() => setGw(el.clientWidth));
-    ro.observe(el);
-    setGw(el.clientWidth);
-    return () => ro.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [placeKey, view]);
+  const { grid, setSpots, layout } = useArtifactLayout(view, placeKey, items);
 
   const heading = here ? nameOf(here) : title.trim() || "Agents";
-  const [selected, setSelected] = useState<string | null>(null);
-  const [expanded, setExpanded] = useState<Set<string>>(new Set());
-  const select = (e: Entry | null) => {
-    setSelected(e?.id ?? null);
-    if (e?.file) onSelect?.(e.owner ?? null, e.file);
-    else onSelect?.(e?.agent ?? null);
-  };
-
-  // Leaving a folder clears the selection – the place you came from is selected again when you go back
-  const lastPlace = useRef(place);
-  useEffect(() => {
-    if (same(lastPlace.current, place)) return;
-    const prevPath = lastPlace.current.path;
-    lastPlace.current = place;
-    // Going up: the folder you came out of is selected
-    const came = prevPath.length > place.path.length ? prevPath[place.path.length] : null;
-    setSelected(came);
-    setExpanded(new Set());
-    // With the keyboard in the window, it moves into the folder too – onto the one you came out of, or the first item
-    if (root.current?.contains(getActiveElement()) || getActiveElement() === document.body)
-      scheduleMotionFrame(() => {
-        const g = grid.current;
-        const el =
-          (came && g?.querySelector<HTMLElement>(`[data-item="${CSS.escape(came)}"]`)) ||
-          g?.querySelector<HTMLElement>("[data-item]") ||
-          g;
-        el?.focus({
-          preventScroll: true,
-        });
-      });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [place]);
+  const { selected, expanded, setExpanded, select } = useArtifactSelection({
+    onSelect,
+    root,
+    place,
+    grid,
+  });
 
   // Quick Look: a document's request and response, over the window – Space or a double-click, Esc or Space again closes
   const [look, setLook] = useState<Entry | null>(null);
@@ -1007,136 +666,27 @@ export function RunArtifactBrowser({
   }, [items, expanded, query]);
   const order = view === "list" ? rows.map((r) => r.e) : layout.sorted;
 
-  // ----- The right-click menu: right-click, a long press on touch, Shift F10 or the menu key -----
-  const [menu, setMenu] = useState<{
-    x: number;
-    y: number;
-    e: Entry;
-  } | null>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
-  const menuAt = useRef(0);
-  const openMenu = (x: number, y: number, e: Entry) => {
-    select(e);
-    setMenu({ x, y, e });
-  };
-  const closeMenu = (backToItem = true) => {
-    const id = menu?.e.id;
-    setMenu(null);
-    if (backToItem && id) focusItem(id);
-  };
-
-  const menuItems = (e: Entry): MenuItem[] => {
-    const list: MenuItem[] = e.file
-      ? [
-          { id: "quick-look", label: "Quick Look", icon: <EyeIcon />, keys: "Space" },
-          { id: "info", label: "Get Info", icon: <InfoIcon />, keys: "⌘I" },
-          "sep",
-          ...(e.file.failed
-            ? [{ id: "retry", label: "Retry call", icon: <RetryIcon /> } as const]
-            : []),
-          ...(e.file.request
-            ? [{ id: "copy-request", label: "Copy request", icon: <CopyIcon /> } as const]
-            : []),
-          ...(e.file.response
-            ? [
-                {
-                  id: "copy-response",
-                  label: e.file.failed ? "Copy error" : "Copy response",
-                  icon: <CopyIcon />,
-                } as const,
-              ]
-            : []),
-          "sep",
-          { id: "remove", label: "Delete", icon: <TrashIcon />, danger: true },
-        ]
-      : [
-          { id: "open", label: "Open", icon: <FolderOpenIcon />, keys: "⌘O" },
-          { id: "info", label: "Get Info", icon: <InfoIcon />, keys: "⌘I" },
-          "sep",
-          ...(e.agent!.status === "running"
-            ? ([
-                { id: "pause", label: "Pause agent", icon: <PauseIcon /> },
-                { id: "restart", label: "Restart", icon: <RetryIcon /> },
-              ] as const)
-            : ([
-                {
-                  id: "start",
-                  label:
-                    e.agent!.status === "done"
-                      ? "Run again"
-                      : e.agent!.status === "failed"
-                        ? "Retry"
-                        : "Start agent",
-                  icon:
-                    e.agent!.status === "done" || e.agent!.status === "failed" ? (
-                      <RetryIcon />
-                    ) : (
-                      <PlayIcon />
-                    ),
-                },
-              ] as const)),
-          { id: "duplicate", label: "Duplicate", icon: <DuplicateIcon />, keys: "⌘D" },
-          { id: "copy-id", label: "Copy agent ID", icon: <LinkIcon /> },
-          "sep",
-          { id: "remove", label: "Stop and remove", icon: <TrashIcon />, danger: true },
-        ];
-    // No line at the top, the bottom or twice in a row
-    return list.filter(
-      (m, k) => m !== "sep" || (k > 0 && k < list.length - 1 && list[k - 1] !== "sep"),
-    );
-  };
-
-  const act = (id: FinderAction, e: Entry) => {
-    setMenu(null);
-    if (id === "open") open(e);
-    else if (id === "quick-look") showLook(e);
-    else {
-      if (id === "info") {
-        select(e);
-        if (!wide) setSheet(true);
-      }
-      const text =
-        id === "copy-id"
-          ? e.agent?.id
-          : id === "copy-request"
-            ? e.file?.request
-            : id === "copy-response"
-              ? e.file?.response
-              : undefined;
-      if (text) navigator.clipboard?.writeText(text).catch(() => {});
-      if (id !== "info" || wide) focusItem(e.id);
-    }
-    const owner = e.agent ?? e.owner;
-    if (owner) onAction?.(id, owner, e.file);
-  };
-
-  // The menu sits at the pointer, inside the window's edges – it opens upwards when there's no room below
-  useLayoutEffect(() => {
-    const el = menuRef.current;
-    if (!menu || !el) return;
-    if ("showPopover" in el && !el.matches(":popover-open")) el.showPopover();
-    const pad = 8;
-    const vw = document.documentElement.clientWidth || window.innerWidth;
-    const vh = window.innerHeight;
-    const upOpen = menu.y + el.offsetHeight > vh - pad;
-    el.style.left = `${Math.max(pad, Math.min(menu.x, vw - el.offsetWidth - pad))}px`;
-    el.style.top = `${upOpen ? Math.max(pad, menu.y - el.offsetHeight) : menu.y}px`;
-    el.dataset.up = upOpen ? "true" : "false";
-    el.querySelector<HTMLElement>("[role=menuitem]")?.focus({
-      preventScroll: true,
+  function focusItem(id: string) {
+    scheduleMotionFrame(() => {
+      if (menuRef.current?.contains(getActiveElement())) return;
+      grid.current?.querySelector<HTMLElement>(`[data-item="${CSS.escape(id)}"]`)?.focus();
     });
-    const away = (ev: Event) => !el.contains(getEventTarget(ev) as Node) && setMenu(null);
-    const gone = (ev: Event) => !el.contains(ev.target as Node) && setMenu(null);
-    document.addEventListener("pointerdown", away, true);
-    window.addEventListener("scroll", gone, true);
-    window.addEventListener("resize", gone);
-    return () => {
-      document.removeEventListener("pointerdown", away, true);
-      window.removeEventListener("scroll", gone, true);
-      window.removeEventListener("resize", gone);
-    };
-  }, [menu]);
-  useEffect(() => setMenu(null), [placeKey, view]);
+  }
+  // On a narrow screen there's no room for the preview – Get Info shows it as a sheet over the window
+  const { sheet, setSheet, sheetRef, closeSheet } = usePreviewSheet(wide, selected, focusItem);
+
+  // ----- The right-click menu: right-click, a long press on touch, Shift F10 or the menu key -----
+  const { menu, setMenu, menuRef, menuAt, openMenu, closeMenu, menuItems, act } = useArtifactMenu({
+    onAction,
+    wide,
+    view,
+    placeKey,
+    select,
+    showLook,
+    open,
+    setSheet,
+    focusItem,
+  });
 
   // A long press on a touch screen opens the menu; Android's own contextmenu that follows is swallowed
   const press = useRef<{ t: number; x: number; y: number } | null>(null);
@@ -1144,6 +694,7 @@ export function RunArtifactBrowser({
     if (press.current) window.clearTimeout(press.current.t);
     press.current = null;
   };
+  useEffect(() => endPress, [placeKey, view]);
   const itemEvents = (x: Entry) => ({
     onContextMenu: (ev: ReactMouseEvent<HTMLElement>) => {
       ev.preventDefault();
@@ -1173,138 +724,19 @@ export function RunArtifactBrowser({
   });
 
   // ----- Dragging an icon anywhere in the folder: it follows the pointer and stays where it's let go; the others stay put -----
-  const [dragging, setDragging] = useState<string | null>(null);
-  // Only an icon moved with ⌥ and an arrow glides; everything else (a drop, the window resizing) is placed at once
-  const [glide, setGlide] = useState<string | null>(null);
-  const glideT = useRef(0);
-  const drag = useRef<{
-    id: string;
-    el: HTMLElement;
-    sx: number;
-    sy: number;
-    st: number;
-    x0: number;
-    y0: number;
-    x: number;
-    y: number;
-    on: boolean;
-  } | null>(null);
-
-  // Put an icon somewhere: from then on every icon in the folder keeps its place
-  const putAt = (id: string, p: FinderPoint) => {
-    const allSpots: Record<string, FinderPoint> = Object.fromEntries(layout.at);
-    allSpots[id] = layout.clamp(p);
-    setSpots((s) => ({
-      ...s,
-      [placeKey]: allSpots,
-    }));
-    onArrange?.(allSpots, here ?? null);
-  };
-
-  const startDrag = (ev: ReactPointerEvent<HTMLElement>, x: Entry) => {
-    const g = grid.current;
-    const p = layout.at.get(x.id);
-    if (ev.button !== 0 || !g || !p) return;
-    drag.current = {
-      id: x.id,
-      el: ev.currentTarget,
-      sx: ev.clientX,
-      sy: ev.clientY,
-      st: g.scrollTop,
-      x0: p.x,
-      y0: p.y,
-      x: p.x,
-      y: p.y,
-      on: false,
-    };
-    const move = (e: PointerEvent) => {
-      const d = drag.current;
-      if (!d || !grid.current) return;
-      if (!d.on) {
-        if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 4) return;
-        d.on = true;
-        setDragging(d.id);
-        setMenu(null);
-      }
-      e.preventDefault();
-      const gr = grid.current.getBoundingClientRect();
-      // Near the top or bottom edge the folder scrolls along
-      if (e.clientY > gr.bottom - 28) grid.current.scrollTop += 10;
-      else if (e.clientY < gr.top + 28) grid.current.scrollTop -= 10;
-      // Whole pixels, the same the drop keeps – so the icon lands exactly where it's held
-      d.x = Math.round(
-        Math.max(0, Math.min(grid.current.clientWidth - d.el.offsetWidth, d.x0 + e.clientX - d.sx)),
-      );
-      d.y = Math.round(Math.max(0, d.y0 + e.clientY - d.sy + grid.current.scrollTop - d.st));
-      d.el.style.transform = `translate(${d.x}px, ${d.y}px)`;
-    };
-    const onPointerUp = () => {
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", onPointerUp);
-      window.removeEventListener("pointercancel", onPointerUp);
-      const d = drag.current;
-      drag.current = null;
-      if (!d?.on) return;
-      putAt(d.id, { x: d.x, y: d.y });
-      setDragging(null);
-    };
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", onPointerUp);
-    window.addEventListener("pointercancel", onPointerUp);
-  };
-
-  // The nearest icon in a direction – for the arrow keys, now that icons sit anywhere
-  const near = (id: string, key: string) => {
-    const p = layout.at.get(id);
-    if (!p) return undefined;
-    let best: Entry | undefined;
-    let score = Infinity;
-    items.forEach((e) => {
-      const q = layout.at.get(e.id);
-      if (e.id === id || !q) return;
-      const dx = q.x - p.x;
-      const dy = q.y - p.y;
-      const [main, cross] =
-        key === "ArrowRight"
-          ? [dx, dy]
-          : key === "ArrowLeft"
-            ? [-dx, dy]
-            : key === "ArrowDown"
-              ? [dy, dx]
-              : [-dy, dx];
-      if (main < 8) return;
-      const sc = main + Math.abs(cross) * 2;
-      if (sc < score) ((score = sc), (best = e));
-    });
-    return best;
-  };
-
-  // On a narrow screen there's no room for the preview – Get Info shows it as a sheet over the window
-  const [sheet, setSheet] = useState(false);
-  const sheetRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (wide || !selected) setSheet(false);
-  }, [wide, selected]);
-  useEffect(() => {
-    if (sheet)
-      scheduleMotionFrame(() =>
-        sheetRef.current
-          ?.querySelector<HTMLElement>('[data-slot="agent-finder-look-close"]')
-          ?.focus(),
-      );
-  }, [sheet]);
-  const closeSheet = () => {
-    setSheet(false);
-    if (selected) focusItem(selected);
-  };
+  const { dragging, glide, setGlide, glideT, putAt, startDrag, near } = useIconDrag({
+    view,
+    onArrange,
+    here,
+    placeKey,
+    items,
+    grid,
+    setSpots,
+    layout,
+    setMenu,
+  });
 
   // Keyboard: arrows move the selection, Enter opens, ⌘↑ or Backspace goes up, ⌘[ ⌘] back and forward, → ← open and close in the list
-  const focusItem = (id: string) =>
-    scheduleMotionFrame(() => {
-      if (menuRef.current?.contains(getActiveElement())) return;
-      grid.current?.querySelector<HTMLElement>(`[data-item="${CSS.escape(id)}"]`)?.focus();
-    });
-
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     // Nothing selected (after Esc) but an item has focus – that one is the one the keys act on
     const focused = (e.target as Element).closest<HTMLElement>("[data-item]")?.dataset.item;
@@ -1406,228 +838,18 @@ export function RunArtifactBrowser({
   const sum = useMemo(() => totals(here ? [here] : agents), [here, agents]);
 
   // What the preview shows: the selected agent or document, or the folder you're in
-  const preview = (
-    <>
-      {sel ? (
-        <>
-          <span
-            data-slot="agent-finder-preview-art"
-            className="grid justify-items-center content-center h-[108px] motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95 motion-safe:duration-[280ms] motion-safe:ease-[cubic-bezier(0.32,0.72,0.24,1)] motion-safe:fill-mode-both"
-          >
-            <Folder id={sel.id} size={88} busy={sel.status === "running"} />
-            {sel.status === "running" ? (
-              <Progress value={sel.progress} className="w-[72px] mt-1.5" />
-            ) : null}
-          </span>
-          <p
-            className="m-0 mt-1.5 max-w-full line-clamp-2 [overflow-wrap:anywhere] text-[15px] font-semibold leading-5 text-center text-foreground"
-            dir="auto"
-          >
-            {nameOf(sel)}
-          </p>
-          <p className="m-0 text-[12px] text-muted-foreground">
-            Agent{sizeOf(sel) ? ` · ${contents(sel)}` : ""}
-          </p>
-          {sel.task ? (
-            <p
-              className="m-0 mt-2 line-clamp-3 [overflow-wrap:anywhere] text-[12px] text-center text-muted-foreground"
-              dir="auto"
-            >
-              {sel.task}
-            </p>
-          ) : null}
-          <p className="m-0 self-stretch mt-3.5 pb-1.5 [box-shadow:inset_0_-0.5px_0_var(--border)] text-[12px] font-semibold text-foreground">
-            Information
-          </p>
-          <dl className="self-stretch grid grid-cols-[minmax(0,1fr)] gap-0 m-0">
-            <div className={INFO_ROW}>
-              <dt className={INFO_DT}>Status</dt>
-              <dd className={INFO_DD}>
-                <Tag status={sel.status} />
-                {sel.status ? STATUS[sel.status] : "–"}
-              </dd>
-            </div>
-            {sel.model ? (
-              <div className={INFO_ROW}>
-                <dt className={INFO_DT}>Model</dt>
-                <dd className={INFO_DD}>
-                  {sel.logo ? (
-                    <span className="grid flex-none place-items-center w-3.5 h-3.5 [&>svg]:w-3 [&>svg]:h-3 [&>img]:w-3 [&>img]:h-3">
-                      {sel.logo}
-                    </span>
-                  ) : null}
-                  <span className="min-w-0 truncate" dir="auto">
-                    {sel.model}
-                  </span>
-                </dd>
-              </div>
-            ) : null}
-            {failedIn(sel) ? (
-              <div className={INFO_ROW}>
-                <dt className={INFO_DT}>Failed calls</dt>
-                <dd className={cn(INFO_DD, "text-destructive")} data-bad="">
-                  <Tag status="failed" />
-                  {failedIn(sel)}
-                </dd>
-              </div>
-            ) : null}
-            {sel.tokens !== undefined && Number.isFinite(sel.tokens) ? (
-              <div className={INFO_ROW}>
-                <dt className={INFO_DT}>Tokens</dt>
-                <dd className={INFO_DD}>{num(sel.tokens)}</dd>
-              </div>
-            ) : null}
-            {sel.cost !== undefined && Number.isFinite(sel.cost) ? (
-              <div className={INFO_ROW}>
-                <dt className={INFO_DT}>Cost</dt>
-                <dd className={INFO_DD}>{money(sel.cost)}</dd>
-              </div>
-            ) : null}
-            {sel.updated ? (
-              <div className={INFO_ROW}>
-                <dt className={INFO_DT}>Last active</dt>
-                <dd className={INFO_DD}>{sel.updated}</dd>
-              </div>
-            ) : null}
-          </dl>
-        </>
-      ) : selFile ? (
-        <>
-          <span
-            data-slot="agent-finder-preview-art"
-            className="grid justify-items-center content-center h-[108px] motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95 motion-safe:duration-[280ms] motion-safe:ease-[cubic-bezier(0.32,0.72,0.24,1)] motion-safe:fill-mode-both"
-          >
-            <Doc file={selFile} size={88} />
-          </span>
-          <p
-            className="m-0 mt-1.5 max-w-full line-clamp-2 [overflow-wrap:anywhere] text-[15px] font-semibold leading-5 text-center text-foreground"
-            dir="auto"
-          >
-            {fileName(selFile)}
-          </p>
-          <p className="m-0 text-[12px] text-muted-foreground">
-            {kindOf(selFile)}
-            {selFile.size ? ` · ${selFile.size}` : ""}
-          </p>
-          {selFile.detail ? (
-            <p
-              className="m-0 mt-2 line-clamp-3 [overflow-wrap:anywhere] text-[12px] text-center text-muted-foreground"
-              dir="auto"
-            >
-              {selFile.detail}
-            </p>
-          ) : null}
-          <p className="m-0 self-stretch mt-3.5 pb-1.5 [box-shadow:inset_0_-0.5px_0_var(--border)] text-[12px] font-semibold text-foreground">
-            Tool call
-          </p>
-          <dl className="self-stretch grid grid-cols-[minmax(0,1fr)] gap-0 m-0">
-            {selFile.tool ? (
-              <div className={INFO_ROW}>
-                <dt className={INFO_DT}>Tool</dt>
-                <dd className={INFO_DD}>
-                  {selFile.logo ? (
-                    <span className="grid flex-none place-items-center w-3.5 h-3.5 [&>svg]:w-3 [&>svg]:h-3 [&>img]:w-3 [&>img]:h-3">
-                      {selFile.logo}
-                    </span>
-                  ) : null}
-                  <span className="min-w-0 truncate" dir="auto">
-                    {selFile.tool}
-                  </span>
-                </dd>
-              </div>
-            ) : null}
-            <div className={INFO_ROW}>
-              <dt className={INFO_DT}>Result</dt>
-              <dd className={INFO_DD}>
-                <Tag status={selFile.failed ? "failed" : "done"} />
-                {selFile.failed ? "Failed" : "Succeeded"}
-              </dd>
-            </div>
-            {selFile.duration ? (
-              <div className={INFO_ROW}>
-                <dt className={INFO_DT}>Duration</dt>
-                <dd className={INFO_DD}>{selFile.duration}</dd>
-              </div>
-            ) : null}
-            {selEntry?.owner ? (
-              <div className={INFO_ROW}>
-                <dt className={INFO_DT}>Called by</dt>
-                <dd className={INFO_DD}>
-                  <Folder id={selEntry.owner.id} size={14} />
-                  <span className="min-w-0 truncate" dir="auto">
-                    {nameOf(selEntry.owner)}
-                  </span>
-                </dd>
-              </div>
-            ) : null}
-            {selFile.updated ? (
-              <div className={INFO_ROW}>
-                <dt className={INFO_DT}>Called</dt>
-                <dd className={INFO_DD}>{selFile.updated}</dd>
-              </div>
-            ) : null}
-          </dl>
-        </>
-      ) : (
-        <>
-          <span
-            data-slot="agent-finder-preview-art"
-            className="grid justify-items-center content-center h-[108px] motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95 motion-safe:duration-[280ms] motion-safe:ease-[cubic-bezier(0.32,0.72,0.24,1)] motion-safe:fill-mode-both"
-          >
-            <Folder id={here?.id ?? title} size={88} busy={here?.status === "running"} />
-          </span>
-          <p
-            className="m-0 mt-1.5 max-w-full line-clamp-2 [overflow-wrap:anywhere] text-[15px] font-semibold leading-5 text-center text-foreground"
-            dir="auto"
-          >
-            {heading}
-          </p>
-          <p className="m-0 text-[12px] text-muted-foreground">
-            {here ? contents(here) : count(items.length, "agent", "agents")}
-            {running ? `, ${running} running` : ""}
-          </p>
-          {!here && subtitle ? (
-            <p
-              className="m-0 mt-2 line-clamp-3 [overflow-wrap:anywhere] text-[12px] text-center text-muted-foreground"
-              dir="auto"
-            >
-              {subtitle}
-            </p>
-          ) : null}
-          <p className="m-0 self-stretch mt-3.5 pb-1.5 [box-shadow:inset_0_-0.5px_0_var(--border)] text-[12px] font-semibold text-foreground">
-            {here ? "This folder" : "This run"}
-          </p>
-          <dl className="self-stretch grid grid-cols-[minmax(0,1fr)] gap-0 m-0">
-            <div className={INFO_ROW}>
-              <dt className={INFO_DT}>Agents</dt>
-              <dd className={INFO_DD}>{num(sum.agents)}</dd>
-            </div>
-            <div className={INFO_ROW}>
-              <dt className={INFO_DT}>Tool calls</dt>
-              <dd className={INFO_DD}>{num(sum.calls)}</dd>
-            </div>
-            {sum.failed ? (
-              <div className={INFO_ROW}>
-                <dt className={INFO_DT}>Failed calls</dt>
-                <dd className={cn(INFO_DD, "text-destructive")} data-bad="">
-                  <Tag status="failed" />
-                  {num(sum.failed)}
-                </dd>
-              </div>
-            ) : null}
-            <div className={INFO_ROW}>
-              <dt className={INFO_DT}>Tokens</dt>
-              <dd className={INFO_DD}>{num(sum.tokens)}</dd>
-            </div>
-            <div className={INFO_ROW}>
-              <dt className={INFO_DT}>Cost</dt>
-              <dd className={INFO_DD}>{money(sum.cost)}</dd>
-            </div>
-          </dl>
-        </>
-      )}
-    </>
-  );
+  const preview = renderPreview({
+    title,
+    subtitle,
+    here,
+    items,
+    heading,
+    selEntry,
+    sel,
+    selFile,
+    running,
+    sum,
+  });
 
   return (
     <div
@@ -2363,3 +1585,704 @@ export function RunArtifactBrowser({
 }
 
 export default RunArtifactBrowser;
+
+function useArtifactNavigation(agents: FinderAgent[], defaultView: "list" | "icons") {
+  const all = useMemo(() => flatten(agents), [agents]);
+  const byId = useMemo(() => new Map(all.map((f) => [f.a.id, f])), [all]);
+
+  // Where you are – a folder (its path of ids) – with Finder's back and forward
+  const [history, setHistory] = useState<{
+    list: Place[];
+    at: number;
+  }>({
+    list: [{ kind: "folder", path: [] }],
+    at: 0,
+  });
+  const place = history.list[history.at];
+  const go = useCallback((p: Place) => {
+    setHistory((h) =>
+      same(h.list[h.at], p)
+        ? h
+        : {
+            list: [...h.list.slice(0, h.at + 1), p],
+            at: h.at + 1,
+          },
+    );
+    setQuery("");
+  }, []);
+  const back = () =>
+    setHistory((h) => ({
+      ...h,
+      at: Math.max(0, h.at - 1),
+    }));
+  const forward = () =>
+    setHistory((h) => ({
+      ...h,
+      at: Math.min(h.list.length - 1, h.at + 1),
+    }));
+
+  // The folder's path, ids that no longer exist dropped
+  const path = place.path.map((id) => byId.get(id)?.a).filter((a): a is FinderAgent => !!a);
+  const here = path[path.length - 1];
+  const [query, setQuery] = useState("");
+  const [view, setView] = useState<"icons" | "list">(defaultView);
+  const placeKey = JSON.stringify(place.path);
+  const items = useMemo(() => {
+    const list: Entry[] = here
+      ? entriesOf(here)
+      : agents.map((a) => ({
+          id: a.id,
+          name: nameOf(a),
+          agent: a,
+        }));
+    const q = query.trim().toLowerCase();
+    return q ? list.filter((e) => matches(e, q)) : list;
+  }, [here, agents, query]);
+  return {
+    byId,
+    history,
+    place,
+    go,
+    back,
+    forward,
+    path,
+    here,
+    query,
+    setQuery,
+    view,
+    setView,
+    placeKey,
+    items,
+  };
+}
+
+function useArtifactLayout(view: "list" | "icons", placeKey: string, items: Entry[]) {
+  const grid = useRef<HTMLDivElement>(null);
+  const [gw, setGw] = useState(0);
+  const [spots, setSpots] = useState<Record<string, Record<string, FinderPoint>>>({});
+  const layout = useMemo(
+    () => layoutIcons(items, gw, spots[placeKey]),
+    [items, spots, placeKey, gw],
+  );
+
+  useLayoutEffect(() => {
+    const el = grid.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setGw(el.clientWidth));
+    ro.observe(el);
+    setGw(el.clientWidth);
+    return () => ro.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [placeKey, view]);
+  return { grid, setSpots, layout };
+}
+
+function useArtifactSelection({
+  onSelect,
+  root,
+  place,
+  grid,
+}: {
+  onSelect: RunArtifactBrowserProps["onSelect"];
+  root: React.RefObject<HTMLDivElement | null>;
+  place: Place;
+  grid: React.RefObject<HTMLDivElement | null>;
+}) {
+  const [selected, setSelected] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState<Set<string>>(new Set());
+  const select = (e: Entry | null) => {
+    setSelected(e?.id ?? null);
+    if (e?.file) onSelect?.(e.owner ?? null, e.file);
+    else onSelect?.(e?.agent ?? null);
+  };
+
+  // Leaving a folder clears the selection – the place you came from is selected again when you go back
+  const lastPlace = useRef(place);
+  useEffect(() => {
+    if (same(lastPlace.current, place)) return;
+    const prevPath = lastPlace.current.path;
+    lastPlace.current = place;
+    // Going up: the folder you came out of is selected
+    const came = prevPath.length > place.path.length ? prevPath[place.path.length] : null;
+    setSelected(came);
+    setExpanded(new Set());
+    // With the keyboard in the window, it moves into the folder too – onto the one you came out of, or the first item
+    if (root.current?.contains(getActiveElement()) || getActiveElement() === document.body)
+      scheduleMotionFrame(() => {
+        const g = grid.current;
+        const el =
+          (came && g?.querySelector<HTMLElement>(`[data-item="${CSS.escape(came)}"]`)) ||
+          g?.querySelector<HTMLElement>("[data-item]") ||
+          g;
+        el?.focus({
+          preventScroll: true,
+        });
+      });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [place]);
+  return { selected, expanded, setExpanded, select };
+}
+
+function useArtifactMenu({
+  onAction,
+  wide,
+  view,
+  placeKey,
+  select,
+  showLook,
+  open,
+  setSheet,
+  focusItem,
+}: {
+  onAction: RunArtifactBrowserProps["onAction"];
+  wide: boolean;
+  view: "list" | "icons";
+  placeKey: string;
+  select: (e: Entry | null) => void;
+  showLook: (e: Entry) => void;
+  open: (e: Entry) => void;
+  setSheet: React.Dispatch<React.SetStateAction<boolean>>;
+  focusItem: (id: string) => void;
+}) {
+  const [menu, setMenu] = useState<{
+    x: number;
+    y: number;
+    e: Entry;
+  } | null>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const menuAt = useRef(0);
+  const openMenu = (x: number, y: number, e: Entry) => {
+    select(e);
+    setMenu({ x, y, e });
+  };
+  const closeMenu = (backToItem = true) => {
+    const id = menu?.e.id;
+    setMenu(null);
+    if (backToItem && id) focusItem(id);
+  };
+
+  const menuItems = (e: Entry): MenuItem[] => {
+    const list: MenuItem[] = e.file
+      ? [
+          { id: "quick-look", label: "Quick Look", icon: <EyeIcon />, keys: "Space" },
+          { id: "info", label: "Get Info", icon: <InfoIcon />, keys: "⌘I" },
+          "sep",
+          ...(e.file.failed
+            ? [{ id: "retry", label: "Retry call", icon: <RetryIcon /> } as const]
+            : []),
+          ...(e.file.request
+            ? [{ id: "copy-request", label: "Copy request", icon: <CopyIcon /> } as const]
+            : []),
+          ...(e.file.response
+            ? [
+                {
+                  id: "copy-response",
+                  label: e.file.failed ? "Copy error" : "Copy response",
+                  icon: <CopyIcon />,
+                } as const,
+              ]
+            : []),
+          "sep",
+          { id: "remove", label: "Delete", icon: <TrashIcon />, danger: true },
+        ]
+      : [
+          { id: "open", label: "Open", icon: <FolderOpenIcon />, keys: "⌘O" },
+          { id: "info", label: "Get Info", icon: <InfoIcon />, keys: "⌘I" },
+          "sep",
+          ...(e.agent!.status === "running"
+            ? ([
+                { id: "pause", label: "Pause agent", icon: <PauseIcon /> },
+                { id: "restart", label: "Restart", icon: <RetryIcon /> },
+              ] as const)
+            : ([
+                {
+                  id: "start",
+                  label:
+                    e.agent!.status === "done"
+                      ? "Run again"
+                      : e.agent!.status === "failed"
+                        ? "Retry"
+                        : "Start agent",
+                  icon:
+                    e.agent!.status === "done" || e.agent!.status === "failed" ? (
+                      <RetryIcon />
+                    ) : (
+                      <PlayIcon />
+                    ),
+                },
+              ] as const)),
+          { id: "duplicate", label: "Duplicate", icon: <DuplicateIcon />, keys: "⌘D" },
+          { id: "copy-id", label: "Copy agent ID", icon: <LinkIcon /> },
+          "sep",
+          { id: "remove", label: "Stop and remove", icon: <TrashIcon />, danger: true },
+        ];
+    // No line at the top, the bottom or twice in a row
+    return list.filter(
+      (m, k) => m !== "sep" || (k > 0 && k < list.length - 1 && list[k - 1] !== "sep"),
+    );
+  };
+
+  const act = (id: FinderAction, e: Entry) => {
+    setMenu(null);
+    if (id === "open") open(e);
+    else if (id === "quick-look") showLook(e);
+    else {
+      if (id === "info") {
+        select(e);
+        if (!wide) setSheet(true);
+      }
+      const text =
+        id === "copy-id"
+          ? e.agent?.id
+          : id === "copy-request"
+            ? e.file?.request
+            : id === "copy-response"
+              ? e.file?.response
+              : undefined;
+      if (text) navigator.clipboard?.writeText(text).catch(() => {});
+      if (id !== "info" || wide) focusItem(e.id);
+    }
+    const owner = e.agent ?? e.owner;
+    if (owner) onAction?.(id, owner, e.file);
+  };
+
+  // The menu sits at the pointer, inside the window's edges – it opens upwards when there's no room below
+  useLayoutEffect(() => {
+    const el = menuRef.current;
+    if (!menu || !el) return;
+    if ("showPopover" in el && !el.matches(":popover-open")) el.showPopover();
+    const pad = 8;
+    const vw = document.documentElement.clientWidth || window.innerWidth;
+    const vh = window.innerHeight;
+    const upOpen = menu.y + el.offsetHeight > vh - pad;
+    el.style.left = `${Math.max(pad, Math.min(menu.x, vw - el.offsetWidth - pad))}px`;
+    el.style.top = `${upOpen ? Math.max(pad, menu.y - el.offsetHeight) : menu.y}px`;
+    el.dataset.up = upOpen ? "true" : "false";
+    el.querySelector<HTMLElement>("[role=menuitem]")?.focus({
+      preventScroll: true,
+    });
+    const away = (ev: Event) => !el.contains(getEventTarget(ev) as Node) && setMenu(null);
+    const gone = (ev: Event) => !el.contains(ev.target as Node) && setMenu(null);
+    document.addEventListener("pointerdown", away, true);
+    window.addEventListener("scroll", gone, true);
+    window.addEventListener("resize", gone);
+    return () => {
+      document.removeEventListener("pointerdown", away, true);
+      window.removeEventListener("scroll", gone, true);
+      window.removeEventListener("resize", gone);
+    };
+  }, [menu]);
+  useEffect(() => setMenu(null), [placeKey, view]);
+  return { menu, setMenu, menuRef, menuAt, openMenu, closeMenu, menuItems, act };
+}
+
+function useIconDrag({
+  view,
+  onArrange,
+  here,
+  placeKey,
+  items,
+  grid,
+  setSpots,
+  layout,
+  setMenu,
+}: {
+  view: "icons" | "list";
+  onArrange: RunArtifactBrowserProps["onArrange"];
+  here: FinderAgent | undefined;
+  placeKey: string;
+  items: Entry[];
+  grid: React.RefObject<HTMLDivElement | null>;
+  setSpots: React.Dispatch<React.SetStateAction<Record<string, Record<string, FinderPoint>>>>;
+  layout: ReturnType<typeof useArtifactLayout>["layout"];
+  setMenu: React.Dispatch<React.SetStateAction<{ x: number; y: number; e: Entry } | null>>;
+}) {
+  const [dragging, setDragging] = useState<string | null>(null);
+  // Only an icon moved with ⌥ and an arrow glides; everything else (a drop, the window resizing) is placed at once
+  const [glide, setGlide] = useState<string | null>(null);
+  const glideT = useRef(0);
+  const drag = useRef<{
+    id: string;
+    el: HTMLElement;
+    sx: number;
+    sy: number;
+    st: number;
+    x0: number;
+    y0: number;
+    x: number;
+    y: number;
+    on: boolean;
+  } | null>(null);
+
+  // Put an icon somewhere: from then on every icon in the folder keeps its place
+  const putAt = (id: string, p: FinderPoint) => {
+    const allSpots: Record<string, FinderPoint> = Object.fromEntries(layout.at);
+    allSpots[id] = layout.clamp(p);
+    setSpots((s) => ({
+      ...s,
+      [placeKey]: allSpots,
+    }));
+    onArrange?.(allSpots, here ?? null);
+  };
+
+  const release = useRef<() => void>(undefined);
+  useEffect(() => {
+    setDragging(null);
+    setGlide(null);
+    return () => {
+      window.clearTimeout(glideT.current);
+      release.current?.();
+    };
+  }, [placeKey, view]);
+  const startDrag = (ev: ReactPointerEvent<HTMLElement>, x: Entry) => {
+    const g = grid.current;
+    const p = layout.at.get(x.id);
+    if (ev.button !== 0 || !g || !p) return;
+    release.current?.();
+    drag.current = {
+      id: x.id,
+      el: ev.currentTarget,
+      sx: ev.clientX,
+      sy: ev.clientY,
+      st: g.scrollTop,
+      x0: p.x,
+      y0: p.y,
+      x: p.x,
+      y: p.y,
+      on: false,
+    };
+    const move = (e: PointerEvent) => {
+      const d = drag.current;
+      if (!d || !grid.current) return;
+      if (!d.on) {
+        if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 4) return;
+        d.on = true;
+        setDragging(d.id);
+        setMenu(null);
+      }
+      e.preventDefault();
+      const gr = grid.current.getBoundingClientRect();
+      // Near the top or bottom edge the folder scrolls along
+      if (e.clientY > gr.bottom - 28) grid.current.scrollTop += 10;
+      else if (e.clientY < gr.top + 28) grid.current.scrollTop -= 10;
+      // Whole pixels, the same the drop keeps – so the icon lands exactly where it's held
+      d.x = Math.round(
+        Math.max(0, Math.min(grid.current.clientWidth - d.el.offsetWidth, d.x0 + e.clientX - d.sx)),
+      );
+      d.y = Math.round(Math.max(0, d.y0 + e.clientY - d.sy + grid.current.scrollTop - d.st));
+      d.el.style.transform = `translate(${d.x}px, ${d.y}px)`;
+    };
+    release.current = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
+      drag.current = null;
+      release.current = undefined;
+    };
+    function onPointerUp() {
+      const d = drag.current;
+      release.current?.();
+      if (!d?.on) return;
+      putAt(d.id, { x: d.x, y: d.y });
+      setDragging(null);
+    }
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("pointercancel", onPointerUp);
+  };
+
+  // The nearest icon in a direction – for the arrow keys, now that icons sit anywhere
+  const near = (id: string, key: string) => {
+    const p = layout.at.get(id);
+    if (!p) return undefined;
+    let best: Entry | undefined;
+    let score = Infinity;
+    items.forEach((e) => {
+      const q = layout.at.get(e.id);
+      if (e.id === id || !q) return;
+      const dx = q.x - p.x;
+      const dy = q.y - p.y;
+      const [main, cross] =
+        key === "ArrowRight"
+          ? [dx, dy]
+          : key === "ArrowLeft"
+            ? [-dx, dy]
+            : key === "ArrowDown"
+              ? [dy, dx]
+              : [-dy, dx];
+      if (main < 8) return;
+      const sc = main + Math.abs(cross) * 2;
+      if (sc < score) ((score = sc), (best = e));
+    });
+    return best;
+  };
+  return { dragging, glide, setGlide, glideT, putAt, startDrag, near };
+}
+
+function usePreviewSheet(wide: boolean, selected: string | null, focusItem: (id: string) => void) {
+  const [sheet, setSheet] = useState(false);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (wide || !selected) setSheet(false);
+  }, [wide, selected]);
+  useEffect(() => {
+    if (sheet)
+      scheduleMotionFrame(() =>
+        sheetRef.current
+          ?.querySelector<HTMLElement>('[data-slot="agent-finder-look-close"]')
+          ?.focus(),
+      );
+  }, [sheet]);
+  const closeSheet = () => {
+    setSheet(false);
+    if (selected) focusItem(selected);
+  };
+  return { sheet, setSheet, sheetRef, closeSheet };
+}
+
+function renderPreview({
+  title,
+  subtitle,
+  here,
+  items,
+  heading,
+  selEntry,
+  sel,
+  selFile,
+  running,
+  sum,
+}: {
+  title: string;
+  subtitle: string | undefined;
+  here: FinderAgent | undefined;
+  items: Entry[];
+  heading: string;
+  selEntry: Entry | undefined;
+  sel: FinderAgent | undefined;
+  selFile: FinderFile | undefined;
+  running: number;
+  sum: { agents: number; calls: number; failed: number; tokens: number; cost: number };
+}) {
+  return (
+    <>
+      {sel ? (
+        <>
+          <span
+            data-slot="agent-finder-preview-art"
+            className="grid justify-items-center content-center h-[108px] motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95 motion-safe:duration-[280ms] motion-safe:ease-[cubic-bezier(0.32,0.72,0.24,1)] motion-safe:fill-mode-both"
+          >
+            <Folder id={sel.id} size={88} busy={sel.status === "running"} />
+            {sel.status === "running" ? (
+              <Progress value={sel.progress} className="w-[72px] mt-1.5" />
+            ) : null}
+          </span>
+          <p
+            className="m-0 mt-1.5 max-w-full line-clamp-2 [overflow-wrap:anywhere] text-[15px] font-semibold leading-5 text-center text-foreground"
+            dir="auto"
+          >
+            {nameOf(sel)}
+          </p>
+          <p className="m-0 text-[12px] text-muted-foreground">
+            Agent{sizeOf(sel) ? ` · ${contents(sel)}` : ""}
+          </p>
+          {sel.task ? (
+            <p
+              className="m-0 mt-2 line-clamp-3 [overflow-wrap:anywhere] text-[12px] text-center text-muted-foreground"
+              dir="auto"
+            >
+              {sel.task}
+            </p>
+          ) : null}
+          <p className="m-0 self-stretch mt-3.5 pb-1.5 [box-shadow:inset_0_-0.5px_0_var(--border)] text-[12px] font-semibold text-foreground">
+            Information
+          </p>
+          <dl className="self-stretch grid grid-cols-[minmax(0,1fr)] gap-0 m-0">
+            <div className={INFO_ROW}>
+              <dt className={INFO_DT}>Status</dt>
+              <dd className={INFO_DD}>
+                <Tag status={sel.status} />
+                {sel.status ? STATUS[sel.status] : "–"}
+              </dd>
+            </div>
+            {sel.model ? (
+              <div className={INFO_ROW}>
+                <dt className={INFO_DT}>Model</dt>
+                <dd className={INFO_DD}>
+                  {sel.logo ? (
+                    <span className="grid flex-none place-items-center w-3.5 h-3.5 [&>svg]:w-3 [&>svg]:h-3 [&>img]:w-3 [&>img]:h-3">
+                      {sel.logo}
+                    </span>
+                  ) : null}
+                  <span className="min-w-0 truncate" dir="auto">
+                    {sel.model}
+                  </span>
+                </dd>
+              </div>
+            ) : null}
+            {failedIn(sel) ? (
+              <div className={INFO_ROW}>
+                <dt className={INFO_DT}>Failed calls</dt>
+                <dd className={cn(INFO_DD, "text-destructive")} data-bad="">
+                  <Tag status="failed" />
+                  {failedIn(sel)}
+                </dd>
+              </div>
+            ) : null}
+            {sel.tokens !== undefined && Number.isFinite(sel.tokens) ? (
+              <div className={INFO_ROW}>
+                <dt className={INFO_DT}>Tokens</dt>
+                <dd className={INFO_DD}>{num(sel.tokens)}</dd>
+              </div>
+            ) : null}
+            {sel.cost !== undefined && Number.isFinite(sel.cost) ? (
+              <div className={INFO_ROW}>
+                <dt className={INFO_DT}>Cost</dt>
+                <dd className={INFO_DD}>{money(sel.cost)}</dd>
+              </div>
+            ) : null}
+            {sel.updated ? (
+              <div className={INFO_ROW}>
+                <dt className={INFO_DT}>Last active</dt>
+                <dd className={INFO_DD}>{sel.updated}</dd>
+              </div>
+            ) : null}
+          </dl>
+        </>
+      ) : selFile ? (
+        <>
+          <span
+            data-slot="agent-finder-preview-art"
+            className="grid justify-items-center content-center h-[108px] motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95 motion-safe:duration-[280ms] motion-safe:ease-[cubic-bezier(0.32,0.72,0.24,1)] motion-safe:fill-mode-both"
+          >
+            <Doc file={selFile} size={88} />
+          </span>
+          <p
+            className="m-0 mt-1.5 max-w-full line-clamp-2 [overflow-wrap:anywhere] text-[15px] font-semibold leading-5 text-center text-foreground"
+            dir="auto"
+          >
+            {fileName(selFile)}
+          </p>
+          <p className="m-0 text-[12px] text-muted-foreground">
+            {kindOf(selFile)}
+            {selFile.size ? ` · ${selFile.size}` : ""}
+          </p>
+          {selFile.detail ? (
+            <p
+              className="m-0 mt-2 line-clamp-3 [overflow-wrap:anywhere] text-[12px] text-center text-muted-foreground"
+              dir="auto"
+            >
+              {selFile.detail}
+            </p>
+          ) : null}
+          <p className="m-0 self-stretch mt-3.5 pb-1.5 [box-shadow:inset_0_-0.5px_0_var(--border)] text-[12px] font-semibold text-foreground">
+            Tool call
+          </p>
+          <dl className="self-stretch grid grid-cols-[minmax(0,1fr)] gap-0 m-0">
+            {selFile.tool ? (
+              <div className={INFO_ROW}>
+                <dt className={INFO_DT}>Tool</dt>
+                <dd className={INFO_DD}>
+                  {selFile.logo ? (
+                    <span className="grid flex-none place-items-center w-3.5 h-3.5 [&>svg]:w-3 [&>svg]:h-3 [&>img]:w-3 [&>img]:h-3">
+                      {selFile.logo}
+                    </span>
+                  ) : null}
+                  <span className="min-w-0 truncate" dir="auto">
+                    {selFile.tool}
+                  </span>
+                </dd>
+              </div>
+            ) : null}
+            <div className={INFO_ROW}>
+              <dt className={INFO_DT}>Result</dt>
+              <dd className={INFO_DD}>
+                <Tag status={selFile.failed ? "failed" : "done"} />
+                {selFile.failed ? "Failed" : "Succeeded"}
+              </dd>
+            </div>
+            {selFile.duration ? (
+              <div className={INFO_ROW}>
+                <dt className={INFO_DT}>Duration</dt>
+                <dd className={INFO_DD}>{selFile.duration}</dd>
+              </div>
+            ) : null}
+            {selEntry?.owner ? (
+              <div className={INFO_ROW}>
+                <dt className={INFO_DT}>Called by</dt>
+                <dd className={INFO_DD}>
+                  <Folder id={selEntry.owner.id} size={14} />
+                  <span className="min-w-0 truncate" dir="auto">
+                    {nameOf(selEntry.owner)}
+                  </span>
+                </dd>
+              </div>
+            ) : null}
+            {selFile.updated ? (
+              <div className={INFO_ROW}>
+                <dt className={INFO_DT}>Called</dt>
+                <dd className={INFO_DD}>{selFile.updated}</dd>
+              </div>
+            ) : null}
+          </dl>
+        </>
+      ) : (
+        <>
+          <span
+            data-slot="agent-finder-preview-art"
+            className="grid justify-items-center content-center h-[108px] motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95 motion-safe:duration-[280ms] motion-safe:ease-[cubic-bezier(0.32,0.72,0.24,1)] motion-safe:fill-mode-both"
+          >
+            <Folder id={here?.id ?? title} size={88} busy={here?.status === "running"} />
+          </span>
+          <p
+            className="m-0 mt-1.5 max-w-full line-clamp-2 [overflow-wrap:anywhere] text-[15px] font-semibold leading-5 text-center text-foreground"
+            dir="auto"
+          >
+            {heading}
+          </p>
+          <p className="m-0 text-[12px] text-muted-foreground">
+            {here ? contents(here) : count(items.length, "agent", "agents")}
+            {running ? `, ${running} running` : ""}
+          </p>
+          {!here && subtitle ? (
+            <p
+              className="m-0 mt-2 line-clamp-3 [overflow-wrap:anywhere] text-[12px] text-center text-muted-foreground"
+              dir="auto"
+            >
+              {subtitle}
+            </p>
+          ) : null}
+          <p className="m-0 self-stretch mt-3.5 pb-1.5 [box-shadow:inset_0_-0.5px_0_var(--border)] text-[12px] font-semibold text-foreground">
+            {here ? "This folder" : "This run"}
+          </p>
+          <dl className="self-stretch grid grid-cols-[minmax(0,1fr)] gap-0 m-0">
+            <div className={INFO_ROW}>
+              <dt className={INFO_DT}>Agents</dt>
+              <dd className={INFO_DD}>{num(sum.agents)}</dd>
+            </div>
+            <div className={INFO_ROW}>
+              <dt className={INFO_DT}>Tool calls</dt>
+              <dd className={INFO_DD}>{num(sum.calls)}</dd>
+            </div>
+            {sum.failed ? (
+              <div className={INFO_ROW}>
+                <dt className={INFO_DT}>Failed calls</dt>
+                <dd className={cn(INFO_DD, "text-destructive")} data-bad="">
+                  <Tag status="failed" />
+                  {num(sum.failed)}
+                </dd>
+              </div>
+            ) : null}
+            <div className={INFO_ROW}>
+              <dt className={INFO_DT}>Tokens</dt>
+              <dd className={INFO_DD}>{num(sum.tokens)}</dd>
+            </div>
+            <div className={INFO_ROW}>
+              <dt className={INFO_DT}>Cost</dt>
+              <dd className={INFO_DD}>{money(sum.cost)}</dd>
+            </div>
+          </dl>
+        </>
+      )}
+    </>
+  );
+}
