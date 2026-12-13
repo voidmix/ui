@@ -1,0 +1,42 @@
+packages/ui/src/data-view.tsx
+  s_e55190b31b2b4c::t_b1f4fa90e857f9 2-187
+  s_e55190b31b2b4c::t_2160ce61dd9555 1,188
+packages/ui/tests/application.test.tsx
+  s_e55190b31b2b4c::t_b1f4fa90e857f9 39-50,52-65
+  s_e55190b31b2b4c::t_10841d60890b8b 51,66
+packages/ui/src/lib/csv.ts
+  s_e55190b31b2b4c::t_b1f4fa90e857f9 2-61
+  s_e55190b31b2b4c::t_0cbe5da4695738 1,62
+packages/ui/src/integrations/tanstack-form/schema.tsx
+  s_e55190b31b2b4c::t_b1f4fa90e857f9 2-308
+  s_e55190b31b2b4c::t_7fc3b0415408f3 1,309
+examples/workspace/src/main.tsx
+  s_e55190b31b2b4c::t_b1f4fa90e857f9 30,78,189-192
+  s_e55190b31b2b4c::t_61ad7707e73d8a 5
+examples/workspace/src/screens/projects.tsx
+  s_e55190b31b2b4c::t_b1f4fa90e857f9 1-248
+packages/ui/src/integrations/tanstack-table.tsx
+  s_e55190b31b2b4c::t_b1f4fa90e857f9 30-31,313-351
+  s_e55190b31b2b4c::t_e3e3b0b28303c3 6-7
+scripts/test-workspace.mjs
+  s_e55190b31b2b4c::t_b1f4fa90e857f9 110-117
+  s_e55190b31b2b4c::t_799ce7d658e7f3 73,102-109,118-119
+packages/ui/package.json
+  s_e55190b31b2b4c::t_6ba89f959868bc 185-194
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "989fc91ceb6361b82c2c5e97d3c04a88e837fb9d",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
