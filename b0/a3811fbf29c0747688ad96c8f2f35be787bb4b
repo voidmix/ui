@@ -1,0 +1,38 @@
+tests/ui/regressions.mjs
+  s_e55190b31b2b4c::t_a03bb4cf25b414 283
+  s_e55190b31b2b4c::t_cfb19e7a3affae 254-282,284
+packages/ui/src/agent/conversation.tsx
+  s_e55190b31b2b4c::t_ffe8eea013e489 2,55-63,66-70
+packages/ui/src/agent/workspace.tsx
+  s_e55190b31b2b4c::t_73fc282b234c7b 7,323-334,349,351,374,443-447,454
+packages/ui/src/components/chat-composer.tsx
+  s_e55190b31b2b4c::t_8607c5ed477b5a 21,116,122,158,261-262,266
+packages/ui/src/components/quick-chat.tsx
+  s_e55190b31b2b4c::t_dad504c892c270 3,14,70,72,87
+packages/ui/src/components/run-artifact-browser.tsx
+  s_e55190b31b2b4c::t_375ac331a6a0b4 276-277,842,877,911,921,933,935-937,955,1199
+packages/ui/src/internal/use-composer-delivery.ts
+  s_e55190b31b2b4c::t_68c7f590fa3ec8 1-56
+packages/ui/src/internal/use-composer-draft.ts
+  s_e55190b31b2b4c::t_9eba0cb7a5b972 16,18-23,26
+packages/ui/src/internal/use-transaction.ts
+  s_e55190b31b2b4c::t_86c6926f06dd8e 13-17,29-32
+tests/ui/fixtures.tsx
+  s_e55190b31b2b4c::t_dfc47880f3102d 1-2,108-136,639
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "b0a3811fbf29c0747688ad96c8f2f35be787bb4b",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
