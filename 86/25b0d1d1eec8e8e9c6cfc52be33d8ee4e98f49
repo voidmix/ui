@@ -1,0 +1,40 @@
+tests/ui/theme.html
+  s_e55190b31b2b4c::t_4a9a635d430585 17,60-65
+ROADMAP.md
+  s_e55190b31b2b4c::t_7c9e7654b4f6ff 61-62,64-69,72
+  s_e55190b31b2b4c::t_5516c8a8ee7bf8 3,63
+packages/ui/src/components/card.tsx
+  s_e55190b31b2b4c::t_7e442e3cada3bb 76-80,91-96,122-125
+packages/ui/src/blocks/hero-section.tsx
+  s_e55190b31b2b4c::t_06538120219e52 7,24-40,105,116,123,129-130,149-150,169-170,189-192,207,212,244,248-249,263,267-268
+  s_e55190b31b2b4c::t_db0aaf474a0ec0 131-148,151-168,171-188,193,260-262,264,266
+tests/ui/fixtures.tsx
+  s_e55190b31b2b4c::t_06538120219e52 1,560-564
+tests/ui/regressions.mjs
+  s_e55190b31b2b4c::t_06538120219e52 214-228
+apps/docs/content/blocks/hero-section.mdx
+  s_e55190b31b2b4c::t_06538120219e52 16
+tests/ui/theme.mjs
+  s_e55190b31b2b4c::t_7e442e3cada3bb 23-34
+  s_e55190b31b2b4c::t_4a9a635d430585 22,35-37
+.changeset/localize-hero-preview.md
+  s_e55190b31b2b4c::t_06538120219e52 1-5
+.changeset/responsive-card-header.md
+  s_e55190b31b2b4c::t_4a9a635d430585 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "8625b0d1d1eec8e8e9c6cfc52be33d8ee4e98f49",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
