@@ -11,6 +11,10 @@ description: "Write a message, attach context and choose how much permission to 
 
 ## Usage
 
+Return the delivery promise from `onSend`. A rejection displays an error for the submitted draft. Returning `false` keeps the draft without showing an error. Editing during delivery protects the new draft even if you type the same text again.
+
+Use `VoidmixProvider` to customize `messages.failure`, `messages.send` and `messages.voiceInput`. Set the `placeholder` prop to override the localized prompt for a single composer.
+
 ```tsx
 import { ChatComposer } from "@voidmix/ui/components/chat-composer";
 ```

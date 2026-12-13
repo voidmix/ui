@@ -32,7 +32,7 @@ export async function createScreenSourceCatalog(appDir: string, watch: WatchFile
         ...["accessibility", "format", "is-typing", "canvas", "recent-chats"].map((name) =>
           join(screenDir, "internal", name + ".ts"),
         ),
-        ...["pixel-pattern", "reduced-motion", "use-now"].map((name) =>
+        ...["pixel-pattern", "reduced-motion", "use-page-visibility", "use-now"].map((name) =>
           join(libraryDir, "internal", name + ".ts"),
         ),
       ],
