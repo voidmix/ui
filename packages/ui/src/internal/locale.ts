@@ -22,6 +22,16 @@ export type VoidmixMessages = Partial<
     | "agents"
     | "dismiss"
     | "recap"
+    | "alwaysAllow"
+    | "always"
+    | "edit"
+    | "refresh"
+    | "expiresIn"
+    | "low"
+    | "medium"
+    | "high"
+    | "riskSuffix"
+    | "pauseHint"
     | "justNow",
     string
   >

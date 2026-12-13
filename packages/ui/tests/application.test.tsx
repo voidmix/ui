@@ -76,3 +76,73 @@ test("spreadsheet pastes validate the entire range and protect read-only cells",
   expect(() => pasteRange(rows, columns, col.read, 0, 0, "A\tB")).toThrow();
   expect(() => pasteRange(rows, columns, col.read, 1, 0, "X\nY")).toThrow();
 });
+
+import { AgentComposer, MessageList, ApprovalPreview } from "../src/agent/workspace";
+import { validCron, SecretField, KeyValueEditor } from "../src/settings-fields";
+import { ApprovalCard } from "../src/components/approval-card";
+import { StreamingMarkdown } from "../src/integrations/markdown";
+
+test("workspace handles stale models, uploads and disabled links", () => {
+  const html = renderToStaticMarkup(
+    <VoidmixProvider locale="zh-CN">
+      <MessageList>
+        <StreamingMarkdown links="text">
+          {
+            "[site](https://example.org) ![alt](https://example.org/a.png) <script>alert(1)</script>"
+          }
+        </StreamingMarkdown>
+      </MessageList>
+      <AgentComposer
+        defaultValue="hello"
+        model="removed"
+        models={[]}
+        attachments={[{ id: "p", name: "a.png", progress: 25 }]}
+        onSend={() => {}}
+      />
+      <ApprovalPreview kind="diff" text={"+<script>\n-remove"} />
+    </VoidmixProvider>,
+  );
+  expect(html).toContain('role="log"');
+  expect(html).toContain("模型已失效");
+  expect(html).toContain("<progress");
+  expect(html).not.toMatch(/<a |<img|<script/);
+  expect(html).toContain("alt");
+  expect(html).toContain("&lt;script&gt;");
+});
+test("server deadlines fail closed", () => {
+  for (const expiresAt of [0, Number.NaN]) {
+    const html = renderToStaticMarkup(
+      <ApprovalCard title="Request" expiresAt={expiresAt} onRefresh={() => {}} />,
+    );
+    expect(html).toContain("Expired");
+    expect(html).toContain("Refresh");
+  }
+});
+test("settings validate schedule ranges and duplicate keys", () => {
+  for (const s of ["*/15 9-17 * * 1-5", "0 0 1,15 * 0,7"]) expect(validCron(s)).toBe(true);
+  for (const s of [
+    "* *",
+    "60 * * * *",
+    "0 24 * * *",
+    "*/0 * * * *",
+    "0 * 0 * *",
+    "0 * * 13 *",
+    "0 * * * 7-1",
+  ])
+    expect(validCron(s)).toBe(false);
+  const html = renderToStaticMarkup(
+    <>
+      <SecretField label="Token" />
+      <KeyValueEditor
+        label="Headers"
+        onChange={() => {}}
+        value={[
+          { id: "1", key: "x", value: "a" },
+          { id: "2", key: " x ", value: "b" },
+        ]}
+      />
+    </>,
+  );
+  expect(html).toContain('type="password"');
+  expect(html).toContain("Duplicate key");
+});

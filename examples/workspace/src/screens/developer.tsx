@@ -1,3 +1,4 @@
+import { KeyValueEditor, type SettingEntry } from "@voidmix/ui/settings-fields";
 import { useState, lazy, Suspense } from "react";
 import { SettingsPage } from "@voidmix/ui/settings";
 const CodeEditor = lazy(() =>
@@ -15,6 +16,7 @@ import { useVoidmix } from "@voidmix/ui/ui/voidmix-provider";
 export function Developer({ dark = false }: { dark?: boolean }) {
   const zh = useVoidmix().locale.startsWith("zh"),
     t = (en: string, cn: string) => (zh ? cn : en);
+  const [headers, setHeaders] = useState<SettingEntry[]>([]);
   const [code, edit] = useState('{\n  "name": "Orbit",\n  "retries": 3\n}'),
     [logs, log] = useState<TerminalLogLine[]>([]),
     [html, write] = useState("<h1>Orbit</h1>"),
@@ -67,6 +69,23 @@ export function Developer({ dark = false }: { dark?: boolean }) {
                   <Button className="justify-self-start" onClick={validate}>
                     {t("Validate JSON", "校验 JSON")}
                   </Button>
+                  <KeyValueEditor
+                    label={t("Request headers", "请求头")}
+                    value={headers}
+                    onChange={setHeaders}
+                  />
+                  {headers.length > 0 &&
+                    headers.every((h) => h.key.trim()) &&
+                    new Set(headers.map((h) => h.key.trim().toLowerCase())).size ===
+                      headers.length && (
+                      <pre className="overflow-x-auto rounded-control bg-muted p-3 text-xs">
+                        {JSON.stringify(
+                          Object.fromEntries(headers.map((h) => [h.key.trim(), h.value])),
+                          null,
+                          2,
+                        )}
+                      </pre>
+                    )}
                   <TerminalLog lines={logs} title={t("Validation log", "校验记录")} status="idle" />
                 </div>
               ),

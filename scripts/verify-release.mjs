@@ -32,7 +32,8 @@ try {
       );
       break;
     } catch (error) {
-      if (attempt >= 11) throw error;
+      // Allow for registry propagation after the publish step succeeds.
+      if (attempt >= 21) throw error;
       await sleep(Math.min(30000, 5000 * (attempt + 1)));
     }
   }

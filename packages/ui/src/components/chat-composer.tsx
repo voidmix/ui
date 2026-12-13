@@ -1,4 +1,5 @@
 "use client";
+import { LocaleContext } from "../internal/locale";
 import { useTransaction } from "../internal/use-transaction";
 import { useSchedule } from "../internal/use-schedule";
 
@@ -7,6 +8,8 @@ import {
   useId,
   useRef,
   useState,
+  useContext,
+  type ReactNode,
   type ComponentType,
   type CSSProperties,
   type KeyboardEvent,
@@ -38,6 +41,9 @@ export type ChatComposerProps = {
   sendDisabled?: boolean;
   placeholder?: string;
   tray?: boolean;
+  /** Hide the sample actions and supply application tools instead. */
+  tools?: ReactNode;
+  model?: string;
   models?: ChatModel[];
   loadMs?: number;
   dictation?: string;
@@ -90,8 +96,10 @@ export function ChatComposer({
   onValueChange,
   allowEmpty = false,
   sendDisabled = false,
-  placeholder = "Start by typing...",
-  tray = true,
+  placeholder,
+  tools,
+  model: controlledModel,
+  tray = tools === undefined,
   models = defaultModels,
   loadMs = 1300,
   dictation = "Draft a short update for the team about this week's progress",
@@ -102,6 +110,7 @@ export function ChatComposer({
   onRequestApproval,
   onSelectProject,
 }: ChatComposerProps) {
+  const zh = useContext(LocaleContext).locale.startsWith("zh");
   const [apps, setApps] = useState<Step>("idle");
   const [approval, setApproval] = useState<Step>("idle");
   const [message, setMessage] = useControllableState({
@@ -111,7 +120,13 @@ export function ChatComposer({
   });
 
   const [modelId, setModelId] = useState(models[0]?.id);
-  const model = models.find((item) => item.id === modelId) ?? models[0];
+  const match = models.find((item) => item.id === (controlledModel ?? modelId));
+  const stale = controlledModel !== undefined && !match;
+  const model =
+    match ??
+    (stale
+      ? ({ id: "", name: zh ? "重新选择模型" : "Reselect model", description: "" } as ChatModel)
+      : models[0]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [recording, setRecording] = useState(false);
   const [heard, setHeard] = useState("");
@@ -178,9 +193,9 @@ export function ChatComposer({
 
   const pickModel = (next: ChatModel) => {
     if (next.id !== model?.id) setModelMorph(true);
-    setModelId(next.id);
+    if (controlledModel === undefined) setModelId(next.id);
     setMenuOpen(false);
-    setStatus(`${next.name} selected.`);
+    setStatus(zh ? `已选择 ${next.name}` : `${next.name} selected.`);
     onModelChange?.(next);
     modelButton.current?.focus();
   };
@@ -238,7 +253,8 @@ export function ChatComposer({
     textarea.current?.focus();
   };
 
-  const canSend = !delivery.pending && !sendDisabled && (allowEmpty || message.trim().length > 0);
+  const canSend =
+    !stale && !delivery.pending && !sendDisabled && (allowEmpty || message.trim().length > 0);
   const send = () => {
     if (!canSend) return;
     void delivery.run(
@@ -246,7 +262,7 @@ export function ChatComposer({
       (result) => {
         if (result === false) return;
         setMessage((current) => (current === message ? "" : current));
-        setStatus("Message sent.");
+        setStatus(zh ? "消息已发送" : "Message sent.");
         textarea.current?.focus();
       },
     );
@@ -260,7 +276,7 @@ export function ChatComposer({
       event.nativeEvent.keyCode !== 229
     ) {
       event.preventDefault();
-      send();
+      if (!event.repeat) send();
     }
   };
 
@@ -290,7 +306,7 @@ export function ChatComposer({
         data-apps={apps}
         data-approval={approval}
         data-recording={recording}
-        aria-label="Message composer"
+        aria-label={zh ? "消息编辑器" : "Message composer"}
         onKeyDown={onBodyKeyDown}
       >
         <div
@@ -312,8 +328,8 @@ export function ChatComposer({
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               onKeyDown={onKeyDown}
-              placeholder={placeholder}
-              aria-label="Message"
+              placeholder={placeholder ?? (zh ? "输入消息…" : "Start by typing...")}
+              aria-label={zh ? "消息" : "Message"}
               spellCheck={false}
               readOnly={recording}
               dir="auto"
@@ -340,79 +356,86 @@ export function ChatComposer({
             className="mt-3.5 flex items-center justify-between gap-2"
           >
             <div className="flex min-w-0 items-center gap-1">
-              <button
-                type="button"
-                data-slot="chat-composer-attach"
-                className={ICON_BTN_CLS}
-                aria-label="Add attachment"
-                onClick={onAttach}
-              >
-                <PlusIcon />
-              </button>
-              <button
-                type="button"
-                data-slot="chat-composer-approval"
-                className={cn(
-                  "relative inline-flex h-7 flex-none items-center gap-1.5 rounded-sm border-0 ps-2 pe-2.5 text-start text-[13px] font-medium whitespace-nowrap transition-[background-color,box-shadow,color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring motion-reduce:transition-none @max-[400px]:w-7 @max-[400px]:justify-center @max-[400px]:p-0 [@media(pointer:coarse)]:h-[34px] forced-colors:border forced-colors:border-[ButtonText]",
-                  approval === "done"
-                    ? "cursor-default bg-destructive-soft/80 text-destructive ring-1 ring-inset ring-destructive/20"
-                    : approval === "idle"
-                      ? "cursor-pointer bg-transparent text-muted-foreground ring-1 ring-inset ring-border/70 hover:bg-muted hover:text-foreground"
-                      : "cursor-default bg-transparent text-muted-foreground ring-1 ring-inset ring-border/70",
-                )}
-                onClick={requestApproval}
-                aria-busy={approval === "loading"}
-                aria-disabled={approval !== "idle"}
-              >
-                <span
-                  className="relative size-4 flex-none text-muted-foreground"
-                  aria-hidden="true"
-                >
-                  <HandIcon
-                    className={cn(
-                      "absolute inset-0 block size-full origin-[50%_90%] transition-[opacity,transform] duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-                      approval === "done" && "scale-40 -rotate-14 opacity-0",
-                      approval === "loading" &&
-                        "motion-safe:animate-[pulse-soft_650ms_ease-in-out_2]",
-                    )}
-                  />
-                  <ShieldIcon
-                    className={cn(
-                      "absolute inset-0 block size-full text-destructive transition-[opacity,transform] motion-reduce:transition-none",
-                      approval === "done"
-                        ? "scale-100 opacity-100 delay-[90ms] duration-[520ms] ease-[cubic-bezier(0.34,1.5,0.64,1)]"
-                        : "scale-40 opacity-0 duration-200 ease-out",
-                    )}
-                  />
-                </span>
-                <span className="relative grid @max-[400px]:sr-only">
-                  <span
-                    className={cn(
-                      SHIMMER_BASE_CLS,
-                      "col-start-1 row-start-1 transition-[opacity,filter] duration-200 ease-out motion-reduce:transition-none",
-                      approval === "done" && "opacity-0 blur-[6px] motion-reduce:blur-none",
-                      approval === "loading"
-                        ? "after:opacity-100 motion-safe:after:animate-[shimmer_650ms_linear_2_both]"
-                        : "after:opacity-0",
-                    )}
-                    data-text="Request approval"
-                    aria-hidden={approval === "done"}
+              {tools !== undefined ? (
+                tools
+              ) : (
+                <>
+                  {" "}
+                  <button
+                    type="button"
+                    data-slot="chat-composer-attach"
+                    className={ICON_BTN_CLS}
+                    aria-label="Add attachment"
+                    onClick={onAttach}
                   >
-                    Request approval
-                  </span>
-                  <span
+                    <PlusIcon />
+                  </button>
+                  <button
+                    type="button"
+                    data-slot="chat-composer-approval"
                     className={cn(
-                      "col-start-1 row-start-1 text-destructive transition-[opacity,filter] ease-out motion-reduce:transition-none",
+                      "relative inline-flex h-7 flex-none items-center gap-1.5 rounded-sm border-0 ps-2 pe-2.5 text-start text-[13px] font-medium whitespace-nowrap transition-[background-color,box-shadow,color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring motion-reduce:transition-none @max-[400px]:w-7 @max-[400px]:justify-center @max-[400px]:p-0 [@media(pointer:coarse)]:h-[34px] forced-colors:border forced-colors:border-[ButtonText]",
                       approval === "done"
-                        ? "opacity-100 blur-none delay-[90ms] duration-[320ms]"
-                        : "opacity-0 blur-[6px] duration-200 motion-reduce:blur-none",
+                        ? "cursor-default bg-destructive-soft/80 text-destructive ring-1 ring-inset ring-destructive/20"
+                        : approval === "idle"
+                          ? "cursor-pointer bg-transparent text-muted-foreground ring-1 ring-inset ring-border/70 hover:bg-muted hover:text-foreground"
+                          : "cursor-default bg-transparent text-muted-foreground ring-1 ring-inset ring-border/70",
                     )}
-                    aria-hidden={approval !== "done"}
+                    onClick={requestApproval}
+                    aria-busy={approval === "loading"}
+                    aria-disabled={approval !== "idle"}
                   >
-                    Unrestricted access
-                  </span>
-                </span>
-              </button>
+                    <span
+                      className="relative size-4 flex-none text-muted-foreground"
+                      aria-hidden="true"
+                    >
+                      <HandIcon
+                        className={cn(
+                          "absolute inset-0 block size-full origin-[50%_90%] transition-[opacity,transform] duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                          approval === "done" && "scale-40 -rotate-14 opacity-0",
+                          approval === "loading" &&
+                            "motion-safe:animate-[pulse-soft_650ms_ease-in-out_2]",
+                        )}
+                      />
+                      <ShieldIcon
+                        className={cn(
+                          "absolute inset-0 block size-full text-destructive transition-[opacity,transform] motion-reduce:transition-none",
+                          approval === "done"
+                            ? "scale-100 opacity-100 delay-[90ms] duration-[520ms] ease-[cubic-bezier(0.34,1.5,0.64,1)]"
+                            : "scale-40 opacity-0 duration-200 ease-out",
+                        )}
+                      />
+                    </span>
+                    <span className="relative grid @max-[400px]:sr-only">
+                      <span
+                        className={cn(
+                          SHIMMER_BASE_CLS,
+                          "col-start-1 row-start-1 transition-[opacity,filter] duration-200 ease-out motion-reduce:transition-none",
+                          approval === "done" && "opacity-0 blur-[6px] motion-reduce:blur-none",
+                          approval === "loading"
+                            ? "after:opacity-100 motion-safe:after:animate-[shimmer_650ms_linear_2_both]"
+                            : "after:opacity-0",
+                        )}
+                        data-text="Request approval"
+                        aria-hidden={approval === "done"}
+                      >
+                        Request approval
+                      </span>
+                      <span
+                        className={cn(
+                          "col-start-1 row-start-1 text-destructive transition-[opacity,filter] ease-out motion-reduce:transition-none",
+                          approval === "done"
+                            ? "opacity-100 blur-none delay-[90ms] duration-[320ms]"
+                            : "opacity-0 blur-[6px] duration-200 motion-reduce:blur-none",
+                        )}
+                        aria-hidden={approval !== "done"}
+                      >
+                        Unrestricted access
+                      </span>
+                    </span>
+                  </button>
+                </>
+              )}{" "}
             </div>
 
             <div data-slot="chat-composer-swap" className="grid min-w-0 justify-items-end">
@@ -477,20 +500,22 @@ export function ChatComposer({
                     </span>
                   </button>
                 )}
-                <button
-                  type="button"
-                  data-slot="chat-composer-mic"
-                  className={ICON_BTN_CLS}
-                  aria-label="Voice input"
-                  onClick={startRecording}
-                >
-                  <MicIcon />
-                </button>
+                {tools === undefined && (
+                  <button
+                    type="button"
+                    data-slot="chat-composer-mic"
+                    className={ICON_BTN_CLS}
+                    aria-label="Voice input"
+                    onClick={startRecording}
+                  >
+                    <MicIcon />
+                  </button>
+                )}
                 <button
                   type="button"
                   data-slot="chat-composer-send"
                   className={SEND_BTN_CLS}
-                  aria-label="Send message"
+                  aria-label={zh ? "发送消息" : "Send message"}
                   disabled={!canSend}
                   onClick={send}
                 >
@@ -626,6 +651,7 @@ export function ChatComposer({
 
         {model && (
           <ModelMenu
+            modelLabel={zh ? "选择模型" : "Select a model"}
             open={menuOpen}
             models={models}
             selected={model}
@@ -655,6 +681,7 @@ function clippingFrame(from: HTMLElement) {
 }
 
 function ModelMenu({
+  modelLabel,
   open,
   models,
   selected,
@@ -663,6 +690,7 @@ function ModelMenu({
   onPick,
   onClose,
 }: {
+  modelLabel: string;
   open: boolean;
   models: ChatModel[];
   selected: ChatModel;
@@ -823,7 +851,7 @@ function ModelMenu({
         )}
         role="listbox"
         tabIndex={-1}
-        aria-label="Select a model"
+        aria-label={modelLabel}
         aria-activedescendant={`${id}-${active}`}
         onKeyDown={onKeyDown}
         onPointerLeave={() => setShown(false)}

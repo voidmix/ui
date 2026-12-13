@@ -1,8 +1,8 @@
 "use client";
 
 import { useTransaction } from "../internal/use-transaction";
-import { useMessages } from "../internal/locale";
-import { createUseNow } from "../internal/use-now";
+import { useContext } from "react";
+import { LocaleContext } from "../internal/locale";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { getActiveElement, getEventTarget } from "../lib/dom";
@@ -28,6 +28,9 @@ export type ApprovalCardProps = {
   onDeny?: (decision: { reason: DenyReason }) => void;
   onEdit?: () => void;
   expiresIn?: number;
+  /** Absolute server deadline in epoch milliseconds. Does not auto-submit a decision. */
+  expiresAt?: number;
+  onRefresh?: () => void | Promise<unknown>;
   onExpire?: () => void;
   allowAlways?: boolean;
   alwaysLabel?: string;
@@ -59,8 +62,6 @@ const actionButtonVariants = {
     "bg-transparent text-muted-foreground hover:bg-foreground/8 hover:text-foreground dark:hover:bg-foreground/10",
 };
 
-const useNow = createUseNow(30000);
-
 export function ApprovalCard({
   title,
   description,
@@ -75,12 +76,14 @@ export function ApprovalCard({
   onDeny,
   onEdit,
   expiresIn,
+  expiresAt,
+  onRefresh,
   onExpire,
   allowAlways = true,
-  alwaysLabel = "Always allow this action",
+  alwaysLabel,
   approveLabel: approveText,
   denyLabel: denyText,
-  editLabel = "Edit",
+  editLabel,
   shortcuts = true,
   label,
   actions = "card",
@@ -92,7 +95,23 @@ export function ApprovalCard({
   const resolved = status !== "pending";
 
   const [always, setAlways] = useState(false);
-  const labels = useMessages();
+  const { locale, timeZone, messages: labels } = useContext(LocaleContext);
+  const absolute = expiresAt !== undefined;
+  const deadline = expiresAt && Number.isFinite(expiresAt) ? expiresAt : 0;
+  const [remaining, update] = useState(() => secondsRemaining(deadline));
+  useEffect(() => {
+    if (!absolute || resolved) return;
+    let timer: number;
+    function tick() {
+      const left = secondsRemaining(deadline);
+      update(left);
+      if (left) timer = window.setTimeout(tick, 1000);
+    }
+    tick();
+    return () => window.clearTimeout(timer);
+  }, [deadline, absolute, resolved]);
+  const expired = absolute && !remaining;
+  const canDecide = () => !resolved && (!absolute || secondsRemaining(deadline) > 0);
   const approveLabel = approveText ?? labels.approve ?? "Approve";
   const denyLabel = denyText ?? labels.deny ?? "Deny";
   const { pending: busy, run, failed } = useTransaction(status);
@@ -141,7 +160,7 @@ export function ApprovalCard({
   }, []);
 
   const approve = () => {
-    if (!resolved)
+    if (canDecide())
       void run(
         () => onApprove?.({ always: allowAlways && always }),
         () => {
@@ -150,7 +169,7 @@ export function ApprovalCard({
       );
   };
   const deny = (why: DenyReason = "user") => {
-    if (!resolved)
+    if (canDecide())
       void run(
         async () => {
           if (why === "timeout") await onExpire?.();
@@ -167,6 +186,7 @@ export function ApprovalCard({
     if (
       !shortcuts ||
       resolved ||
+      expired ||
       busy ||
       e.defaultPrevented ||
       e.nativeEvent.isComposing ||
@@ -183,11 +203,18 @@ export function ApprovalCard({
   };
 
   const total =
-    typeof expiresIn === "number" && Number.isFinite(expiresIn) && expiresIn > 0
+    expiresAt === undefined &&
+    typeof expiresIn === "number" &&
+    Number.isFinite(expiresIn) &&
+    expiresIn > 0
       ? expiresIn * 1000
       : 0;
   const left = useRef(total);
-  const [secondsLeft, setSecondsLeft] = useState(Math.ceil(total / 1000));
+  const [countdown, setSecondsLeft] = useState(Math.ceil(total / 1000));
+  const secondsLeft = absolute ? remaining : countdown;
+  const timerText = expired
+    ? (labels.expired ?? "Expired")
+    : (labels.expiresIn ?? "Expires in ") + clock(secondsLeft);
   const expire = useRef(() => {});
   useLayoutEffect(() => {
     expire.current = () => deny("timeout");
@@ -270,14 +297,15 @@ export function ApprovalCard({
     };
   }, [resolved]);
 
-  const now = useNow(resolved);
-
   const titleId = `${id}-title`;
   const rowTitleId = `${id}-row`;
   const descId = `${id}-desc`;
   const timerId = `${id}-timer`;
   const body = preview ?? children;
-  const describedBy = [description ? descId : null, total && !resolved ? timerId : null]
+  const describedBy = [
+    description ? descId : null,
+    (absolute || total) && !resolved ? timerId : null,
+  ]
     .filter(Boolean)
     .join(" ");
   const isCardMode = actions === "card";
@@ -295,7 +323,7 @@ export function ApprovalCard({
         <input
           type="checkbox"
           checked={always}
-          disabled={busy}
+          disabled={busy || expired}
           onChange={(e) => setAlways(e.currentTarget.checked)}
           className="peer m-0 size-4 cursor-pointer appearance-none rounded-[5px] bg-card ring-1 ring-inset ring-input transition-[background-color,box-shadow] duration-150 ease-out hover:ring-foreground/40 checked:bg-primary checked:ring-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none forced-colors:appearance-auto"
         />
@@ -307,7 +335,9 @@ export function ApprovalCard({
           <path d="M4 8.3 6.8 11 12 5.2" />
         </svg>
       </span>
-      <span className="min-w-0 text-muted-foreground [overflow-wrap:anywhere]">{alwaysLabel}</span>
+      <span className="min-w-0 text-muted-foreground [overflow-wrap:anywhere]">
+        {alwaysLabel ?? labels.alwaysAllow ?? "Always allow this action"}
+      </span>
     </label>
   );
 
@@ -322,10 +352,10 @@ export function ApprovalCard({
       )}
     >
       {isCardMode && alwaysBox}
-      {total > 0 && (
+      {(absolute || total > 0) && (
         <span
           data-slot="approval-card-expires"
-          data-paused={paused || undefined}
+          data-paused={(!absolute && paused) || undefined}
           data-low={secondsLeft <= 10 || undefined}
           aria-hidden="true"
           className={cn(
@@ -337,7 +367,7 @@ export function ApprovalCard({
             <circle cx="8" cy="8" r="6" />
             <path d="M8 5v3.2l2 1.3" />
           </svg>
-          Expires in {clock(secondsLeft)}
+          {timerText}
         </span>
       )}
       <div
@@ -349,10 +379,11 @@ export function ApprovalCard({
             type="button"
             data-slot="approval-card-edit"
             className={cn(actionButtonBase, actionButtonVariants.ghost, busy && "opacity-50")}
-            aria-disabled={busy || undefined}
+            disabled={expired}
+            aria-disabled={busy || expired || undefined}
             onClick={() => !busy && onEdit()}
           >
-            {editLabel}
+            {editLabel ?? labels.edit ?? "Edit"}
           </button>
         )}
         <button
@@ -360,7 +391,8 @@ export function ApprovalCard({
           data-slot="approval-card-deny"
           className={cn(actionButtonBase, actionButtonVariants.quiet, busy && "opacity-50")}
           aria-keyshortcuts={shortcuts ? "Escape" : undefined}
-          aria-disabled={busy || undefined}
+          disabled={expired}
+          aria-disabled={busy || expired || undefined}
           onClick={() => deny("user")}
         >
           {denyLabel}
@@ -379,7 +411,8 @@ export function ApprovalCard({
           data-slot="approval-card-approve"
           className={cn(actionButtonBase, actionButtonVariants.primary, busy && "cursor-progress")}
           aria-keyshortcuts={shortcuts ? "Meta+Enter Control+Enter" : undefined}
-          aria-disabled={busy || undefined}
+          disabled={expired}
+          aria-disabled={busy || expired || undefined}
           onClick={() => void approve()}
         >
           {approveLabel}
@@ -524,8 +557,10 @@ export function ApprovalCard({
                   data-risk={risk}
                 >
                   <span className="hidden" aria-hidden="true" />
-                  {RISK_LABEL[risk]}
-                  <span className="whitespace-pre @max-[340px]:hidden"> risk</span>
+                  {labels[risk] ?? RISK_LABEL[risk]}
+                  <span className="whitespace-pre @max-[340px]:hidden">
+                    {labels.riskSuffix ?? " risk"}
+                  </span>
                 </span>
               )}
             </div>
@@ -572,9 +607,10 @@ export function ApprovalCard({
 
           {!isCardMode && foot}
 
-          {total > 0 && (
+          {(absolute || total > 0) && (
             <span className="sr-only" id={leaving ? undefined : timerId}>
-              {`Expires in ${spoken(secondsLeft)} unless approved. The timer pauses while the card is hovered or focused.`}
+              {timerText}
+              {!absolute && (labels.pauseHint ?? ". Pauses on hover or focus.")}
             </span>
           )}
         </div>
@@ -638,14 +674,29 @@ export function ApprovalCard({
             className="flex-none whitespace-nowrap text-muted-foreground"
           >
             {resolvedLabel}
-            {status === "approved" && allowAlways && always && <span> · Always</span>}
+            {status === "approved" && allowAlways && always && (
+              <span> · {alwaysLabel ?? labels.always ?? "Always"}</span>
+            )}
             {decidedAt !== null && (
-              <span className="@max-[340px]:hidden"> · {ago(decidedAt, now)}</span>
+              <span className="@max-[340px]:hidden">
+                {" "}
+                · {new Date(decidedAt).toLocaleTimeString(locale, { timeZone })}
+              </span>
             )}
           </span>
         </div>
       )}
 
+      {!resolved && (expired || failed) && onRefresh && (
+        <button
+          className="text-xs underline"
+          type="button"
+          disabled={busy}
+          onClick={() => void run(onRefresh, () => {})}
+        >
+          {labels.refresh ?? "Refresh request"}
+        </button>
+      )}
       {failed && <span role="alert">{labels.failure ?? "Approval failed. Try again."}</span>}
       <span className="sr-only" role="status" aria-live="polite">
         {resolved && resolvedLabel + ": " + title}
@@ -660,20 +711,6 @@ function clock(s: number) {
   return `${Math.floor(s / 3600)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
 }
 
-function spoken(s: number) {
-  const [n, unit] =
-    s < 120
-      ? [s, "second"]
-      : s < 7200
-        ? [Math.round(s / 60), "minute"]
-        : [Math.round(s / 3600), "hour"];
-  return `${n} ${unit}${n === 1 ? "" : "s"}`;
-}
-
-function ago(t: number, now: number) {
-  const s = Math.floor((now - t) / 1000);
-  if (s < 60) return "just now";
-  if (s < 3600) return `${Math.floor(s / 60)} min ago`;
-  if (s < 86400) return `${Math.floor(s / 3600)} h ago`;
-  return `${Math.floor(s / 86400)} d ago`;
+function secondsRemaining(deadline: number) {
+  return Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
 }
