@@ -1,0 +1,69 @@
+packages/ui/src/integrations/tanstack-form/schema.tsx
+  s_e55190b31b2b4c::t_c3d9d17a694a54 87,104,110-111,113-114,131-133,143-144,148
+  s_e55190b31b2b4c::t_eb36b426c0973c 40-41,72,209-210
+packages/ui/src/integrations/code-editor.tsx
+  s_e55190b31b2b4c::t_c3d9d17a694a54 3-4,26-41
+examples/workspace/README.md
+  s_e55190b31b2b4c::t_2b37b3e8ecdcec 7-8,12-13,20
+packages/ui/src/components/button.tsx
+  s_e55190b31b2b4c::t_191216fdb78d61 32
+packages/ui/src/components/text-field.tsx
+  s_e55190b31b2b4c::t_191216fdb78d61 187
+examples/workspace/src/main.tsx
+  s_e55190b31b2b4c::t_2b37b3e8ecdcec 6-9,35-54,106
+packages/ui/src/components/card.tsx
+  s_e55190b31b2b4c::t_191216fdb78d61 36
+RELEASE-0.4.md
+  s_e55190b31b2b4c::t_2b6815405e8d3f 18-35,37-42
+  s_e55190b31b2b4c::t_a168179f7c986d 36
+scripts/voidmix.ts
+  s_e55190b31b2b4c::t_c3d9d17a694a54 135-186,256,263-266,374-394,457,496,500
+tests/ui/custom-theme.ts
+  s_e55190b31b2b4c::t_191216fdb78d61 18-20
+apps/docs/src/docs/custom-theme.ts
+  s_e55190b31b2b4c::t_191216fdb78d61 69-71,421-424,732-734
+apps/docs/src/docs/create-studio-controls.tsx
+  s_e55190b31b2b4c::t_191216fdb78d61 506-539
+apps/docs/src/docs/create-studio-canvas.tsx
+  s_e55190b31b2b4c::t_1881f373df62c8 436-437
+scripts/test-workspace.mjs
+  s_e55190b31b2b4c::t_0894fa0f8abdb4 130
+  s_e55190b31b2b4c::t_c3d9d17a694a54 123-124,126
+  s_e55190b31b2b4c::t_fae976688c82f6 125,131
+apps/docs/src/docs/create-studio-utils.ts
+  s_e55190b31b2b4c::t_191216fdb78d61 690-703
+tests/ui/docs.mjs
+  s_e55190b31b2b4c::t_1881f373df62c8 967-976
+packages/ui/src/calendar.tsx
+  s_e55190b31b2b4c::t_c3d9d17a694a54 2,51-63
+scripts/test-registry.mjs
+  s_e55190b31b2b4c::t_c3d9d17a694a54 32-33,35,38-43
+.changeset/workspace-foundations.md
+  s_e55190b31b2b4c::t_baaf89e288e17f 6-11
+.github/actions/quality/action.yml
+  s_e55190b31b2b4c::t_f1916a2912d15b 28
+apps/docs/content/workspace.mdx
+  s_e55190b31b2b4c::t_fcc7311ab013f3 75,99,102
+examples/workspace/src/screens/projects.tsx
+  s_e55190b31b2b4c::t_81894b9ce67ba8 210-211
+package.json
+  s_e55190b31b2b4c::t_1c57e0999707d0 14
+scripts/test-templates.mjs
+  s_e55190b31b2b4c::t_f681e78b147e5c 2-4,26-27,34-65,98
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "7927c77503a146a6f640b550d4bd766f45116297",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
