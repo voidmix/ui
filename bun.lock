@@ -110,7 +110,7 @@
     },
     "packages/ui": {
       "name": "@voidmix/ui",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "dependencies": {
         "@animate-ui/react": "2.4.6",
         "@base-ui/react": "1.9.0",

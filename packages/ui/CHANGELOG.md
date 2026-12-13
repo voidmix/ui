@@ -1,5 +1,26 @@
 # @voidmix/ui
 
+## 0.3.0
+
+### Minor Changes
+
+- 9b0fcbb: Add Form and FormSubmit for native constraint checks, cross-field validation and asynchronous saves. FormField can pass a name to its child and display matching submission errors. Editing, resetting or unmounting a form cancels the pending signal and ignores stale results.
+- 8f90e69: Connect FormField labels, validation and required state to TextField and Select. TextField now uses the shared control heights of 32, 40 and 48 pixels at the default root font size. Check dense forms and custom input layouts when upgrading.
+
+  Keep pending confirmations scoped to each AlertDialog opening, preserve focus when leaving a DataTable editor, and improve keyboard navigation, narrow breadcrumbs and page size changes.
+
+- 7cfd5a9: Add a preview slot to HeroSection for custom product content. Pass null to hide the built-in showcase, or omit the prop to keep it. The built-in tabs now support arrow keys, Home and End.
+- bd6f3d9: Add an optional `@voidmix/ui/integrations/tanstack-form/extended` entry with Switch, Combobox and DatePicker bindings. Support accessible errors for Switch and Combobox, named Combobox submissions and popup focus callbacks for Combobox and DatePicker.
+- cfadb40: Add optional TanStack Form bindings at `@voidmix/ui/integrations/tanstack-form` for TextField, TextArea, Select, Checkbox and a pending submit button. Select now exposes blur and open change callbacks. Existing native forms work without installing `@tanstack/react-form`.
+- dcab3b6: Add an outline Button variant and an opt-in matchField prop that aligns button heights with TextField and Select. Existing button heights stay unchanged by default. Secondary buttons now use the secondary color pair. Scoped themes can customize control and panel radii at runtime.
+- 9b1bd31: Add settings layouts, a responsive application shell, streaming agent runs, and optional TanStack Form array and validation helpers. The new table integration supports manual and client-side data, column controls, virtual rows, saved views and URL state. Install `@tanstack/react-table@^8.21.3` and `@tanstack/react-virtual@^3.14.34` only when importing that entry.
+
+### Patch Changes
+
+- 7cfd5a9: Keep the QuickChat draft when an application declines a send by returning or resolving to false. Wrap long messages and follow new replies only while the reader is near the bottom. Document editable Block and Screen downloads alongside the existing package imports.
+- 8625b0d: Localize HeroSection defaults, copy feedback and preview tabs for Chinese locales. Mark the built-in metrics as demo data and preserve caller-supplied content.
+- 8625b0d: Let wide actions wrap below a card title when a narrow panel would squeeze the title to a single character per line.
+
 ## 0.2.0
 
 ### Minor Changes
