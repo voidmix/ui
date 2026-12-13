@@ -1,5 +1,5 @@
 "use client";
-import { isChineseLocale } from "../internal/locale";
+import { isChineseLocale } from "../internal/is-chinese-locale";
 import { useSchedule } from "../internal/use-schedule";
 
 import { useId, useState, type ReactNode } from "react";

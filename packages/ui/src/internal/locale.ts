@@ -49,4 +49,4 @@ export const LocaleContext = createContext<VoidmixSettings>({
 });
 export const useMessages = () => useContext(LocaleContext).messages;
 
-export const isChineseLocale = (locale: string) => /^zh(?:-|$)/i.test(locale);
+export { isChineseLocale } from "./is-chinese-locale";
