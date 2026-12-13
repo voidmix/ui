@@ -1,5 +1,11 @@
 # @voidmix/ui-native
 
+## 0.1.2
+
+### Patch Changes
+
+- 6c8f868: Match the default light and dark focus colors to the web theme.
+
 ## 0.1.1
 
 ### Patch Changes
