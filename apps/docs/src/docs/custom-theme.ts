@@ -66,6 +66,9 @@ export interface CustomThemeInput {
   monoFont?: CustomThemeMonoFont;
   letterSpacing?: number;
   radiusRem?: number;
+  buttonRadius?: number;
+  fieldRadius?: number;
+  cardRadius?: number;
   shadow?: CustomThemeShadow;
   shadowConfig?: CustomShadowConfig;
   overrides?: {
@@ -415,6 +418,10 @@ export function validateCustomThemeInput(
   if (letterSpacing !== null && letterSpacing !== 0) {
     value.letterSpacing = letterSpacing;
   }
+  for (const key of ["buttonRadius", "fieldRadius", "cardRadius"] as const) {
+    const radius = clampNumber(obj[key], 0, 2, 3);
+    if (radius !== null) value[key] = radius;
+  }
   const radiusRem = clampNumber(obj.radiusRem, 0, 1.5, 3);
   if (radiusRem !== null) {
     value.radiusRem = radiusRem;
@@ -722,6 +729,9 @@ function sharedThemeTokens(input: CustomThemeInput) {
     "spacing-control-sm": density.sm,
     "spacing-control-md": density.md,
     "spacing-control-lg": density.lg,
+    ...(input.buttonRadius !== undefined ? { "radius-button": input.buttonRadius + "rem" } : {}),
+    ...(input.fieldRadius !== undefined ? { "radius-field": input.fieldRadius + "rem" } : {}),
+    ...(input.cardRadius !== undefined ? { "radius-card": input.cardRadius + "rem" } : {}),
     "radius-control": radius.control,
     "radius-panel": radius.panel,
     "shadow-xs": shadow.xs,

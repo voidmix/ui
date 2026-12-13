@@ -29,11 +29,18 @@ test("standalone registry, read-only MCP and three-way updates", async (t) => {
       )
     ).stdout;
   assert.match(await run("list"), /blocks\/hero-section/);
+  writeFileSync(join(cwd, "tsconfig.json"), '{"compilerOptions":{"paths":{"@/*":["./client/*"]}}}');
+  writeFileSync(join(cwd, "package.json"), '{"dependencies":{"vite":"8.4.0"}}');
   await run("init", "--write");
+  assert.equal(JSON.parse(readFileSync(join(cwd, "voidmix.json"))).source, "client");
   const id = "blocks/hero-section",
     path = id + ".tsx",
-    file = join(cwd, "src", path);
-  await run("add", id, "--write");
+    file = join(cwd, "client", path);
+  await run("add", id, "--deps", "--write");
+  assert.equal(
+    JSON.parse(readFileSync(join(cwd, "package.json"))).dependencies["@voidmix/ui"],
+    "0.3.0",
+  );
   const pristine = readFileSync(file, "utf8");
   const replace = (content) => {
     const digest = createHash("sha256").update(content).digest("hex");

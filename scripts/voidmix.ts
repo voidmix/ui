@@ -132,6 +132,58 @@ async function create() {
     )
   )
     throw Error("Unknown template " + preset);
+  if (values.registry) {
+    const asset =
+      preset === "workspace"
+        ? "workspace.zip"
+        : preset === "marketing"
+          ? "product-page.zip"
+          : "templates/" + preset + ".zip";
+    const url = new URL(asset, registryURL(values.registry));
+    console.log("Create", target, "from", url.href);
+    if (!values.write) return console.log("Preview only. Pass --write to create.");
+    const response = await fetch(url, { redirect: "error", signal: AbortSignal.timeout(30000) });
+    if (!response.ok) throw Error("Template returned " + response.status);
+    const data = Buffer.from(await response.arrayBuffer());
+    if (data.length > 16 * 1024 * 1024) throw Error("Template archive too large");
+    const tmp = mkdtempSync(join(tmpdir(), "voidmix-template-"));
+    try {
+      const path = join(tmp, "app.zip");
+      writeFileSync(path, data);
+      const entries = execFileSync("unzip", ["-Z1", path], { encoding: "utf8" })
+        .trimEnd()
+        .split("\n");
+      if (
+        !entries.includes("package.json") ||
+        !entries.includes("src/main.tsx") ||
+        entries.length > 500 ||
+        new Set(entries).size !== entries.length
+      )
+        throw Error("Invalid template archive");
+      const files = new Map<string, Buffer>();
+      let bytes = 0;
+      for (const file of entries) {
+        if (
+          !/^(?:src\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(?:tsx?|css)|README\.md|LICENSE|index\.html|package\.json|tsconfig\.json|vite\.config\.ts|voidmix-ui\.tgz|voidmix(?:\.lock)?\.json|\.gitignore)$/.test(
+            file,
+          )
+        )
+          throw Error("Unexpected template file " + file);
+        const body = execFileSync("unzip", ["-p", path, file], { maxBuffer: 8 * 1024 * 1024 });
+        bytes += body.length;
+        if (bytes > 32 * 1024 * 1024) throw Error("Expanded template too large");
+        files.set(dest(name + "/" + file), body);
+      }
+      mkdirSync(target);
+      for (const [file, body] of files) {
+        mkdirSync(dirname(file), { recursive: true });
+        writeFileSync(file, body, { flag: "wx" });
+      }
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+    return;
+  }
   if (preset === "marketing") {
     const { sourceBundles } = await import("../apps/docs/source-bundles.ts");
     const { createScreenSourceCatalog } = await import("../apps/docs/screen-source-catalog.ts");
@@ -201,13 +253,17 @@ async function localSources(): Promise<Sources> {
   }
   return sources;
 }
-async function remoteSources(input: string): Promise<Sources> {
+function registryURL(input: string) {
   const url = new URL(input);
   if (
     url.protocol !== "https:" &&
     !(url.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname))
   )
     throw Error("Expected HTTPS registry");
+  return url;
+}
+async function remoteSources(input: string): Promise<Sources> {
+  const url = registryURL(input);
   const response = await fetch(url, { redirect: "error", signal: AbortSignal.timeout(20000) });
   if (!response.ok) throw Error("Registry returned " + response.status);
   const payload = await response.json();
@@ -315,7 +371,27 @@ function detect() {
     ["pnpm-lock.yaml", "bun.lock", "yarn.lock", "package-lock.json"]
       .find((name) => stat(join(cwd, name)))
       ?.split(/[.-]/)[0] ?? "npm";
-  return { framework, manager: manager === "package" ? "npm" : manager };
+  const tsconfig = regular(join(cwd, "tsconfig.json")) ?? regular(join(cwd, "jsconfig.json"));
+  let source: string | undefined;
+  if (tsconfig)
+    try {
+      const paths = Bun.JSONC.parse(tsconfig)?.compilerOptions?.paths;
+      const alias = paths?.["@/*"]?.[0] ?? paths?.["~/*"]?.[0];
+      if (typeof alias === "string" && alias.endsWith("/*")) {
+        const relative = alias.slice(0, -2).replace(/^\.\//, "");
+        if (relative && !relative.split("/").some((p) => p.startsWith("."))) {
+          dest(relative + "/probe");
+          source = relative;
+        }
+      }
+    } catch {
+      /* A nonstandard config can be mapped manually in voidmix.json. */
+    }
+  return {
+    framework,
+    manager: manager === "package" ? "npm" : manager,
+    ...(source ? { source } : {}),
+  };
 }
 async function run() {
   if (values.help || !command)
@@ -378,6 +454,7 @@ async function run() {
     throw Error("Invalid voidmix.lock.json");
   const ids = args.length ? args : Object.keys(state.items);
   if (!ids.length && command === "add") throw Error("Choose one or more ids with list");
+  const incomingFiles = new Map<string, string>();
   const planned = new Map<string, string>();
   const observed = new Map<string, string | undefined>();
   const deps = new Map<string, Set<string>>();
@@ -416,10 +493,11 @@ async function run() {
       const incoming = hash(content);
       entry.files[path] = incoming;
       entry.base![path] = content;
-      if (planned.has(output) && planned.get(output) !== content) {
+      if (incomingFiles.has(output) && incomingFiles.get(output) !== content) {
         report("Conflicting sources: " + path);
         continue;
       }
+      incomingFiles.set(output, content);
       const same = local === content;
       const upstream = origin && origin !== incoming;
       const changed = local !== undefined && !same && (!origin || hash(local) !== origin);
@@ -460,8 +538,6 @@ async function run() {
         report("Protected file: " + path);
         continue;
       }
-      if (planned.has(output) && planned.get(output) !== content)
-        report("Conflicting sources: " + path);
       planned.set(output, content);
       observed.set(output, local);
     }

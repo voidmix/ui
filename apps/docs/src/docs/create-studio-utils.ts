@@ -687,6 +687,20 @@ export function parseCssThemeImport(
         }
         continue;
       }
+      if (
+        (key === "radius-button" || key === "radius-field" || key === "radius-card") &&
+        /^\d+(?:\.\d+)?rem$/.test(rawVal)
+      ) {
+        const name =
+          key === "radius-button"
+            ? "buttonRadius"
+            : key === "radius-field"
+              ? "fieldRadius"
+              : "cardRadius";
+        next[name] = Math.min(2, parseFloat(rawVal));
+        modeHits++;
+        continue;
+      }
       if (key === "tracking-normal" && /^-?\d+(?:\.\d+)?em$/.test(rawVal)) {
         next.letterSpacing = Math.min(0.1, Math.max(-0.05, parseFloat(rawVal)));
         modeHits++;

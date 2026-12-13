@@ -72,7 +72,7 @@ Pick a starting point and run the same install and dev commands. The six workspa
 
 Open **Projects** and choose **New task**. The schema adapter uses the existing TanStack Form peer and accepts an asynchronous schema such as Zod. Each field has a name, label, optional step and visibility predicate. Validate hidden fields conditionally in your schema. Use the render callback for custom controls. For nested arrays, the lower-level TanStack adapter exposes FieldArray.
 
-Drafts are opt-in. Provide a separate storage key per user and record, and allow only non-sensitive fields. A successful submit clears the stored draft. Submit handlers receive an AbortSignal and may return a map of field names to messages. Handle authorization, concurrent edits and persistence in the application service.
+Drafts are opt-in. Provide a separate storage key per user and record, and allow only non-sensitive fields. A successful submit clears the stored draft. Close the form or navigate in `onSuccess` so the component stays mounted until cleanup finishes. Submit handlers receive an AbortSignal and may return a map of field names to messages. Handle authorization, concurrent edits and persistence in the application service.
 
 **List** supports dragging the handle or pressing the arrow keys, Home and End. **Calendar** uses local calendar dates. **Bulk edit** accepts tab-separated rows. The sample validates every cell before saving, rolls back failed edits and protects the status column. CSV input uses the columns name, status and date. Use todo, doing or done and an ISO calendar date or empty string.
 
@@ -96,9 +96,10 @@ The HTML preview runs in a sandbox with scripts disabled. Files stay in the page
 
 ## Remote source and MCP
 
-Save the [Bun CLI](/downloads/voidmix.ts) locally. Review the script and the [source manifest](/downloads/registry.json) before using a registry. In an existing project run the following commands, replacing the registry origin for a self-hosted build.
+Save the [Bun CLI](/downloads/voidmix.ts) locally. Review the script and the [source manifest](/downloads/registry.json) before using a registry. The first command creates a new project and needs unzip. For an existing project, start with init. Replace the registry origin for a self-hosted build.
 
 ```sh
+bun voidmix.ts create orbit --template projects --registry https://ui.voidmix.com/downloads/registry.json --write
 bun voidmix.ts init --write
 bun voidmix.ts list --registry https://ui.voidmix.com/downloads/registry.json
 bun voidmix.ts add blocks/hero-section --registry https://ui.voidmix.com/downloads/registry.json --deps --write

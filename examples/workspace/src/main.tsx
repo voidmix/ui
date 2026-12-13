@@ -1,28 +1,12 @@
 import "./styles.css";
 import { preset } from "./preset";
-import { Code2, MessagesSquare, Workflow, Wallet } from "lucide-react";
-const Conversations = lazy(() =>
-  import("./screens/conversations").then((m) => ({ default: m.Conversations })),
-);
-const Workflows = lazy(() => import("./screens/workflows").then((m) => ({ default: m.Workflows })));
-const Developer = lazy(() => import("./screens/developer").then((m) => ({ default: m.Developer })));
-const Subscription = lazy(() =>
-  import("./screens/subscription").then((m) => ({ default: m.Subscription })),
-);
-const Login = lazy(() =>
-  import("@voidmix/ui/blocks/auth-card").then((m) => ({ default: m.AuthCard })),
-);
-const presets: Record<string, string[]> = {
-  saas: ["workspace", "members", "billing", "profile", "notifications", "keys", "appearance"],
-  admin: ["members", "projects", "workspace", "keys", "appearance"],
-  agent: ["inbox", "workflow", "chat", "models", "servers", "agent", "appearance"],
-  chat: ["chat", "models", "appearance"],
-  projects: ["projects", "members", "appearance"],
-  developer: ["developer", "keys", "servers", "appearance"],
-};
 import { lazy, Suspense, useEffect, useState, useMemo } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  Code2,
+  MessagesSquare,
+  Workflow,
+  Wallet,
   ListChecks,
   Bot,
   Boxes,
@@ -47,6 +31,26 @@ import { Switch } from "@voidmix/ui/components/switch";
 import { AlertDialog } from "@voidmix/ui/components/dialog";
 import type { KeyInfo } from "./blocks/settings-keys";
 import { account, config, load, store, checkSlug, directory, reviewer } from "./demo";
+
+const Conversations = lazy(() =>
+  import("./screens/conversations").then((m) => ({ default: m.Conversations })),
+);
+const Workflows = lazy(() => import("./screens/workflows").then((m) => ({ default: m.Workflows })));
+const Developer = lazy(() => import("./screens/developer").then((m) => ({ default: m.Developer })));
+const Subscription = lazy(() =>
+  import("./screens/subscription").then((m) => ({ default: m.Subscription })),
+);
+const Login = lazy(() =>
+  import("@voidmix/ui/blocks/auth-card").then((m) => ({ default: m.AuthCard })),
+);
+const presets: Record<string, string[]> = {
+  saas: ["workspace", "members", "billing", "keys", "profile", "notifications", "appearance"],
+  admin: ["members", "projects", "workspace", "keys", "appearance"],
+  agent: ["inbox", "workflow", "chat", "models", "servers", "agent", "appearance"],
+  chat: ["chat", "models", "appearance"],
+  projects: ["projects", "members", "appearance"],
+  developer: ["developer", "servers", "keys", "appearance"],
+};
 
 const Projects = lazy(() => import("./screens/projects").then((m) => ({ default: m.Projects })));
 const AccountSettings = lazy(() =>
@@ -99,11 +103,11 @@ function Workspace() {
     { id: "projects", label: t("Projects", "项目"), icon: <ListChecks />, group: team },
     { id: "members", label: t("Members", "成员"), icon: <Users />, group: team },
     { id: "keys", label: t("API keys", "API 密钥"), icon: <KeyRound />, group: team },
+    { id: "billing", label: t("Subscription", "订阅"), icon: <Wallet />, group: team },
     { id: "models", label: t("Model provider", "模型提供商"), icon: <Cpu />, group: automation },
     { id: "servers", label: t("MCP servers", "MCP 服务"), icon: <Boxes />, group: automation },
     { id: "agent", label: t("Agent settings", "智能体设置"), icon: <Bot />, group: automation },
     { id: "inbox", label: t("Approval inbox", "审批收件箱"), icon: <Inbox />, group: automation },
-    { id: "billing", label: t("Subscription", "订阅"), icon: <Wallet />, group: team },
     { id: "chat", label: t("Conversations", "会话"), icon: <MessagesSquare />, group: automation },
     { id: "workflow", label: t("Workflows", "工作流"), icon: <Workflow />, group: automation },
     {

@@ -184,7 +184,7 @@ export function TextField({
         className={cn(
           "flex min-w-0 items-center gap-1.5 transition-[border-color,box-shadow,background-color] duration-140 motion-reduce:transition-none",
           sizes[scale],
-          "rounded-control has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-ring",
+          "rounded-[var(--radius-field,var(--radius-control))] has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-ring",
           hasAction && metrics.pxEndAction,
           disabled
             ? "cursor-not-allowed border border-border/60 bg-muted/40 shadow-none"

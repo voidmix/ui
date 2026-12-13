@@ -29,7 +29,7 @@ const fieldHeights = {
 
 const buttonVariants = cva(
   [
-    "inline-flex h-(--button-height) max-w-full min-w-0 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-control text-[0.8125rem] leading-5 font-medium [--button-icon-size:1rem] motion-safe:transition-[background-color,box-shadow,scale] motion-safe:duration-150 motion-safe:active:scale-[.98] aria-disabled:cursor-not-allowed aria-disabled:active:scale-100",
+    "inline-flex h-(--button-height) max-w-full min-w-0 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-button,var(--radius-control))] text-[0.8125rem] leading-5 font-medium [--button-icon-size:1rem] motion-safe:transition-[background-color,box-shadow,scale] motion-safe:duration-150 motion-safe:active:scale-[.98] aria-disabled:cursor-not-allowed aria-disabled:active:scale-100",
     focus,
     disabled,
   ],

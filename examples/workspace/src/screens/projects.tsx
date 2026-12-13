@@ -207,6 +207,8 @@ export function Projects({ save }: { save: (rows: Task[]) => Promise<void> }) {
               ]))
             )
               throw Error();
+          }}
+          onSuccess={() => {
             create(false);
             find("");
             choose("all");

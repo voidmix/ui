@@ -1,5 +1,7 @@
 import { strict as assert } from "node:assert";
-import { execFileSync } from "node:child_process";
+import { createServer } from "node:http";
+import { promisify } from "node:util";
+import { execFile, execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -21,14 +23,46 @@ try {
     chat: "New conversation",
     marketing: "Orchard",
   })) {
-    const cwd = mkdtempSync(join(tmpdir(), "voidmix-" + id + "-"));
+    const temp = mkdtempSync(join(tmpdir(), "voidmix-" + id + "-"));
+    const cwd = join(temp, "app");
     let server, page;
     try {
       const file = join(
         downloads,
         id === "marketing" ? "product-page.zip" : "templates/" + id + ".zip",
       );
-      execFileSync("unzip", ["-q", file, "-d", cwd]);
+      const archive = readFileSync(file);
+      const registryServer = createServer((req, res) => {
+        if (
+          req.url !==
+          "/" + (id === "marketing" ? "product-page.zip" : "templates/" + id + ".zip")
+        ) {
+          res.writeHead(404);
+          res.end();
+          return;
+        }
+        res.end(archive);
+      });
+      await new Promise((resolve) => registryServer.listen(0, "127.0.0.1", resolve));
+      try {
+        await promisify(execFile)(
+          "bun",
+          [
+            join(downloads, "voidmix.ts"),
+            "create",
+            "app",
+            "--template",
+            id,
+            "--registry",
+            "http://127.0.0.1:" + registryServer.address().port + "/registry.json",
+            "--write",
+          ],
+          { cwd: temp },
+        );
+      } finally {
+        registryServer.close();
+      }
+
       execFileSync("bun", ["install", "--prefer-offline", "--ignore-scripts"], {
         cwd,
         stdio: "pipe",
@@ -61,7 +95,7 @@ try {
     } finally {
       await page?.close();
       await server?.close();
-      rmSync(cwd, { recursive: true, force: true });
+      rmSync(temp, { recursive: true, force: true });
     }
   }
 } finally {

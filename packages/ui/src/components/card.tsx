@@ -33,7 +33,7 @@ export function Card({
       data-interactive={interactive ? "" : undefined}
       data-selected={selected ? "" : undefined}
       className={cn(
-        "group/card relative flex flex-col gap-3 box-border min-w-0 m-0 p-4 rounded-panel bg-card text-foreground border border-border/70 shadow-card text-[13px] leading-5 text-start list-none antialiased motion-safe:transition-[box-shadow,background-color,border-color] motion-safe:duration-150 forced-colors:border-[CanvasText]",
+        "group/card relative flex flex-col gap-3 box-border min-w-0 m-0 p-4 rounded-[var(--radius-card,var(--radius-panel))] bg-card text-foreground border border-border/70 shadow-card text-[13px] leading-5 text-start list-none antialiased motion-safe:transition-[box-shadow,background-color,border-color] motion-safe:duration-150 forced-colors:border-[CanvasText]",
         interactive && [
           interactiveStretchedLink,
           "hover:border-input hover:shadow-md [@media(hover:none)]:hover:border-border/70 [@media(hover:none)]:hover:shadow-card",

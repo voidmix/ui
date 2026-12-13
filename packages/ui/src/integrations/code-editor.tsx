@@ -1,7 +1,7 @@
 "use client";
 import CodeMirror from "@uiw/react-codemirror";
-import { javascript } from "@codemirror/lang-javascript";
-import { useMemo } from "react";
+import type { javascript } from "@codemirror/lang-javascript";
+import { useEffect, useState } from "react";
 import { useControllableState } from "../hooks/use-controllable-state";
 export function CodeEditor({
   label,
@@ -23,11 +23,22 @@ export function CodeEditor({
   height?: string;
 }) {
   const [code, edit] = useControllableState({ value, defaultValue, onChange });
-  const extensions = useMemo(
-    () =>
-      language === "text" ? [] : [javascript({ typescript: language === "typescript", jsx: true })],
-    [language],
-  );
+  const [extensions, load] = useState<ReturnType<typeof javascript>[]>([]);
+  useEffect(() => {
+    let alive = true;
+    load([]);
+    if (language !== "text")
+      void import("@codemirror/lang-javascript")
+        .then(({ javascript }) => {
+          if (alive) load([javascript({ typescript: language === "typescript", jsx: true })]);
+        })
+        .catch(() => {
+          /* Editing remains available without syntax highlighting. */
+        });
+    return () => {
+      alive = false;
+    };
+  }, [language]);
   return (
     <div
       dir="ltr"

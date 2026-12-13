@@ -964,6 +964,16 @@ try {
     await app.locator("html").evaluate((e) => e.style.getPropertyValue("--background")),
     light,
   );
+  await page.getByRole("tab", { name: "Other", exact: true }).click();
+  await page.getByText("Component corners", { exact: true }).click();
+  await page.locator("#studio-buttonRadius").press("End");
+  await app.locator('html[style*="--radius-button: 2rem"]').waitFor();
+  await page.getByRole("tab", { name: "Figma tokens" }).click();
+  const href = await page.getByRole("link", { name: "Download dark JSON" }).getAttribute("href");
+  const exported = JSON.parse(decodeURIComponent(href.split(",")[1]));
+  assert.deepEqual(exported["radius-button"].$value, { value: 32, unit: "px" });
+  await page.getByRole("button", { name: "Use theme defaults" }).click();
+  await app.locator('html:not([style*="--radius-button:"])').waitFor();
   assert.deepEqual(invalidCoordinates, []);
   console.log(
     "Checked catalog navigation, search, previews, screen source files, and palette persistence.",

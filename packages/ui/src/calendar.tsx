@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { addDays, clamp, same } from "./internal/calendar";
 import { useControllableState } from "./hooks/use-controllable-state";
 import { useVoidmix } from "./ui/voidmix-provider";
@@ -48,6 +48,19 @@ export function Calendar({
   const low = min && day(min),
     high = max && day(max);
   const [cursor, set] = useState(() => clamp(day(picked ?? today), low, high));
+  const activeDate = picked ? +day(picked) : undefined;
+  const start = low?.getTime(),
+    end = high?.getTime();
+  useEffect(() => {
+    set((previous) => {
+      const next = clamp(
+        activeDate === undefined ? previous : new Date(activeDate),
+        start === undefined ? undefined : new Date(start),
+        end === undefined ? undefined : new Date(end),
+      );
+      return same(next, previous) ? previous : next;
+    });
+  }, [activeDate, start, end]);
   const days = monthDays(cursor, weekStartsOn);
   const fmt = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, options);
   const full = fmt({ dateStyle: "full" }),

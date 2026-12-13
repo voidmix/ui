@@ -503,6 +503,40 @@ export function OtherInspectorTab({
         />
       </div>
 
+      <details className="space-y-3 border-t border-border pt-3">
+        <summary className="cursor-pointer text-xs font-semibold">Component corners</summary>
+        {(
+          [
+            ["buttonRadius", "Buttons", radiusMetrics.control],
+            ["fieldRadius", "Text fields", radiusMetrics.control],
+            ["cardRadius", "Cards", radiusMetrics.panel],
+          ] as const
+        ).map(([key, label, base]) => {
+          const value = config[key] ?? parseFloat(base);
+          return (
+            <SliderRow
+              key={key}
+              id={"studio-" + key}
+              label={label}
+              value={value}
+              min={0}
+              max={2}
+              step={0.025}
+              display={value.toFixed(3) + "rem"}
+              onChange={(next) => onUpdate({ [key]: next })}
+            />
+          );
+        })}
+        <button
+          type="button"
+          className="text-xs underline underline-offset-2"
+          onClick={() =>
+            onUpdate({ buttonRadius: undefined, fieldRadius: undefined, cardRadius: undefined })
+          }
+        >
+          Use theme defaults
+        </button>
+      </details>
       {/* Shadow Elevation + 6-param builder */}
       <div className="space-y-2.5 border-t border-border pt-3">
         <div className="flex items-center justify-between">

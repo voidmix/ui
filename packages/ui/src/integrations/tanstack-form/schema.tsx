@@ -37,6 +37,8 @@ export type SchemaFormProps<T extends Record<string, unknown>, Output = T> = {
   readOnly?: boolean;
   schema: { safeParseAsync: (input: unknown) => Promise<Result<Output>> };
   draft?: { key: string; fields: readonly (keyof T & string)[]; delay?: number };
+  /** Use this to close the form after the completed draft has been cleared. */
+  onSuccess?: (output: Output) => void;
   onSubmit: (output: Output, signal: AbortSignal) => Promise<void | Issues> | void | Issues;
 };
 export function draftValues<T extends Record<string, unknown>>(
@@ -67,6 +69,7 @@ function Session<T extends Record<string, unknown>, Output>({
   schema,
   draft,
   onSubmit,
+  onSuccess,
   steps = [],
   readOnly = false,
 }: SchemaFormProps<T, Output>) {
@@ -81,6 +84,7 @@ function Session<T extends Record<string, unknown>, Output>({
     active = useRef<AbortController | null>(null),
     timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const zh = useVoidmix().locale.startsWith("zh");
+  const flush = useRef<(() => void) | null>(null);
   const initial = useRef({ draft, fields, defaultValues, form, readOnly });
   useEffect(() => {
     const { draft, fields, defaultValues, form, readOnly } = initial.current;
@@ -97,13 +101,17 @@ function Session<T extends Record<string, unknown>, Output>({
               Array.isArray(v) !== Array.isArray(defaultValues[key])
             )
               delete patch[key];
-          form.reset({ ...defaultValues, ...patch });
+          form.reset({ ...defaultValues, ...patch }, { keepDefaultValues: true });
           restore(Object.keys(patch).length > 0);
         }
       } catch {
         warn(true);
       }
+    const persist = () => flush.current?.();
+    window.addEventListener("pagehide", persist);
     return () => {
+      window.removeEventListener("pagehide", persist);
+      persist();
       active.current?.abort();
       clearTimeout(timer.current);
     };
@@ -120,7 +128,9 @@ function Session<T extends Record<string, unknown>, Output>({
     form.setFieldValue(String(field.name), v);
     if (draft) {
       clearTimeout(timer.current);
-      timer.current = setTimeout(() => {
+      flush.current = () => {
+        clearTimeout(timer.current);
+        flush.current = null;
         try {
           localStorage.setItem(
             draft.key,
@@ -130,10 +140,12 @@ function Session<T extends Record<string, unknown>, Output>({
         } catch {
           warn(true);
         }
-      }, draft.delay ?? 300);
+      };
+      timer.current = setTimeout(flush.current, draft.delay ?? 300);
     }
   }
   function clear() {
+    flush.current = null;
     clearTimeout(timer.current);
     restore(false);
     if (draft)
@@ -194,7 +206,8 @@ function Session<T extends Record<string, unknown>, Output>({
       if (result && Object.values(result).some(Boolean)) show(result);
       else {
         clear();
-        form.reset(values);
+        form.reset(values, { keepDefaultValues: true });
+        onSuccess?.(parsed.data);
       }
     } catch {
       if (!ctrl.signal.aborted)

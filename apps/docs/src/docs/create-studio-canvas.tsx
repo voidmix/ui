@@ -433,6 +433,8 @@ function WorkspacePreview({ config, mode }: { config: CustomThemeInput; mode: "l
         fontFamily: style.fontFamily,
         letterSpacing: style.letterSpacing,
       });
+      for (const key of ["--radius-button", "--radius-field", "--radius-card"])
+        if (!(key in style)) html.style.removeProperty(key);
       for (const [key, value] of Object.entries(style))
         if (key.startsWith("--")) html.style.setProperty(key, value);
     }

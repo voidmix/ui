@@ -120,9 +120,15 @@ try {
   await click("Next");
   await visible("Enter a task name");
   await field("Task name").fill("Review sprint");
+  await click("Cancel");
+  await click("New task");
+  await p.getByRole("status").filter({ hasText: "Draft restored" }).waitFor();
+  assert.equal(await field("Task name").inputValue(), "Review sprint");
   await click("Next");
   await click("Save");
   await visible("Review sprint");
+  await role("button", "New task").waitFor();
+  assert.equal(await p.evaluate(() => localStorage.getItem("task.draft")), null);
   await role("tab", "List").click();
   await p
     .getByRole("button", { name: /^Reorder / })
