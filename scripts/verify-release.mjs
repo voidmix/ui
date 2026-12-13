@@ -32,8 +32,8 @@ try {
       );
       break;
     } catch (error) {
-      if (attempt >= 4) throw error;
-      await sleep(5000 * (attempt + 1));
+      if (attempt >= 11) throw error;
+      await sleep(Math.min(30000, 5000 * (attempt + 1)));
     }
   }
   const root = join(cwd, "node_modules", name);
