@@ -1,11 +1,11 @@
 "use client";
+import { createUseNow } from "../internal/use-now";
 import { useSchedule } from "../internal/use-schedule";
 
 import { firstInitial as initial } from "../internal/identity";
 import {
   memo,
   useCallback,
-  useEffect,
   useId,
   useImperativeHandle,
   useRef,
@@ -537,6 +537,7 @@ const QueueRow = memo(function QueueRow({
   );
 });
 
+const useReviewTime = createUseNow(10000);
 export function ReviewCenter({
   items,
   onDecide,
@@ -568,18 +569,8 @@ export function ReviewCenter({
   const editorRef = useRef<HTMLTextAreaElement>(null);
   const rowEls = useRef(new Map<string, HTMLButtonElement>());
   const flagEls = useRef(new Map<number, HTMLElement>());
-  const timers = useRef<number[]>([]);
-  const later = (fn: () => void, ms: number) => {
-    timers.current.push(window.setTimeout(fn, ms));
-  };
-  useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
-
-  const [tick, setTick] = useState(() => Date.now());
-  useEffect(() => {
-    if (nowProp !== undefined) return;
-    const t = window.setInterval(() => setTick(Date.now()), 10_000);
-    return () => window.clearInterval(t);
-  }, [nowProp]);
+  const later = schedule.delay;
+  const tick = useReviewTime(nowProp === undefined);
   const now = nowProp ?? tick;
   const slaOf = (it: ReviewItem) => {
     const w = now - toMs(it.createdAt);
@@ -605,30 +596,15 @@ export function ReviewCenter({
   } | null>(null);
   const [said, setSaid] = useState("");
 
-  const sorted =
-    order === "given"
-      ? items
-      : [...items].sort(
-          (a, b) =>
-            (order === "risk" ? RISK[a.risk].rank - RISK[b.risk].rank : 0) ||
-            toMs(a.createdAt) - toMs(b.createdAt),
-        );
-  const pending = sorted.filter((i) => !decided[i.id]);
-  const matches = (i: ReviewItem, f: ReviewFilter) =>
-    f === "all" || (f === "high" ? i.risk === "high" : i.confidence < lowConfidence);
-  const list = pending.filter((i) => matches(i, filter));
-  const ids = new Set(list.map((i) => i.id));
-  const counts: Record<ReviewFilter, number> = {
-    all: pending.length,
-    high: pending.filter((i) => matches(i, "high")).length,
-    unsure: pending.filter((i) => matches(i, "unsure")).length,
-  };
-  const done = reviewed + Object.keys(decided).length;
-  const total = Math.max(totalProp ?? done + pending.length, done);
-  const oldest = pending.reduce<ReviewItem | undefined>(
-    (o, i) => (!o || toMs(i.createdAt) < toMs(o.createdAt) ? i : o),
-    undefined,
-  );
+  const { pending, matches, list, ids, counts, done, total, oldest } = buildReviewList({
+    items,
+    reviewed,
+    totalProp,
+    lowConfidence,
+    order,
+    filter,
+    decided,
+  });
 
   const lastIndex = useRef(0);
   const found = list.findIndex((i) => i.id === currentId);
@@ -655,46 +631,7 @@ export function ReviewCenter({
     if (stageRef.current) stageRef.current.scrollTop = 0;
   }, [current?.id]);
 
-  const [ghosts, setGhosts] = useState<Ghost[]>([]);
-  const prevList = useRef<ReviewItem[]>([]);
-  useLayoutEffect(() => {
-    const prev = prevList.current;
-    prevList.current = list;
-    const gone = prev.map((item, i) => ({ item, i })).filter((g) => !ids.has(g.item.id));
-    if (!gone.length || reduced()) return;
-    const key = performance.now();
-    const add: Ghost[] = gone.map((g) => ({
-      item: g.item,
-      index: g.i,
-      result: decided[g.item.id]?.result,
-      delay: decided[g.item.id]?.delay ?? 0,
-      key,
-    }));
-    setGhosts((gs) => [...gs.filter((x) => !add.some((a) => a.item.id === x.item.id)), ...add]);
-    const longest = Math.max(...add.map((a) => a.delay + (a.result ? STAMP : 0) + EXIT));
-    later(() => setGhosts((gs) => gs.filter((x) => x.key !== key)), longest + 80);
-  });
-  const rows: { item: ReviewItem; ghost?: Ghost }[] = list.map((item) => ({ item }));
-  for (const g of [...ghosts].filter((x) => !ids.has(x.item.id)).sort((a, b) => a.index - b.index))
-    rows.splice(Math.min(g.index, rows.length), 0, { item: g.item, ghost: g });
-
-  const seen = useRef(new Set<string>());
-  const mounted = useRef(false);
-  const enterOf = useRef(new Map<string, { kind: "first" | "new" | "in"; delay: number }>());
-  let fresh = 0;
-  for (const it of list) {
-    if (enterOf.current.has(it.id)) continue;
-    const kind = !mounted.current ? "first" : seen.current.has(it.id) ? "in" : "new";
-    enterOf.current.set(it.id, {
-      kind,
-      delay: Math.min(420, kind === "first" ? 80 + fresh++ * 50 : fresh++ * 30),
-    });
-  }
-  useLayoutEffect(() => {
-    mounted.current = true;
-    for (const it of items) seen.current.add(it.id);
-    for (const id of [...enterOf.current.keys()]) if (!ids.has(id)) enterOf.current.delete(id);
-  });
+  const { rows, enterOf } = useReviewRows({ items, later, decided, list, ids });
 
   const keep = useRef<"row" | "root" | null>(null);
   const holdFocus = () => {
@@ -986,160 +923,15 @@ export function ReviewCenter({
     tip.dataset.side = above ? "above" : "below";
   });
 
-  const [narrow, setNarrow] = useState(false);
-  useLayoutEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
-    if (!narrow) {
-      stage.style.height = "";
-      return;
-    }
+  const narrow = useReviewSizing({ rootRef, stageRef, curRef, ghostRef, out });
 
-    const fit = () => {
-      const c = curRef.current?.offsetHeight ?? 0;
-      const hold = out && performance.now() - out.key < out.delay + STAMP;
-      const g = hold ? (ghostRef.current?.offsetHeight ?? 0) : 0;
-      stage.style.height = `${Math.max(c, g)}px`;
-    };
-    fit();
-    const ro = new ResizeObserver(fit);
-    if (curRef.current) ro.observe(curRef.current);
-    const t = out
-      ? window.setTimeout(fit, Math.max(0, out.key + out.delay + STAMP - performance.now()) + 10)
-      : 0;
-    return () => {
-      ro.disconnect();
-      window.clearTimeout(t);
-    };
+  const { text, editedText } = createReviewRenderers({
+    flagEls,
+    setPeek,
+    setHoverFlag,
+    tipIndex,
+    tipId,
   });
-  useLayoutEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    const ro = new ResizeObserver(() => setNarrow(root.clientWidth - 8 < 640));
-    ro.observe(root);
-    return () => ro.disconnect();
-  }, []);
-
-  const text = (
-    t: ReviewText | undefined,
-    live: boolean,
-    counter: { n: number },
-    format?: "text" | "code",
-    start = 1,
-  ) => {
-    const parts = partsOf(t);
-    const flag = (p: ReviewFlag, k: number, inCode = false) => {
-      const i = counter.n++;
-      const on = live && tipIndex === i;
-      return (
-        <mark
-          key={k}
-          ref={
-            live
-              ? (el) => {
-                  if (el) flagEls.current.set(i, el);
-                  else flagEls.current.delete(i);
-                }
-              : undefined
-          }
-          data-slot="review-center-flag"
-          className={cn(
-            "rounded-[3px] text-warning cursor-help [box-decoration-break:clone] [-webkit-box-decoration-break:clone] transition-[background-color,box-shadow] duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring motion-reduce:transition-none [&_[data-tok]]:!text-inherit",
-            inCode ? "p-px m-0" : "px-0.5 py-px -mx-px",
-            on
-              ? "bg-warning/25 shadow-[inset_0_0_0_0.5px_color-mix(in_srgb,var(--warning)_55%,transparent)]"
-              : "bg-warning-soft shadow-[inset_0_-1px_0_color-mix(in_srgb,var(--warning)_55%,transparent)] hover:bg-warning/25 hover:shadow-[inset_0_0_0_0.5px_color-mix(in_srgb,var(--warning)_55%,transparent)]",
-          )}
-          data-on={on ? "" : undefined}
-          tabIndex={live ? 0 : -1}
-          aria-describedby={on ? tipId : undefined}
-          aria-label={`${p.text} – the agent is unsure`}
-          onMouseEnter={live ? () => setHoverFlag(i) : undefined}
-          onMouseLeave={live ? () => setHoverFlag((h) => (h === i ? null : h)) : undefined}
-          onFocus={live ? () => setPeek(i) : undefined}
-          onBlur={live ? () => setPeek((p2) => (p2 === i ? null : p2)) : undefined}
-        >
-          {p.text}
-        </mark>
-      );
-    };
-    const inline = (ps: (string | ReviewFlag)[], code = false) =>
-      ps.map((p, k) =>
-        typeof p === "string" ? <span key={k}>{code ? tint(p) : p}</span> : flag(p, k, code),
-      );
-    if (format !== "code") return inline(parts);
-
-    let o = start;
-    let n = start;
-    return linesOf(parts).map((line, k) => {
-      const first = line[0];
-      const lead = typeof first === "string" ? first : "";
-      if (lead.startsWith("@@")) {
-        const m = /-(\d+)(?:,\d+)? \+(\d+)/.exec(lead);
-        if (m) {
-          o = Number(m[1]);
-          n = Number(m[2]);
-        }
-        return (
-          <span key={k} className="block ps-[calc(2ch+31.2px)] pe-[7.8px] text-muted-foreground">
-            {lead}
-          </span>
-        );
-      }
-      const sign = lead.startsWith("+") ? "add" : lead.startsWith("-") ? "del" : "ctx";
-      const rest = typeof first === "string" ? [first.slice(1), ...line.slice(1)] : line;
-
-      const no = sign === "add" ? n++ : sign === "del" ? o++ : (o++, n++);
-      return (
-        <span
-          key={k}
-          className={cn(
-            "flex min-w-max text-foreground",
-            sign === "add" && "bg-success/8 dark:bg-success/10",
-            sign === "del" && "bg-destructive/6 dark:bg-destructive/10",
-          )}
-          data-diff={sign}
-        >
-          <span className="relative flex-none min-w-[calc(2ch+23.4px)] ps-[15.6px] pe-[7.8px] text-right text-muted-foreground tabular-nums select-none">
-            {sign !== "ctx" && (
-              <span
-                className={cn(
-                  "absolute left-1 text-[11px]",
-                  sign === "add" ? "text-success" : "text-destructive",
-                )}
-              >
-                {sign === "add" ? "+" : "−"}
-              </span>
-            )}
-            {no}
-          </span>
-          <span className="px-[7.8px]">{rest.length ? inline(rest, true) : "\u200b"}</span>
-        </span>
-      );
-    });
-  };
-
-  const editedText = (before: string, after: string, inMirror = false) => {
-    const [a, b, c] = changed(before, after);
-    return (
-      <>
-        {a}
-        {b && (
-          <ins
-            className={cn(
-              "rounded-[3px] bg-success-soft no-underline [box-decoration-break:clone] [-webkit-box-decoration-break:clone]",
-              inMirror
-                ? "p-0 m-0 text-transparent shadow-[0_0_0_2px_var(--success-soft)]"
-                : "px-0.5 py-px -mx-px text-success",
-            )}
-          >
-            {b}
-          </ins>
-        )}
-        {c}
-      </>
-    );
-  };
 
   const detail = (it: ReviewItem, ghost?: Out) => {
     const live = !ghost;
@@ -1839,4 +1631,289 @@ export function ReviewCenter({
       </div>
     </div>
   );
+}
+
+function buildReviewList({
+  items,
+  reviewed,
+  totalProp,
+  lowConfidence,
+  order,
+  filter,
+  decided,
+}: {
+  items: ReviewItem[];
+  reviewed: number;
+  totalProp: number | undefined;
+  lowConfidence: number;
+  order: "risk" | "oldest" | "given";
+  filter: ReviewFilter;
+  decided: Record<string, Done>;
+}) {
+  const sorted =
+    order === "given"
+      ? items
+      : [...items].sort(
+          (a, b) =>
+            (order === "risk" ? RISK[a.risk].rank - RISK[b.risk].rank : 0) ||
+            toMs(a.createdAt) - toMs(b.createdAt),
+        );
+  const pending = sorted.filter((i) => !decided[i.id]);
+  const matches = (i: ReviewItem, f: ReviewFilter) =>
+    f === "all" || (f === "high" ? i.risk === "high" : i.confidence < lowConfidence);
+  const list = pending.filter((i) => matches(i, filter));
+  const ids = new Set(list.map((i) => i.id));
+  const counts: Record<ReviewFilter, number> = {
+    all: pending.length,
+    high: pending.filter((i) => matches(i, "high")).length,
+    unsure: pending.filter((i) => matches(i, "unsure")).length,
+  };
+  const done = reviewed + Object.keys(decided).length;
+  const total = Math.max(totalProp ?? done + pending.length, done);
+  const oldest = pending.reduce<ReviewItem | undefined>(
+    (o, i) => (!o || toMs(i.createdAt) < toMs(o.createdAt) ? i : o),
+    undefined,
+  );
+  return { pending, matches, list, ids, counts, done, total, oldest };
+}
+
+function useReviewRows({
+  items,
+  later,
+  decided,
+  list,
+  ids,
+}: {
+  items: ReviewItem[];
+  later: (fn: () => void, ms: number) => void;
+  decided: Record<string, Done>;
+  list: ReviewItem[];
+  ids: Set<string>;
+}) {
+  const [ghosts, setGhosts] = useState<Ghost[]>([]);
+  const prevList = useRef<ReviewItem[]>([]);
+  useLayoutEffect(() => {
+    const prev = prevList.current;
+    prevList.current = list;
+    const gone = prev.map((item, i) => ({ item, i })).filter((g) => !ids.has(g.item.id));
+    if (!gone.length || reduced()) return;
+    const key = performance.now();
+    const add: Ghost[] = gone.map((g) => ({
+      item: g.item,
+      index: g.i,
+      result: decided[g.item.id]?.result,
+      delay: decided[g.item.id]?.delay ?? 0,
+      key,
+    }));
+    setGhosts((gs) => [...gs.filter((x) => !add.some((a) => a.item.id === x.item.id)), ...add]);
+    const longest = Math.max(...add.map((a) => a.delay + (a.result ? STAMP : 0) + EXIT));
+    later(() => setGhosts((gs) => gs.filter((x) => x.key !== key)), longest + 80);
+  });
+  const rows: { item: ReviewItem; ghost?: Ghost }[] = list.map((item) => ({ item }));
+  for (const g of [...ghosts].filter((x) => !ids.has(x.item.id)).sort((a, b) => a.index - b.index))
+    rows.splice(Math.min(g.index, rows.length), 0, { item: g.item, ghost: g });
+
+  const seen = useRef(new Set<string>());
+  const mounted = useRef(false);
+  const enterOf = useRef(new Map<string, { kind: "first" | "new" | "in"; delay: number }>());
+  let fresh = 0;
+  for (const it of list) {
+    if (enterOf.current.has(it.id)) continue;
+    const kind = !mounted.current ? "first" : seen.current.has(it.id) ? "in" : "new";
+    enterOf.current.set(it.id, {
+      kind,
+      delay: Math.min(420, kind === "first" ? 80 + fresh++ * 50 : fresh++ * 30),
+    });
+  }
+  useLayoutEffect(() => {
+    mounted.current = true;
+    for (const it of items) seen.current.add(it.id);
+    for (const id of [...enterOf.current.keys()]) if (!ids.has(id)) enterOf.current.delete(id);
+  });
+  return { rows, enterOf };
+}
+
+function useReviewSizing({
+  rootRef,
+  stageRef,
+  curRef,
+  ghostRef,
+  out,
+}: {
+  rootRef: React.RefObject<HTMLDivElement | null>;
+  stageRef: React.RefObject<HTMLDivElement | null>;
+  curRef: React.RefObject<HTMLDivElement | null>;
+  ghostRef: React.RefObject<HTMLDivElement | null>;
+  out: Out | null;
+}) {
+  const [narrow, setNarrow] = useState(false);
+  useLayoutEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    if (!narrow) {
+      stage.style.height = "";
+      return;
+    }
+
+    const fit = () => {
+      const c = curRef.current?.offsetHeight ?? 0;
+      const hold = out && performance.now() - out.key < out.delay + STAMP;
+      const g = hold ? (ghostRef.current?.offsetHeight ?? 0) : 0;
+      stage.style.height = `${Math.max(c, g)}px`;
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    if (curRef.current) ro.observe(curRef.current);
+    const t = out
+      ? window.setTimeout(fit, Math.max(0, out.key + out.delay + STAMP - performance.now()) + 10)
+      : 0;
+    return () => {
+      ro.disconnect();
+      window.clearTimeout(t);
+    };
+  });
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const ro = new ResizeObserver(() => setNarrow(root.clientWidth - 8 < 640));
+    ro.observe(root);
+    return () => ro.disconnect();
+  }, []);
+  return narrow;
+}
+
+function createReviewRenderers({
+  flagEls,
+  setPeek,
+  setHoverFlag,
+  tipIndex,
+  tipId,
+}: {
+  flagEls: React.RefObject<Map<number, HTMLElement>>;
+  setPeek: React.Dispatch<React.SetStateAction<number | null>>;
+  setHoverFlag: React.Dispatch<React.SetStateAction<number | null>>;
+  tipIndex: number | null;
+  tipId: string;
+}) {
+  const text = (
+    t: ReviewText | undefined,
+    live: boolean,
+    counter: { n: number },
+    format?: "text" | "code",
+    start = 1,
+  ) => {
+    const parts = partsOf(t);
+    const flag = (p: ReviewFlag, k: number, inCode = false) => {
+      const i = counter.n++;
+      const on = live && tipIndex === i;
+      return (
+        <mark
+          key={k}
+          ref={
+            live
+              ? (el) => {
+                  if (el) flagEls.current.set(i, el);
+                  else flagEls.current.delete(i);
+                }
+              : undefined
+          }
+          data-slot="review-center-flag"
+          className={cn(
+            "rounded-[3px] text-warning cursor-help [box-decoration-break:clone] [-webkit-box-decoration-break:clone] transition-[background-color,box-shadow] duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring motion-reduce:transition-none [&_[data-tok]]:!text-inherit",
+            inCode ? "p-px m-0" : "px-0.5 py-px -mx-px",
+            on
+              ? "bg-warning/25 shadow-[inset_0_0_0_0.5px_color-mix(in_srgb,var(--warning)_55%,transparent)]"
+              : "bg-warning-soft shadow-[inset_0_-1px_0_color-mix(in_srgb,var(--warning)_55%,transparent)] hover:bg-warning/25 hover:shadow-[inset_0_0_0_0.5px_color-mix(in_srgb,var(--warning)_55%,transparent)]",
+          )}
+          data-on={on ? "" : undefined}
+          tabIndex={live ? 0 : -1}
+          aria-describedby={on ? tipId : undefined}
+          aria-label={`${p.text} – the agent is unsure`}
+          onMouseEnter={live ? () => setHoverFlag(i) : undefined}
+          onMouseLeave={live ? () => setHoverFlag((h) => (h === i ? null : h)) : undefined}
+          onFocus={live ? () => setPeek(i) : undefined}
+          onBlur={live ? () => setPeek((p2) => (p2 === i ? null : p2)) : undefined}
+        >
+          {p.text}
+        </mark>
+      );
+    };
+    const inline = (ps: (string | ReviewFlag)[], code = false) =>
+      ps.map((p, k) =>
+        typeof p === "string" ? <span key={k}>{code ? tint(p) : p}</span> : flag(p, k, code),
+      );
+    if (format !== "code") return inline(parts);
+
+    let o = start;
+    let n = start;
+    return linesOf(parts).map((line, k) => {
+      const first = line[0];
+      const lead = typeof first === "string" ? first : "";
+      if (lead.startsWith("@@")) {
+        const m = /-(\d+)(?:,\d+)? \+(\d+)/.exec(lead);
+        if (m) {
+          o = Number(m[1]);
+          n = Number(m[2]);
+        }
+        return (
+          <span key={k} className="block ps-[calc(2ch+31.2px)] pe-[7.8px] text-muted-foreground">
+            {lead}
+          </span>
+        );
+      }
+      const sign = lead.startsWith("+") ? "add" : lead.startsWith("-") ? "del" : "ctx";
+      const rest = typeof first === "string" ? [first.slice(1), ...line.slice(1)] : line;
+
+      const no = sign === "add" ? n++ : sign === "del" ? o++ : (o++, n++);
+      return (
+        <span
+          key={k}
+          className={cn(
+            "flex min-w-max text-foreground",
+            sign === "add" && "bg-success/8 dark:bg-success/10",
+            sign === "del" && "bg-destructive/6 dark:bg-destructive/10",
+          )}
+          data-diff={sign}
+        >
+          <span className="relative flex-none min-w-[calc(2ch+23.4px)] ps-[15.6px] pe-[7.8px] text-right text-muted-foreground tabular-nums select-none">
+            {sign !== "ctx" && (
+              <span
+                className={cn(
+                  "absolute left-1 text-[11px]",
+                  sign === "add" ? "text-success" : "text-destructive",
+                )}
+              >
+                {sign === "add" ? "+" : "−"}
+              </span>
+            )}
+            {no}
+          </span>
+          <span className="px-[7.8px]">{rest.length ? inline(rest, true) : "\u200b"}</span>
+        </span>
+      );
+    });
+  };
+
+  const editedText = (before: string, after: string, inMirror = false) => {
+    const [a, b, c] = changed(before, after);
+    return (
+      <>
+        {a}
+        {b && (
+          <ins
+            className={cn(
+              "rounded-[3px] bg-success-soft no-underline [box-decoration-break:clone] [-webkit-box-decoration-break:clone]",
+              inMirror
+                ? "p-0 m-0 text-transparent shadow-[0_0_0_2px_var(--success-soft)]"
+                : "px-0.5 py-px -mx-px text-success",
+            )}
+          >
+            {b}
+          </ins>
+        )}
+        {c}
+      </>
+    );
+  };
+  return { text, editedText };
 }

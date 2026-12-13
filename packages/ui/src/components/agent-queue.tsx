@@ -669,359 +669,51 @@ export function AgentQueue({
   const needClock =
     nowProp === undefined && (queuedAll.length > 0 || runningAll.length > 0 || limited);
 
-  const mem = useRef({
-    seen: new Map<
-      string,
-      { status: QueueJobStatus; attempt: number; first: number; fresh: boolean; worker?: string }
-    >(),
-    gone: new Map<string, number>(),
-    flash: new Map<string, number>(),
-    limited: false,
-    over: false,
-    msg: "",
-    msgAt: 0,
-    mounted: false,
-  });
-  const real = typeof performance !== "undefined" ? performance.now() : 0;
-  {
-    const m = mem.current;
-    const say = (text: string) => {
-      m.msg = text;
-      m.msgAt = real;
-    };
-    for (const j of jobs) {
-      const attempt = j.attempt ?? 1;
-      const prev = m.seen.get(j.id);
-      if (!prev) {
-        m.seen.set(j.id, {
-          status: j.status,
-          attempt,
-          first: real,
-          fresh: m.mounted,
-          worker: j.worker,
-        });
-        continue;
-      }
-      if (j.status === "running" && j.worker) prev.worker = j.worker;
-      if (prev.status === j.status && prev.attempt === attempt) continue;
-      const wasLive = prev.status === "running" || prev.status === "queued";
-      if ((j.status === "done" || j.status === "failed") && wasLive) m.gone.set(j.id, real);
-      if (j.status === "failed" && wasLive) say(`${j.name} failed${j.error ? `: ${j.error}` : ""}`);
-      if (j.status === "queued" && prev.status === "running") {
-        m.flash.set(j.id, real);
-        if (attempt > prev.attempt)
-          say(
-            `${j.name} failed – retrying, attempt ${attempt}${j.maxAttempts ? ` of ${j.maxAttempts}` : ""}`,
-          );
-      }
-      prev.status = j.status;
-      prev.attempt = attempt;
-    }
-    if (limited !== m.limited) {
-      if (m.mounted)
-        say(
-          limited
-            ? `Rate limited – workers paused for ${Math.ceil((activeLimit!.until - now) / 1000)} seconds`
-            : "Rate limit lifted – workers resumed",
-        );
-      m.limited = limited;
-    }
-    const over = backpressure !== undefined && queuedAll.length > backpressure;
-    if (over !== m.over) {
-      if (over && m.mounted)
-        say(
-          `${int(queuedAll.length)} jobs waiting – above the backpressure line of ${backpressure}`,
-        );
-      m.over = over;
-    }
-    for (const [id, at] of m.gone) if (real - at > LAND) m.gone.delete(id);
-    for (const [id, at] of m.flash) if (real - at > FLASH) m.flash.delete(id);
-    if (m.seen.size > jobs.length + 64) {
-      const ids = new Set(jobs.map((j) => j.id));
-      for (const id of m.seen.keys()) if (!ids.has(id)) m.seen.delete(id);
-    }
-  }
-  const [announce, setAnnounce] = useState("");
-  useEffect(() => {
-    mem.current.mounted = true;
-    if (mem.current.msg && mem.current.msg !== announce) setAnnounce(mem.current.msg);
+  const { mem, real, announce } = useQueueTransitions({
+    jobs,
+    backpressure,
+    jobEls,
+    shaken,
+    now,
+    activeLimit,
+    limited,
+    queuedAll,
   });
 
-  useEffect(() => {
-    if (reduced()) return;
-    const activeFlashes = new Set<string>();
-    for (const [id, at] of mem.current.flash) {
-      const key = `${id}:${at}`;
-      activeFlashes.add(key);
-      if (!shaken.current.has(key)) {
-        shaken.current.add(key);
-        jobEls.current
-          .get(id)
-          ?.animate(
-            [
-              { transform: "translateX(0)" },
-              { transform: "translateX(-3px)", offset: 0.2 },
-              { transform: "translateX(3px)", offset: 0.4 },
-              { transform: "translateX(-2px)", offset: 0.6 },
-              { transform: "translateX(1px)", offset: 0.8 },
-              { transform: "translateX(0)" },
-            ],
-            { duration: 420, easing: "ease" },
-          );
-      }
-    }
-    for (const k of [...shaken.current]) if (!activeFlashes.has(k)) shaken.current.delete(k);
+  const { L, order, K, capFull, overflow, cap, hiddenCount, slotOf, placed } = placeJobs({
+    jobs,
+    workers,
+    width,
+    queuedAll,
+    runningAll,
+    mem,
+    real,
   });
 
-  const L = layoutFor(width, workers.length);
-  const rankOf = (j: QueueJob) => {
-    const r = RANK[j.priority ?? "normal"];
-    const s = mem.current.seen.get(j.id);
-    return r === 0 && s?.fresh && real - s.first < JUMP ? 1 : r;
-  };
-  const order = [...queuedAll].sort(
-    (a, b) => rankOf(a) - rankOf(b) || a.enqueuedAt - b.enqueuedAt || (a.id < b.id ? -1 : 1),
-  );
-  const K = L.chips.length;
-  const capFull = L.grid.cols * L.grid.rows;
-  const overflow = order.length > K + capFull;
-  const cap = overflow ? capFull - 3 : capFull;
-  const hiddenCount = Math.max(0, order.length - K - cap);
-  const slotOf = new Map(workers.map((w, i) => [w.id, i]));
-
-  const placed: Placed[] = [];
-  const barIn = (slot: Box): Box => ({
-    x: slot.x + L.rail.x,
-    y: slot.y + L.rail.y,
-    w: L.rail.w,
-    h: L.rail.h,
+  const { doneCount, failedCount, perMinute, p95, over, state } = summarizeQueue({
+    jobs,
+    paused,
+    backpressure,
+    totals,
+    now,
+    limited,
+    queuedAll,
+    runningAll,
   });
 
-  const heldSlot = (j: QueueJob, since: number | undefined, hold: number) => {
-    if (since === undefined || real - since >= hold) return undefined;
-    const w = mem.current.seen.get(j.id)?.worker ?? j.worker;
-    const s = w !== undefined ? slotOf.get(w) : undefined;
-    return s === undefined ? undefined : L.slots[s];
-  };
-  let queuedIndex = 0;
-  order.forEach((j) => {
-    const flash = mem.current.flash.has(j.id);
-    const held = heldSlot(j, mem.current.flash.get(j.id), HOLD_FAIL);
-    if (held) {
-      placed.push({ job: j, shape: "bar", box: barIn(held), flash: true, p: 1 });
-      return;
-    }
-    const i = queuedIndex++;
-    if (i < K) placed.push({ job: j, shape: "chip", box: L.chips[i], index: i, flash });
-    else if (i < K + cap) {
-      const g = i - K;
-      placed.push({
-        job: j,
-        shape: "square",
-        box: {
-          x: L.grid.x + (g % L.grid.cols) * L.grid.step,
-          y: L.grid.y + Math.floor(g / L.grid.cols) * STEP,
-          w: SQ,
-          h: SQ,
-        },
-        index: i,
-        flash,
-      });
-    }
+  const { ymax, gutter, plotW, plotH, line, area, bands, spanLabel, summary } = useQueueTimeline({
+    jobs,
+    rateLimits,
+    backpressure,
+    span,
+    width,
+    now,
+    queuedAll,
+    L,
+    failedCount,
   });
-  for (const j of runningAll) {
-    const s = j.worker !== undefined ? slotOf.get(j.worker) : undefined;
-    if (s === undefined) continue;
-    placed.push({ job: j, shape: "bar", box: barIn(L.slots[s]), flash: false });
-  }
-  for (const j of jobs) {
-    if (!mem.current.gone.has(j.id) || (j.status !== "done" && j.status !== "failed")) continue;
-    const held = heldSlot(
-      j,
-      mem.current.gone.get(j.id),
-      j.status === "done" ? HOLD_DONE : HOLD_FAIL,
-    );
-    if (held) {
-      placed.push({ job: j, shape: "bar", box: barIn(held), flash: false, p: 1 });
-      continue;
-    }
-    const bin = j.status === "done" ? L.done : L.failed;
-    placed.push({
-      job: j,
-      shape: "gone",
-      box: { x: bin.x + 17, y: bin.y + (L.narrow ? 15 : 17), w: 10, h: 10 },
-      flash: false,
-    });
-  }
 
-  placed.sort((a, b) => (a.job.id < b.job.id ? -1 : 1));
-
-  const doneCount = totals?.done ?? jobs.filter((j) => j.status === "done").length;
-  const failedCount = totals?.failed ?? jobs.filter((j) => j.status === "failed").length;
-  const perMinute = jobs.filter(
-    (j) =>
-      j.status === "done" &&
-      j.endedAt !== undefined &&
-      j.endedAt > now - MINUTE &&
-      j.endedAt <= now,
-  ).length;
-  const waits = [
-    ...jobs
-      .filter(
-        (j) => j.startedAt !== undefined && j.status !== "queued" && j.startedAt > now - MINUTE,
-      )
-      .map((j) => j.startedAt! - j.enqueuedAt),
-    ...queuedAll.map((j) => now - j.enqueuedAt),
-  ];
-  const p95 = pct(waits, 0.95);
-  const over = backpressure !== undefined && queuedAll.length > backpressure;
-  const state = limited
-    ? "limited"
-    : paused
-      ? "paused"
-      : queuedAll.length || runningAll.length
-        ? "live"
-        : "idle";
-
-  const t0 = now - span;
-  const stepT = span / 96;
-
-  const { starts, ends } = useMemo(() => {
-    const starts: number[] = [];
-    const ends: number[] = [];
-    for (const j of jobs) {
-      const left = j.status === "queued" ? Infinity : (j.startedAt ?? j.endedAt ?? Infinity);
-      starts.push(j.enqueuedAt);
-      ends.push(Math.max(j.enqueuedAt, left));
-    }
-    starts.sort((a, b) => a - b);
-    ends.sort((a, b) => a - b);
-    return { starts, ends };
-  }, [jobs]);
-
-  let si = 0;
-  let ei = 0;
-  const depthAt = (t: number) => {
-    while (si < starts.length && starts[si] <= t) si++;
-    while (ei < ends.length && ends[ei] <= t) ei++;
-    return si - ei;
-  };
-  const samples: [number, number][] = [[t0, depthAt(t0)]];
-  for (let t = Math.ceil(t0 / stepT) * stepT; t < now - stepT * 0.25; t += stepT)
-    samples.push([t, depthAt(t)]);
-  samples.push([now, queuedAll.length]);
-  const peak = Math.max(0, ...samples.map((s) => s[1]));
-  const want = Math.max(peak * 1.15, (backpressure ?? 0) * 1.2, 4);
-  const ymax = SCALES.find((v) => v >= want) ?? Math.ceil(want / 500) * 500;
-
-  const gutter = Math.max(GUTTER, 10 + int(ymax).length * 7);
-  const plotW = Math.max(40, width - 2 * L.pad - gutter);
-  const plotH = L.narrow ? 88 : 112;
-  const xOf = (t: number) => ((t - t0) / span) * plotW;
-  const pts = samples.map(([t, d]) => [xOf(t), d] as [number, number]);
-  const line = smooth(pts);
-  const area = line ? `${line}L${r2(plotW)},0L0,0Z` : "";
-  const avg = samples.reduce((s, p) => s + p[1], 0) / samples.length;
-  const bands = rateLimits
-    .filter((l) => l.until > t0 && l.from < now)
-    .map((l) => ({ l, x1: xOf(Math.max(l.from, t0)), x2: xOf(Math.min(l.until, now)) }));
-  const minutes = span / MINUTE;
-  const spanLabel =
-    minutes >= 2 * 24 * 60
-      ? `${+(minutes / 1440).toFixed(1)} days`
-      : minutes >= 120
-        ? `${+(minutes / 60).toFixed(1)} h`
-        : minutes >= 2
-          ? `${+minutes.toFixed(1)} min`
-          : `${Math.round(span / 1000)}s`;
-  const summary = `Queue depth over the last ${spanLabel}: ${queuedAll.length} waiting now, peak ${peak}, average ${avg.toFixed(1)}${backpressure !== undefined ? `, backpressure line at ${backpressure}` : ""}${bands.length ? `, rate limited ${bands.length === 1 ? "once" : `${bands.length} times`}` : ""}${failedCount ? `, ${failedCount} failed in all` : ""}.`;
-
-  const nums = useRef(new Map<string, Num>());
-  const num = (key: string, value: number, fmt: (n: number) => string) => {
-    let n = nums.current.get(key);
-    if (!n) {
-      n = { el: null, shown: value, target: value, fmt };
-      nums.current.set(key, n);
-    }
-    n.target = value;
-    n.fmt = fmt;
-    const rec = n;
-    return (
-      <span
-        className="tabular-nums"
-        ref={(el) => {
-          rec.el = el;
-          if (el && !el.textContent) el.textContent = rec.fmt(rec.shown);
-        }}
-      />
-    );
-  };
-  const live = useRef({ needClock, ymax });
-  live.current = { needClock, ymax };
-  const wake = useRef<() => void>(() => {});
-  useEffect(() => {
-    let raf = 0;
-    let visible = true;
-    let last = performance.now();
-    let lastClock = 0;
-    let shownMax = live.current.ymax;
-    rootRef.current?.style.setProperty("--agqc-ymax", String(shownMax));
-    const frame = (t: number) => {
-      raf = 0;
-      const dt = Math.min(64, t - last);
-      last = t;
-      const instant = reduced();
-      const k = 1 - Math.exp(-dt / 110);
-      let busy = false;
-      for (const n of nums.current.values()) {
-        if (n.shown === n.target) continue;
-        const d = n.target - n.shown;
-        n.shown =
-          instant || Math.abs(d) < 0.02 * Math.max(1, Math.abs(n.target)) * 0.05 + 0.004
-            ? n.target
-            : n.shown + d * k;
-        if (n.el) n.el.textContent = n.fmt(n.shown);
-        busy = true;
-      }
-      const goal = live.current.ymax;
-      if (shownMax !== goal) {
-        const d = goal - shownMax;
-        shownMax = instant || Math.abs(d) < 0.01 ? goal : shownMax + d * (1 - Math.exp(-dt / 160));
-        rootRef.current?.style.setProperty("--agqc-ymax", String(shownMax));
-        busy = true;
-      }
-      if (live.current.needClock) {
-        busy = true;
-        if (t - lastClock > 33) {
-          lastClock = t;
-          setTick(Date.now());
-        }
-      }
-      if (busy && visible && !document.hidden) raf = requestAnimationFrame(frame);
-    };
-    const start = () => {
-      if (raf || !visible || document.hidden) return;
-      last = performance.now();
-      raf = requestAnimationFrame(frame);
-    };
-    wake.current = start;
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      if (visible) start();
-    });
-    if (rootRef.current) io.observe(rootRef.current);
-    document.addEventListener("visibilitychange", start);
-    start();
-    return () => {
-      cancelAnimationFrame(raf);
-      io.disconnect();
-      document.removeEventListener("visibilitychange", start);
-    };
-  }, []);
-  useEffect(() => wake.current());
-  useLayoutEffect(() => {
-    rootRef.current?.style.setProperty("--agqc-ymax", String(live.current.ymax));
-  }, []);
+  const num = useQueueAnimation({ rootRef, setTick, needClock, ymax });
 
   const [, bump] = useState(0);
   const pending =
@@ -1877,4 +1569,455 @@ export function AgentQueue({
       </div>
     </div>
   );
+}
+
+function useQueueTransitions({
+  jobs,
+  backpressure,
+  jobEls,
+  shaken,
+  now,
+  activeLimit,
+  limited,
+  queuedAll,
+}: {
+  jobs: QueueJob[];
+  backpressure: number | undefined;
+  jobEls: React.RefObject<Map<string, HTMLButtonElement>>;
+  shaken: React.RefObject<Set<string>>;
+  now: number;
+  activeLimit: QueueRateLimit | undefined;
+  limited: boolean;
+  queuedAll: QueueJob[];
+}) {
+  const mem = useRef({
+    seen: new Map<
+      string,
+      { status: QueueJobStatus; attempt: number; first: number; fresh: boolean; worker?: string }
+    >(),
+    gone: new Map<string, number>(),
+    flash: new Map<string, number>(),
+    limited: false,
+    over: false,
+    msg: "",
+    msgAt: 0,
+    mounted: false,
+  });
+  const real = typeof performance !== "undefined" ? performance.now() : 0;
+  {
+    const m = mem.current;
+    const say = (text: string) => {
+      m.msg = text;
+      m.msgAt = real;
+    };
+    for (const j of jobs) {
+      const attempt = j.attempt ?? 1;
+      const prev = m.seen.get(j.id);
+      if (!prev) {
+        m.seen.set(j.id, {
+          status: j.status,
+          attempt,
+          first: real,
+          fresh: m.mounted,
+          worker: j.worker,
+        });
+        continue;
+      }
+      if (j.status === "running" && j.worker) prev.worker = j.worker;
+      if (prev.status === j.status && prev.attempt === attempt) continue;
+      const wasLive = prev.status === "running" || prev.status === "queued";
+      if ((j.status === "done" || j.status === "failed") && wasLive) m.gone.set(j.id, real);
+      if (j.status === "failed" && wasLive) say(`${j.name} failed${j.error ? `: ${j.error}` : ""}`);
+      if (j.status === "queued" && prev.status === "running") {
+        m.flash.set(j.id, real);
+        if (attempt > prev.attempt)
+          say(
+            `${j.name} failed – retrying, attempt ${attempt}${j.maxAttempts ? ` of ${j.maxAttempts}` : ""}`,
+          );
+      }
+      prev.status = j.status;
+      prev.attempt = attempt;
+    }
+    if (limited !== m.limited) {
+      if (m.mounted)
+        say(
+          limited
+            ? `Rate limited – workers paused for ${Math.ceil((activeLimit!.until - now) / 1000)} seconds`
+            : "Rate limit lifted – workers resumed",
+        );
+      m.limited = limited;
+    }
+    const over = backpressure !== undefined && queuedAll.length > backpressure;
+    if (over !== m.over) {
+      if (over && m.mounted)
+        say(
+          `${int(queuedAll.length)} jobs waiting – above the backpressure line of ${backpressure}`,
+        );
+      m.over = over;
+    }
+    for (const [id, at] of m.gone) if (real - at > LAND) m.gone.delete(id);
+    for (const [id, at] of m.flash) if (real - at > FLASH) m.flash.delete(id);
+    if (m.seen.size > jobs.length + 64) {
+      const ids = new Set(jobs.map((j) => j.id));
+      for (const id of m.seen.keys()) if (!ids.has(id)) m.seen.delete(id);
+    }
+  }
+  const [announce, setAnnounce] = useState("");
+  useEffect(() => {
+    mem.current.mounted = true;
+    if (mem.current.msg && mem.current.msg !== announce) setAnnounce(mem.current.msg);
+  });
+
+  useEffect(() => {
+    if (reduced()) return;
+    const activeFlashes = new Set<string>();
+    for (const [id, at] of mem.current.flash) {
+      const key = `${id}:${at}`;
+      activeFlashes.add(key);
+      if (!shaken.current.has(key)) {
+        shaken.current.add(key);
+        jobEls.current
+          .get(id)
+          ?.animate(
+            [
+              { transform: "translateX(0)" },
+              { transform: "translateX(-3px)", offset: 0.2 },
+              { transform: "translateX(3px)", offset: 0.4 },
+              { transform: "translateX(-2px)", offset: 0.6 },
+              { transform: "translateX(1px)", offset: 0.8 },
+              { transform: "translateX(0)" },
+            ],
+            { duration: 420, easing: "ease" },
+          );
+      }
+    }
+    for (const k of [...shaken.current]) if (!activeFlashes.has(k)) shaken.current.delete(k);
+  });
+  return { mem, real, announce };
+}
+
+function placeJobs({
+  jobs,
+  workers,
+  width,
+  queuedAll,
+  runningAll,
+  mem,
+  real,
+}: {
+  jobs: QueueJob[];
+  workers: QueueWorker[];
+  width: number;
+  queuedAll: QueueJob[];
+  runningAll: QueueJob[];
+  mem: ReturnType<typeof useQueueTransitions>["mem"];
+  real: number;
+}) {
+  const L = layoutFor(width, workers.length);
+  const rankOf = (j: QueueJob) => {
+    const r = RANK[j.priority ?? "normal"];
+    const s = mem.current.seen.get(j.id);
+    return r === 0 && s?.fresh && real - s.first < JUMP ? 1 : r;
+  };
+  const order = [...queuedAll].sort(
+    (a, b) => rankOf(a) - rankOf(b) || a.enqueuedAt - b.enqueuedAt || (a.id < b.id ? -1 : 1),
+  );
+  const K = L.chips.length;
+  const capFull = L.grid.cols * L.grid.rows;
+  const overflow = order.length > K + capFull;
+  const cap = overflow ? capFull - 3 : capFull;
+  const hiddenCount = Math.max(0, order.length - K - cap);
+  const slotOf = new Map(workers.map((w, i) => [w.id, i]));
+
+  const placed: Placed[] = [];
+  const barIn = (slot: Box): Box => ({
+    x: slot.x + L.rail.x,
+    y: slot.y + L.rail.y,
+    w: L.rail.w,
+    h: L.rail.h,
+  });
+
+  const heldSlot = (j: QueueJob, since: number | undefined, hold: number) => {
+    if (since === undefined || real - since >= hold) return undefined;
+    const w = mem.current.seen.get(j.id)?.worker ?? j.worker;
+    const s = w !== undefined ? slotOf.get(w) : undefined;
+    return s === undefined ? undefined : L.slots[s];
+  };
+  let queuedIndex = 0;
+  order.forEach((j) => {
+    const flash = mem.current.flash.has(j.id);
+    const held = heldSlot(j, mem.current.flash.get(j.id), HOLD_FAIL);
+    if (held) {
+      placed.push({ job: j, shape: "bar", box: barIn(held), flash: true, p: 1 });
+      return;
+    }
+    const i = queuedIndex++;
+    if (i < K) placed.push({ job: j, shape: "chip", box: L.chips[i], index: i, flash });
+    else if (i < K + cap) {
+      const g = i - K;
+      placed.push({
+        job: j,
+        shape: "square",
+        box: {
+          x: L.grid.x + (g % L.grid.cols) * L.grid.step,
+          y: L.grid.y + Math.floor(g / L.grid.cols) * STEP,
+          w: SQ,
+          h: SQ,
+        },
+        index: i,
+        flash,
+      });
+    }
+  });
+  for (const j of runningAll) {
+    const s = j.worker !== undefined ? slotOf.get(j.worker) : undefined;
+    if (s === undefined) continue;
+    placed.push({ job: j, shape: "bar", box: barIn(L.slots[s]), flash: false });
+  }
+  for (const j of jobs) {
+    if (!mem.current.gone.has(j.id) || (j.status !== "done" && j.status !== "failed")) continue;
+    const held = heldSlot(
+      j,
+      mem.current.gone.get(j.id),
+      j.status === "done" ? HOLD_DONE : HOLD_FAIL,
+    );
+    if (held) {
+      placed.push({ job: j, shape: "bar", box: barIn(held), flash: false, p: 1 });
+      continue;
+    }
+    const bin = j.status === "done" ? L.done : L.failed;
+    placed.push({
+      job: j,
+      shape: "gone",
+      box: { x: bin.x + 17, y: bin.y + (L.narrow ? 15 : 17), w: 10, h: 10 },
+      flash: false,
+    });
+  }
+
+  placed.sort((a, b) => (a.job.id < b.job.id ? -1 : 1));
+  return { L, order, K, capFull, overflow, cap, hiddenCount, slotOf, placed };
+}
+
+function summarizeQueue({
+  jobs,
+  paused,
+  backpressure,
+  totals,
+  now,
+  limited,
+  queuedAll,
+  runningAll,
+}: {
+  jobs: QueueJob[];
+  paused: boolean;
+  backpressure: number | undefined;
+  totals: { done?: number; failed?: number } | undefined;
+  now: number;
+  limited: boolean;
+  queuedAll: QueueJob[];
+  runningAll: QueueJob[];
+}) {
+  const doneCount = totals?.done ?? jobs.filter((j) => j.status === "done").length;
+  const failedCount = totals?.failed ?? jobs.filter((j) => j.status === "failed").length;
+  const perMinute = jobs.filter(
+    (j) =>
+      j.status === "done" &&
+      j.endedAt !== undefined &&
+      j.endedAt > now - MINUTE &&
+      j.endedAt <= now,
+  ).length;
+  const waits = [
+    ...jobs
+      .filter(
+        (j) => j.startedAt !== undefined && j.status !== "queued" && j.startedAt > now - MINUTE,
+      )
+      .map((j) => j.startedAt! - j.enqueuedAt),
+    ...queuedAll.map((j) => now - j.enqueuedAt),
+  ];
+  const p95 = pct(waits, 0.95);
+  const over = backpressure !== undefined && queuedAll.length > backpressure;
+  const state = limited
+    ? "limited"
+    : paused
+      ? "paused"
+      : queuedAll.length || runningAll.length
+        ? "live"
+        : "idle";
+  return { doneCount, failedCount, perMinute, p95, over, state } as const;
+}
+
+function useQueueTimeline({
+  jobs,
+  rateLimits,
+  backpressure,
+  span,
+  width,
+  now,
+  queuedAll,
+  L,
+  failedCount,
+}: {
+  jobs: QueueJob[];
+  rateLimits: QueueRateLimit[];
+  backpressure: number | undefined;
+  span: number;
+  width: number;
+  now: number;
+  queuedAll: QueueJob[];
+  L: Layout;
+  failedCount: number;
+}) {
+  const t0 = now - span;
+  const stepT = span / 96;
+
+  const { starts, ends } = useMemo(() => {
+    const starts: number[] = [];
+    const ends: number[] = [];
+    for (const j of jobs) {
+      const left = j.status === "queued" ? Infinity : (j.startedAt ?? j.endedAt ?? Infinity);
+      starts.push(j.enqueuedAt);
+      ends.push(Math.max(j.enqueuedAt, left));
+    }
+    starts.sort((a, b) => a - b);
+    ends.sort((a, b) => a - b);
+    return { starts, ends };
+  }, [jobs]);
+
+  let si = 0;
+  let ei = 0;
+  const depthAt = (t: number) => {
+    while (si < starts.length && starts[si] <= t) si++;
+    while (ei < ends.length && ends[ei] <= t) ei++;
+    return si - ei;
+  };
+  const samples: [number, number][] = [[t0, depthAt(t0)]];
+  for (let t = Math.ceil(t0 / stepT) * stepT; t < now - stepT * 0.25; t += stepT)
+    samples.push([t, depthAt(t)]);
+  samples.push([now, queuedAll.length]);
+  const peak = Math.max(0, ...samples.map((s) => s[1]));
+  const want = Math.max(peak * 1.15, (backpressure ?? 0) * 1.2, 4);
+  const ymax = SCALES.find((v) => v >= want) ?? Math.ceil(want / 500) * 500;
+
+  const gutter = Math.max(GUTTER, 10 + int(ymax).length * 7);
+  const plotW = Math.max(40, width - 2 * L.pad - gutter);
+  const plotH = L.narrow ? 88 : 112;
+  const xOf = (t: number) => ((t - t0) / span) * plotW;
+  const pts = samples.map(([t, d]) => [xOf(t), d] as [number, number]);
+  const line = smooth(pts);
+  const area = line ? `${line}L${r2(plotW)},0L0,0Z` : "";
+  const avg = samples.reduce((s, p) => s + p[1], 0) / samples.length;
+  const bands = rateLimits
+    .filter((l) => l.until > t0 && l.from < now)
+    .map((l) => ({ l, x1: xOf(Math.max(l.from, t0)), x2: xOf(Math.min(l.until, now)) }));
+  const minutes = span / MINUTE;
+  const spanLabel =
+    minutes >= 2 * 24 * 60
+      ? `${+(minutes / 1440).toFixed(1)} days`
+      : minutes >= 120
+        ? `${+(minutes / 60).toFixed(1)} h`
+        : minutes >= 2
+          ? `${+minutes.toFixed(1)} min`
+          : `${Math.round(span / 1000)}s`;
+  const summary = `Queue depth over the last ${spanLabel}: ${queuedAll.length} waiting now, peak ${peak}, average ${avg.toFixed(1)}${backpressure !== undefined ? `, backpressure line at ${backpressure}` : ""}${bands.length ? `, rate limited ${bands.length === 1 ? "once" : `${bands.length} times`}` : ""}${failedCount ? `, ${failedCount} failed in all` : ""}.`;
+  return { ymax, gutter, plotW, plotH, line, area, bands, spanLabel, summary };
+}
+
+function useQueueAnimation({
+  rootRef,
+  setTick,
+  needClock,
+  ymax,
+}: {
+  rootRef: React.RefObject<HTMLDivElement | null>;
+  setTick: React.Dispatch<React.SetStateAction<number>>;
+  needClock: boolean;
+  ymax: number;
+}) {
+  const nums = useRef(new Map<string, Num>());
+  const num = (key: string, value: number, fmt: (n: number) => string) => {
+    let n = nums.current.get(key);
+    if (!n) {
+      n = { el: null, shown: value, target: value, fmt };
+      nums.current.set(key, n);
+    }
+    n.target = value;
+    n.fmt = fmt;
+    const rec = n;
+    return (
+      <span
+        className="tabular-nums"
+        ref={(el) => {
+          rec.el = el;
+          if (el && !el.textContent) el.textContent = rec.fmt(rec.shown);
+        }}
+      />
+    );
+  };
+  const live = useRef({ needClock, ymax });
+  live.current = { needClock, ymax };
+  const wake = useRef<() => void>(() => {});
+  useEffect(() => {
+    let raf = 0;
+    let visible = true;
+    let last = performance.now();
+    let lastClock = 0;
+    let shownMax = live.current.ymax;
+    rootRef.current?.style.setProperty("--agqc-ymax", String(shownMax));
+    const frame = (t: number) => {
+      raf = 0;
+      const dt = Math.min(64, t - last);
+      last = t;
+      const instant = reduced();
+      const k = 1 - Math.exp(-dt / 110);
+      let busy = false;
+      for (const n of nums.current.values()) {
+        if (n.shown === n.target) continue;
+        const d = n.target - n.shown;
+        n.shown =
+          instant || Math.abs(d) < 0.02 * Math.max(1, Math.abs(n.target)) * 0.05 + 0.004
+            ? n.target
+            : n.shown + d * k;
+        if (n.el) n.el.textContent = n.fmt(n.shown);
+        busy = true;
+      }
+      const goal = live.current.ymax;
+      if (shownMax !== goal) {
+        const d = goal - shownMax;
+        shownMax = instant || Math.abs(d) < 0.01 ? goal : shownMax + d * (1 - Math.exp(-dt / 160));
+        rootRef.current?.style.setProperty("--agqc-ymax", String(shownMax));
+        busy = true;
+      }
+      if (live.current.needClock) {
+        busy = true;
+        if (t - lastClock > 33) {
+          lastClock = t;
+          setTick(Date.now());
+        }
+      }
+      if (busy && visible && !document.hidden) raf = requestAnimationFrame(frame);
+    };
+    const start = () => {
+      if (raf || !visible || document.hidden) return;
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    };
+    wake.current = start;
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) start();
+    });
+    if (rootRef.current) io.observe(rootRef.current);
+    document.addEventListener("visibilitychange", start);
+    start();
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      document.removeEventListener("visibilitychange", start);
+    };
+  }, []);
+  useEffect(() => wake.current());
+  useLayoutEffect(() => {
+    rootRef.current?.style.setProperty("--agqc-ymax", String(live.current.ymax));
+  }, []);
+  return num;
 }

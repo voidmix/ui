@@ -768,36 +768,14 @@ export function ToolCallNetwork({
 
   /* ---------- The clock ---------- */
 
-  const anyRunning = calls.some((c) => c.status === "running" || c.status === "queued");
-  const live = liveProp ?? anyRunning;
-  const visibleClock = useInView(rootRef);
-  const tick = useClock(visibleClock && nowProp === undefined && startedAt !== undefined && live);
-  const lastEnd = calls.reduce((max, c) => Math.max(max, fin(c.end) ?? fin(c.start) ?? 0), 0);
-  const now = Math.max(
-    0,
-    fin(nowProp) ?? (startedAt !== undefined && live ? tick - startedAt : lastEnd),
-  );
-
-  /* ---------- Agents: a name, a color and whether one of their calls runs ---------- */
-
-  const items = calls.map((c, i) => measure(c, i, now));
-  const busy = new Set(items.filter((it) => it.running).map((it) => it.c.agent));
-  const whoCache = useRef(new Map<string, Who>());
-  const whoOf = (id: string): Who => {
-    const k = agents.findIndex((a) => a.id === id);
-    const a = agents[k];
-    const next: Who = {
-      name: a?.name?.trim() || id || "Agent",
-      color: a?.color ?? (k > 0 ? PALETTE[(k - 1) % PALETTE.length] : undefined),
-      busy: busy.has(id),
-    };
-    const was = whoCache.current.get(id);
-    if (was && was.name === next.name && was.color === next.color && was.busy === next.busy) {
-      return was;
-    }
-    whoCache.current.set(id, next);
-    return next;
-  };
+  const { live, now, items, whoOf } = useMeasuredCalls({
+    calls,
+    agents,
+    nowProp,
+    startedAt,
+    liveProp,
+    rootRef,
+  });
 
   /* ---------- The axis: a range that snaps to round numbers and glides when it grows ---------- */
 
@@ -812,59 +790,23 @@ export function ToolCallNetwork({
 
   /* ---------- Filters, the time window, search and sort ---------- */
 
-  const [filter, setFilter] = useState<Filter>("all");
-  const [query, setQuery] = useState("");
-  const [brush, setBrush] = useState<[number, number] | null>(null);
-  const [sort, setSort] = useState<{
-    key: SortKey;
-    dir: 1 | -1;
-  }>({
-    key: "start",
-    dir: 1,
-  });
-  const [showLegend, setShowLegend] = useState(false);
-
-  const q = query.trim().toLowerCase();
-  const inQuery = (it: Item) =>
-    !q ||
-    [
-      nameOf(it.c),
-      it.c.detail,
-      whoOf(it.c.agent).name,
-      it.c.code !== undefined ? String(it.c.code) : "",
-    ].some((t) => t?.toLowerCase().includes(q));
-  const inBrush = (it: Item) => !brush || (it.first <= brush[1] && it.end >= brush[0]);
-  const inFilter = (it: Item, f: Filter) =>
-    f === "all" ||
-    (f === "llm"
-      ? it.c.kind === "llm"
-      : f === "tool"
-        ? it.c.kind === "tool"
-        : f === "errors"
-          ? it.failed
-          : it.retried);
-  const counts = Object.fromEntries(
-    FILTERS.map((f) => [f.id, items.filter((it) => inFilter(it, f.id)).length]),
-  ) as Record<Filter, number>;
-  const shown = items.filter((it) => inFilter(it, filter) && inQuery(it) && inBrush(it));
-  const sortVal = (it: Item) =>
-    sort.key === "time" ? it.dur : sort.key === "size" ? it.size : it.first;
-  const ordered =
-    sort.key === "name"
-      ? [...shown].sort((a, b) => sort.dir * nameOf(a.c).localeCompare(nameOf(b.c)) || a.i - b.i)
-      : [...shown].sort(
-          (a, b) =>
-            sort.dir * (sortVal(a) - sortVal(b)) || sort.dir * (a.first - b.first) || a.i - b.i,
-        );
-  const newestLast = sort.key === "start" && sort.dir === 1;
-  const changeSort = (key: SortKey) =>
-    setSort((s) =>
-      s.key === key
-        ? key === "start" && s.dir === -1
-          ? { key, dir: 1 }
-          : { key, dir: s.dir === 1 ? -1 : 1 }
-        : { key, dir: key === "time" || key === "size" ? -1 : 1 },
-    );
+  const {
+    filter,
+    setFilter,
+    query,
+    setQuery,
+    brush,
+    setBrush,
+    sort,
+    showLegend,
+    setShowLegend,
+    q,
+    counts,
+    shown,
+    ordered,
+    newestLast,
+    changeSort,
+  } = useCallFilters(items, whoOf);
 
   /* ---------- The window the rows' waterfall shows – the whole run, or the brushed stretch; it glides ---------- */
 
@@ -1075,97 +1017,31 @@ export function ToolCallNetwork({
 
   /* ---------- Scrolling: only the rows in view are drawn; the list follows the newest call ---------- */
 
-  const [scrollTop, setScrollTop] = useState(0);
-  const follow = useRef(true);
-  const autoUntil = useRef(0);
-  const [unseen, setUnseen] = useState<string[]>([]);
-  const atBottom = (el: HTMLElement) => el.scrollHeight - el.scrollTop - el.clientHeight < ROW / 2;
-  const onScroll = () => {
-    const el = scrollRef.current;
-    if (!el) return;
-    setScrollTop(el.scrollTop);
-    const bottom = atBottom(el);
-    if (performance.now() < autoUntil.current && !bottom) return;
-    follow.current = bottom;
-    if (bottom) setUnseen((u) => (u.length ? [] : u));
-  };
-  const toBottom = (smooth: boolean) => {
-    const el = scrollRef.current;
-    if (!el) return;
-    autoUntil.current = performance.now() + 700;
-    follow.current = true;
-    el.scrollTo({
-      top: el.scrollHeight,
-      behavior: smooth && !reduced() ? "smooth" : "auto",
-    });
-    setUnseen([]);
-  };
-
-  // Calls that arrived since the last picture – they slide in; the first picture comes in row by row
-  const seen = useRef<Set<string> | null>(null);
-  const arrived = useRef(new Map<string, number>());
-  const mountedAt = useRef(0);
-  const ids = calls.map((c) => c.id);
-  const idKey = ids.join("\u0001");
-  useLayoutEffect(() => {
-    if (!seen.current) {
-      seen.current = new Set(ids);
-      mountedAt.current = performance.now();
-      if (newestLast) toBottom(false);
-      return;
-    }
-    const added = ids.filter((id) => !seen.current!.has(id));
-    seen.current = new Set(ids);
-    if (!added.length) return;
-    const t = performance.now();
-    for (const id of added) arrived.current.set(id, t);
-    for (const [id, at] of arrived.current) if (t - at > 2000) arrived.current.delete(id);
-    const inList = added.filter((id) => ordered.some((it) => it.c.id === id));
-    if (!inList.length || !newestLast) return;
-    const el = scrollRef.current;
-    if (!el) return;
-    // While the details are open the list holds still – the new calls wait behind the pill
-    if (follow.current && !lastOpen.current) toBottom(true);
-    else setUnseen((u) => [...u, ...inList.filter((id) => !u.includes(id))]);
-  }, [idKey]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // A new filter, window, search or sort starts at the top – or at the newest call when that is at the bottom
-  const viewKey = `${filter}|${q}|${brush ? "b" : ""}|${sort.key}${sort.dir}`;
-  const lastView = useRef(viewKey);
-  useLayoutEffect(() => {
-    if (lastView.current === viewKey) return;
-    lastView.current = viewKey;
-    setUnseen([]);
-    const el = scrollRef.current;
-    if (!el) return;
-    if (newestLast) toBottom(false);
-    else {
-      follow.current = false;
-      el.scrollTop = 0;
-    }
+  const {
+    scrollTop,
+    setScrollTop,
+    unseen,
+    onScroll,
+    toBottom,
+    seen,
+    arrived,
+    mountedAt,
+    total,
+    firstRow,
+    lastRow,
+  } = useCallViewport({
+    calls,
+    scrollRef,
+    visible,
+    filter,
+    brush,
+    sort,
+    q,
+    ordered,
+    newestLast,
+    followView,
+    lastOpen,
   });
-
-  // A list that mounts hidden (a tab, a lazy preview) gets its size later – it starts at the newest call then
-  const followNewest = useRef(newestLast);
-  followNewest.current = newestLast;
-  useLayoutEffect(() => {
-    const el = scrollRef.current;
-    if (!el || typeof ResizeObserver === "undefined") return;
-    let h = el.clientHeight;
-    const ro = new ResizeObserver(() => {
-      if (el.clientHeight !== h && follow.current && followNewest.current) {
-        el.scrollTop = el.scrollHeight;
-      }
-      h = el.clientHeight;
-    });
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  followView.current = follow.current && newestLast;
-  const total = ordered.length;
-  const firstRow = Math.max(0, Math.floor(scrollTop / ROW) - 6);
-  const lastRow = Math.min(total, Math.ceil((scrollTop + visible * ROW) / ROW) + 6);
 
   /* ---------- Keyboard: one row in the tab order ---------- */
 
@@ -1314,321 +1190,7 @@ export function ToolCallNetwork({
 
   /* ---------- The details panel ---------- */
 
-  const panel = (it: Item) => {
-    const c = it.c;
-    const who = whoOf(c.agent);
-    const tries = (c.retries ?? []).filter((r) => fin(r.start) !== undefined);
-    const req = pretty(c.request);
-    const res = pretty(c.response);
-    const main = c.kind === "llm" ? "Streaming" : "Tool exec";
-    const phases = [
-      { id: "queued", label: "Queued", ms: it.q, at: it.start },
-      ...(c.kind === "llm"
-        ? [{ id: "waiting", label: "Waiting (TTFT)", ms: it.w, at: it.start + it.q }]
-        : []),
-      {
-        id: c.kind === "llm" ? "streaming" : "exec",
-        label: main,
-        ms: it.rest,
-        at: it.start + it.q + it.w,
-      },
-    ];
-    const dur = Math.max(1, it.dur);
-    const speed =
-      c.kind === "llm" && it.rest > 300 && pos(c.tokensOut) > 0
-        ? Math.round(pos(c.tokensOut) / (it.rest / SEC))
-        : undefined;
-    const meta = [
-      c.kind === "llm" ? "LLM call" : "Tool call",
-      who.name,
-      c.code !== undefined ? String(c.code) : undefined,
-      took(it.dur),
-    ]
-      .filter(Boolean)
-      .join(" · ");
-    const onTabKey = (e: KeyboardEvent<HTMLButtonElement>) => {
-      const i = TABS.findIndex((t) => t.id === tab);
-      const next =
-        e.key === "ArrowRight"
-          ? i + 1
-          : e.key === "ArrowLeft"
-            ? i - 1
-            : e.key === "Home"
-              ? 0
-              : e.key === "End"
-                ? TABS.length - 1
-                : null;
-      if (next === null) return;
-      e.preventDefault();
-      const t = TABS[(next + TABS.length) % TABS.length].id;
-      setTab(t);
-      panelRef.current?.querySelector<HTMLElement>(`#${uid}-tab-${t}`)?.focus();
-    };
-    const isClosing = !openItem;
-    const panelTokens = kindTokenClass(c.kind, c.status);
-
-    return (
-      <div
-        ref={panelRef}
-        data-slot="tool-calls-network-panel"
-        className={cn(
-          "absolute top-0 right-0 bottom-0 z-5 flex flex-col w-[min(440px,calc(100%-200px))] @max-[520px]:w-full min-w-0 bg-card shadow-[-0.5px_0_0_var(--border),-16px_0_32px_-18px_rgb(0_0_0/0.22)] dark:shadow-[-0.5px_0_0_var(--border),-16px_0_32px_-18px_rgb(0_0_0/0.7)] @max-[520px]:shadow-none motion-reduce:animate-none forced-colors:border-l forced-colors:border-[CanvasText]",
-          isClosing
-            ? "pointer-events-none motion-safe:animate-out motion-safe:fade-out-0 motion-safe:slide-out-to-right-4 motion-safe:duration-[170ms] motion-safe:ease-out motion-safe:fill-mode-forwards"
-            : "motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-right-6 motion-safe:duration-[260ms] motion-safe:ease-[cubic-bezier(0.32,0.72,0.24,1)] motion-safe:fill-mode-both",
-        )}
-        role="region"
-        aria-label={`${nameOf(c)} details`}
-        data-closing={isClosing ? "" : undefined}
-        onKeyDown={(e) => {
-          if (e.key !== "Escape") return;
-          e.stopPropagation();
-          closeTo(c.id);
-        }}
-      >
-        <div className="flex flex-none items-center gap-2.5 min-w-0 pt-2.5 pr-2 pb-2 pl-3.5">
-          <span className="grid flex-none place-items-center w-[26px] h-[26px] rounded-[7px] bg-card shadow-xs [&>svg]:block [&>svg]:w-3.5 [&>svg]:h-3.5 [&>svg]:flex-none">
-            {c.icon ??
-              (c.kind === "llm" ? (
-                <Mark id={c.agent} color={who.color} busy={it.running} />
-              ) : (
-                <span
-                  className="w-1.5 h-1.5 rounded-[1.5px] bg-[color-mix(in_srgb,var(--ui-cyan)_45%,transparent)]"
-                  data-kind={c.kind}
-                />
-              ))}
-          </span>
-          <span className="grid flex-1 min-w-0">
-            <span
-              className="truncate font-medium leading-[18px] text-foreground [&>span]:font-normal [&>span]:text-muted-foreground"
-              dir="auto"
-              title={nameOf(c)}
-            >
-              {nameOf(c)}
-              {c.detail && <span> {c.detail}</span>}
-            </span>
-            <span className="truncate text-[12px] leading-4 text-muted-foreground tabular-nums">
-              {meta}
-            </span>
-          </span>
-          <span className={pillVariants({ status: c.status })} data-status={c.status}>
-            {STATUS[c.status]}
-          </span>
-          <ControlButton
-            type="button"
-            className="grid flex-none place-items-center w-7 h-7 rounded-[6px] border-0 bg-transparent text-muted-foreground cursor-pointer transition-[background-color,color] duration-150 hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 motion-reduce:transition-none"
-            aria-label="Close details"
-            onClick={() => closeTo(c.id)}
-          >
-            <Cancel />
-          </ControlButton>
-        </div>
-        <div
-          data-slot="tool-calls-network-tabs"
-          className="flex flex-none self-start gap-0.5 mt-0.5 mx-3.5 mb-2.5 p-0.5 rounded-md bg-muted"
-          role="tablist"
-          aria-label="Call details"
-        >
-          {TABS.map((t) => (
-            <ControlButton
-              key={t.id}
-              id={`${uid}-tab-${t.id}`}
-              type="button"
-              role="tab"
-              className="inline-flex flex-none items-center gap-[5px] h-6 px-[9px] py-0 rounded-[6px] border-0 bg-transparent text-[12px] font-medium leading-4 text-muted-foreground whitespace-nowrap cursor-pointer transition-[background-color,color,box-shadow] duration-150 hover:text-foreground aria-selected:bg-card aria-selected:text-foreground aria-selected:shadow-xs focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 motion-reduce:transition-none forced-colors:aria-selected:border forced-colors:aria-selected:border-[Highlight]"
-              aria-selected={tab === t.id}
-              aria-controls={`${uid}-tabpanel`}
-              tabIndex={tab === t.id ? 0 : -1}
-              onClick={() => setTab(t.id)}
-              onKeyDown={onTabKey}
-            >
-              {t.label}
-              {t.id === "retries" && tries.length > 0 && (
-                <span className="font-normal text-muted-foreground tabular-nums">
-                  {tries.length}
-                </span>
-              )}
-            </ControlButton>
-          ))}
-        </div>
-        <div
-          data-slot="tool-calls-network-tabpanel"
-          className="flex-1 min-h-0 px-3.5 pb-3.5 overflow-auto overscroll-contain [scrollbar-width:thin] motion-safe:animate-[fade-in_180ms_ease_both] motion-reduce:animate-none"
-          id={`${uid}-tabpanel`}
-          role="tabpanel"
-          aria-labelledby={`${uid}-tab-${tab}`}
-          key={`${c.id}-${tab}`}
-        >
-          {tab === "request" &&
-            (req ? (
-              <Code text={req} label="Request" />
-            ) : (
-              <p className="m-0 py-[18px] text-[12px] leading-4 text-center text-muted-foreground">
-                {c.status === "queued" ? "Not sent yet – the call is queued." : "No request body."}
-              </p>
-            ))}
-          {tab === "response" &&
-            (c.status === "failed" ? (
-              <>
-                {c.error && (
-                  <p
-                    className="m-0 mb-2 px-2.5 py-2 rounded-md bg-destructive-soft text-[12px] leading-4 text-destructive break-anywhere"
-                    dir="auto"
-                  >
-                    {c.error}
-                  </p>
-                )}
-                {res ? (
-                  <Code text={res} label="Response" bad />
-                ) : (
-                  !c.error && (
-                    <p className="m-0 py-[18px] text-[12px] leading-4 text-center text-muted-foreground">
-                      The call failed without a response.
-                    </p>
-                  )
-                )}
-              </>
-            ) : res ? (
-              <Code text={res} label="Response" />
-            ) : (
-              <p className="m-0 py-[18px] text-[12px] leading-4 text-center text-muted-foreground">
-                {it.running ? "Waiting for the response…" : "No response body."}
-              </p>
-            ))}
-          {tab === "timing" && (
-            <div className={cn("grid gap-0.5", panelTokens)}>
-              <span className="mb-1.5 text-[12px] leading-4 text-muted-foreground tabular-nums">
-                Started at +{took(it.start)} into the run
-              </span>
-              {phases.map((p) => {
-                const isQueued = p.id === "queued";
-                const isWaiting = p.id === "waiting";
-                const isLivePhase =
-                  it.running &&
-                  p.ms === phases[phases.length - 1].ms &&
-                  p.id === phases[phases.length - 1].id;
-                return (
-                  <div
-                    key={p.id}
-                    className="grid grid-cols-[112px_minmax(0,1fr)_56px] @max-[520px]:grid-cols-[96px_minmax(0,1fr)_52px] items-center gap-2.5 h-7"
-                    data-phase={p.id}
-                    data-kind={c.kind}
-                    data-status={c.status}
-                  >
-                    <span className="truncate text-[12px] leading-4 text-muted-foreground">
-                      {p.label}
-                    </span>
-                    <span className="relative h-3">
-                      <span
-                        className={cn(
-                          "absolute left-[calc(var(--a)*100%)] w-[max(2px,calc(var(--b)*100%))] motion-safe:animate-[clip-reveal_480ms_cubic-bezier(0.32,0.72,0.24,1)_backwards] motion-reduce:animate-none",
-                          isQueued
-                            ? "top-[calc(50%-0.5px)] h-px rounded-none bg-foreground/25"
-                            : isWaiting
-                              ? "inset-y-0 rounded-[4px] [background:repeating-linear-gradient(-45deg,var(--k-hatch)_0_1.5px,transparent_1.5px_4px),var(--k-bg)] shadow-[inset_0_0_0_0.5px_var(--k-edge)]"
-                              : "inset-y-0 rounded-[4px] bg-[var(--k-bg)] shadow-[inset_0_0_0_0.5px_var(--k-edge)]",
-                        )}
-                        style={
-                          {
-                            "--a": (p.at - it.start) / dur,
-                            "--b": p.ms / dur,
-                          } as CSSProperties
-                        }
-                      />
-                    </span>
-                    <span className="text-[12px] leading-4 text-right text-foreground whitespace-nowrap tabular-nums">
-                      <span
-                        className={cn(isLivePhase && LIVE_SHIMMER_CLASS)}
-                        data-live={isLivePhase ? "" : undefined}
-                      >
-                        {took(p.ms)}
-                      </span>
-                    </span>
-                  </div>
-                );
-              })}
-              <div className="grid grid-cols-[112px_minmax(0,1fr)_56px] @max-[520px]:grid-cols-[96px_minmax(0,1fr)_52px] items-center gap-2.5 h-[33px] mt-1 pt-1 border-t border-border/60">
-                <span className="truncate text-[12px] font-medium leading-4 text-foreground">
-                  Total
-                </span>
-                <span className="truncate text-[12px] leading-4 text-muted-foreground tabular-nums">
-                  {c.kind === "llm" && it.tokens > 0
-                    ? `${compact(c.tokensIn)} in · ${compact(c.tokensOut)} out${speed ? ` · ${compact(speed)} tok/s` : ""}`
-                    : c.kind === "tool" && fin(c.bytes) !== undefined
-                      ? bytes(c.bytes)
-                      : ""}
-                </span>
-                <span className="text-[12px] font-medium leading-4 text-right text-foreground whitespace-nowrap tabular-nums">
-                  {took(it.dur)}
-                </span>
-              </div>
-            </div>
-          )}
-          {tab === "retries" &&
-            (tries.length ? (
-              <ol className="grid gap-2.5 m-0 p-0 list-none">
-                {[
-                  ...tries.map((r) => ({
-                    start: r.start,
-                    duration: pos(r.duration),
-                    code: r.code,
-                    error: r.error,
-                    last: false,
-                  })),
-                  {
-                    start: it.start,
-                    duration: it.dur,
-                    code: c.code,
-                    error: c.status === "failed" ? c.error : undefined,
-                    last: true,
-                  },
-                ].map((r, k, all) => {
-                  const next = all[k + 1];
-                  const wait = next ? next.start - (r.start + r.duration) : 0;
-                  const bad = !r.last || c.status === "failed";
-                  const badgeState = bad ? (r.last ? "failed" : "retried") : "ok";
-                  return (
-                    <li key={k} className="flex gap-2.5 min-w-0">
-                      <span className="grid flex-none place-items-center w-5 h-5 rounded-full bg-muted text-[11px] font-medium leading-4 text-muted-foreground tabular-nums">
-                        {k + 1}
-                      </span>
-                      <span className="grid gap-0.5 min-w-0">
-                        <span className="flex items-center gap-2 min-w-0 min-h-5">
-                          <span
-                            className={badgeVariants({ state: badgeState })}
-                            data-state={badgeState}
-                          >
-                            {r.code ?? (bad ? "Error" : r.last && it.running ? "…" : "OK")}
-                          </span>
-                          <span className="min-w-0 truncate text-foreground" dir="auto">
-                            {r.error ??
-                              (r.last
-                                ? it.running
-                                  ? "In flight"
-                                  : c.status === "failed"
-                                    ? "Failed"
-                                    : "Went through"
-                                : "Failed")}
-                          </span>
-                        </span>
-                        <span className="text-[12px] leading-4 text-muted-foreground tabular-nums">
-                          +{took(r.start)} · took {took(r.duration)}
-                          {wait > 0 ? ` · waited ${took(wait)}` : ""}
-                        </span>
-                      </span>
-                    </li>
-                  );
-                })}
-              </ol>
-            ) : (
-              <p className="m-0 py-[18px] text-[12px] leading-4 text-center text-muted-foreground">
-                No retries – it went through on the first try.
-              </p>
-            ))}
-        </div>
-      </div>
-    );
-  };
+  const panel = createCallPanel({ uid, panelRef, whoOf, openItem, tab, setTab, closeTo });
 
   /* ---------- The picture ---------- */
 
@@ -2115,3 +1677,589 @@ export function ToolCallNetwork({
 }
 
 export default ToolCallNetwork;
+
+function useMeasuredCalls({
+  calls,
+  agents,
+  nowProp,
+  startedAt,
+  liveProp,
+  rootRef,
+}: {
+  calls: NetworkCall[];
+  agents: NetworkAgent[];
+  nowProp: number | undefined;
+  startedAt: number | undefined;
+  liveProp: boolean | undefined;
+  rootRef: React.RefObject<HTMLDivElement | null>;
+}) {
+  const anyRunning = calls.some((c) => c.status === "running" || c.status === "queued");
+  const live = liveProp ?? anyRunning;
+  const visibleClock = useInView(rootRef);
+  const tick = useClock(visibleClock && nowProp === undefined && startedAt !== undefined && live);
+  const lastEnd = calls.reduce((max, c) => Math.max(max, fin(c.end) ?? fin(c.start) ?? 0), 0);
+  const now = Math.max(
+    0,
+    fin(nowProp) ?? (startedAt !== undefined && live ? tick - startedAt : lastEnd),
+  );
+
+  /* ---------- Agents: a name, a color and whether one of their calls runs ---------- */
+
+  const items = calls.map((c, i) => measure(c, i, now));
+  const busy = new Set(items.filter((it) => it.running).map((it) => it.c.agent));
+  const whoCache = useRef(new Map<string, Who>());
+  const whoOf = (id: string): Who => {
+    const k = agents.findIndex((a) => a.id === id);
+    const a = agents[k];
+    const next: Who = {
+      name: a?.name?.trim() || id || "Agent",
+      color: a?.color ?? (k > 0 ? PALETTE[(k - 1) % PALETTE.length] : undefined),
+      busy: busy.has(id),
+    };
+    const was = whoCache.current.get(id);
+    if (was && was.name === next.name && was.color === next.color && was.busy === next.busy) {
+      return was;
+    }
+    whoCache.current.set(id, next);
+    return next;
+  };
+  return { live, now, items, whoOf };
+}
+
+function useCallFilters(items: Item[], whoOf: (id: string) => Who) {
+  const [filter, setFilter] = useState<Filter>("all");
+  const [query, setQuery] = useState("");
+  const [brush, setBrush] = useState<[number, number] | null>(null);
+  const [sort, setSort] = useState<{
+    key: SortKey;
+    dir: 1 | -1;
+  }>({
+    key: "start",
+    dir: 1,
+  });
+  const [showLegend, setShowLegend] = useState(false);
+
+  const q = query.trim().toLowerCase();
+  const inQuery = (it: Item) =>
+    !q ||
+    [
+      nameOf(it.c),
+      it.c.detail,
+      whoOf(it.c.agent).name,
+      it.c.code !== undefined ? String(it.c.code) : "",
+    ].some((t) => t?.toLowerCase().includes(q));
+  const inBrush = (it: Item) => !brush || (it.first <= brush[1] && it.end >= brush[0]);
+  const inFilter = (it: Item, f: Filter) =>
+    f === "all" ||
+    (f === "llm"
+      ? it.c.kind === "llm"
+      : f === "tool"
+        ? it.c.kind === "tool"
+        : f === "errors"
+          ? it.failed
+          : it.retried);
+  const counts = Object.fromEntries(
+    FILTERS.map((f) => [f.id, items.filter((it) => inFilter(it, f.id)).length]),
+  ) as Record<Filter, number>;
+  const shown = items.filter((it) => inFilter(it, filter) && inQuery(it) && inBrush(it));
+  const sortVal = (it: Item) =>
+    sort.key === "time" ? it.dur : sort.key === "size" ? it.size : it.first;
+  const ordered =
+    sort.key === "name"
+      ? [...shown].sort((a, b) => sort.dir * nameOf(a.c).localeCompare(nameOf(b.c)) || a.i - b.i)
+      : [...shown].sort(
+          (a, b) =>
+            sort.dir * (sortVal(a) - sortVal(b)) || sort.dir * (a.first - b.first) || a.i - b.i,
+        );
+  const newestLast = sort.key === "start" && sort.dir === 1;
+  const changeSort = (key: SortKey) =>
+    setSort((s) =>
+      s.key === key
+        ? key === "start" && s.dir === -1
+          ? { key, dir: 1 }
+          : { key, dir: s.dir === 1 ? -1 : 1 }
+        : { key, dir: key === "time" || key === "size" ? -1 : 1 },
+    );
+  return {
+    filter,
+    setFilter,
+    query,
+    setQuery,
+    brush,
+    setBrush,
+    sort,
+    showLegend,
+    setShowLegend,
+    q,
+    counts,
+    shown,
+    ordered,
+    newestLast,
+    changeSort,
+  };
+}
+
+function useCallViewport({
+  calls,
+  scrollRef,
+  visible,
+  filter,
+  brush,
+  sort,
+  q,
+  ordered,
+  newestLast,
+  followView,
+  lastOpen,
+}: {
+  calls: NetworkCall[];
+  scrollRef: React.RefObject<HTMLDivElement | null>;
+  visible: number;
+  filter: Filter;
+  brush: [number, number] | null;
+  sort: { key: SortKey; dir: 1 | -1 };
+  q: string;
+  ordered: Item[];
+  newestLast: boolean;
+  followView: React.RefObject<boolean>;
+  lastOpen: React.RefObject<Item | undefined>;
+}) {
+  const [scrollTop, setScrollTop] = useState(0);
+  const follow = useRef(true);
+  const autoUntil = useRef(0);
+  const [unseen, setUnseen] = useState<string[]>([]);
+  const atBottom = (el: HTMLElement) => el.scrollHeight - el.scrollTop - el.clientHeight < ROW / 2;
+  const onScroll = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setScrollTop(el.scrollTop);
+    const bottom = atBottom(el);
+    if (performance.now() < autoUntil.current && !bottom) return;
+    follow.current = bottom;
+    if (bottom) setUnseen((u) => (u.length ? [] : u));
+  };
+  const toBottom = (smooth: boolean) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    autoUntil.current = performance.now() + 700;
+    follow.current = true;
+    el.scrollTo({
+      top: el.scrollHeight,
+      behavior: smooth && !reduced() ? "smooth" : "auto",
+    });
+    setUnseen([]);
+  };
+
+  // Calls that arrived since the last picture – they slide in; the first picture comes in row by row
+  const seen = useRef<Set<string> | null>(null);
+  const arrived = useRef(new Map<string, number>());
+  const mountedAt = useRef(0);
+  const ids = calls.map((c) => c.id);
+  const idKey = ids.join("\u0001");
+  useLayoutEffect(() => {
+    if (!seen.current) {
+      seen.current = new Set(ids);
+      mountedAt.current = performance.now();
+      if (newestLast) toBottom(false);
+      return;
+    }
+    const added = ids.filter((id) => !seen.current!.has(id));
+    seen.current = new Set(ids);
+    if (!added.length) return;
+    const t = performance.now();
+    for (const id of added) arrived.current.set(id, t);
+    for (const [id, at] of arrived.current) if (t - at > 2000) arrived.current.delete(id);
+    const inList = added.filter((id) => ordered.some((it) => it.c.id === id));
+    if (!inList.length || !newestLast) return;
+    const el = scrollRef.current;
+    if (!el) return;
+    // While the details are open the list holds still – the new calls wait behind the pill
+    if (follow.current && !lastOpen.current) toBottom(true);
+    else setUnseen((u) => [...u, ...inList.filter((id) => !u.includes(id))]);
+  }, [idKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // A new filter, window, search or sort starts at the top – or at the newest call when that is at the bottom
+  const viewKey = `${filter}|${q}|${brush ? "b" : ""}|${sort.key}${sort.dir}`;
+  const lastView = useRef(viewKey);
+  useLayoutEffect(() => {
+    if (lastView.current === viewKey) return;
+    lastView.current = viewKey;
+    setUnseen([]);
+    const el = scrollRef.current;
+    if (!el) return;
+    if (newestLast) toBottom(false);
+    else {
+      follow.current = false;
+      el.scrollTop = 0;
+    }
+  });
+
+  // A list that mounts hidden (a tab, a lazy preview) gets its size later – it starts at the newest call then
+  const followNewest = useRef(newestLast);
+  followNewest.current = newestLast;
+  useLayoutEffect(() => {
+    const el = scrollRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    let h = el.clientHeight;
+    const ro = new ResizeObserver(() => {
+      if (el.clientHeight !== h && follow.current && followNewest.current) {
+        el.scrollTop = el.scrollHeight;
+      }
+      h = el.clientHeight;
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  followView.current = follow.current && newestLast;
+  const total = ordered.length;
+  const firstRow = Math.max(0, Math.floor(scrollTop / ROW) - 6);
+  const lastRow = Math.min(total, Math.ceil((scrollTop + visible * ROW) / ROW) + 6);
+  return {
+    scrollTop,
+    setScrollTop,
+    unseen,
+    onScroll,
+    toBottom,
+    seen,
+    arrived,
+    mountedAt,
+    total,
+    firstRow,
+    lastRow,
+  };
+}
+
+function createCallPanel({
+  uid,
+  panelRef,
+  whoOf,
+  openItem,
+  tab,
+  setTab,
+  closeTo,
+}: {
+  uid: string;
+  panelRef: React.RefObject<HTMLDivElement | null>;
+  whoOf: (id: string) => Who;
+  openItem: Item | undefined;
+  tab: Tab;
+  setTab: React.Dispatch<React.SetStateAction<Tab>>;
+  closeTo: (id: string) => void;
+}) {
+  return (it: Item) => {
+    const c = it.c;
+    const who = whoOf(c.agent);
+    const tries = (c.retries ?? []).filter((r) => fin(r.start) !== undefined);
+    const req = pretty(c.request);
+    const res = pretty(c.response);
+    const main = c.kind === "llm" ? "Streaming" : "Tool exec";
+    const phases = [
+      { id: "queued", label: "Queued", ms: it.q, at: it.start },
+      ...(c.kind === "llm"
+        ? [{ id: "waiting", label: "Waiting (TTFT)", ms: it.w, at: it.start + it.q }]
+        : []),
+      {
+        id: c.kind === "llm" ? "streaming" : "exec",
+        label: main,
+        ms: it.rest,
+        at: it.start + it.q + it.w,
+      },
+    ];
+    const dur = Math.max(1, it.dur);
+    const speed =
+      c.kind === "llm" && it.rest > 300 && pos(c.tokensOut) > 0
+        ? Math.round(pos(c.tokensOut) / (it.rest / SEC))
+        : undefined;
+    const meta = [
+      c.kind === "llm" ? "LLM call" : "Tool call",
+      who.name,
+      c.code !== undefined ? String(c.code) : undefined,
+      took(it.dur),
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    const onTabKey = (e: KeyboardEvent<HTMLButtonElement>) => {
+      const i = TABS.findIndex((t) => t.id === tab);
+      const next =
+        e.key === "ArrowRight"
+          ? i + 1
+          : e.key === "ArrowLeft"
+            ? i - 1
+            : e.key === "Home"
+              ? 0
+              : e.key === "End"
+                ? TABS.length - 1
+                : null;
+      if (next === null) return;
+      e.preventDefault();
+      const t = TABS[(next + TABS.length) % TABS.length].id;
+      setTab(t);
+      panelRef.current?.querySelector<HTMLElement>(`#${uid}-tab-${t}`)?.focus();
+    };
+    const isClosing = !openItem;
+    const panelTokens = kindTokenClass(c.kind, c.status);
+
+    return (
+      <div
+        ref={panelRef}
+        data-slot="tool-calls-network-panel"
+        className={cn(
+          "absolute top-0 right-0 bottom-0 z-5 flex flex-col w-[min(440px,calc(100%-200px))] @max-[520px]:w-full min-w-0 bg-card shadow-[-0.5px_0_0_var(--border),-16px_0_32px_-18px_rgb(0_0_0/0.22)] dark:shadow-[-0.5px_0_0_var(--border),-16px_0_32px_-18px_rgb(0_0_0/0.7)] @max-[520px]:shadow-none motion-reduce:animate-none forced-colors:border-l forced-colors:border-[CanvasText]",
+          isClosing
+            ? "pointer-events-none motion-safe:animate-out motion-safe:fade-out-0 motion-safe:slide-out-to-right-4 motion-safe:duration-[170ms] motion-safe:ease-out motion-safe:fill-mode-forwards"
+            : "motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-right-6 motion-safe:duration-[260ms] motion-safe:ease-[cubic-bezier(0.32,0.72,0.24,1)] motion-safe:fill-mode-both",
+        )}
+        role="region"
+        aria-label={`${nameOf(c)} details`}
+        data-closing={isClosing ? "" : undefined}
+        onKeyDown={(e) => {
+          if (e.key !== "Escape") return;
+          e.stopPropagation();
+          closeTo(c.id);
+        }}
+      >
+        <div className="flex flex-none items-center gap-2.5 min-w-0 pt-2.5 pr-2 pb-2 pl-3.5">
+          <span className="grid flex-none place-items-center w-[26px] h-[26px] rounded-[7px] bg-card shadow-xs [&>svg]:block [&>svg]:w-3.5 [&>svg]:h-3.5 [&>svg]:flex-none">
+            {c.icon ??
+              (c.kind === "llm" ? (
+                <Mark id={c.agent} color={who.color} busy={it.running} />
+              ) : (
+                <span
+                  className="w-1.5 h-1.5 rounded-[1.5px] bg-[color-mix(in_srgb,var(--ui-cyan)_45%,transparent)]"
+                  data-kind={c.kind}
+                />
+              ))}
+          </span>
+          <span className="grid flex-1 min-w-0">
+            <span
+              className="truncate font-medium leading-[18px] text-foreground [&>span]:font-normal [&>span]:text-muted-foreground"
+              dir="auto"
+              title={nameOf(c)}
+            >
+              {nameOf(c)}
+              {c.detail && <span> {c.detail}</span>}
+            </span>
+            <span className="truncate text-[12px] leading-4 text-muted-foreground tabular-nums">
+              {meta}
+            </span>
+          </span>
+          <span className={pillVariants({ status: c.status })} data-status={c.status}>
+            {STATUS[c.status]}
+          </span>
+          <ControlButton
+            type="button"
+            className="grid flex-none place-items-center w-7 h-7 rounded-[6px] border-0 bg-transparent text-muted-foreground cursor-pointer transition-[background-color,color] duration-150 hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 motion-reduce:transition-none"
+            aria-label="Close details"
+            onClick={() => closeTo(c.id)}
+          >
+            <Cancel />
+          </ControlButton>
+        </div>
+        <div
+          data-slot="tool-calls-network-tabs"
+          className="flex flex-none self-start gap-0.5 mt-0.5 mx-3.5 mb-2.5 p-0.5 rounded-md bg-muted"
+          role="tablist"
+          aria-label="Call details"
+        >
+          {TABS.map((t) => (
+            <ControlButton
+              key={t.id}
+              id={`${uid}-tab-${t.id}`}
+              type="button"
+              role="tab"
+              className="inline-flex flex-none items-center gap-[5px] h-6 px-[9px] py-0 rounded-[6px] border-0 bg-transparent text-[12px] font-medium leading-4 text-muted-foreground whitespace-nowrap cursor-pointer transition-[background-color,color,box-shadow] duration-150 hover:text-foreground aria-selected:bg-card aria-selected:text-foreground aria-selected:shadow-xs focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 motion-reduce:transition-none forced-colors:aria-selected:border forced-colors:aria-selected:border-[Highlight]"
+              aria-selected={tab === t.id}
+              aria-controls={`${uid}-tabpanel`}
+              tabIndex={tab === t.id ? 0 : -1}
+              onClick={() => setTab(t.id)}
+              onKeyDown={onTabKey}
+            >
+              {t.label}
+              {t.id === "retries" && tries.length > 0 && (
+                <span className="font-normal text-muted-foreground tabular-nums">
+                  {tries.length}
+                </span>
+              )}
+            </ControlButton>
+          ))}
+        </div>
+        <div
+          data-slot="tool-calls-network-tabpanel"
+          className="flex-1 min-h-0 px-3.5 pb-3.5 overflow-auto overscroll-contain [scrollbar-width:thin] motion-safe:animate-[fade-in_180ms_ease_both] motion-reduce:animate-none"
+          id={`${uid}-tabpanel`}
+          role="tabpanel"
+          aria-labelledby={`${uid}-tab-${tab}`}
+          key={`${c.id}-${tab}`}
+        >
+          {tab === "request" &&
+            (req ? (
+              <Code text={req} label="Request" />
+            ) : (
+              <p className="m-0 py-[18px] text-[12px] leading-4 text-center text-muted-foreground">
+                {c.status === "queued" ? "Not sent yet – the call is queued." : "No request body."}
+              </p>
+            ))}
+          {tab === "response" &&
+            (c.status === "failed" ? (
+              <>
+                {c.error && (
+                  <p
+                    className="m-0 mb-2 px-2.5 py-2 rounded-md bg-destructive-soft text-[12px] leading-4 text-destructive break-anywhere"
+                    dir="auto"
+                  >
+                    {c.error}
+                  </p>
+                )}
+                {res ? (
+                  <Code text={res} label="Response" bad />
+                ) : (
+                  !c.error && (
+                    <p className="m-0 py-[18px] text-[12px] leading-4 text-center text-muted-foreground">
+                      The call failed without a response.
+                    </p>
+                  )
+                )}
+              </>
+            ) : res ? (
+              <Code text={res} label="Response" />
+            ) : (
+              <p className="m-0 py-[18px] text-[12px] leading-4 text-center text-muted-foreground">
+                {it.running ? "Waiting for the response…" : "No response body."}
+              </p>
+            ))}
+          {tab === "timing" && (
+            <div className={cn("grid gap-0.5", panelTokens)}>
+              <span className="mb-1.5 text-[12px] leading-4 text-muted-foreground tabular-nums">
+                Started at +{took(it.start)} into the run
+              </span>
+              {phases.map((p) => {
+                const isQueued = p.id === "queued";
+                const isWaiting = p.id === "waiting";
+                const isLivePhase =
+                  it.running &&
+                  p.ms === phases[phases.length - 1].ms &&
+                  p.id === phases[phases.length - 1].id;
+                return (
+                  <div
+                    key={p.id}
+                    className="grid grid-cols-[112px_minmax(0,1fr)_56px] @max-[520px]:grid-cols-[96px_minmax(0,1fr)_52px] items-center gap-2.5 h-7"
+                    data-phase={p.id}
+                    data-kind={c.kind}
+                    data-status={c.status}
+                  >
+                    <span className="truncate text-[12px] leading-4 text-muted-foreground">
+                      {p.label}
+                    </span>
+                    <span className="relative h-3">
+                      <span
+                        className={cn(
+                          "absolute left-[calc(var(--a)*100%)] w-[max(2px,calc(var(--b)*100%))] motion-safe:animate-[clip-reveal_480ms_cubic-bezier(0.32,0.72,0.24,1)_backwards] motion-reduce:animate-none",
+                          isQueued
+                            ? "top-[calc(50%-0.5px)] h-px rounded-none bg-foreground/25"
+                            : isWaiting
+                              ? "inset-y-0 rounded-[4px] [background:repeating-linear-gradient(-45deg,var(--k-hatch)_0_1.5px,transparent_1.5px_4px),var(--k-bg)] shadow-[inset_0_0_0_0.5px_var(--k-edge)]"
+                              : "inset-y-0 rounded-[4px] bg-[var(--k-bg)] shadow-[inset_0_0_0_0.5px_var(--k-edge)]",
+                        )}
+                        style={
+                          {
+                            "--a": (p.at - it.start) / dur,
+                            "--b": p.ms / dur,
+                          } as CSSProperties
+                        }
+                      />
+                    </span>
+                    <span className="text-[12px] leading-4 text-right text-foreground whitespace-nowrap tabular-nums">
+                      <span
+                        className={cn(isLivePhase && LIVE_SHIMMER_CLASS)}
+                        data-live={isLivePhase ? "" : undefined}
+                      >
+                        {took(p.ms)}
+                      </span>
+                    </span>
+                  </div>
+                );
+              })}
+              <div className="grid grid-cols-[112px_minmax(0,1fr)_56px] @max-[520px]:grid-cols-[96px_minmax(0,1fr)_52px] items-center gap-2.5 h-[33px] mt-1 pt-1 border-t border-border/60">
+                <span className="truncate text-[12px] font-medium leading-4 text-foreground">
+                  Total
+                </span>
+                <span className="truncate text-[12px] leading-4 text-muted-foreground tabular-nums">
+                  {c.kind === "llm" && it.tokens > 0
+                    ? `${compact(c.tokensIn)} in · ${compact(c.tokensOut)} out${speed ? ` · ${compact(speed)} tok/s` : ""}`
+                    : c.kind === "tool" && fin(c.bytes) !== undefined
+                      ? bytes(c.bytes)
+                      : ""}
+                </span>
+                <span className="text-[12px] font-medium leading-4 text-right text-foreground whitespace-nowrap tabular-nums">
+                  {took(it.dur)}
+                </span>
+              </div>
+            </div>
+          )}
+          {tab === "retries" &&
+            (tries.length ? (
+              <ol className="grid gap-2.5 m-0 p-0 list-none">
+                {[
+                  ...tries.map((r) => ({
+                    start: r.start,
+                    duration: pos(r.duration),
+                    code: r.code,
+                    error: r.error,
+                    last: false,
+                  })),
+                  {
+                    start: it.start,
+                    duration: it.dur,
+                    code: c.code,
+                    error: c.status === "failed" ? c.error : undefined,
+                    last: true,
+                  },
+                ].map((r, k, all) => {
+                  const next = all[k + 1];
+                  const wait = next ? next.start - (r.start + r.duration) : 0;
+                  const bad = !r.last || c.status === "failed";
+                  const badgeState = bad ? (r.last ? "failed" : "retried") : "ok";
+                  return (
+                    <li key={k} className="flex gap-2.5 min-w-0">
+                      <span className="grid flex-none place-items-center w-5 h-5 rounded-full bg-muted text-[11px] font-medium leading-4 text-muted-foreground tabular-nums">
+                        {k + 1}
+                      </span>
+                      <span className="grid gap-0.5 min-w-0">
+                        <span className="flex items-center gap-2 min-w-0 min-h-5">
+                          <span
+                            className={badgeVariants({ state: badgeState })}
+                            data-state={badgeState}
+                          >
+                            {r.code ?? (bad ? "Error" : r.last && it.running ? "…" : "OK")}
+                          </span>
+                          <span className="min-w-0 truncate text-foreground" dir="auto">
+                            {r.error ??
+                              (r.last
+                                ? it.running
+                                  ? "In flight"
+                                  : c.status === "failed"
+                                    ? "Failed"
+                                    : "Went through"
+                                : "Failed")}
+                          </span>
+                        </span>
+                        <span className="text-[12px] leading-4 text-muted-foreground tabular-nums">
+                          +{took(r.start)} · took {took(r.duration)}
+                          {wait > 0 ? ` · waited ${took(wait)}` : ""}
+                        </span>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ol>
+            ) : (
+              <p className="m-0 py-[18px] text-[12px] leading-4 text-center text-muted-foreground">
+                No retries – it went through on the first try.
+              </p>
+            ))}
+        </div>
+      </div>
+    );
+  };
+}

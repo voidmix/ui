@@ -1,5 +1,6 @@
 "use client";
 
+import { buildFlowGraph, str, type Flow, type Node } from "./token-flow/graph";
 import { nonNegativeNumber as num } from "../internal/values";
 import { cva } from "class-variance-authority";
 import {
@@ -122,61 +123,10 @@ export type TokenFlowProps = {
 
 /* ---------- Helpers ---------- */
 
-type Node = {
-  key: string;
-  id: string;
-  col: 0 | 1 | 2;
-  i: number;
-  label: string;
-  color: string;
-  price: number;
-  src?: TokenSource;
-  model?: TokenModel;
-  kind?: TokenSourceKind;
-  tone?: TokenOutcomeTone;
-};
-
-type Flow = {
-  key: string;
-  a: Node;
-  b: Node;
-  tokens: number;
-  cost: number;
-};
-
 type Active = {
   type: "node" | "flow";
   key: string;
 } | null;
-
-const KINDS: TokenSourceKind[] = ["system", "user", "agent", "tool", "file", "memory"];
-const TONES: TokenOutcomeTone[] = ["delivered", "retried", "wasted"];
-
-const KIND_COLOR: Record<TokenSourceKind, string> = {
-  system: "var(--chart-5)",
-  user: "var(--ui-pink)",
-  agent: "var(--info)",
-  tool: "var(--ui-teal)",
-  file: "var(--chart-4)",
-  memory: "var(--ui-cyan)",
-};
-
-const KIND_NAME: Record<TokenSourceKind, string> = {
-  system: "System prompt",
-  user: "You",
-  agent: "Agent",
-  tool: "Tool results",
-  file: "Files",
-  memory: "Memory",
-};
-
-const TONE_COLOR: Record<TokenOutcomeTone, string> = {
-  delivered: "var(--success)",
-  retried: "var(--chart-1)",
-  wasted: "var(--destructive)",
-};
-
-const MODEL_DEFAULT_COLOR = "color-mix(in srgb, var(--foreground) 34%, transparent)";
 
 const deltaVariants = cva(
   "self-center h-5 px-1.5 py-0 rounded-[5px] text-[12px] font-medium leading-5 whitespace-nowrap tabular-nums motion-safe:animate-[fade-in_240ms_ease_both] motion-reduce:animate-none forced-colors:border forced-colors:border-[CanvasText]",
@@ -193,8 +143,6 @@ const deltaVariants = cva(
     },
   },
 );
-
-const str = (v: unknown) => (typeof v === "string" ? v : "");
 
 /** 840 · 8.4K · 96.0K · 148K · 1.2M */
 const fmtTokens = (n: number) => {
@@ -240,18 +188,6 @@ const fmtCostCard = (n: number) => {
 
 const fmtShare = (s: number) =>
   !Number.isFinite(s) || s <= 0 ? "0%" : s < 0.01 ? "<1%" : `${Math.round(s * 100)}%`;
-
-const uniq = <
-  T extends {
-    id: string;
-  },
->(
-  list: T[] | undefined,
-) =>
-  (Array.isArray(list) ? list : []).filter(
-    (x, i, all) =>
-      !!x && typeof x.id === "string" && x.id !== "" && all.findIndex((y) => y?.id === x.id) === i,
-  );
 
 const AGENT = pixelPattern("agent");
 const PERSON = [1, 1, 1, 1, 1, 1, 1, 1, 1];
@@ -521,256 +457,15 @@ export function TokenFlow({
   };
 
   /* ----- The data: an id each, once; bands only between neighbouring columns, the same pair merged ----- */
-  const src: Node[] = uniq(sources).map((s, i) => {
-    const kind = s.kind && s.kind in KIND_COLOR ? s.kind : KINDS[i % KINDS.length];
-    return {
-      key: `s:${s.id}`,
-      id: s.id,
-      col: 0,
-      i,
-      label: str(s.label).trim() || KIND_NAME[kind],
-      color: str(s.color) || KIND_COLOR[kind],
-      price: 0,
-      src: s,
-      kind,
-    };
-  });
-  const mod: Node[] = uniq(models).map((m, i) => ({
-    key: `m:${m.id}`,
-    id: m.id,
-    col: 1,
-    i,
-    label: str(m.label).trim() || m.id,
-    color: str(m.color) || MODEL_DEFAULT_COLOR,
-    price: num(m.price),
-    model: m,
-  }));
-  const out: Node[] = uniq(outcomes).map((o, i) => {
-    const tone = o.tone && o.tone in TONE_COLOR ? o.tone : TONES[i % TONES.length];
-    return {
-      key: `o:${o.id}`,
-      id: o.id,
-      col: 2,
-      i,
-      label: str(o.label).trim() || o.id,
-      color: str(o.color) || TONE_COLOR[tone],
-      price: 0,
-      tone,
-    };
-  });
-
-  const bySrc = new Map(src.map((n) => [n.id, n]));
-  const byMod = new Map(mod.map((n) => [n.id, n]));
-  const byOut = new Map(out.map((n) => [n.id, n]));
-  const merged = new Map<string, Flow>();
-  for (const l of Array.isArray(links) ? links : []) {
-    if (!l) continue;
-    const f = str(l.from);
-    const t = str(l.to);
-    const pair =
-      bySrc.has(f) && byMod.has(t)
-        ? [bySrc.get(f)!, byMod.get(t)!]
-        : byMod.has(f) && byOut.has(t)
-          ? [byMod.get(f)!, byOut.get(t)!]
-          : null;
-    if (!pair) continue;
-    const [a, b] = pair;
-    const tokens = num(l.tokens);
-    const model = a.col === 1 ? a : b;
-    const cost =
-      typeof l.cost === "number" && Number.isFinite(l.cost)
-        ? Math.max(0, l.cost)
-        : (tokens * model.price) / 1e6;
-    const key = `${a.key}>${b.key}`;
-    const prev = merged.get(key);
-    merged.set(
-      key,
-      prev
-        ? {
-            ...prev,
-            tokens: prev.tokens + tokens,
-            cost: prev.cost + cost,
-          }
-        : {
-            key,
-            a,
-            b,
-            tokens,
-            cost,
-          },
-    );
-  }
-  const flows = [...merged.values()];
+  const { src, mod, out, flows } = buildFlowGraph({ sources, models, outcomes, links });
 
   /* ----- Growing: the shown numbers follow the real ones smoothly – tokens, cost and the switch between them ----- */
-  type Tween = {
-    tok: Map<string, number>;
-    usd: Map<string, number>;
-    ntok: Map<string, number>;
-    nusd: Map<string, number>;
-    mix: number;
-    rtok: number;
-    rusd: number;
-    t: number;
-  };
-  const tw = useRef<Tween | null>(null);
-  // The scale: while the run streams, the last run's total – so everything grows into its room from small; once it's
-  // done, its own total. It eases from one to the other
-  const flowTotal = (list: Flow[], pick: (f: Flow) => number) => {
-    let a = 0;
-    let b = 0;
-    for (const f of list) {
-      if (f.a.col === 0) a += pick(f);
-      else b += pick(f);
-    }
-    return Math.max(a, b);
-  };
-  const refOf = (list: Flow[], live: boolean) => ({
-    tok: Math.max(
-      flowTotal(list, (f) => f.tokens),
-      live ? num(previous?.tokens) : 0,
-    ),
-    usd: Math.max(
-      flowTotal(list, (f) => f.cost),
-      live ? num(previous?.cost) : 0,
-    ),
-  });
-  const ref = refOf(flows, streaming);
-  if (!tw.current) {
-    tw.current = {
-      tok: new Map(),
-      usd: new Map(),
-      ntok: new Map(),
-      nusd: new Map(),
-      mix: unit === "cost" ? 1 : 0,
-      rtok: ref.tok,
-      rusd: ref.usd,
-      t: 0,
-    };
-  }
-  const still = reduced();
-  if (still) {
-    for (const f of flows) {
-      tw.current.tok.set(f.key, f.tokens);
-      tw.current.usd.set(f.key, f.cost);
-      tw.current.ntok.set(f.key, f.tokens);
-      tw.current.nusd.set(f.key, f.cost);
-    }
-    tw.current.mix = unit === "cost" ? 1 : 0;
-    tw.current.rtok = ref.tok;
-    tw.current.rusd = ref.usd;
-  }
-  const targets = useRef({
-    flows,
+  const { still, totalOf, numTok, numUsd, tokShown, usdShown, size } = useFlowAnimation({
+    previous,
+    streaming,
     unit,
-    ref,
-  });
-  targets.current = {
     flows,
-    unit,
-    ref,
-  };
-  const [, setFrame] = useState(0);
-  const raf = useRef(0);
-  const tolOf = (list: Flow[], pick: (f: Flow) => number) =>
-    Math.max(1e-6, list.reduce((n, f) => n + pick(f), 0) * 0.0002);
-  const settled = () => {
-    const s = tw.current!;
-    const { flows: fl, unit: u } = targets.current;
-    const tt = tolOf(fl, (f) => f.tokens);
-    const tu = tolOf(fl, (f) => f.cost);
-    const near = (m: Map<string, number>, f: Flow, to: number, tol: number) =>
-      Math.abs((m.get(f.key) ?? 0) - to) <= tol;
-    const rf = targets.current.ref;
-    return (
-      s.mix === (u === "cost" ? 1 : 0) &&
-      Math.abs(s.rtok - rf.tok) <= tt &&
-      Math.abs(s.rusd - rf.usd) <= tu &&
-      fl.every(
-        (f) =>
-          near(s.tok, f, f.tokens, tt) &&
-          near(s.usd, f, f.cost, tu) &&
-          near(s.ntok, f, f.tokens, tt) &&
-          near(s.nusd, f, f.cost, tu),
-      )
-    );
-  };
-  useEffect(() => {
-    if (raf.current || settled()) return;
-    tw.current!.t = performance.now();
-    const step = (now: number) => {
-      const s = tw.current!;
-      const dt = Math.min(64, Math.max(0, now - s.t));
-      s.t = now;
-      const a = 1 - Math.exp(-dt / TAU);
-      const am = 1 - Math.exp(-dt / TAU_MIX);
-      const an = 1 - Math.exp(-dt / TAU_NUM);
-      const { flows: fl, unit: u } = targets.current;
-      const tt = tolOf(fl, (f) => f.tokens);
-      const tu = tolOf(fl, (f) => f.cost);
-      const go = (
-        map: Map<string, number>,
-        key: string,
-        to: number,
-        tol: number,
-        k = a,
-        up = false,
-      ) => {
-        const v = map.get(key) ?? 0;
-        // The numbers only roll up – when a run starts over they jump back, instead of counting down
-        map.set(key, Math.abs(to - v) <= tol || (up && to < v) ? to : v + (to - v) * k);
-      };
-      const rf = targets.current.ref;
-      s.rtok = Math.abs(rf.tok - s.rtok) <= tt ? rf.tok : s.rtok + (rf.tok - s.rtok) * a;
-      s.rusd = Math.abs(rf.usd - s.rusd) <= tu ? rf.usd : s.rusd + (rf.usd - s.rusd) * a;
-      for (const f of fl) {
-        go(s.tok, f.key, f.tokens, tt);
-        go(s.usd, f.key, f.cost, tu);
-        go(s.ntok, f.key, f.tokens, tt, an, true);
-        go(s.nusd, f.key, f.cost, tu, an, true);
-      }
-      const m = u === "cost" ? 1 : 0;
-      s.mix = Math.abs(m - s.mix) < 0.004 ? m : s.mix + (m - s.mix) * am;
-      setFrame((n) => n + 1);
-      raf.current = settled() ? 0 : scheduleMotionFrame(step);
-    };
-    raf.current = scheduleMotionFrame(step);
   });
-  useEffect(
-    () => () => {
-      cancelMotionFrame(raf.current);
-      raf.current = 0;
-    },
-    [],
-  );
-
-  const tokOf = (f: Flow) => tw.current!.tok.get(f.key) ?? 0;
-  const usdOf = (f: Flow) => tw.current!.usd.get(f.key) ?? 0;
-
-  /** The grand total – what the sources add up to, or the models' outputs if that's larger */
-  const totalOf = (pick: (f: Flow) => number) => {
-    let a = 0;
-    let b = 0;
-    for (const f of flows) {
-      if (f.a.col === 0) a += pick(f);
-      else b += pick(f);
-    }
-    return Math.max(a, b);
-  };
-  const tokTotal = totalOf(tokOf);
-  const usdTotal = totalOf(usdOf);
-  // The numbers on show: the calmer tween, every frame
-  const numTok = (f: Flow) => tw.current!.ntok.get(f.key) ?? 0;
-  const numUsd = (f: Flow) => tw.current!.nusd.get(f.key) ?? 0;
-  const tokShown = totalOf(numTok);
-  const usdShown = totalOf(numUsd);
-  const mix = tw.current.mix;
-
-  /** A band's size, as a share of the whole – blended between tokens and $ while the switch moves */
-  const rt = Math.max(tokTotal, tw.current.rtok);
-  const ru = Math.max(usdTotal, tw.current.rusd);
-  const size = (f: Flow) =>
-    (rt > 0 ? tokOf(f) / rt : 0) * (1 - mix) + (ru > 0 ? usdOf(f) / ru : 0) * mix;
 
   /* ----- Measuring: as wide as the card, never narrower than MIN_W (then it scrolls) ----- */
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -790,180 +485,12 @@ export function TokenFlow({
     return () => ro.disconnect();
   }, []);
 
-  const compact = !!width && width < COMPACT_AT;
-  const W = Math.max(compact ? MIN_W_C : MIN_W, width || 760);
-  const cardW = compact ? CARD_C : CARD;
-  const midW = compact ? MID_C : MID;
-  const cols: Node[][] = [src, mod, out];
-  const slim = cols.map((c, ci) => ci !== 1 && c.length > SLIM_AT);
-  const cardH = (ci: number) =>
-    compact ? (ci === 1 ? MID_H_C : SIDE_H_C) : ci === 1 ? MID_H : slim[ci] ? SLIM_H : SIDE_H;
-  let H = Math.max(
-    num(height) || 400,
-    ...cols.map((c, ci) => c.length * cardH(ci) + Math.max(0, c.length - 1) * GAP + PAD * 2 + GROW),
-  );
-  const inner = H - PAD * 2;
-  // Cards: sources on the left, models in the middle, outcomes on the right – the bands run in between
-  const xM = Math.round((W - midW) / 2);
-  const X = [0, xM, W - cardW];
-  const CW = [cardW, midW, cardW];
-
-  // Every node as large as the larger of what comes in and what goes out
-  const ins = new Map<string, Flow[]>();
-  const outs = new Map<string, Flow[]>();
-  for (const f of flows) {
-    outs.set(f.a.key, [...(outs.get(f.a.key) ?? []), f]);
-    ins.set(f.b.key, [...(ins.get(f.b.key) ?? []), f]);
-  }
-  const sum = (list: Flow[] | undefined, pick: (f: Flow) => number) =>
-    (list ?? []).reduce((n, f) => n + pick(f), 0);
-  const value = (n: Node) => Math.max(sum(ins.get(n.key), size), sum(outs.get(n.key), size));
-
-  // The scale: as large as it can be while every node's bands fit on its card's edge – a card grows a little with
-  // its share, never past its cap – and every column still fits the height
-  const capOf = (ci: number) =>
-    compact
-      ? ci === 1
-        ? MID_H_C + 40
-        : SIDE_H_C + 32
-      : ci === 1
-        ? MID_MAX
-        : slim[ci]
-          ? SLIM_H
-          : SIDE_MAX;
-  const heightsAt = (kk: number, p: number[] = [1, 1, 1]) =>
-    cols.map((c, ci) =>
-      c.map((n) => Math.max(cardH(ci), Math.min(capOf(ci), value(n) * p[ci] * kk + PORT_PAD))),
-    );
-  // The scale is worked out for the run at full size – today's split, grown to the whole – so while it streams the
-  // cards only grow into their room, they never shrink to make space for another
-  const proj = cols.map((c) => {
-    const filled = c.reduce((n, x) => n + value(x), 0);
-    return filled > 0 ? 1 / filled : 1;
-  });
-  const fits = (kk: number) =>
-    heightsAt(kk, proj).every(
-      (hs) => hs.reduce((a, b) => a + b, 0) + GAP * Math.max(0, hs.length - 1) <= inner + 0.01,
-    );
-  let k = inner * FLOW_ROOM;
-  for (const n of [...src, ...mod, ...out]) {
-    if (value(n) > 0) k = Math.min(k, (capOf(n.col) - PORT_PAD) / (value(n) * proj[n.col]));
-  }
-  if (k > 0 && !fits(k)) {
-    let lo = 0;
-    let hi = k;
-    for (let it = 0; it < 24; it++) {
-      const mid = (lo + hi) / 2;
-      if (fits(mid)) lo = mid;
-      else hi = mid;
-    }
-    k = lo;
-  }
-  const heights = heightsAt(k);
-  const rect = new Map<
-    string,
-    {
-      x: number;
-      y: number;
-      w: number;
-      h: number;
-    }
-  >();
-  cols.forEach((c, ci) => {
-    const hs = heights[ci];
-    const total = hs.reduce((a, b) => a + b, 0) + GAP * Math.max(0, c.length - 1);
-    let y = PAD + Math.max(0, inner - total) / 2;
-    c.forEach((n, i) => {
-      rect.set(n.key, {
-        x: X[ci],
-        y,
-        w: CW[ci],
-        h: hs[i],
-      });
-      y += hs[i] + GAP;
-    });
-  });
-
-  // The diagram as tall as its tallest column will be at full size – no empty room, and no jump while it grows
-  if (rect.size) {
-    const need = Math.max(
-      ...heightsAt(k, proj).map(
-        (hs) => hs.reduce((x, y) => x + y, 0) + GAP * Math.max(0, hs.length - 1),
-      ),
-    );
-    const spare = Math.max(0, inner - need);
-    for (const r of rect.values()) r.y -= spare / 2;
-    H = Math.ceil(H - spare);
-  }
-
-  // Where each band leaves and arrives – centred on the card's edge, stacked in the order of the cards on the other
-  // side, so they cross as little as possible
-  const cyOf = (n: Node) => {
-    const r = rect.get(n.key)!;
-    return r.y + r.h / 2;
-  };
-  const at = new Map<
-    string,
-    {
-      y0: number;
-      y1: number;
-      w: number;
-    }
-  >();
-  for (const f of flows) {
-    at.set(f.key, {
-      y0: 0,
-      y1: 0,
-      w: size(f) * k,
-    });
-  }
-  for (const n of [...src, ...mod, ...out]) {
-    const r = rect.get(n.key)!;
-    const o = [...(outs.get(n.key) ?? [])].sort((p, q) => cyOf(p.b) - cyOf(q.b));
-    let y = r.y + Math.max(0, r.h - sum(o, size) * k) / 2;
-    for (const f of o) {
-      at.get(f.key)!.y0 = y;
-      y += size(f) * k;
-    }
-    const i = [...(ins.get(n.key) ?? [])].sort((p, q) => cyOf(p.a) - cyOf(q.a));
-    y = r.y + Math.max(0, r.h - sum(i, size) * k) / 2;
-    for (const f of i) {
-      at.get(f.key)!.y1 = y;
-      y += size(f) * k;
-    }
-  }
-  const ends = (f: Flow) => {
-    const ra = rect.get(f.a.key)!;
-    const rb = rect.get(f.b.key)!;
-    // Tucked under the cards a few px, so a band seems to come out from behind its card
-    return {
-      x0: ra.x + ra.w - TUCK,
-      x1: rb.x + TUCK,
-    };
-  };
-  const cardY = new Map<string, number>([...src, ...mod, ...out].map((n) => [n.key, cyOf(n)]));
+  const { compact, W, cardW, midW, cols, slim, H, xM, ins, outs, sum, rect, at, ends, cardY } =
+    layoutFlows({ height, src, mod, out, flows, size, width });
 
   /* ----- Pointing: a node or a band brings its path forward through the whole diagram, in proportion ----- */
-  const [hover, setHover] = useState<Active>(null);
-  const [keyed, setKeyed] = useState<Active>(null);
-  const [pinned, setPinned] = useState<Active>(null);
-  const active = hover ?? keyed ?? pinned;
-  const rootRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    if (!pinned) return;
-    const close = (ev: PointerEvent) => {
-      if (!rootRef.current?.contains(getEventTarget(ev) as globalThis.Node)) setPinned(null);
-    };
-    const esc = (ev: globalThis.KeyboardEvent) => {
-      if (ev.key === "Escape") setPinned(null);
-    };
-    document.addEventListener("pointerdown", close);
-    document.addEventListener("keydown", esc);
-    return () => {
-      document.removeEventListener("pointerdown", close);
-      document.removeEventListener("keydown", esc);
-    };
-  }, [pinned]);
+  const { hover, setHover, keyed, setKeyed, pinned, setPinned, active, rootRef } =
+    useFlowSelection();
 
   /** How much of each band is on the lit path, 0–1 */
   const lit = new Map<string, number>();
@@ -1866,4 +1393,382 @@ export function TokenFlow({
       </div>
     </section>
   );
+}
+
+function useFlowAnimation({
+  previous,
+  streaming,
+  unit,
+  flows,
+}: {
+  previous: { tokens?: number; cost?: number } | undefined;
+  streaming: boolean;
+  unit: TokenFlowUnit;
+  flows: Flow[];
+}) {
+  type Tween = {
+    tok: Map<string, number>;
+    usd: Map<string, number>;
+    ntok: Map<string, number>;
+    nusd: Map<string, number>;
+    mix: number;
+    rtok: number;
+    rusd: number;
+    t: number;
+  };
+  const tw = useRef<Tween | null>(null);
+  // The scale: while the run streams, the last run's total – so everything grows into its room from small; once it's
+  // done, its own total. It eases from one to the other
+  const flowTotal = (list: Flow[], pick: (f: Flow) => number) => {
+    let a = 0;
+    let b = 0;
+    for (const f of list) {
+      if (f.a.col === 0) a += pick(f);
+      else b += pick(f);
+    }
+    return Math.max(a, b);
+  };
+  const refOf = (list: Flow[], live: boolean) => ({
+    tok: Math.max(
+      flowTotal(list, (f) => f.tokens),
+      live ? num(previous?.tokens) : 0,
+    ),
+    usd: Math.max(
+      flowTotal(list, (f) => f.cost),
+      live ? num(previous?.cost) : 0,
+    ),
+  });
+  const ref = refOf(flows, streaming);
+  if (!tw.current) {
+    tw.current = {
+      tok: new Map(),
+      usd: new Map(),
+      ntok: new Map(),
+      nusd: new Map(),
+      mix: unit === "cost" ? 1 : 0,
+      rtok: ref.tok,
+      rusd: ref.usd,
+      t: 0,
+    };
+  }
+  const still = reduced();
+  if (still) {
+    for (const f of flows) {
+      tw.current.tok.set(f.key, f.tokens);
+      tw.current.usd.set(f.key, f.cost);
+      tw.current.ntok.set(f.key, f.tokens);
+      tw.current.nusd.set(f.key, f.cost);
+    }
+    tw.current.mix = unit === "cost" ? 1 : 0;
+    tw.current.rtok = ref.tok;
+    tw.current.rusd = ref.usd;
+  }
+  const targets = useRef({
+    flows,
+    unit,
+    ref,
+  });
+  targets.current = {
+    flows,
+    unit,
+    ref,
+  };
+  const [, setFrame] = useState(0);
+  const raf = useRef(0);
+  const tolOf = (list: Flow[], pick: (f: Flow) => number) =>
+    Math.max(1e-6, list.reduce((n, f) => n + pick(f), 0) * 0.0002);
+  const settled = () => {
+    const s = tw.current!;
+    const { flows: fl, unit: u } = targets.current;
+    const tt = tolOf(fl, (f) => f.tokens);
+    const tu = tolOf(fl, (f) => f.cost);
+    const near = (m: Map<string, number>, f: Flow, to: number, tol: number) =>
+      Math.abs((m.get(f.key) ?? 0) - to) <= tol;
+    const rf = targets.current.ref;
+    return (
+      s.mix === (u === "cost" ? 1 : 0) &&
+      Math.abs(s.rtok - rf.tok) <= tt &&
+      Math.abs(s.rusd - rf.usd) <= tu &&
+      fl.every(
+        (f) =>
+          near(s.tok, f, f.tokens, tt) &&
+          near(s.usd, f, f.cost, tu) &&
+          near(s.ntok, f, f.tokens, tt) &&
+          near(s.nusd, f, f.cost, tu),
+      )
+    );
+  };
+  useEffect(() => {
+    if (raf.current || settled()) return;
+    tw.current!.t = performance.now();
+    const step = (now: number) => {
+      const s = tw.current!;
+      const dt = Math.min(64, Math.max(0, now - s.t));
+      s.t = now;
+      const a = 1 - Math.exp(-dt / TAU);
+      const am = 1 - Math.exp(-dt / TAU_MIX);
+      const an = 1 - Math.exp(-dt / TAU_NUM);
+      const { flows: fl, unit: u } = targets.current;
+      const tt = tolOf(fl, (f) => f.tokens);
+      const tu = tolOf(fl, (f) => f.cost);
+      const go = (
+        map: Map<string, number>,
+        key: string,
+        to: number,
+        tol: number,
+        k = a,
+        up = false,
+      ) => {
+        const v = map.get(key) ?? 0;
+        // The numbers only roll up – when a run starts over they jump back, instead of counting down
+        map.set(key, Math.abs(to - v) <= tol || (up && to < v) ? to : v + (to - v) * k);
+      };
+      const rf = targets.current.ref;
+      s.rtok = Math.abs(rf.tok - s.rtok) <= tt ? rf.tok : s.rtok + (rf.tok - s.rtok) * a;
+      s.rusd = Math.abs(rf.usd - s.rusd) <= tu ? rf.usd : s.rusd + (rf.usd - s.rusd) * a;
+      for (const f of fl) {
+        go(s.tok, f.key, f.tokens, tt);
+        go(s.usd, f.key, f.cost, tu);
+        go(s.ntok, f.key, f.tokens, tt, an, true);
+        go(s.nusd, f.key, f.cost, tu, an, true);
+      }
+      const m = u === "cost" ? 1 : 0;
+      s.mix = Math.abs(m - s.mix) < 0.004 ? m : s.mix + (m - s.mix) * am;
+      setFrame((n) => n + 1);
+      raf.current = settled() ? 0 : scheduleMotionFrame(step);
+    };
+    raf.current = scheduleMotionFrame(step);
+  });
+  useEffect(
+    () => () => {
+      cancelMotionFrame(raf.current);
+      raf.current = 0;
+    },
+    [],
+  );
+
+  const tokOf = (f: Flow) => tw.current!.tok.get(f.key) ?? 0;
+  const usdOf = (f: Flow) => tw.current!.usd.get(f.key) ?? 0;
+
+  /** The grand total – what the sources add up to, or the models' outputs if that's larger */
+  const totalOf = (pick: (f: Flow) => number) => {
+    let a = 0;
+    let b = 0;
+    for (const f of flows) {
+      if (f.a.col === 0) a += pick(f);
+      else b += pick(f);
+    }
+    return Math.max(a, b);
+  };
+  const tokTotal = totalOf(tokOf);
+  const usdTotal = totalOf(usdOf);
+  // The numbers on show: the calmer tween, every frame
+  const numTok = (f: Flow) => tw.current!.ntok.get(f.key) ?? 0;
+  const numUsd = (f: Flow) => tw.current!.nusd.get(f.key) ?? 0;
+  const tokShown = totalOf(numTok);
+  const usdShown = totalOf(numUsd);
+  const mix = tw.current.mix;
+
+  /** A band's size, as a share of the whole – blended between tokens and $ while the switch moves */
+  const rt = Math.max(tokTotal, tw.current.rtok);
+  const ru = Math.max(usdTotal, tw.current.rusd);
+  const size = (f: Flow) =>
+    (rt > 0 ? tokOf(f) / rt : 0) * (1 - mix) + (ru > 0 ? usdOf(f) / ru : 0) * mix;
+  return { still, totalOf, numTok, numUsd, tokShown, usdShown, size };
+}
+
+function layoutFlows({
+  height,
+  src,
+  mod,
+  out,
+  flows,
+  size,
+  width,
+}: {
+  height: number;
+  src: Node[];
+  mod: Node[];
+  out: Node[];
+  flows: Flow[];
+  size: (f: Flow) => number;
+  width: number;
+}) {
+  const compact = !!width && width < COMPACT_AT;
+  const W = Math.max(compact ? MIN_W_C : MIN_W, width || 760);
+  const cardW = compact ? CARD_C : CARD;
+  const midW = compact ? MID_C : MID;
+  const cols: Node[][] = [src, mod, out];
+  const slim = cols.map((c, ci) => ci !== 1 && c.length > SLIM_AT);
+  const cardH = (ci: number) =>
+    compact ? (ci === 1 ? MID_H_C : SIDE_H_C) : ci === 1 ? MID_H : slim[ci] ? SLIM_H : SIDE_H;
+  let H = Math.max(
+    num(height) || 400,
+    ...cols.map((c, ci) => c.length * cardH(ci) + Math.max(0, c.length - 1) * GAP + PAD * 2 + GROW),
+  );
+  const inner = H - PAD * 2;
+  // Cards: sources on the left, models in the middle, outcomes on the right – the bands run in between
+  const xM = Math.round((W - midW) / 2);
+  const X = [0, xM, W - cardW];
+  const CW = [cardW, midW, cardW];
+
+  // Every node as large as the larger of what comes in and what goes out
+  const ins = new Map<string, Flow[]>();
+  const outs = new Map<string, Flow[]>();
+  for (const f of flows) {
+    outs.set(f.a.key, [...(outs.get(f.a.key) ?? []), f]);
+    ins.set(f.b.key, [...(ins.get(f.b.key) ?? []), f]);
+  }
+  const sum = (list: Flow[] | undefined, pick: (f: Flow) => number) =>
+    (list ?? []).reduce((n, f) => n + pick(f), 0);
+  const value = (n: Node) => Math.max(sum(ins.get(n.key), size), sum(outs.get(n.key), size));
+
+  // The scale: as large as it can be while every node's bands fit on its card's edge – a card grows a little with
+  // its share, never past its cap – and every column still fits the height
+  const capOf = (ci: number) =>
+    compact
+      ? ci === 1
+        ? MID_H_C + 40
+        : SIDE_H_C + 32
+      : ci === 1
+        ? MID_MAX
+        : slim[ci]
+          ? SLIM_H
+          : SIDE_MAX;
+  const heightsAt = (kk: number, p: number[] = [1, 1, 1]) =>
+    cols.map((c, ci) =>
+      c.map((n) => Math.max(cardH(ci), Math.min(capOf(ci), value(n) * p[ci] * kk + PORT_PAD))),
+    );
+  // The scale is worked out for the run at full size – today's split, grown to the whole – so while it streams the
+  // cards only grow into their room, they never shrink to make space for another
+  const proj = cols.map((c) => {
+    const filled = c.reduce((n, x) => n + value(x), 0);
+    return filled > 0 ? 1 / filled : 1;
+  });
+  const fits = (kk: number) =>
+    heightsAt(kk, proj).every(
+      (hs) => hs.reduce((a, b) => a + b, 0) + GAP * Math.max(0, hs.length - 1) <= inner + 0.01,
+    );
+  let k = inner * FLOW_ROOM;
+  for (const n of [...src, ...mod, ...out]) {
+    if (value(n) > 0) k = Math.min(k, (capOf(n.col) - PORT_PAD) / (value(n) * proj[n.col]));
+  }
+  if (k > 0 && !fits(k)) {
+    let lo = 0;
+    let hi = k;
+    for (let it = 0; it < 24; it++) {
+      const mid = (lo + hi) / 2;
+      if (fits(mid)) lo = mid;
+      else hi = mid;
+    }
+    k = lo;
+  }
+  const heights = heightsAt(k);
+  const rect = new Map<
+    string,
+    {
+      x: number;
+      y: number;
+      w: number;
+      h: number;
+    }
+  >();
+  cols.forEach((c, ci) => {
+    const hs = heights[ci];
+    const total = hs.reduce((a, b) => a + b, 0) + GAP * Math.max(0, c.length - 1);
+    let y = PAD + Math.max(0, inner - total) / 2;
+    c.forEach((n, i) => {
+      rect.set(n.key, {
+        x: X[ci],
+        y,
+        w: CW[ci],
+        h: hs[i],
+      });
+      y += hs[i] + GAP;
+    });
+  });
+
+  // The diagram as tall as its tallest column will be at full size – no empty room, and no jump while it grows
+  if (rect.size) {
+    const need = Math.max(
+      ...heightsAt(k, proj).map(
+        (hs) => hs.reduce((x, y) => x + y, 0) + GAP * Math.max(0, hs.length - 1),
+      ),
+    );
+    const spare = Math.max(0, inner - need);
+    for (const r of rect.values()) r.y -= spare / 2;
+    H = Math.ceil(H - spare);
+  }
+
+  // Where each band leaves and arrives – centred on the card's edge, stacked in the order of the cards on the other
+  // side, so they cross as little as possible
+  const cyOf = (n: Node) => {
+    const r = rect.get(n.key)!;
+    return r.y + r.h / 2;
+  };
+  const at = new Map<
+    string,
+    {
+      y0: number;
+      y1: number;
+      w: number;
+    }
+  >();
+  for (const f of flows) {
+    at.set(f.key, {
+      y0: 0,
+      y1: 0,
+      w: size(f) * k,
+    });
+  }
+  for (const n of [...src, ...mod, ...out]) {
+    const r = rect.get(n.key)!;
+    const o = [...(outs.get(n.key) ?? [])].sort((p, q) => cyOf(p.b) - cyOf(q.b));
+    let y = r.y + Math.max(0, r.h - sum(o, size) * k) / 2;
+    for (const f of o) {
+      at.get(f.key)!.y0 = y;
+      y += size(f) * k;
+    }
+    const i = [...(ins.get(n.key) ?? [])].sort((p, q) => cyOf(p.a) - cyOf(q.a));
+    y = r.y + Math.max(0, r.h - sum(i, size) * k) / 2;
+    for (const f of i) {
+      at.get(f.key)!.y1 = y;
+      y += size(f) * k;
+    }
+  }
+  const ends = (f: Flow) => {
+    const ra = rect.get(f.a.key)!;
+    const rb = rect.get(f.b.key)!;
+    // Tucked under the cards a few px, so a band seems to come out from behind its card
+    return {
+      x0: ra.x + ra.w - TUCK,
+      x1: rb.x + TUCK,
+    };
+  };
+  const cardY = new Map<string, number>([...src, ...mod, ...out].map((n) => [n.key, cyOf(n)]));
+  return { compact, W, cardW, midW, cols, slim, H, xM, ins, outs, sum, rect, at, ends, cardY };
+}
+
+function useFlowSelection() {
+  const [hover, setHover] = useState<Active>(null);
+  const [keyed, setKeyed] = useState<Active>(null);
+  const [pinned, setPinned] = useState<Active>(null);
+  const active = hover ?? keyed ?? pinned;
+  const rootRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!pinned) return;
+    const close = (ev: PointerEvent) => {
+      if (!rootRef.current?.contains(getEventTarget(ev) as globalThis.Node)) setPinned(null);
+    };
+    const esc = (ev: globalThis.KeyboardEvent) => {
+      if (ev.key === "Escape") setPinned(null);
+    };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [pinned]);
+  return { hover, setHover, keyed, setKeyed, pinned, setPinned, active, rootRef };
 }

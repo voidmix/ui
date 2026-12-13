@@ -820,282 +820,40 @@ export function MemoryGraph({
   }, []);
   const wide = W >= 640;
 
-  const spots = useRef(new Map<string, number>());
-  const plan = useMemo(() => {
-    if (!W) return null;
-    const placed: Placed[] = [];
-    if (wide) {
-      const n = SPOTS;
-      const cardW = Math.round(Math.min(208, Math.max(172, (W - AGENT_W) / 2.5)));
-
-      const rad = ANGLES.map((d) => (d * Math.PI) / 180);
-      const gap = Math.min(...rad.slice(1).map((t, k) => Math.cos(rad[k]) - Math.cos(t)));
-      const ry = Math.max(236, (CARD_H + 22) / gap);
-      const H = Math.round(2 * ry * Math.cos(rad[0]) + CARD_H + 8);
-      const cx = W / 2;
-      const cy = H / 2;
-      const rx = W / 2 - cardW / 2 - 2;
-      const ah = tools.length ? AGENT_H : AGENT_H - 34;
-      const A: Rect = {
-        x: Math.round(cx - AGENT_W / 2),
-        y: Math.round(cy - ah / 2),
-        w: AGENT_W,
-        h: ah,
-      };
-      const at = (side: -1 | 1, k: number): Rect => {
-        const t = rad[k];
-        const x = cx + side * rx * Math.sin(t);
-        const y = cy - ry * Math.cos(t);
-        return { x: Math.round(x - cardW / 2), y: Math.round(y - CARD_H / 2), w: cardW, h: CARD_H };
-      };
-
-      const order = fillOrder(n);
-      const last = order[n - 1];
-      const memFull = shown.length > n;
-      const taken = new Set<number>(memFull ? [last] : []);
-      for (const [id, k] of [...spots.current]) {
-        if (!byId.has(id) || (memFull && k === last)) spots.current.delete(id);
-        else taken.add(k);
-      }
-      for (const m of shown) {
-        if (spots.current.has(m.id)) continue;
-        const k = order.find((s) => !taken.has(s));
-        if (k === undefined) continue;
-        spots.current.set(m.id, k);
-        taken.add(k);
-      }
-      const cards: {
-        key: string;
-        kind: "mem" | "tool";
-        ref: string;
-        r: Rect;
-        k: number;
-        more?: string[];
-      }[] = [];
-      for (const m of shown) {
-        const k = spots.current.get(m.id);
-        if (k !== undefined) cards.push({ key: m.id, kind: "mem", ref: m.id, r: at(-1, k), k });
-      }
-      const memOver = shown.filter((m) => !spots.current.has(m.id)).map((m) => m.id);
-      if (memOver.length)
-        cards.push({
-          key: "more:mem",
-          kind: "mem",
-          ref: "",
-          r: at(-1, last),
-          k: last,
-          more: memOver,
-        });
-      const toolRoom = tools.length > n ? n - 1 : n;
-      tools.slice(0, toolRoom).forEach((t, i) =>
-        cards.push({
-          key: `t:${t.id}`,
-          kind: "tool",
-          ref: t.id,
-          r: at(1, order[i]),
-          k: order[i],
-        }),
-      );
-      if (tools.length > toolRoom)
-        cards.push({
-          key: "more:tool",
-          kind: "tool",
-          ref: "",
-          r: at(1, last),
-          k: last,
-          more: tools.slice(toolRoom).map((t) => t.id),
-        });
-
-      const ports = wire(
-        A,
-        Array.from({ length: n }, (_, k) => [
-          { key: `L${k}`, r: at(-1, k) },
-          { key: `R${k}`, r: at(1, k) },
-        ]).flat(),
-      );
-      for (const { k, ...c } of cards)
-        placed.push({
-          ...c,
-          ...connect(A, c.r, ports.get(`${c.kind === "mem" ? "L" : "R"}${k}`)!),
-        });
-      return { A, H, placed, labels: [] as { text: string; n: number; y: number }[] };
-    }
-
-    const A: Rect = {
-      x: 0,
-      y: 0,
-      w: Math.min(W, AGENT_W + 40),
-      h: tools.length ? AGENT_H : AGENT_H - 34,
-    };
-    const x = 28;
-    const w = W - x;
-    let y = A.h + 12;
-    const labels: { text: string; n: number; y: number }[] = [];
-    if (shown.length) {
-      labels.push({ text: "Memory", n: shown.filter((m) => !m.outdated).length, y });
-      y += 24;
-      for (const m of shown) {
-        const r = { x, y, w, h: CARD_H };
-        placed.push({
-          key: m.id,
-          kind: "mem",
-          ref: m.id,
-          r,
-          d: hang(18, A.h, x, y + CARD_H / 2),
-          from: [18, A.h],
-          side: "left",
-        });
-        y += CARD_H + 8;
-      }
-      y += 8;
-    }
-    if (tools.length) {
-      labels.push({ text: "Tools", n: tools.length, y });
-      y += 24;
-      for (const t of tools) {
-        const r = { x, y, w, h: CARD_H };
-        placed.push({
-          key: `t:${t.id}`,
-          kind: "tool",
-          ref: t.id,
-          r,
-          d: hang(18, A.h, x, y + CARD_H / 2),
-          from: [18, A.h],
-          side: "left",
-        });
-        y += CARD_H + 8;
-      }
-    }
-    return { A, H: y, placed, labels };
-  }, [W, wide, shown, tools, byId]);
-
-  const placedBy = useMemo(() => {
-    const map = new Map<string, Placed>();
-    for (const p of plan?.placed ?? []) {
-      map.set(p.key, p);
-      for (const id of p.more ?? []) map.set(p.kind === "tool" ? `t:${id}` : id, p);
-    }
-    return map;
-  }, [plan]);
+  const { plan, placedBy } = useMemoryLayout({ tools, shown, byId, W, wide });
   const own = (key: string) => placedBy.get(key)?.key === key;
 
-  const seen = useRef<Set<string> | null>(null);
-  if (seen.current === null) seen.current = new Set(memories.map((m) => m.id));
-  const busyBefore = useRef<Set<string> | null>(null);
-  if (busyBefore.current === null) busyBefore.current = new Set(using);
-  const [lights, setLights] = useState<{ key: string; d: string; to: string; id: string }[]>([]);
-  const [rising, setRising] = useState<Set<string>>(new Set());
-  const [floors, setFloors] = useState<Record<string, { n: number; side: Side }>>({});
-  const [said, setSaid] = useState("");
-  const fresh = shown.filter((m) => !seen.current!.has(m.id));
-  const seenTools = useRef<Set<string> | null>(null);
-  if (seenTools.current === null) seenTools.current = new Set(tools.map((t) => t.id));
-  const freshTools = tools.filter((t) => !seenTools.current!.has(t.id));
-  useEffect(() => {
-    if (!plan) return;
-    const nowUsing = new Set(using.filter((id) => toolById.has(id) && !isOff(`t:${id}`)));
-    const started = [...nowUsing].filter((id) => !busyBefore.current!.has(id));
-    busyBefore.current = nowUsing;
-    const add: { key: string; d: string; to: string; id: string }[] = [];
-    if (started.length) {
-      setSaid(`${agent.name} is using ${started.map((id) => toolById.get(id)!.name).join(", ")}`);
-      for (const id of started) {
-        const p = placedBy.get(`t:${id}`);
-        if (p) add.push({ key: `t:${id}:${Date.now()}`, d: p.d, to: p.key, id: `t:${id}` });
-      }
-    }
-
-    if (freshTools.length && freshTools.every((t) => placedBy.has(`t:${t.id}`))) {
-      freshTools.forEach((t) => seenTools.current!.add(t.id));
-      setSaid(`${agent.name} can now reach ${freshTools.map((t) => t.name).join(", ")}`);
-      setRising((s) => new Set([...s, ...freshTools.map((t) => `t:${t.id}`)]));
-      for (const t of freshTools) {
-        const p = placedBy.get(`t:${t.id}`)!;
-        add.push({ key: `n:${t.id}`, d: p.d, to: p.key, id: `t:${t.id}` });
-      }
-    }
-    if (fresh.length && fresh.every((m) => placedBy.has(m.id))) {
-      fresh.forEach((m) => seen.current!.add(m.id));
-      setSaid(`${agent.name} learned: ${fresh[fresh.length - 1].text}`);
-      setRising((s) => new Set([...s, ...fresh.map((m) => m.id)]));
-      for (const m of fresh) {
-        const p = placedBy.get(m.id)!;
-        const via = m.via ? placedBy.get(`t:${m.via}`) : undefined;
-
-        const d = via
-          ? `${reverse(via.d)}L${p.from[0]} ${p.from[1]}${p.d.replace(/^M[^HVQL]+/, "")}`
-          : p.d;
-        add.push({ key: `m:${m.id}`, d, to: p.key, id: m.id });
-      }
-    }
-    if (!add.length) return;
-    if (reduced()) {
-      setRising(new Set());
-      return;
-    }
-    setLights((list) => [...list, ...add]);
+  const {
+    lights,
+    rising,
+    floors,
+    said,
+    fresh,
+    freshTools,
+    arrive,
+    finish,
+    learning,
+    isOff,
+    toggle,
+  } = useMemoryUpdates({
+    agent,
+    memories,
+    tools,
+    using,
+    onToggle,
+    shown,
+    byId,
+    toolById,
+    plan,
+    placedBy,
   });
-  const arrive = (to: string, id: string) => {
-    const p = placedBy.get(to);
-    setRising((s) => {
-      if (!s.has(id)) return s;
-      const n = new Set(s);
-      n.delete(id);
-      return n;
-    });
-    if (p) setFloors((f) => ({ ...f, [to]: { n: (f[to]?.n ?? 0) + 1, side: p.side } }));
-  };
-  const finish = (key: string) => setLights((list) => list.filter((l) => l.key !== key));
-  const learning = rising.size > 0 || lights.some((l) => l.key.startsWith("m:"));
 
-  const [switched, setSwitched] = useState(new Map<string, boolean>());
-  const isOff = (key: string) =>
-    switched.get(key) ??
-    (key.startsWith("t:") ? !!toolById.get(key.slice(2))?.disabled : !!byId.get(key)?.disabled);
-  const toggle = (kind: "memory" | "tool", id: string, enabled: boolean) => {
-    setSwitched((m) => new Map(m).set(kind === "tool" ? `t:${id}` : id, !enabled));
-    onToggle?.(kind, id, enabled);
-  };
-
-  const nodes = useRef(new Map<string, HTMLButtonElement | null>());
-  const [hover, setHover] = useState<string | null>(null);
-  const [open, setOpen] = useState<{ kind: "mem" | "tool" | "agent" | "more"; id: string } | null>(
-    null,
-  );
-  const selectRef = useRef(onSelect);
-  selectRef.current = onSelect;
-  const close = useCallback((back?: boolean) => {
-    setOpen((o) => {
-      if (o?.kind === "mem") window.setTimeout(() => selectRef.current?.(null));
-      if (back && o) {
-        const key = o.kind === "tool" ? `t:${o.id}` : o.kind === "agent" ? "@agent" : o.id;
-        const el = nodes.current.get(key) ?? nodes.current.get(placedBy.get(key)?.key ?? "");
-        window.requestAnimationFrame(() => el?.focus());
-      }
-      return null;
-    });
-  }, []);
-  const pickMem = (m: Memory) => {
-    const same = open?.kind === "mem" && open.id === m.id;
-    setOpen(same ? null : { kind: "mem", id: m.id });
-    onSelect?.(same ? null : m);
-  };
-  const pickTool = (t: MemoryTool) => {
-    if (open?.kind === "mem") onSelect?.(null);
-    setOpen(open?.kind === "tool" && open.id === t.id ? null : { kind: "tool", id: t.id });
-  };
-  useEffect(() => {
-    if (
-      open &&
-      open.kind !== "agent" &&
-      !(open.kind === "more"
-        ? placedBy.has(open.id)
-        : open.kind === "mem"
-          ? byId.has(open.id)
-          : toolById.has(open.id))
-    )
-      setOpen(null);
-  }, [byId, toolById, open, placedBy]);
+  const { nodes, hover, setHover, open, setOpen, close, pickMem, pickTool } = useMemorySelection({
+    onSelect,
+    byId,
+    toolById,
+    placedBy,
+  });
 
   const showFor =
     (open?.kind === "mem" ? open.id : null) ?? (hover && byId.has(hover) ? hover : null);
@@ -1128,55 +886,7 @@ export function MemoryGraph({
     return elbowX(x1, y1, x2, y2, bar);
   };
 
-  const [cursor, setCursor] = useState({ mem: "", tool: "" });
-  const sideKeys = (kind: "mem" | "tool") =>
-    (plan?.placed ?? [])
-      .filter((p) => p.kind === kind)
-      .sort((a, b) => a.r.y - b.r.y || a.r.x - b.r.x)
-      .map((p) => p.key);
-  const memKeys = sideKeys("mem");
-  const toolKeys = sideKeys("tool");
-  const stop = (kind: "mem" | "tool") => {
-    const list = kind === "mem" ? memKeys : toolKeys;
-    return list.includes(cursor[kind]) ? cursor[kind] : list[0];
-  };
-  const focusKey = (kind: "mem" | "tool", key?: string) => {
-    if (!key) return;
-    setCursor((c) => ({ ...c, [kind]: key }));
-    nodes.current.get(key)?.focus();
-  };
-  const onKey = (kind: "mem" | "tool", key: string) => (e: KeyboardEvent<HTMLButtonElement>) => {
-    const list = kind === "mem" ? memKeys : toolKeys;
-    const i = list.indexOf(key);
-    const keys: Record<string, () => void> = {
-      ArrowDown: () => focusKey(kind, list[Math.min(list.length - 1, i + 1)]),
-      ArrowUp: () => focusKey(kind, list[Math.max(0, i - 1)]),
-      Home: () => focusKey(kind, list[0]),
-      End: () => focusKey(kind, list[list.length - 1]),
-      [kind === "mem" ? "ArrowRight" : "ArrowLeft"]: () => nodes.current.get("@agent")?.focus(),
-      Escape: () => open && close(),
-    };
-    const run = keys[e.key];
-    if (!run) return;
-    e.preventDefault();
-    run();
-  };
-  const onAgentKey = (e: KeyboardEvent<HTMLButtonElement>) => {
-    const to =
-      e.key === "ArrowLeft"
-        ? (["mem", stop("mem")] as const)
-        : e.key === "ArrowRight"
-          ? (["tool", stop("tool")] as const)
-          : null;
-    if (e.key === "Escape" && open) {
-      e.preventDefault();
-      close();
-      return;
-    }
-    if (!to?.[1]) return;
-    e.preventDefault();
-    focusKey(to[0], to[1]);
-  };
+  const { setCursor, stop, onKey, onAgentKey } = useMemoryKeyboard({ plan, nodes, open, close });
 
   const recall = new Set(recalling.filter((id) => byId.has(id) && !isOff(id)));
   const busy = new Set(using.filter((id) => toolById.has(id) && !isOff(`t:${id}`)));
@@ -2031,3 +1741,407 @@ export function MemoryGraph({
 }
 
 export default MemoryGraph;
+
+function useMemoryLayout({
+  tools,
+  shown,
+  byId,
+  W,
+  wide,
+}: {
+  tools: MemoryTool[];
+  shown: Memory[];
+  byId: Map<string, Memory>;
+  W: number;
+  wide: boolean;
+}) {
+  const spots = useRef(new Map<string, number>());
+  const plan = useMemo(() => {
+    if (!W) return null;
+    const placed: Placed[] = [];
+    if (wide) {
+      const n = SPOTS;
+      const cardW = Math.round(Math.min(208, Math.max(172, (W - AGENT_W) / 2.5)));
+
+      const rad = ANGLES.map((d) => (d * Math.PI) / 180);
+      const gap = Math.min(...rad.slice(1).map((t, k) => Math.cos(rad[k]) - Math.cos(t)));
+      const ry = Math.max(236, (CARD_H + 22) / gap);
+      const H = Math.round(2 * ry * Math.cos(rad[0]) + CARD_H + 8);
+      const cx = W / 2;
+      const cy = H / 2;
+      const rx = W / 2 - cardW / 2 - 2;
+      const ah = tools.length ? AGENT_H : AGENT_H - 34;
+      const A: Rect = {
+        x: Math.round(cx - AGENT_W / 2),
+        y: Math.round(cy - ah / 2),
+        w: AGENT_W,
+        h: ah,
+      };
+      const at = (side: -1 | 1, k: number): Rect => {
+        const t = rad[k];
+        const x = cx + side * rx * Math.sin(t);
+        const y = cy - ry * Math.cos(t);
+        return { x: Math.round(x - cardW / 2), y: Math.round(y - CARD_H / 2), w: cardW, h: CARD_H };
+      };
+
+      const order = fillOrder(n);
+      const last = order[n - 1];
+      const memFull = shown.length > n;
+      const taken = new Set<number>(memFull ? [last] : []);
+      for (const [id, k] of [...spots.current]) {
+        if (!byId.has(id) || (memFull && k === last)) spots.current.delete(id);
+        else taken.add(k);
+      }
+      for (const m of shown) {
+        if (spots.current.has(m.id)) continue;
+        const k = order.find((s) => !taken.has(s));
+        if (k === undefined) continue;
+        spots.current.set(m.id, k);
+        taken.add(k);
+      }
+      const cards: {
+        key: string;
+        kind: "mem" | "tool";
+        ref: string;
+        r: Rect;
+        k: number;
+        more?: string[];
+      }[] = [];
+      for (const m of shown) {
+        const k = spots.current.get(m.id);
+        if (k !== undefined) cards.push({ key: m.id, kind: "mem", ref: m.id, r: at(-1, k), k });
+      }
+      const memOver = shown.filter((m) => !spots.current.has(m.id)).map((m) => m.id);
+      if (memOver.length)
+        cards.push({
+          key: "more:mem",
+          kind: "mem",
+          ref: "",
+          r: at(-1, last),
+          k: last,
+          more: memOver,
+        });
+      const toolRoom = tools.length > n ? n - 1 : n;
+      tools.slice(0, toolRoom).forEach((t, i) =>
+        cards.push({
+          key: `t:${t.id}`,
+          kind: "tool",
+          ref: t.id,
+          r: at(1, order[i]),
+          k: order[i],
+        }),
+      );
+      if (tools.length > toolRoom)
+        cards.push({
+          key: "more:tool",
+          kind: "tool",
+          ref: "",
+          r: at(1, last),
+          k: last,
+          more: tools.slice(toolRoom).map((t) => t.id),
+        });
+
+      const ports = wire(
+        A,
+        Array.from({ length: n }, (_, k) => [
+          { key: `L${k}`, r: at(-1, k) },
+          { key: `R${k}`, r: at(1, k) },
+        ]).flat(),
+      );
+      for (const { k, ...c } of cards)
+        placed.push({
+          ...c,
+          ...connect(A, c.r, ports.get(`${c.kind === "mem" ? "L" : "R"}${k}`)!),
+        });
+      return { A, H, placed, labels: [] as { text: string; n: number; y: number }[] };
+    }
+
+    const A: Rect = {
+      x: 0,
+      y: 0,
+      w: Math.min(W, AGENT_W + 40),
+      h: tools.length ? AGENT_H : AGENT_H - 34,
+    };
+    const x = 28;
+    const w = W - x;
+    let y = A.h + 12;
+    const labels: { text: string; n: number; y: number }[] = [];
+    if (shown.length) {
+      labels.push({ text: "Memory", n: shown.filter((m) => !m.outdated).length, y });
+      y += 24;
+      for (const m of shown) {
+        const r = { x, y, w, h: CARD_H };
+        placed.push({
+          key: m.id,
+          kind: "mem",
+          ref: m.id,
+          r,
+          d: hang(18, A.h, x, y + CARD_H / 2),
+          from: [18, A.h],
+          side: "left",
+        });
+        y += CARD_H + 8;
+      }
+      y += 8;
+    }
+    if (tools.length) {
+      labels.push({ text: "Tools", n: tools.length, y });
+      y += 24;
+      for (const t of tools) {
+        const r = { x, y, w, h: CARD_H };
+        placed.push({
+          key: `t:${t.id}`,
+          kind: "tool",
+          ref: t.id,
+          r,
+          d: hang(18, A.h, x, y + CARD_H / 2),
+          from: [18, A.h],
+          side: "left",
+        });
+        y += CARD_H + 8;
+      }
+    }
+    return { A, H: y, placed, labels };
+  }, [W, wide, shown, tools, byId]);
+
+  const placedBy = useMemo(() => {
+    const map = new Map<string, Placed>();
+    for (const p of plan?.placed ?? []) {
+      map.set(p.key, p);
+      for (const id of p.more ?? []) map.set(p.kind === "tool" ? `t:${id}` : id, p);
+    }
+    return map;
+  }, [plan]);
+  return { plan, placedBy };
+}
+
+function useMemoryUpdates({
+  agent,
+  memories,
+  tools,
+  using,
+  onToggle,
+  shown,
+  byId,
+  toolById,
+  plan,
+  placedBy,
+}: {
+  agent: MemoryGraphProps["agent"];
+  memories: Memory[];
+  tools: MemoryTool[];
+  using: string[];
+  onToggle: MemoryGraphProps["onToggle"];
+  shown: Memory[];
+  byId: Map<string, Memory>;
+  toolById: Map<string, MemoryTool>;
+  plan: ReturnType<typeof useMemoryLayout>["plan"];
+  placedBy: Map<string, Placed>;
+}) {
+  const seen = useRef<Set<string> | null>(null);
+  if (seen.current === null) seen.current = new Set(memories.map((m) => m.id));
+  const busyBefore = useRef<Set<string> | null>(null);
+  if (busyBefore.current === null) busyBefore.current = new Set(using);
+  const [lights, setLights] = useState<{ key: string; d: string; to: string; id: string }[]>([]);
+  const [rising, setRising] = useState<Set<string>>(new Set());
+  const [floors, setFloors] = useState<Record<string, { n: number; side: Side }>>({});
+  const [said, setSaid] = useState("");
+  const fresh = shown.filter((m) => !seen.current!.has(m.id));
+  const seenTools = useRef<Set<string> | null>(null);
+  if (seenTools.current === null) seenTools.current = new Set(tools.map((t) => t.id));
+  const freshTools = tools.filter((t) => !seenTools.current!.has(t.id));
+  useEffect(() => {
+    if (!plan) return;
+    const nowUsing = new Set(using.filter((id) => toolById.has(id) && !isOff(`t:${id}`)));
+    const started = [...nowUsing].filter((id) => !busyBefore.current!.has(id));
+    busyBefore.current = nowUsing;
+    const add: { key: string; d: string; to: string; id: string }[] = [];
+    if (started.length) {
+      setSaid(`${agent.name} is using ${started.map((id) => toolById.get(id)!.name).join(", ")}`);
+      for (const id of started) {
+        const p = placedBy.get(`t:${id}`);
+        if (p) add.push({ key: `t:${id}:${Date.now()}`, d: p.d, to: p.key, id: `t:${id}` });
+      }
+    }
+
+    if (freshTools.length && freshTools.every((t) => placedBy.has(`t:${t.id}`))) {
+      freshTools.forEach((t) => seenTools.current!.add(t.id));
+      setSaid(`${agent.name} can now reach ${freshTools.map((t) => t.name).join(", ")}`);
+      setRising((s) => new Set([...s, ...freshTools.map((t) => `t:${t.id}`)]));
+      for (const t of freshTools) {
+        const p = placedBy.get(`t:${t.id}`)!;
+        add.push({ key: `n:${t.id}`, d: p.d, to: p.key, id: `t:${t.id}` });
+      }
+    }
+    if (fresh.length && fresh.every((m) => placedBy.has(m.id))) {
+      fresh.forEach((m) => seen.current!.add(m.id));
+      setSaid(`${agent.name} learned: ${fresh[fresh.length - 1].text}`);
+      setRising((s) => new Set([...s, ...fresh.map((m) => m.id)]));
+      for (const m of fresh) {
+        const p = placedBy.get(m.id)!;
+        const via = m.via ? placedBy.get(`t:${m.via}`) : undefined;
+
+        const d = via
+          ? `${reverse(via.d)}L${p.from[0]} ${p.from[1]}${p.d.replace(/^M[^HVQL]+/, "")}`
+          : p.d;
+        add.push({ key: `m:${m.id}`, d, to: p.key, id: m.id });
+      }
+    }
+    if (!add.length) return;
+    if (reduced()) {
+      setRising(new Set());
+      return;
+    }
+    setLights((list) => [...list, ...add]);
+  });
+  const arrive = (to: string, id: string) => {
+    const p = placedBy.get(to);
+    setRising((s) => {
+      if (!s.has(id)) return s;
+      const n = new Set(s);
+      n.delete(id);
+      return n;
+    });
+    if (p) setFloors((f) => ({ ...f, [to]: { n: (f[to]?.n ?? 0) + 1, side: p.side } }));
+  };
+  const finish = (key: string) => setLights((list) => list.filter((l) => l.key !== key));
+  const learning = rising.size > 0 || lights.some((l) => l.key.startsWith("m:"));
+
+  const [switched, setSwitched] = useState(new Map<string, boolean>());
+  const isOff = (key: string) =>
+    switched.get(key) ??
+    (key.startsWith("t:") ? !!toolById.get(key.slice(2))?.disabled : !!byId.get(key)?.disabled);
+  const toggle = (kind: "memory" | "tool", id: string, enabled: boolean) => {
+    setSwitched((m) => new Map(m).set(kind === "tool" ? `t:${id}` : id, !enabled));
+    onToggle?.(kind, id, enabled);
+  };
+  return {
+    lights,
+    rising,
+    floors,
+    said,
+    fresh,
+    freshTools,
+    arrive,
+    finish,
+    learning,
+    isOff,
+    toggle,
+  };
+}
+
+function useMemorySelection({
+  onSelect,
+  byId,
+  toolById,
+  placedBy,
+}: {
+  onSelect: MemoryGraphProps["onSelect"];
+  byId: Map<string, Memory>;
+  toolById: Map<string, MemoryTool>;
+  placedBy: Map<string, Placed>;
+}) {
+  const nodes = useRef(new Map<string, HTMLButtonElement | null>());
+  const [hover, setHover] = useState<string | null>(null);
+  const [open, setOpen] = useState<{ kind: "mem" | "tool" | "agent" | "more"; id: string } | null>(
+    null,
+  );
+  const selectRef = useRef(onSelect);
+  selectRef.current = onSelect;
+  const close = useCallback((back?: boolean) => {
+    setOpen((o) => {
+      if (o?.kind === "mem") window.setTimeout(() => selectRef.current?.(null));
+      if (back && o) {
+        const key = o.kind === "tool" ? `t:${o.id}` : o.kind === "agent" ? "@agent" : o.id;
+        const el = nodes.current.get(key) ?? nodes.current.get(placedBy.get(key)?.key ?? "");
+        window.requestAnimationFrame(() => el?.focus());
+      }
+      return null;
+    });
+  }, []);
+  const pickMem = (m: Memory) => {
+    const same = open?.kind === "mem" && open.id === m.id;
+    setOpen(same ? null : { kind: "mem", id: m.id });
+    onSelect?.(same ? null : m);
+  };
+  const pickTool = (t: MemoryTool) => {
+    if (open?.kind === "mem") onSelect?.(null);
+    setOpen(open?.kind === "tool" && open.id === t.id ? null : { kind: "tool", id: t.id });
+  };
+  useEffect(() => {
+    if (
+      open &&
+      open.kind !== "agent" &&
+      !(open.kind === "more"
+        ? placedBy.has(open.id)
+        : open.kind === "mem"
+          ? byId.has(open.id)
+          : toolById.has(open.id))
+    )
+      setOpen(null);
+  }, [byId, toolById, open, placedBy]);
+  return { nodes, hover, setHover, open, setOpen, close, pickMem, pickTool };
+}
+
+function useMemoryKeyboard({
+  plan,
+  nodes,
+  open,
+  close,
+}: {
+  plan: ReturnType<typeof useMemoryLayout>["plan"];
+  nodes: React.RefObject<Map<string, HTMLButtonElement | null>>;
+  open: { kind: "mem" | "tool" | "agent" | "more"; id: string } | null;
+  close: (back?: boolean) => void;
+}) {
+  const [cursor, setCursor] = useState({ mem: "", tool: "" });
+  const sideKeys = (kind: "mem" | "tool") =>
+    (plan?.placed ?? [])
+      .filter((p) => p.kind === kind)
+      .sort((a, b) => a.r.y - b.r.y || a.r.x - b.r.x)
+      .map((p) => p.key);
+  const memKeys = sideKeys("mem");
+  const toolKeys = sideKeys("tool");
+  const stop = (kind: "mem" | "tool") => {
+    const list = kind === "mem" ? memKeys : toolKeys;
+    return list.includes(cursor[kind]) ? cursor[kind] : list[0];
+  };
+  const focusKey = (kind: "mem" | "tool", key?: string) => {
+    if (!key) return;
+    setCursor((c) => ({ ...c, [kind]: key }));
+    nodes.current.get(key)?.focus();
+  };
+  const onKey = (kind: "mem" | "tool", key: string) => (e: KeyboardEvent<HTMLButtonElement>) => {
+    const list = kind === "mem" ? memKeys : toolKeys;
+    const i = list.indexOf(key);
+    const keys: Record<string, () => void> = {
+      ArrowDown: () => focusKey(kind, list[Math.min(list.length - 1, i + 1)]),
+      ArrowUp: () => focusKey(kind, list[Math.max(0, i - 1)]),
+      Home: () => focusKey(kind, list[0]),
+      End: () => focusKey(kind, list[list.length - 1]),
+      [kind === "mem" ? "ArrowRight" : "ArrowLeft"]: () => nodes.current.get("@agent")?.focus(),
+      Escape: () => open && close(),
+    };
+    const run = keys[e.key];
+    if (!run) return;
+    e.preventDefault();
+    run();
+  };
+  const onAgentKey = (e: KeyboardEvent<HTMLButtonElement>) => {
+    const to =
+      e.key === "ArrowLeft"
+        ? (["mem", stop("mem")] as const)
+        : e.key === "ArrowRight"
+          ? (["tool", stop("tool")] as const)
+          : null;
+    if (e.key === "Escape" && open) {
+      e.preventDefault();
+      close();
+      return;
+    }
+    if (!to?.[1]) return;
+    e.preventDefault();
+    focusKey(to[0], to[1]);
+  };
+  return { setCursor, stop, onKey, onAgentKey };
+}
