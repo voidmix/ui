@@ -1,0 +1,21 @@
+tests/ui/fixtures.tsx
+  s_e55190b31b2b4c::t_521294a385fe39 1-5,113-157,689
+tests/ui/regressions.mjs
+  s_e55190b31b2b4c::t_f93b5d0bc977f2 254-267
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "27454f7cdc6a66d0fa6bb0859782a4b93795eb5e",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
