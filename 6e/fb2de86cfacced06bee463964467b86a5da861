@@ -1,0 +1,19 @@
+.github/actions/quality/action.yml
+  s_e55190b31b2b4c::t_051e9e75218688 6-22,25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "6efb2de86cfacced06bee463964467b86a5da861",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
