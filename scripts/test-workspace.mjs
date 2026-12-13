@@ -70,7 +70,7 @@ try {
   assert.throws(() => cli(scratch, "create", "app", "--write"), /already exists/);
   assert.equal(
     Object.keys(JSON.parse(readFileSync(join(app, "voidmix.lock.json"), "utf8")).items).length,
-    5,
+    6,
   );
   execFileSync("bun", ["install", "--ignore-scripts", "--prefer-offline"], {
     cwd: app,
@@ -99,6 +99,24 @@ try {
     await visible("Changes saved");
   };
   await p.goto(server.resolvedUrls.local[0]);
+  await click("Projects");
+  await click("New task");
+  await click("Next");
+  await visible("Enter a task name");
+  await field("Task name").fill("Review sprint");
+  await click("Next");
+  await click("Save");
+  await visible("Review sprint");
+  await role("tab", "List").click();
+  await p
+    .getByRole("button", { name: /^Reorder / })
+    .first()
+    .waitFor();
+  await p.keyboard.press("ArrowRight");
+  await role("tab", "Board").waitFor();
+  await role("tab", "Calendar").click();
+  await visible("Review sprint");
+  await click("General");
   await field("Workspace address").fill("admin");
   await click("Save changes");
   await visible("This address is taken. Choose another.");

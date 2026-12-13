@@ -3,6 +3,8 @@
 import {
   flexRender,
   getCoreRowModel,
+  getGroupedRowModel,
+  getExpandedRowModel,
   getFilteredRowModel,
   getPaginationRowModel,
   getSortedRowModel,
@@ -25,6 +27,8 @@ export type DataTableOptions<T> = Omit<TableOptions<T>, "getCoreRowModel"> & { p
 export function useDataTable<T>({ paginate = true, ...options }: DataTableOptions<T>): Table<T> {
   return useReactTable({
     getCoreRowModel: getCoreRowModel(),
+    getExpandedRowModel: getExpandedRowModel(),
+    getGroupedRowModel: getGroupedRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
     getSortedRowModel: getSortedRowModel(),
     getPaginationRowModel: paginate ? getPaginationRowModel() : undefined,
@@ -306,7 +310,45 @@ export function DataGrid<T>({
                     className="truncate border-b border-border bg-inherit px-3 py-2 group-last:border-b-0"
                     style={{ ...pinStyle(cell.column, dir, scale), height: rowHeight }}
                   >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    {cell.getIsGrouped() ? (
+                      <Button
+                        variant="ghost"
+                        aria-expanded={row.getIsExpanded()}
+                        onClick={row.getToggleExpandedHandler()}
+                      >
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())} (
+                        {row.subRows.length})
+                      </Button>
+                    ) : cell.getIsPlaceholder() ? null : cell.getIsAggregated() ? (
+                      flexRender(
+                        cell.column.columnDef.aggregatedCell ?? cell.column.columnDef.cell,
+                        cell.getContext(),
+                      )
+                    ) : (
+                      <>
+                        {row.originalSubRows &&
+                          cell.column.id ===
+                            row.getVisibleCells().find((c) => c.column.id !== "selection")?.column
+                              .id &&
+                          row.getCanExpand() && (
+                            <Button
+                              variant="ghost"
+                              aria-expanded={row.getIsExpanded()}
+                              style={{ marginInlineStart: row.depth * 12 }}
+                              onClick={row.getToggleExpandedHandler()}
+                            >
+                              {row.getIsExpanded()
+                                ? locale.startsWith("zh")
+                                  ? "收起"
+                                  : "Collapse"
+                                : locale.startsWith("zh")
+                                  ? "展开"
+                                  : "Expand"}
+                            </Button>
+                          )}
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </>
+                    )}
                   </td>
                 ))}
               </tr>

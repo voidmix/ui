@@ -182,6 +182,16 @@
       "source": "./src/calendar.tsx",
       "types": "./dist/calendar.d.ts",
       "default": "./dist/calendar.js"
+    },
+    "./integrations/tanstack-form/schema": {
+      "source": "./src/integrations/tanstack-form/schema.tsx",
+      "types": "./dist/integrations/tanstack-form/schema.d.ts",
+      "default": "./dist/integrations/tanstack-form/schema.js"
+    },
+    "./data-view": {
+      "source": "./src/data-view.tsx",
+      "types": "./dist/data-view.d.ts",
+      "default": "./dist/data-view.js"
     }
   },
   "publishConfig": {

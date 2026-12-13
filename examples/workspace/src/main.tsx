@@ -2,6 +2,7 @@ import "./styles.css";
 import { lazy, Suspense, useEffect, useState, useMemo } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  ListChecks,
   Bot,
   Boxes,
   Bell,
@@ -26,6 +27,7 @@ import { AlertDialog } from "@voidmix/ui/components/dialog";
 import type { KeyInfo } from "./blocks/settings-keys";
 import { account, config, load, store, checkSlug, directory, reviewer } from "./demo";
 
+const Projects = lazy(() => import("./screens/projects").then((m) => ({ default: m.Projects })));
 const AccountSettings = lazy(() =>
   import("./blocks/settings-account").then((module) => ({ default: module.AccountSettings })),
 );
@@ -73,6 +75,7 @@ function Workspace() {
     { id: "notifications", label: t("Notifications", "通知"), icon: <Bell />, group: personal },
     { id: "appearance", label: t("Appearance", "外观"), icon: <Palette />, group: personal },
     { id: "workspace", label: t("General", "常规"), icon: <Building2 />, group: team },
+    { id: "projects", label: t("Projects", "项目"), icon: <ListChecks />, group: team },
     { id: "members", label: t("Members", "成员"), icon: <Users />, group: team },
     { id: "keys", label: t("API keys", "API 密钥"), icon: <KeyRound />, group: team },
     { id: "models", label: t("Model provider", "模型提供商"), icon: <Cpu />, group: automation },
@@ -182,6 +185,10 @@ function Workspace() {
                 store("config", value);
                 setSettings(value);
               }}
+            />
+          ) : page === "projects" ? (
+            <Projects
+              save={async (rows) => localStorage.setItem("demo.tasks", JSON.stringify(rows))}
             />
           ) : page === "members" ? (
             <TeamDirectory source={source} />

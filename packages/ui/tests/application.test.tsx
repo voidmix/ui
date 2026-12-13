@@ -36,3 +36,31 @@ test("controls support localized SSR, stable radio names and disabled tabs", () 
   expect(html).toContain("Ready");
   expect(html).toContain('name="choice"');
 });
+import { parseCSV, toCSV } from "../src/lib/csv";
+import { draftValues } from "../src/integrations/tanstack-form/schema";
+test("CSV handles quotes, newlines, BOM and rejects malformed or excessive input", () => {
+  const data = [
+    ["one", "two"],
+    ["line\nnext", 'a,"b'],
+    ["", ""],
+  ];
+  expect(parseCSV("\uFEFF" + toCSV(data) + "\r\n")).toEqual(data);
+  expect(parseCSV(toCSV([["=1+1", " +cmd", -5]]))).toEqual([["'=1+1", "' +cmd", "-5"]]);
+  for (const bad of ['"bad', '"a"b', 'a"']) expect(() => parseCSV(bad)).toThrow();
+  expect(() => parseCSV("a,b", { maxColumns: 1 })).toThrow();
+});
+test("draft allowlist excludes passwords and readonly fields", () => {
+  const data = { name: "Anne", password: "no", id: "test", email: "none" };
+  expect(
+    draftValues(
+      data,
+      [
+        { name: "name", label: "N" },
+        { name: "email", label: "E" },
+        { name: "password", label: "P", component: "password" },
+        { name: "id", label: "ID", readOnly: true },
+      ],
+      ["name", "password", "id"],
+    ),
+  ).toEqual({ name: "Anne" });
+});
