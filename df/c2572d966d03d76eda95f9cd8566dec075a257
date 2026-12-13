@@ -1,0 +1,47 @@
+apps/docs/src/docs/create-studio.tsx
+  s_e55190b31b2b4c::t_148f13bfdaec74 35-36,62,216-220,690,697,763-771,854-883
+apps/docs/src/docs/custom-theme.ts
+  s_e55190b31b2b4c::t_6a46dd8b61391a 932-970
+bun.lock
+  s_e55190b31b2b4c::t_0c9d0780464fdd 13,20-21,25,36,133,137-139,142,147,151-154,397-416,599-606,613-614,889-944,1067-1070,1237-1238,1271-1272,1431-1432,1543-1544,1723-1724,1957-1958,2019-2044,2059-2060,2143-2144,2217-2218,2347-2348
+package.json
+  s_d4677f991ef9c9::t_052a2d946d2302 70,77-78,82,93
+packages/ui/package.json
+  s_e55190b31b2b4c::t_d2484b20585ed4 210-229,260,264-266,269,285-299
+packages/ui/src/agent/artifact.tsx
+  s_e55190b31b2b4c::t_11da30ec80bb8c 1-60
+packages/ui/src/integrations/code-editor.tsx
+  s_e55190b31b2b4c::t_03d5d0b1a9fcad 1-49
+packages/ui/src/integrations/markdown.tsx
+  s_e55190b31b2b4c::t_aeba9797e0153a 1-27
+packages/ui/src/integrations/rich-text.tsx
+  s_e55190b31b2b4c::t_a039f318171884 1-106
+packages/ui/tests/design.test.ts
+  s_e55190b31b2b4c::t_46395ad673fc5c 1-13
+packages/ui/tests/package.mjs
+  s_e55190b31b2b4c::t_77e66a77cb16c9 31-40,108-116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "dfc2572d966d03d76eda95f9cd8566dec075a257",
+  "prompts": {},
+  "sessions": {
+    "s_d4677f991ef9c9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26948-4d46-7850-be4d-bff71f744bc8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
