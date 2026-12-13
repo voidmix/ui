@@ -1,3 +1,5 @@
+import { Composer as ConversationComposer } from "@voidmix/ui/agent/conversation";
+import { RunArtifactBrowser } from "@voidmix/ui/components/run-artifact-browser";
 import { AgentComposer } from "@voidmix/ui/agent/workspace";
 import { VoidmixProvider } from "@voidmix/ui/ui/voidmix-provider";
 import { HeroSection } from "@voidmix/ui/blocks/hero-section";
@@ -100,6 +102,35 @@ function Deliveries() {
         onDecide={hold}
       />
     </>
+  );
+}
+
+function DeliveryEdges() {
+  const release = useRef<() => void>(() => {});
+  function send(text: string) {
+    if (text === "throw") throw new Error("offline");
+    if (text === "false") return false;
+    return new Promise<void>((resolve) => {
+      release.current = resolve;
+    });
+  }
+  return (
+    <VoidmixProvider messages={{ failure: "Custom failure", retry: "Try once more" }}>
+      <button onClick={() => release.current()}>Finish</button>
+      <section id="conversation">
+        <ConversationComposer onSend={({ text }) => send(text)} />
+      </section>
+      <QuickChat messages={[]} suggestions={["Suggestion"]} onSend={send} />
+      <section id="agent">
+        <AgentComposer onSend={send} />
+      </section>
+      <RunArtifactBrowser
+        agents={[
+          { id: "team/a", name: "A" },
+          { id: "team/b", name: "B" },
+        ]}
+      />
+    </VoidmixProvider>
   );
 }
 
@@ -605,6 +636,7 @@ const scenarios = {
   calendar: Calendar,
   dialog: Dialog,
   combobox: CreateOption,
+  deliveryEdges: DeliveryEdges,
   chatRetries: ChatRetries,
   chat: Chat,
   table: Table,

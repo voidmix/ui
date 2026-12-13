@@ -13,11 +13,15 @@ export function useComposerDraft(options: UseControllableStateOptions<string>) {
   }, [text]);
 
   // Retyping the same message is a new draft, even when its contents match.
-  function clearOnDelivery() {
+  function capture() {
     const sent = revision.current;
-    return () => {
-      if (sent === revision.current) edit((current) => (current === text ? "" : current));
+    const current = () => sent === revision.current;
+    return {
+      current,
+      clear() {
+        if (current()) edit((value) => (value === text ? "" : value));
+      },
     };
   }
-  return [text, edit, clearOnDelivery] as const;
+  return [text, edit, capture] as const;
 }

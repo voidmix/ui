@@ -251,6 +251,37 @@ try {
     await button("Confirm task").waitFor({ state: "detached" });
     assert.equal(await page.locator("#deliveries").textContent(), "4");
 
+    await go("deliveryEdges");
+    const conversation = page.locator("#conversation");
+    const prompt = page.getByLabel("Quick chat prompt");
+    for (const field of [conversation.locator("textarea"), prompt]) {
+      await field.fill("same draft");
+      if (field === prompt) await field.press("Enter");
+      else await conversation.getByRole("button", { name: "Send" }).click();
+      await field.fill("");
+      await field.fill("same draft");
+      await button("Finish").click();
+      assert.equal(await field.inputValue(), "same draft");
+    }
+    await button("Suggestion").click();
+    await button("Finish").click();
+    assert.equal(await prompt.inputValue(), "same draft");
+    const retry = page.locator("#agent textarea");
+    for (const failure of ["false", "throw"]) {
+      await retry.fill(failure);
+      await retry.press("Enter");
+      await button("Try once more").waitFor();
+      assert.equal(await page.locator("#agent [role=alert]").innerText(), "Custom failure");
+      await retry.fill("another draft");
+      assert.equal(await page.locator("#agent [role=alert]").count(), 0);
+      await page.locator("#agent").getByRole("button", { name: "Send" }).waitFor();
+    }
+    const folder = page.locator('[data-item="team/b"]');
+    await folder.dblclick();
+    await button("Back").click();
+    await page.locator('[data-item="team/b"][aria-selected=true]').waitFor();
+    await page.locator('[data-item="team/b"]:focus').waitFor();
+
     await go("chatRetries");
     const agent = page.locator("#agent textarea");
     const agentError = page.locator("#agent [role=alert]");

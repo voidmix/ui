@@ -10,7 +10,11 @@ export function useTransaction(scope: unknown) {
       active.current = null;
     };
   }, [scope]);
-  async function run<T>(work: () => T | Promise<T>, commit: (result: T) => void) {
+  async function run<T>(
+    work: () => T | Promise<T>,
+    commit: (result: T) => void,
+    onError?: () => void,
+  ) {
     if (active.current) return;
     const id = Symbol();
     active.current = id;
@@ -22,7 +26,10 @@ export function useTransaction(scope: unknown) {
         setState(undefined);
       }
     } catch {
-      if (active.current === id) setState("failed");
+      if (active.current === id) {
+        setState("failed");
+        onError?.();
+      }
     } finally {
       if (active.current === id) active.current = null;
     }

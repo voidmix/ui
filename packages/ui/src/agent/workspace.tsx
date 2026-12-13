@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ComponentProps, type ReactNode, type 
 import { Button } from "../components/button";
 import { Select } from "../components/select";
 import { useVoidmix } from "../ui/voidmix-provider";
-import { useComposerDraft } from "../internal/use-composer-draft";
+import { useComposerDelivery } from "../internal/use-composer-delivery";
 import { useTransaction } from "../internal/use-transaction";
 import { cn } from "../lib/utils";
 
@@ -320,20 +320,18 @@ export function AgentComposer({
   className,
   error,
 }: AgentComposerProps) {
-  const t = useText(),
-    [text, edit, clearOnDelivery] = useComposerDraft({
-      value,
-      defaultValue,
-      onChange: onValueChange,
-    });
-  const sending = useTransaction(undefined),
-    queue = useTransaction(undefined),
-    operation = loading ? queue : sending,
-    stop = useTransaction(loading);
-  const [rejected, reject] = useState(false);
-  const [lastQueued, setLastQueued] = useState(false);
-  const latest = useRef(0);
-  const failed = rejected || (lastQueued ? queue.failed : sending.failed);
+  const t = useText();
+  const { messages } = useVoidmix();
+  const sending = useComposerDelivery({
+    value,
+    defaultValue,
+    onChange: onValueChange,
+    reportDecline: true,
+  });
+  const { text, edit, failed } = sending;
+  const queue = useTransaction(undefined);
+  const operation = loading ? queue : sending;
+  const stop = useTransaction(loading);
   const stale = models !== undefined && !models.some((m) => m.id === model);
   const blocked =
     disabled ||
@@ -348,20 +346,9 @@ export function AgentComposer({
     (loading && (!onQueue || !!attachments.length));
   function submit() {
     if (blocked) return;
-    reject(false);
-    setLastQueued(loading);
-    const attempt = ++latest.current;
-    const clearDraft = clearOnDelivery();
-    void operation.run(
+    void sending.deliver(
       () => (loading ? onQueue?.(text.trim()) : onSend(text.trim(), { model, attachments })),
-      (result) => {
-        if (attempt !== latest.current) return;
-        if (result === false) {
-          reject(true);
-          return;
-        }
-        clearDraft();
-      },
+      { operation: loading ? queue : undefined },
     );
   }
   return (
@@ -384,7 +371,7 @@ export function AgentComposer({
                   disabled={disabled || sending.pending || queue.pending}
                   onClick={() => onRetryAttachment(a.id)}
                 >
-                  {t("Retry", "重试")}
+                  {messages.retry ?? t("Retry", "重试")}
                 </Button>
               )}
             </>
@@ -414,7 +401,6 @@ export function AgentComposer({
         maxLength={maxLength}
         onChange={(e) => {
           edit(e.currentTarget.value);
-          reject(false);
         }}
         placeholder={placeholder ?? t("Write a message", "输入消息")}
         onSubmitText={submit}
@@ -454,14 +440,18 @@ export function AgentComposer({
           )}
           {(!loading || onQueue) && (
             <Button loading={operation.pending} disabled={blocked} onClick={submit}>
-              {loading ? t("Queue", "排队") : failed ? t("Retry", "重试") : t("Send", "发送")}
+              {loading
+                ? t("Queue", "排队")
+                : failed
+                  ? (messages.retry ?? t("Retry", "重试"))
+                  : t("Send", "发送")}
             </Button>
           )}
         </div>
       </div>
       {(error || failed || stop.failed) && (
         <div role="alert" className="text-xs text-destructive">
-          {error ?? t("Action failed. Try again.", "操作失败，请重试。")}
+          {error ?? messages.failure ?? t("Action failed. Try again.", "操作失败，请重试。")}
         </div>
       )}
     </section>

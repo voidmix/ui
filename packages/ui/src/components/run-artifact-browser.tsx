@@ -273,7 +273,8 @@ const kindOf = (f: FinderFile) => {
   return KIND[t] ?? (t ? `${t} file` : "Document");
 };
 
-const same = (a: Place, b: Place) => a.path.join("/") === b.path.join("/");
+const same = (a: Place, b: Place) =>
+  a.path.length === b.path.length && a.path.every((id, i) => id === b.path[i]);
 
 const LIST_GRID =
   "grid items-center min-w-0 grid-cols-[minmax(170px,2.4fr)_minmax(86px,0.9fr)_minmax(130px,1.4fr)_minmax(80px,0.8fr)] @max-[520px]:grid-cols-[minmax(140px,2.4fr)_minmax(80px,0.9fr)_minmax(72px,0.8fr)] @max-[340px]:grid-cols-[minmax(0,1fr)_minmax(70px,auto)]";
@@ -838,7 +839,7 @@ export function RunArtifactBrowser({
   const here = path[path.length - 1];
   const [query, setQuery] = useState("");
   const [view, setView] = useState<"icons" | "list">(defaultView);
-  const orderKey = place.path.join("/");
+  const placeKey = JSON.stringify(place.path);
   const items = useMemo(() => {
     const list: Entry[] = here
       ? entriesOf(here)
@@ -873,7 +874,7 @@ export function RunArtifactBrowser({
       x: Math.round(px + (n % cols) * step + (step - cw) / 2),
       y: py + Math.floor(n / cols) * rowH,
     });
-    const saved = spots[orderKey] ?? {};
+    const saved = spots[placeKey] ?? {};
     const at = new Map<string, FinderPoint>();
     const taken: FinderPoint[] = [];
     items.forEach((e) => {
@@ -907,7 +908,7 @@ export function RunArtifactBrowser({
       sorted,
       clamp,
     };
-  }, [items, spots, orderKey, gw]);
+  }, [items, spots, placeKey, gw]);
 
   useLayoutEffect(() => {
     const el = grid.current;
@@ -917,7 +918,7 @@ export function RunArtifactBrowser({
     setGw(el.clientWidth);
     return () => ro.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [orderKey, view]);
+  }, [placeKey, view]);
 
   const heading = here ? nameOf(here) : title.trim() || "Agents";
   const [selected, setSelected] = useState<string | null>(null);
@@ -929,12 +930,11 @@ export function RunArtifactBrowser({
   };
 
   // Leaving a folder clears the selection – the place you came from is selected again when you go back
-  const placeKey = place.path.join("/");
-  const lastPlace = useRef(placeKey);
+  const lastPlace = useRef(place);
   useEffect(() => {
-    if (lastPlace.current === placeKey) return;
-    const prevPath = lastPlace.current.split("/").filter(Boolean);
-    lastPlace.current = placeKey;
+    if (same(lastPlace.current, place)) return;
+    const prevPath = lastPlace.current.path;
+    lastPlace.current = place;
     // Going up: the folder you came out of is selected
     const came = prevPath.length > place.path.length ? prevPath[place.path.length] : null;
     setSelected(came);
@@ -952,7 +952,7 @@ export function RunArtifactBrowser({
         });
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [placeKey]);
+  }, [place]);
 
   // Quick Look: a document's request and response, over the window – Space or a double-click, Esc or Space again closes
   const [look, setLook] = useState<Entry | null>(null);
@@ -1196,7 +1196,7 @@ export function RunArtifactBrowser({
     allSpots[id] = layout.clamp(p);
     setSpots((s) => ({
       ...s,
-      [orderKey]: allSpots,
+      [placeKey]: allSpots,
     }));
     onArrange?.(allSpots, here ?? null);
   };

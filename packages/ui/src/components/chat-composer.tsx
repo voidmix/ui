@@ -1,6 +1,5 @@
 "use client";
 import { LocaleContext } from "../internal/locale";
-import { useTransaction } from "../internal/use-transaction";
 import { useSchedule } from "../internal/use-schedule";
 
 import {
@@ -19,7 +18,7 @@ import {
 import { getEventTarget } from "../lib/dom";
 import { useOutsidePointerDown } from "../hooks/use-outside-pointer-down";
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "../lib/use-isomorphic-layout-effect";
-import { useComposerDraft } from "../internal/use-composer-draft";
+import { useComposerDelivery } from "../internal/use-composer-delivery";
 import { cn } from "../lib/utils";
 import { ClaudeLogo } from "../internal/model-logos";
 import { SlackLogo, GmailLogo, ClickUpLogo } from "../internal/chat-logos";
@@ -114,12 +113,13 @@ export function ChatComposer({
   const zh = locale.startsWith("zh");
   const [apps, setApps] = useState<Step>("idle");
   const [approval, setApproval] = useState<Step>("idle");
-  const [message, setMessage, clearOnDelivery] = useComposerDraft({
+  const delivery = useComposerDelivery({
     value,
     defaultValue: "",
     onChange: onValueChange,
   });
 
+  const { text: message, edit: setMessage } = delivery;
   const [modelId, setModelId] = useState(models[0]?.id);
   const match = models.find((item) => item.id === (controlledModel ?? modelId));
   const stale = controlledModel !== undefined && !match;
@@ -155,7 +155,7 @@ export function ChatComposer({
   const modelWidth = useRef(0);
   const [modelMorph, setModelMorph] = useState(false);
   const schedule = useSchedule();
-  const delivery = useTransaction(undefined);
+
   const later = (fn: () => void) => schedule.delay(fn, loadMs);
 
   const connect = async () => {
@@ -258,16 +258,12 @@ export function ChatComposer({
     !stale && !delivery.pending && !sendDisabled && (allowEmpty || message.trim().length > 0);
   const send = () => {
     if (!canSend) return;
-    const clearDraft = clearOnDelivery();
-    void delivery.run(
-      () => onSend?.(message.trim(), { model: model?.id ?? "" }),
-      (result) => {
-        if (result === false) return;
-        clearDraft();
+    void delivery.deliver(() => onSend?.(message.trim(), { model: model?.id ?? "" }), {
+      accepted() {
         setStatus(zh ? "消息已发送" : "Message sent.");
         textarea.current?.focus();
       },
-    );
+    });
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {

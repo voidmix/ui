@@ -1,6 +1,6 @@
 "use client";
 
-import { useTransaction } from "../internal/use-transaction";
+import { useComposerDelivery } from "../internal/use-composer-delivery";
 import { useMessages } from "../internal/locale";
 import {
   LayoutRightIcon,
@@ -11,7 +11,7 @@ import {
   SparklesIcon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { type ComponentPropsWithoutRef, type FormEvent, useRef, useState } from "react";
+import { type ComponentPropsWithoutRef, type FormEvent, useRef } from "react";
 import { useControllableState } from "../hooks";
 import { useIsomorphicLayoutEffect } from "../lib/use-isomorphic-layout-effect";
 import { cn } from "../lib/utils";
@@ -67,9 +67,9 @@ export function QuickChat({
   });
 
   const labels = useMessages();
-  const send = useTransaction(contextLabel);
+  const send = useComposerDelivery({ scope: contextLabel, defaultValue: "" });
   const placeholder = customPlaceholder ?? labels.placeholder ?? "Ask anything about this page…";
-  const [draft, setDraft] = useState("");
+  const { text: draft, edit: setDraft } = send;
 
   const history = useRef<HTMLDivElement>(null);
   const following = useRef(true);
@@ -84,12 +84,7 @@ export function QuickChat({
     const clean = text.trim();
     if (!clean) return;
     if (onSend) {
-      return send.run(
-        () => onSend(clean),
-        (result) => {
-          if (result !== false) setDraft((value) => (value === text ? "" : value));
-        },
-      );
+      return send.deliver(() => onSend(clean), { submitted: text });
     } else if (!controlledMessages) {
       const nextUser: QuickChatMessage = {
         id: `u-${Date.now()}`,

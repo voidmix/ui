@@ -1,4 +1,5 @@
 "use client";
+import { useComposerDelivery } from "../internal/use-composer-delivery";
 import { useState, useRef, useEffect } from "react";
 import { useControllableState } from "../hooks/use-controllable-state";
 import { useVoidmix } from "../ui/voidmix-provider";
@@ -51,32 +52,22 @@ export function Composer({
   onChange?: (s: string) => void;
   accept?: string;
 }) {
-  const [draft, edit] = useControllableState({ value, defaultValue, onChange }),
-    [files, attach] = useState<File[]>([]),
-    [pending, wait] = useState(false),
-    [error, warn] = useState(false);
-  const busy = useRef(false),
-    zh = useVoidmix().locale.startsWith("zh"),
+  const {
+    text: draft,
+    edit,
+    pending,
+    failed: error,
+    deliver,
+  } = useComposerDelivery({ value, defaultValue, onChange, reportDecline: true });
+  const [files, attach] = useState<File[]>([]);
+  const zh = useVoidmix().locale.startsWith("zh"),
     input = useRef<HTMLTextAreaElement>(null);
   const match = draft.match(/(?:^|\s)([@/][^\s]*)$/)?.[1];
-  async function send() {
-    if (busy.current || disabled || (!draft.trim() && !files.length)) return;
-    busy.current = true;
-    wait(true);
-    warn(false);
-    try {
-      if ((await onSend({ text: draft, files })) === false) {
-        warn(true);
-        return;
-      }
-      edit((current) => (current === draft ? "" : current));
-      attach((current) => current.filter((f) => !files.includes(f)));
-    } catch {
-      warn(true);
-    } finally {
-      busy.current = false;
-      wait(false);
-    }
+  function send() {
+    if (pending || disabled || (!draft.trim() && !files.length)) return;
+    void deliver(() => onSend({ text: draft, files }), {
+      accepted: () => attach((current) => current.filter((f) => !files.includes(f))),
+    });
   }
   return (
     <div className="grid min-w-0 gap-2">
