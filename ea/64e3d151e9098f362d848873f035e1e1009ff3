@@ -1,0 +1,19 @@
+packages/ui-native/tests/controls.native.jsx
+  s_e55190b31b2b4c::t_25cac349f2bfbb 2,12-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "ea64e3d151e9098f362d848873f035e1e1009ff3",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
