@@ -167,6 +167,21 @@
       "source": "./src/ui/unique-by-value.ts",
       "types": "./dist/ui/unique-by-value.d.ts",
       "default": "./dist/ui/unique-by-value.js"
+    },
+    "./controls": {
+      "source": "./src/controls.tsx",
+      "types": "./dist/controls.d.ts",
+      "default": "./dist/controls.js"
+    },
+    "./layout": {
+      "source": "./src/layout.tsx",
+      "types": "./dist/layout.d.ts",
+      "default": "./dist/layout.js"
+    },
+    "./calendar": {
+      "source": "./src/calendar.tsx",
+      "types": "./dist/calendar.d.ts",
+      "default": "./dist/calendar.js"
     }
   },
   "publishConfig": {

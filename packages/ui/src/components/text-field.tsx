@@ -8,6 +8,7 @@ import {
   type ComponentPropsWithRef,
   type ReactNode,
 } from "react";
+import { useVoidmix } from "../ui/voidmix-provider";
 import { hasText } from "../internal/text";
 import { getEventTarget } from "../lib/dom";
 import { sizes } from "../ui/control-styles";
@@ -74,6 +75,7 @@ export function TextField({
   ...rest
 }: TextFieldProps) {
   const autoId = useId();
+  const zh = useVoidmix().locale.startsWith("zh");
   const inputId = id ?? `${autoId}-input`;
   const messageId = `${autoId}-message`;
   const counterId = `${autoId}-count`;
@@ -279,7 +281,7 @@ export function TextField({
               <button
                 type="button"
                 className={actionClass}
-                aria-label="Clear"
+                aria-label={zh ? "清空" : "Clear"}
                 tabIndex={-1}
                 onClick={clear}
               >
@@ -290,7 +292,15 @@ export function TextField({
               <button
                 type="button"
                 className={actionClass}
-                aria-label={revealed ? "Hide password" : "Show password"}
+                aria-label={
+                  zh
+                    ? revealed
+                      ? "隐藏密码"
+                      : "显示密码"
+                    : revealed
+                      ? "Hide password"
+                      : "Show password"
+                }
                 aria-pressed={revealed}
                 onClick={() => setRevealed((r) => !r)}
               >
@@ -307,7 +317,7 @@ export function TextField({
                 type="button"
                 className={cn(actionClass, copied && "text-success hover:enabled:text-success")}
                 data-copied={copied || undefined}
-                aria-label={copied ? "Copied" : "Copy"}
+                aria-label={zh ? (copied ? "已复制" : "复制") : copied ? "Copied" : "Copy"}
                 onClick={copy}
                 disabled={disabled || !text}
               >
