@@ -321,6 +321,9 @@ try {
     await button("Accept").click();
     await input.press("Enter");
     assert.equal(await input.inputValue(), "");
+    await button("Voice input").click();
+    await button("Discard recording").click();
+    assert.equal(await input.inputValue(), "");
     await button("Load models").click();
     await slot("chat-composer-model").click();
     await slot("chat-composer-menu-panel").press("End");
@@ -359,6 +362,20 @@ try {
     assert.match(await slot("data-table").textContent(), /Replacement/);
     await page.locator('[data-cell="0-0"]').click();
     await page.keyboard.press("Shift+ArrowRight");
+    const pasteRange = () =>
+      slot("data-table-scroll").evaluate((el) => {
+        const data = new DataTransfer();
+        data.setData("text/plain", "42");
+        el.dispatchEvent(
+          new ClipboardEvent("paste", { bubbles: true, cancelable: true, clipboardData: data }),
+        );
+      });
+    await pasteRange();
+    assert.deepEqual(JSON.parse(await output.textContent()), [{ id: "s", name: "42", amount: 42 }]);
+    await page.keyboard.press("Delete");
+    assert.deepEqual(JSON.parse(await output.textContent()), [{ id: "s", name: "", amount: "" }]);
+    await page.keyboard.press("ControlOrMeta+z");
+    assert.deepEqual(JSON.parse(await output.textContent()), [{ id: "s", name: "42", amount: 42 }]);
     await button("Remove columns").click();
     assert.deepEqual(errors, []);
     assert.equal(await button("Add row").isDisabled(), true);

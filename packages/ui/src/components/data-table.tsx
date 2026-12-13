@@ -49,6 +49,13 @@ export type DataTableProps = {
   className?: string;
 };
 
+type CellEdit = { cell: Cell; value: string };
+type CellRange = { r1: number; r2: number; c1: number; c2: number };
+function fillRange(range: CellRange, value = "") {
+  return Array.from({ length: range.r2 - range.r1 + 1 }, () =>
+    Array<string>(range.c2 - range.c1 + 1).fill(value),
+  );
+}
 type Cell = { r: number; c: number };
 type Sort = { key: string; dir: "asc" | "desc" } | null;
 
@@ -122,19 +129,8 @@ export function DataTable({
   const history = useRef<{ past: DataRow[][]; future: DataRow[][] }>({ past: [], future: [] });
   const [checked, setChecked] = useState<Set<string>>(new Set());
   const [sort, setSort] = useState<Sort>(null);
-  const [active, setActiveState] = useState<Cell | null>(null);
-  const [anchor, setAnchorState] = useState<Cell | null>(null);
-
-  const sel = useRef<{ active: Cell | null; anchor: Cell | null }>({ active: null, anchor: null });
-  const setActive = (cell: Cell | null) => {
-    sel.current.active = cell;
-    setActiveState(cell);
-  };
-  const setAnchor = (cell: Cell | null) => {
-    sel.current.anchor = cell;
-    setAnchorState(cell);
-  };
-  const [editing, setEditing] = useState<{ cell: Cell; value: string } | null>(null);
+  const { active, anchor, sel, setActive, setAnchor } = useGridSelection();
+  const [editing, setEditing] = useState<CellEdit | null>(null);
   const [dragging, setDragging] = useState(false);
   const [, force] = useState(0);
   const gridRef = useRef<HTMLDivElement>(null);
@@ -185,27 +181,12 @@ export function DataTable({
     previousColumns.current = columns;
   }, [initialRows, rows, columns]);
 
-  const commitRows = (next: DataRow[]) => {
-    history.current.past.push(rows);
-    if (history.current.past.length > 100) history.current.past.shift();
-    history.current.future = [];
-    setRowsState(next);
-    onRowsChange?.(next);
-  };
-  const undo = () => {
-    const prev = history.current.past.pop();
-    if (!prev) return;
-    history.current.future.push(rows);
-    setRowsState(prev);
-    onRowsChange?.(prev);
-  };
-  const redo = () => {
-    const next = history.current.future.pop();
-    if (!next) return;
-    history.current.past.push(rows);
-    setRowsState(next);
-    onRowsChange?.(next);
-  };
+  const { commitRows, undo, redo } = rowHistoryActions({
+    onRowsChange,
+    rows,
+    setRowsState,
+    history,
+  });
 
   const range = useMemo(() => {
     if (!active || !view[active.r] || !columns[active.c]) return null;
@@ -244,27 +225,16 @@ export function DataTable({
     setActive({ r, c });
   };
 
-  const startEdit = (cell: Cell, initial?: string) => {
-    if (!canEdit(cell.c) || !view[cell.r]) return;
-    setEditing({ cell, value: initial ?? text(view[cell.r][columns[cell.c].key]) });
-  };
-  const restoreFocus = useRef(false);
-  useLayoutEffect(() => {
-    if (!editing && restoreFocus.current) {
-      restoreFocus.current = false;
-      gridRef.current?.focus({ preventScroll: true });
-    }
-  }, [editing]);
-
-  const finishEdit = (save: boolean, move?: Cell, picked?: string) => {
-    if (editing && save && canEdit(editing.cell.c) && view[editing.cell.r]) {
-      const value = picked ?? editing.value;
-      const current = text(view[editing.cell.r]?.[columns[editing.cell.c].key]);
-      if (value !== current) writeBlock(editing.cell, [[value]]);
-    }
-    setEditing(null);
-    if (move) select(move);
-  };
+  const { startEdit, restoreFocus, finishEdit } = useCellEditor({
+    columns,
+    editing,
+    setEditing,
+    gridRef,
+    view,
+    canEdit,
+    writeBlock,
+    select,
+  });
 
   useEffect(() => {
     if (!active) return;
@@ -344,9 +314,7 @@ export function DataTable({
     }
     if ((e.key === "Delete" || e.key === "Backspace") && range) {
       e.preventDefault();
-      const blank = Array.from({ length: range.r2 - range.r1 + 1 }, () =>
-        Array.from({ length: range.c2 - range.c1 + 1 }, () => ""),
-      );
+      const blank = fillRange(range);
       return writeBlock({ r: range.r1, c: range.c1 }, blank);
     }
     if (e.key.length === 1 && !mod && !e.altKey && columns[c].type !== "tag") {
@@ -355,45 +323,14 @@ export function DataTable({
     }
   };
 
-  const rangeText = () => {
-    if (!range) return "";
-    return view
-      .slice(range.r1, range.r2 + 1)
-      .map((row) =>
-        columns
-          .slice(range.c1, range.c2 + 1)
-          .map((col) => text(row[col.key]).replace(/[\t\n]/g, " "))
-          .join("\t"),
-      )
-      .join("\n");
-  };
-  const onCopy = (e: ClipboardEvent) => {
-    if (editing || !range) return;
-    e.preventDefault();
-    e.clipboardData.setData("text/plain", rangeText());
-  };
-  const onCut = (e: ClipboardEvent) => {
-    if (editing || !range) return;
-    onCopy(e);
-    const blank = Array.from({ length: range.r2 - range.r1 + 1 }, () =>
-      Array.from({ length: range.c2 - range.c1 + 1 }, () => ""),
-    );
-    writeBlock({ r: range.r1, c: range.c1 }, blank);
-  };
-  const onPaste = (e: ClipboardEvent) => {
-    if (editing || !active) return;
-    e.preventDefault();
-    const raw = e.clipboardData.getData("text/plain").replace(/\r/g, "").replace(/\n$/, "");
-    if (!raw) return;
-    const matrix = raw.split("\n").map((line) => line.split("\t"));
-    if (matrix.length === 1 && matrix[0].length === 1 && range) {
-      const fill = Array.from({ length: range.r2 - range.r1 + 1 }, () =>
-        Array.from({ length: range.c2 - range.c1 + 1 }, () => matrix[0][0]),
-      );
-      return writeBlock({ r: range.r1, c: range.c1 }, fill);
-    }
-    writeBlock(range ? { r: range.r1, c: range.c1 } : active, matrix);
-  };
+  const { onCopy, onCut, onPaste } = gridClipboard({
+    columns,
+    active,
+    editing,
+    view,
+    range,
+    writeBlock,
+  });
 
   const toggleSort = (key: string) =>
     setSort((s) =>
@@ -438,24 +375,7 @@ export function DataTable({
   const tagOptions = (col: DataColumn) =>
     col.options ?? [...new Set(rows.map((r) => text(r[col.key])).filter(Boolean))];
 
-  const summary = (() => {
-    if (!range || !active) return null;
-    const cells = (range.r2 - range.r1 + 1) * (range.c2 - range.c1 + 1);
-    if (cells === 1) return `${letter(active.c)}${active.r + 1}`;
-    let filled = 0;
-    let sum = 0;
-    let numeric = false;
-    for (let r = range.r1; r <= range.r2; r++)
-      for (let c = range.c1; c <= range.c2; c++) {
-        const v = view[r]?.[columns[c].key];
-        if (text(v) !== "") filled++;
-        if (columns[c].type === "number" && typeof v === "number") {
-          numeric = true;
-          sum += v;
-        }
-      }
-    return `${filled.toLocaleString("en-US")} ${filled === 1 ? "value" : "values"}${numeric ? ` · Sum ${formatNumber(sum)}` : ""}`;
-  })();
+  const summary = summarizeSelection({ columns, active, view, range });
 
   const api = useRef<RowApi>(null!);
   api.current = {
@@ -1188,3 +1108,179 @@ export const LinkColumnIcon = () =>
   );
 export const NumberColumnIcon = () => col("M6 2.5 4.5 13.5M11.5 2.5 10 13.5M2.5 6h11M2 10.5h11");
 export const DateColumnIcon = () => col("M3 4.5h10v9H3zM3 7.5h10M6 2.5v3M10 2.5v3");
+
+function useGridSelection() {
+  const [active, setActiveState] = useState<Cell | null>(null);
+  const [anchor, setAnchorState] = useState<Cell | null>(null);
+
+  const sel = useRef<{ active: Cell | null; anchor: Cell | null }>({ active: null, anchor: null });
+  const setActive = (cell: Cell | null) => {
+    sel.current.active = cell;
+    setActiveState(cell);
+  };
+  const setAnchor = (cell: Cell | null) => {
+    sel.current.anchor = cell;
+    setAnchorState(cell);
+  };
+  return { active, anchor, sel, setActive, setAnchor };
+}
+
+function rowHistoryActions({
+  onRowsChange,
+  rows,
+  setRowsState,
+  history,
+}: {
+  onRowsChange: ((rows: DataRow[]) => void) | undefined;
+  rows: DataRow[];
+  setRowsState: React.Dispatch<React.SetStateAction<DataRow[]>>;
+  history: React.RefObject<{ past: DataRow[][]; future: DataRow[][] }>;
+}) {
+  const commitRows = (next: DataRow[]) => {
+    history.current.past.push(rows);
+    if (history.current.past.length > 100) history.current.past.shift();
+    history.current.future = [];
+    setRowsState(next);
+    onRowsChange?.(next);
+  };
+  const undo = () => {
+    const prev = history.current.past.pop();
+    if (!prev) return;
+    history.current.future.push(rows);
+    setRowsState(prev);
+    onRowsChange?.(prev);
+  };
+  const redo = () => {
+    const next = history.current.future.pop();
+    if (!next) return;
+    history.current.past.push(rows);
+    setRowsState(next);
+    onRowsChange?.(next);
+  };
+  return { commitRows, undo, redo };
+}
+
+function useCellEditor({
+  columns,
+  editing,
+  setEditing,
+  gridRef,
+  view,
+  canEdit,
+  writeBlock,
+  select,
+}: {
+  columns: DataColumn[];
+  editing: CellEdit | null;
+  setEditing: React.Dispatch<React.SetStateAction<CellEdit | null>>;
+  gridRef: React.RefObject<HTMLDivElement | null>;
+  view: DataRow[];
+  canEdit: (c: number) => boolean;
+  writeBlock: (start: Cell, matrix: string[][]) => void;
+  select: (cell: Cell, extend?: boolean) => void;
+}) {
+  const startEdit = (cell: Cell, initial?: string) => {
+    if (!canEdit(cell.c) || !view[cell.r]) return;
+    setEditing({ cell, value: initial ?? text(view[cell.r][columns[cell.c].key]) });
+  };
+  const restoreFocus = useRef(false);
+  useLayoutEffect(() => {
+    if (!editing && restoreFocus.current) {
+      restoreFocus.current = false;
+      gridRef.current?.focus({ preventScroll: true });
+    }
+  }, [editing]);
+
+  const finishEdit = (save: boolean, move?: Cell, picked?: string) => {
+    if (editing && save && canEdit(editing.cell.c) && view[editing.cell.r]) {
+      const value = picked ?? editing.value;
+      const current = text(view[editing.cell.r]?.[columns[editing.cell.c].key]);
+      if (value !== current) writeBlock(editing.cell, [[value]]);
+    }
+    setEditing(null);
+    if (move) select(move);
+  };
+  return { startEdit, restoreFocus, finishEdit };
+}
+
+function gridClipboard({
+  columns,
+  active,
+  editing,
+  view,
+  range,
+  writeBlock,
+}: {
+  columns: DataColumn[];
+  active: Cell | null;
+  editing: CellEdit | null;
+  view: DataRow[];
+  range: CellRange | null;
+  writeBlock: (start: Cell, matrix: string[][]) => void;
+}) {
+  const rangeText = () => {
+    if (!range) return "";
+    return view
+      .slice(range.r1, range.r2 + 1)
+      .map((row) =>
+        columns
+          .slice(range.c1, range.c2 + 1)
+          .map((col) => text(row[col.key]).replace(/[\t\n]/g, " "))
+          .join("\t"),
+      )
+      .join("\n");
+  };
+  const onCopy = (e: ClipboardEvent) => {
+    if (editing || !range) return;
+    e.preventDefault();
+    e.clipboardData.setData("text/plain", rangeText());
+  };
+  const onCut = (e: ClipboardEvent) => {
+    if (editing || !range) return;
+    onCopy(e);
+    const blank = fillRange(range);
+    writeBlock({ r: range.r1, c: range.c1 }, blank);
+  };
+  const onPaste = (e: ClipboardEvent) => {
+    if (editing || !active) return;
+    e.preventDefault();
+    const raw = e.clipboardData.getData("text/plain").replace(/\r/g, "").replace(/\n$/, "");
+    if (!raw) return;
+    const matrix = raw.split("\n").map((line) => line.split("\t"));
+    if (matrix.length === 1 && matrix[0].length === 1 && range) {
+      const fill = fillRange(range, matrix[0][0]);
+      return writeBlock({ r: range.r1, c: range.c1 }, fill);
+    }
+    writeBlock(range ? { r: range.r1, c: range.c1 } : active, matrix);
+  };
+  return { onCopy, onCut, onPaste };
+}
+
+function summarizeSelection({
+  columns,
+  active,
+  view,
+  range,
+}: {
+  columns: DataColumn[];
+  active: Cell | null;
+  view: DataRow[];
+  range: CellRange | null;
+}) {
+  if (!range || !active) return null;
+  const cells = (range.r2 - range.r1 + 1) * (range.c2 - range.c1 + 1);
+  if (cells === 1) return `${letter(active.c)}${active.r + 1}`;
+  let filled = 0;
+  let sum = 0;
+  let numeric = false;
+  for (let r = range.r1; r <= range.r2; r++)
+    for (let c = range.c1; c <= range.c2; c++) {
+      const v = view[r]?.[columns[c].key];
+      if (text(v) !== "") filled++;
+      if (columns[c].type === "number" && typeof v === "number") {
+        numeric = true;
+        sum += v;
+      }
+    }
+  return `${filled.toLocaleString("en-US")} ${filled === 1 ? "value" : "values"}${numeric ? ` · Sum ${formatNumber(sum)}` : ""}`;
+}

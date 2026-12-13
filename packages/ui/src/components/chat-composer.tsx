@@ -1,5 +1,6 @@
 "use client";
 import { useComposerMessages } from "../i18n/use-messages";
+import { prefersReducedMotion } from "../internal/reduced-motion";
 import { useSchedule } from "../internal/use-schedule";
 
 import {
@@ -109,8 +110,6 @@ export function ChatComposer({
   onSelectProject,
 }: ChatComposerProps) {
   const t = useComposerMessages();
-  const [apps, setApps] = useState<Step>("idle");
-  const [approval, setApproval] = useState<Step>("idle");
   const delivery = useComposerDelivery({
     value,
     defaultValue: "",
@@ -118,138 +117,40 @@ export function ChatComposer({
   });
 
   const { text: message, edit: setMessage } = delivery;
-  const [modelId, setModelId] = useState(models[0]?.id);
-  const match = models.find((item) => item.id === (controlledModel ?? modelId));
-  const stale = controlledModel !== undefined && !match;
-  const model =
-    match ??
-    (stale ? ({ id: "", name: t("modelReselect"), description: "" } as ChatModel) : models[0]);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [recording, setRecording] = useState(false);
-  const [heard, setHeard] = useState("");
-  const [trace, setTrace] = useState(silentTrace);
   const [status, setStatus] = useState("");
 
   const body = useRef<HTMLElement>(null);
   const textarea = useRef<HTMLTextAreaElement>(null);
   const draft = useRef<HTMLDivElement>(null);
 
-  const [lines, setLines] = useState(1);
-  useLayoutEffect(() => {
-    const el = textarea.current;
-    if (!el) return;
-    const prev = el.style.height;
-    el.style.height = "0px";
-
-    const content = Math.max(el.scrollHeight, heard ? (draft.current?.scrollHeight ?? 0) : 0);
-    el.style.height = prev;
-    const lineHeight = parseFloat(getComputedStyle(el).lineHeight) || 1;
-    setLines(Math.min(MAX_LINES, Math.max(1, Math.round(content / lineHeight))));
-  }, [message, heard]);
-  const modelButton = useRef<HTMLButtonElement>(null);
-
-  const modelWidth = useRef(0);
-  const [modelMorph, setModelMorph] = useState(false);
-  const schedule = useSchedule();
-
-  const later = (fn: () => void) => schedule.delay(fn, loadMs);
-
-  const connect = async () => {
-    if (apps !== "idle") return;
-    setApps("loading");
-    setStatus(t("connectingApps"));
-    try {
-      await onConnectApps?.();
-    } catch {
-      setApps("idle");
-      setStatus(t("failure"));
-      return;
-    }
-    later(() => {
-      setApps("done");
-      setStatus(t("appsConnected"));
-    });
-  };
-
-  const requestApproval = async () => {
-    if (approval !== "idle") return;
-    setApproval("loading");
-    setStatus(t("requestingApproval"));
-    try {
-      await onRequestApproval?.();
-    } catch {
-      setApproval("idle");
-      setStatus(t("failure"));
-      return;
-    }
-    later(() => {
-      setApproval("done");
-      setStatus(t("accessGranted"));
-    });
-  };
-
-  const pickModel = (next: ChatModel) => {
-    if (next.id !== model?.id) setModelMorph(true);
-    if (controlledModel === undefined) setModelId(next.id);
-    setMenuOpen(false);
-    setStatus(t("modelSelected").replace("{name}", () => next.name));
-    onModelChange?.(next);
-    modelButton.current?.focus();
-  };
-
-  useLayoutEffect(() => {
-    const el = modelButton.current;
-    if (!el) return;
-    const width = el.getBoundingClientRect().width;
-    const from = modelWidth.current;
-    modelWidth.current = width;
-    if (!modelMorph || !from || Math.abs(from - width) < 0.5) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    el.animate([{ width: `${from}px` }, { width: `${width}px` }], {
-      duration: 460,
-      easing: "cubic-bezier(0.25, 1, 0.5, 1)",
-    });
-  }, [model?.id]);
-
-  useEffect(() => {
-    if (!recording) return;
-    const words = dictation.split(/\s+/).filter(Boolean);
-    let count = 0;
-    const speak = window.setInterval(() => {
-      count = Math.min(words.length, count + 1);
-      setHeard(words.slice(0, count).join(" "));
-    }, 320);
-    const listen = window.setInterval(() => {
-      const talking = count < words.length;
-      const level = talking && Math.random() > 0.3 ? 0.3 + Math.random() * 0.7 : 0;
-      setTrace((t) => [...t.slice(1), level]);
-    }, 120);
-    return () => {
-      clearInterval(speak);
-      clearInterval(listen);
-    };
-  }, [recording, dictation]);
-
-  const startRecording = () => {
-    setMenuOpen(false);
-    setHeard("");
-    setTrace(silentTrace());
-    setRecording(true);
-    setStatus(t("recording"));
-  };
-
-  const stopRecording = (keep: boolean) => {
-    setRecording(false);
-    if (keep && heard) {
-      setMessage((current) => (current.trim() ? `${current.trimEnd()} ${heard}` : heard));
-      setStatus(t("recordingAdded"));
-    } else {
-      setStatus(t("recordingDiscarded"));
-    }
-    setHeard("");
-    textarea.current?.focus();
-  };
-
+  const { model, stale, menuOpen, setMenuOpen, modelButton, modelMorph, pickModel } = useChatModel({
+    models,
+    controlledModel,
+    onModelChange,
+    setStatus,
+  });
+  const { recording, heard, trace, startRecording, stopRecording } = useDictation({
+    dictation,
+    setMessage,
+    setMenuOpen,
+    setStatus,
+    textarea,
+  });
+  const [apps, connect] = useToolAction(
+    onConnectApps,
+    loadMs,
+    setStatus,
+    t("connectingApps"),
+    t("appsConnected"),
+  );
+  const [approval, requestApproval] = useToolAction(
+    onRequestApproval,
+    loadMs,
+    setStatus,
+    t("requestingApproval"),
+    t("accessGranted"),
+  );
+  const lines = useMessageLines({ message, heard, textarea, draft });
   const canSend =
     !stale && !delivery.pending && !sendDisabled && (allowEmpty || message.trim().length > 0);
   const send = () => {
@@ -1044,3 +945,164 @@ const ChatGPTLogo = () => (
     />
   </svg>
 );
+
+function useMessageLines({
+  message,
+  heard,
+  textarea,
+  draft,
+}: {
+  message: string;
+  heard: string;
+  textarea: React.RefObject<HTMLTextAreaElement | null>;
+  draft: React.RefObject<HTMLDivElement | null>;
+}) {
+  const [lines, setLines] = useState(1);
+  useLayoutEffect(() => {
+    const el = textarea.current;
+    if (!el) return;
+    const prev = el.style.height;
+    el.style.height = "0px";
+
+    const content = Math.max(el.scrollHeight, heard ? (draft.current?.scrollHeight ?? 0) : 0);
+    el.style.height = prev;
+    const lineHeight = parseFloat(getComputedStyle(el).lineHeight) || 1;
+    setLines(Math.min(MAX_LINES, Math.max(1, Math.round(content / lineHeight))));
+  }, [message, heard]);
+  return lines;
+}
+
+function useDictation({
+  dictation,
+  setMessage,
+  setMenuOpen,
+  setStatus,
+  textarea,
+}: {
+  dictation: string;
+  setMessage: ReturnType<typeof useComposerDelivery>["edit"];
+  setMenuOpen: (open: boolean) => void;
+  setStatus: (status: string) => void;
+  textarea: RefObject<HTMLTextAreaElement | null>;
+}) {
+  const t = useComposerMessages();
+  const [recording, setRecording] = useState(false);
+  const [heard, setHeard] = useState("");
+  const [trace, setTrace] = useState(silentTrace);
+  useEffect(() => {
+    if (!recording) return;
+    const words = dictation.split(/\s+/).filter(Boolean);
+    let count = 0;
+    const speak = window.setInterval(() => {
+      count = Math.min(words.length, count + 1);
+      setHeard(words.slice(0, count).join(" "));
+    }, 320);
+    const listen = window.setInterval(() => {
+      const talking = count < words.length;
+      const level = talking && Math.random() > 0.3 ? 0.3 + Math.random() * 0.7 : 0;
+      setTrace((t) => [...t.slice(1), level]);
+    }, 120);
+    return () => {
+      clearInterval(speak);
+      clearInterval(listen);
+    };
+  }, [recording, dictation]);
+
+  const startRecording = () => {
+    setMenuOpen(false);
+    setHeard("");
+    setTrace(silentTrace());
+    setRecording(true);
+    setStatus(t("recording"));
+  };
+
+  const stopRecording = (keep: boolean) => {
+    setRecording(false);
+    if (keep && heard) {
+      setMessage((current) => (current.trim() ? `${current.trimEnd()} ${heard}` : heard));
+      setStatus(t("recordingAdded"));
+    } else {
+      setStatus(t("recordingDiscarded"));
+    }
+    setHeard("");
+    textarea.current?.focus();
+  };
+  return { recording, heard, trace, startRecording, stopRecording };
+}
+function useChatModel({
+  models,
+  controlledModel,
+  onModelChange,
+  setStatus,
+}: {
+  models: ChatModel[];
+  controlledModel?: string;
+  onModelChange?: ChatComposerProps["onModelChange"];
+  setStatus: (status: string) => void;
+}) {
+  const t = useComposerMessages();
+  const [modelId, setModelId] = useState(models[0]?.id);
+  const match = models.find((item) => item.id === (controlledModel ?? modelId));
+  const stale = controlledModel !== undefined && !match;
+  const model =
+    match ??
+    (stale ? ({ id: "", name: t("modelReselect"), description: "" } as ChatModel) : models[0]);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const modelButton = useRef<HTMLButtonElement>(null);
+
+  const modelWidth = useRef(0);
+  const [modelMorph, setModelMorph] = useState(false);
+  const pickModel = (next: ChatModel) => {
+    if (next.id !== model?.id) setModelMorph(true);
+    if (controlledModel === undefined) setModelId(next.id);
+    setMenuOpen(false);
+    setStatus(t("modelSelected").replace("{name}", () => next.name));
+    onModelChange?.(next);
+    modelButton.current?.focus();
+  };
+
+  useLayoutEffect(() => {
+    const el = modelButton.current;
+    if (!el) return;
+    const width = el.getBoundingClientRect().width;
+    const from = modelWidth.current;
+    modelWidth.current = width;
+    if (!modelMorph || !from || Math.abs(from - width) < 0.5) return;
+    if (prefersReducedMotion()) return;
+    el.animate([{ width: `${from}px` }, { width: `${width}px` }], {
+      duration: 460,
+      easing: "cubic-bezier(0.25, 1, 0.5, 1)",
+    });
+  }, [model?.id]);
+
+  return { model, stale, menuOpen, setMenuOpen, modelButton, modelMorph, pickModel };
+}
+
+function useToolAction(
+  work: (() => unknown) | undefined,
+  loadMs: number,
+  setStatus: (status: string) => void,
+  loading: string,
+  done: string,
+) {
+  const t = useComposerMessages();
+  const [step, setStep] = useState<Step>("idle");
+  const schedule = useSchedule();
+  async function run() {
+    if (step !== "idle") return;
+    setStep("loading");
+    setStatus(loading);
+    try {
+      await work?.();
+    } catch {
+      setStep("idle");
+      setStatus(t("failure"));
+      return;
+    }
+    schedule.delay(() => {
+      setStep("done");
+      setStatus(done);
+    }, loadMs);
+  }
+  return [step, run] as const;
+}
