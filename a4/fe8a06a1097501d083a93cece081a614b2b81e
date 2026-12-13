@@ -1,0 +1,21 @@
+apps/docs/source-bundles.ts
+  s_e55190b31b2b4c::t_8441a97acfc15c 63-65,68,155
+scripts/voidmix.ts
+  s_e55190b31b2b4c::t_e71bc67aeb0e37 82-84,88,111,249
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "a4fe8a06a1097501d083a93cece081a614b2b81e",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
