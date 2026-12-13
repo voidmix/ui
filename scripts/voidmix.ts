@@ -79,10 +79,13 @@ function templateFiles() {
     )
     .sort();
 }
+function localUiVersion(): string {
+  return JSON.parse(read(join(root, "packages/ui/package.json"))).version;
+}
 async function templateItems() {
   const { readImportSpecifiers } = await import("../apps/docs/source-imports.ts");
   const pkg = JSON.parse(read(join(workspace, "package.json")));
-  const ui = JSON.parse(read(join(root, "packages/ui/package.json")));
+  const uiVersion = localUiVersion();
   const result = new Map<string, { path: string; content: string; entry: Entry }>();
   for (const file of templateFiles().filter((p) =>
     /^src\/(blocks|screens)\/[a-z0-9-]+\.tsx$/.test(p),
@@ -105,7 +108,7 @@ async function templateItems() {
         imports.some((specifier) => specifier === id || specifier.startsWith(id + "/")),
       ),
     );
-    dependencies["@voidmix/ui"] = ui.version;
+    dependencies["@voidmix/ui"] = uiVersion;
     const files = { [path]: hash(content) };
     result.set(name, {
       path,
@@ -243,7 +246,7 @@ type Sources = Map<string, () => { path: string; content: string }[]>;
 async function localSources(): Promise<Sources> {
   const { createScreenSourceCatalog } = await import("../apps/docs/screen-source-catalog.ts");
   const { sourceBundles } = await import("../apps/docs/source-bundles.ts");
-  const registry = sourceBundles(docs, await createScreenSourceCatalog(docs));
+  const registry = sourceBundles(docs, await createScreenSourceCatalog(docs), localUiVersion());
   const sources = new Map([...registry].filter(([name]) => name.includes("/")));
   for (const [name, { path, content, entry }] of await templateItems()) {
     if (sources.has(name)) throw Error("Duplicate registry name " + name);

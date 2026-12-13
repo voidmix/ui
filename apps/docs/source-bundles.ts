@@ -60,10 +60,12 @@ function blockFiles(root: string, slug: string): ZipEntry[] {
 
 type Screens = Awaited<ReturnType<typeof createScreenSourceCatalog>>;
 
-export function sourceBundles(appDir: string, screens: Screens) {
+// Public ZIPs must install while a newer release is still waiting for npm.
+// The CLI passes its own version so workspace and catalog items can be added together.
+export function sourceBundles(appDir: string, screens: Screens, uiVersion = "0.3.0") {
   const root = resolve(appDir, "../..");
   const ui = JSON.parse(read(join(root, "packages/ui/package.json")));
-  const versions: Record<string, string> = { ...ui.dependencies, "@voidmix/ui": ui.version };
+  const versions: Record<string, string> = { ...ui.dependencies, "@voidmix/ui": uiVersion };
   const license = { path: "LICENSE", content: read(join(root, "LICENSE")) };
   const installer = { path: "add-source.mjs", content: read(join(root, "scripts/add-source.mjs")) };
   const bundles = new Map<string, () => ZipEntry[]>();
@@ -150,8 +152,7 @@ export function sourceBundles(appDir: string, screens: Screens) {
       const vite = join(root, "examples/vite-starter");
       const dir = agent ? join(root, "examples/agent-workflows") : vite;
       const pkg = JSON.parse(read(join(dir, "package.json")));
-      // Standalone starters must install even while the release is waiting for npm.
-      pkg.dependencies["@voidmix/ui"] = "0.3.0";
+      pkg.dependencies["@voidmix/ui"] = versions["@voidmix/ui"];
       if (product) {
         pkg.name = "voidmix-product-page";
         delete pkg.dependencies["@voidmix/themes"];
