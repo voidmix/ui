@@ -82,6 +82,7 @@ function templateFiles() {
 async function templateItems() {
   const { readImportSpecifiers } = await import("../apps/docs/source-imports.ts");
   const pkg = JSON.parse(read(join(workspace, "package.json")));
+  const ui = JSON.parse(read(join(root, "packages/ui/package.json")));
   const result = new Map<string, { path: string; content: string; entry: Entry }>();
   for (const file of templateFiles().filter((p) =>
     /^src\/(blocks|screens)\/[a-z0-9-]+\.tsx$/.test(p),
@@ -104,7 +105,7 @@ async function templateItems() {
         imports.some((specifier) => specifier === id || specifier.startsWith(id + "/")),
       ),
     );
-    dependencies["@voidmix/ui"] = "workspace preview";
+    dependencies["@voidmix/ui"] = ui.version;
     const files = { [path]: hash(content) };
     result.set(name, {
       path,
@@ -552,10 +553,10 @@ async function run() {
     const app = JSON.parse(regular(join(cwd, "package.json")) ?? "null");
     console.log("Project", detect());
     if (!app) report("Missing package.json");
-    if (deps.get("@voidmix/ui")?.has("workspace preview")) {
+    if (deps.has("@voidmix/ui")) {
       const installed = join(cwd, "node_modules/@voidmix/ui/package.json");
       if (stat(installed) && !JSON.parse(read(installed)).exports?.["./controls"])
-        report("Install the @voidmix/ui preview archive from the workspace ZIP.");
+        report("Install @voidmix/ui 0.4.0 or later, or use the bundled workspace archive.");
     }
     for (const dep of new Set([
       "react",
@@ -584,7 +585,7 @@ async function run() {
       if (
         versions.size !== 1 ||
         !/^(@[a-z0-9_-]+\/)?[a-z0-9][a-z0-9._-]*$/.test(dep) ||
-        !/^([~^]?\d+\.\d+\.\d+|>=\d+\.\d+\.\d+ <\d+)$/.test(version)
+        !/^(\d+|[~^]?\d+\.\d+\.\d+|>=\d+\.\d+\.\d+ <\d+)$/.test(version)
       ) {
         report("Resolve dependency manually: " + dep);
         continue;

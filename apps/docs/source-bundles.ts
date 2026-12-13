@@ -63,8 +63,7 @@ type Screens = Awaited<ReturnType<typeof createScreenSourceCatalog>>;
 export function sourceBundles(appDir: string, screens: Screens) {
   const root = resolve(appDir, "../..");
   const ui = JSON.parse(read(join(root, "packages/ui/package.json")));
-  // Downloads must install even when a release PR bumps the workspace ahead of npm.
-  const versions: Record<string, string> = { ...ui.dependencies, "@voidmix/ui": "0.3.0" };
+  const versions: Record<string, string> = { ...ui.dependencies, "@voidmix/ui": ui.version };
   const license = { path: "LICENSE", content: read(join(root, "LICENSE")) };
   const installer = { path: "add-source.mjs", content: read(join(root, "scripts/add-source.mjs")) };
   const bundles = new Map<string, () => ZipEntry[]>();
@@ -151,7 +150,8 @@ export function sourceBundles(appDir: string, screens: Screens) {
       const vite = join(root, "examples/vite-starter");
       const dir = agent ? join(root, "examples/agent-workflows") : vite;
       const pkg = JSON.parse(read(join(dir, "package.json")));
-      pkg.dependencies["@voidmix/ui"] = versions["@voidmix/ui"];
+      // Standalone starters must install even while the release is waiting for npm.
+      pkg.dependencies["@voidmix/ui"] = "0.3.0";
       if (product) {
         pkg.name = "voidmix-product-page";
         delete pkg.dependencies["@voidmix/themes"];

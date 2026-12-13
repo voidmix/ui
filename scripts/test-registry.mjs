@@ -36,11 +36,11 @@ test("standalone registry, read-only MCP and three-way updates", async (t) => {
   const id = "blocks/hero-section",
     path = id + ".tsx",
     file = join(cwd, "client", path);
-  await run("add", id, "--deps", "--write");
-  assert.equal(
-    JSON.parse(readFileSync(join(cwd, "package.json"))).dependencies["@voidmix/ui"],
-    "0.3.0",
-  );
+  await run("add", id, "screens/developer", "screens/projects", "--deps", "--write");
+  const deps = JSON.parse(readFileSync(join(cwd, "package.json"))).dependencies;
+  assert.equal(deps["react-markdown"], "10");
+  assert.ok(deps["@tanstack/react-form"]);
+  assert.equal(deps["@voidmix/ui"], JSON.parse(readFileSync("packages/ui/package.json")).version);
   const pristine = readFileSync(file, "utf8");
   const replace = (content) => {
     const digest = createHash("sha256").update(content).digest("hex");

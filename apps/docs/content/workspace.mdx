@@ -52,7 +52,7 @@ bun run voidmix diff --cwd ../my-app
 bun run voidmix doctor --cwd ../my-app
 ```
 
-Keep `voidmix.json` and `voidmix.lock.json` in Git. Configure the relative source directory before adding files. Install the reported dependencies yourself. The five workspace-specific items require the preview UI archive. `doctor` checks local declarations, installed packages and missing files. Run `add <id> --update` to preview an upstream change, then append `--write` to update unmodified files. A conflict stops the batch. Removed upstream files stay on disk.
+Keep `voidmix.json` and `voidmix.lock.json` in Git. Configure the relative source directory before adding files. Use `--deps` to declare missing packages, then run your package manager. Existing dependency versions are preserved. For workspace sources use `@voidmix/ui@0.4.0` or later, or keep the bundled archive. `doctor` checks local declarations, installed packages and missing files. Run `add <id> --update` to preview an upstream change, then append `--write` to update unmodified files. A conflict stops the batch. Removed upstream files stay on disk.
 
 ## Application templates
 

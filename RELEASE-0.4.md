@@ -39,4 +39,4 @@
 
 - SaaS、后台、Agent、聊天、项目、开发工具共用工作区外壳、源码和依赖，各自设置默认入口。产品官网单独打包。登录、支付、模型和审批采用示例数据，真实鉴权、计费、执行和持久化由宿主服务提供。
 - 远程 Registry 由文档站构建产出，下载版 CLI 使用 Bun，远程创建项目还需要 unzip，三方合并使用 Git。MCP 提供只读查询。主题 JSON 在本地验证，未在 Figma 客户端导入。
-- 版本变更记录在 [minor changeset](.changeset/workspace-foundations.md)。发布前预览包使用仓库当前版本字段。正式版本提交需要进入 canary，发布流程校验版本和提交历史。
+- 版本变更见 [Web 包更新记录](packages/ui/CHANGELOG.md)。正式版本提交需要进入 canary，发布流程校验版本和提交历史。
