@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { ColumnDef, SortingState, PaginationState } from "@tanstack/react-table";
 import { Button } from "@voidmix/ui/components/button";
 import { TextField } from "@voidmix/ui/components/text-field";
@@ -27,15 +27,9 @@ export type MemberSource = {
   list: (q: Query, signal: AbortSignal) => Promise<{ rows: Member[]; total: number }>;
   update: (ids: string[], patch: Partial<Pick<Member, "name" | "role">>) => Promise<void>;
 };
-function EditableName({
-  row,
-  save,
-  disabled,
-}: {
-  row: Member;
-  save: (name: string) => Promise<boolean>;
-  disabled: boolean;
-}) {
+const Saving = createContext(false);
+function EditableName({ row, save }: { row: Member; save: (name: string) => Promise<boolean> }) {
+  const disabled = useContext(Saving);
   const [draft, edit] = useState<string>();
   if (draft === undefined)
     return (
@@ -94,6 +88,7 @@ export function TeamDirectory({
   });
   const [virtual, setVirtual] = useState(false);
   async function update(ids: string[], patch: Parameters<MemberSource["update"]>[1]) {
+    setNotice("");
     setSaving(true);
     setError("");
     try {
@@ -101,7 +96,17 @@ export function TeamDirectory({
       refresh((v) => v + 1);
       setNotice(t("Members updated", "成员已更新"));
       return true;
-    } catch {
+    } catch (error) {
+      if (error instanceof Error && "failed" in error && Array.isArray(error.failed)) {
+        const failed: string[] = error.failed;
+        if (ids.length > 1)
+          table.setRowSelection(Object.fromEntries(failed.map((id) => [id, true])));
+        setError(
+          t("Changed or deleted. Refresh before retrying: ", "数据已变更或删除，请刷新后重试 ") +
+            failed.join(", "),
+        );
+        return false;
+      }
       setError(t("Could not update members. Try again.", "更新失败，请重试。"));
       return false;
     } finally {
@@ -116,11 +121,7 @@ export function TeamDirectory({
         header: t("Name", "姓名"),
         size: 196,
         cell: ({ row }) => (
-          <EditableName
-            row={row.original}
-            disabled={saving}
-            save={(name) => update([row.id], { name })}
-          />
+          <EditableName row={row.original} save={(name) => update([row.id], { name })} />
         ),
       },
       { accessorKey: "email", header: t("Email", "邮箱"), size: 252 },
@@ -138,7 +139,7 @@ export function TeamDirectory({
         cell: ({ row }) => formatDate(row.original.joined, { dateStyle: "medium" }),
       },
     ],
-    [locale, saving, source, formatDate],
+    [locale, source, formatDate],
   );
   const table = useDataTable({
     columns,
@@ -252,13 +253,15 @@ export function TeamDirectory({
           </Button>
         </p>
       )}
-      <DataGrid
-        table={table}
-        label={t("Members", "成员")}
-        loading={loading}
-        virtual={virtual}
-        height={580}
-      />
+      <Saving.Provider value={saving}>
+        <DataGrid
+          table={table}
+          label={t("Members", "成员")}
+          loading={loading}
+          virtual={virtual}
+          height={580}
+        />
+      </Saving.Provider>
       <TablePager table={table} />
       <p role="status" className="mt-3 text-sm text-muted-foreground">
         {loading ? t("Loading…", "加载中…") : notice}

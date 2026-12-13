@@ -31,6 +31,7 @@
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/scripts/**",
         "$TURBO_ROOT$/examples/workspace/**",
+        "$TURBO_ROOT$/examples/solutions/**",
         "$TURBO_ROOT$/examples/{agent-workflows,vite-starter}/src/**",
         "$TURBO_ROOT$/examples/{agent-workflows,vite-starter}/{index.html,package.json}",
         "$TURBO_ROOT$/examples/agent-workflows/{README.md,demo-api.mjs}",
@@ -39,7 +40,7 @@
         "$TURBO_ROOT$/packages/ui/package.json",
         "$TURBO_ROOT$/LICENSE"
       ],
-      "env": ["VOIDMIX_GIT_COMMIT_SHA", "GITHUB_SHA"],
+      "env": ["VOIDMIX_GIT_COMMIT_SHA", "GITHUB_SHA", "VOIDMIX_PUBLIC_UI_VERSION"],
       "outputs": [".output/**", ".wrangler/deploy/**"]
     },
     "test:ui": {

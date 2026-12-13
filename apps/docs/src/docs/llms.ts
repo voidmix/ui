@@ -93,6 +93,7 @@ export function buildLlmsTxt(): string {
     '- Without the plugin, also add `@import "@voidmix/ui/source.css";` or use `@voidmix/ui/styles.css` alone.',
     "- Subpath imports: `@voidmix/ui/components/<slug>`, `@voidmix/ui/blocks/<slug>`, `@voidmix/ui/illustrations/<slug>`, `@voidmix/ui/motion/<slug>`, `@voidmix/ui/icons`",
     "- [Workspace settings](/downloads/react.zip), [product homepage](/downloads/product-page.zip) and [Agent workspace](/downloads/agent-workflows.zip) use the same @voidmix/ui package.",
+    "- [Workflow source library](/workspace/library.html) lists installable solutions. Inspect files and dependencies with plan_install before writing. Read an individual file with bun voidmix.ts inspect solution/approvals --file features/decisions.ts --registry https://ui.voidmix.com/downloads/registry.json. See [installation and upgrades](/llms/workspace.md).",
     "- Editable source: /downloads/blocks/<slug>.zip and /downloads/screens/<slug>.zip. Preview with node add-source.mjs <src-directory> before using --write.",
     "- Scoped / Shadow DOM overlays: wrap subtree with `<OverlayContainer value={containerRef}>` from `@voidmix/ui`.",
     "- Per-page Markdown: fetch `/llms/<path>.md` (for example `/llms/components/button.md`).",

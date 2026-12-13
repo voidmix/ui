@@ -134,7 +134,7 @@ export function AgentSettings({
                     create={() => ({ id: crypto.randomUUID(), name: "", url: "" })}
                     addLabel={t("Add server", "添加服务")}
                   >
-                    {(i) => (
+                    {(i, row) => (
                       <div className="grid gap-2 sm:grid-cols-[1fr_2fr]">
                         <form.AppField
                           name={`servers[${i}].name`}
@@ -145,6 +145,23 @@ export function AgentSettings({
                         <form.AppField
                           name={`servers[${i}].url`}
                           validators={{
+                            onChangeAsync: async ({ value, signal }) => {
+                              // The demo stays offline. A host may replace the delay with an endpoint check.
+                              await new Promise((resolve) => setTimeout(resolve, 180));
+                              const current = form.state.values.servers;
+                              if (
+                                signal.aborted ||
+                                current[i]?.id !== row.id ||
+                                current[i].url !== value
+                              )
+                                return;
+                              if (
+                                current.some(
+                                  (server) => server.id !== row.id && server.url === value,
+                                )
+                              )
+                                return t("Duplicate endpoint.", "服务地址重复。");
+                            },
                             onChange: url.refine(
                               (v) => {
                                 try {

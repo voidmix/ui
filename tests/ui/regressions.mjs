@@ -38,6 +38,32 @@ try {
     const button = (name) => page.getByRole("button", { name, exact: true });
     const slot = (name) => page.locator('[data-slot="' + name + '"]');
 
+    await go("groups");
+    const studio = page.getByRole("button", { name: /Studio.*2/ });
+    await page.getByText("Total 7", { exact: true }).waitFor();
+    await studio.click();
+    await page.getByRole("cell", { name: "4", exact: true }).waitFor();
+    await studio.click();
+    await page.getByRole("cell", { name: "4", exact: true }).waitFor({ state: "hidden" });
+    for (const scenario of ["editor", "shadowEditor"]) {
+      await go(scenario);
+      const trigger = button("Edit report");
+      await trigger.click();
+      const select = page.getByRole("combobox", { name: "Publish to" });
+      await select.click();
+      const option = page.getByRole("option", { name: "Live" });
+      await option.waitFor();
+      assert.equal(
+        await option.evaluate((el) => el.getRootNode() instanceof ShadowRoot),
+        scenario === "shadowEditor",
+      );
+      await page.keyboard.press("Escape");
+      await page.locator('[role="combobox"]:focus').waitFor();
+      await page.keyboard.press("Escape");
+      await page.getByRole("dialog").waitFor({ state: "hidden" });
+      await page.locator("button:focus").waitFor();
+      assert.ok(await trigger.evaluate((el) => el.matches(":focus")));
+    }
     await go("boundaries");
     await page.locator("#host").evaluate((host) => {
       const root = host.attachShadow({ mode: "open" });

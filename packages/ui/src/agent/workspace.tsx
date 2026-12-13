@@ -4,6 +4,7 @@ import { useComposerMessages } from "../i18n/use-messages";
 
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode, type Ref } from "react";
 import { Button } from "../components/button";
+import { ArrowUpIcon } from "../internal/inline-icons";
 import { Select } from "../components/select";
 import { useVoidmix } from "../ui/voidmix-provider";
 import { useComposerDelivery } from "../internal/use-composer-delivery";
@@ -350,7 +351,8 @@ export function AgentComposer({
     <section
       aria-label={t("messageComposer")}
       className={cn(
-        "min-w-0 space-y-2 rounded-panel border border-border bg-card p-3 focus-within:border-primary",
+        "min-w-0 space-y-2 rounded-panel border border-input bg-card p-3",
+        "has-[>textarea:focus]:border-ring has-[>textarea:focus]:ring-3 has-[>textarea:focus]:ring-ring/15",
         className,
       )}
     >
@@ -391,6 +393,7 @@ export function AgentComposer({
       ))}
       <ComposerInput
         ref={inputRef}
+        className="caret-accent-foreground placeholder:text-muted-foreground focus-visible:ring-0 forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-[Highlight]"
         disabled={disabled}
         value={text}
         maxLength={maxLength}
@@ -434,7 +437,13 @@ export function AgentComposer({
             </Button>
           )}
           {(!loading || onQueue) && (
-            <Button loading={operation.pending} disabled={blocked} onClick={submit}>
+            <Button
+              className="bg-accent-foreground text-accent disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100"
+              iconRight={!loading && !failed ? <ArrowUpIcon /> : undefined}
+              loading={operation.pending}
+              disabled={blocked}
+              onClick={submit}
+            >
               {loading ? t("queue") : failed ? t("retry") : t("sendAction")}
             </Button>
           )}

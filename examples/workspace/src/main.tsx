@@ -180,10 +180,10 @@ function Workspace() {
           <>
             <Button
               variant="ghost"
-              aria-label={t("中文 · Change language", "English · 切换语言")}
+              aria-label={t("Chinese · Change language", "English · 切换语言")}
               onClick={() => update({ locale: zh ? "en-US" : "zh-CN" })}
             >
-              {zh ? "English" : "中文"}
+              {zh ? "English" : "Chinese"}
             </Button>
             {!embedded && (
               <Button

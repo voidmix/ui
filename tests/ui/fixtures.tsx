@@ -1,3 +1,5 @@
+import { OverlayContainer } from "@voidmix/ui/ui/overlay-container";
+import { DataGrid, useDataTable } from "@voidmix/ui/integrations/tanstack-table";
 import { TokenFlow } from "@voidmix/ui/components/token-flow";
 import { MemoryGraph } from "@voidmix/ui/components/memory-graph";
 import { AgentQueue } from "@voidmix/ui/components/agent-queue";
@@ -704,6 +706,9 @@ const scenarios = {
   batch: BatchedUpdates,
   calendar: Calendar,
   dialog: Dialog,
+  editor: NestedEditor,
+  shadowEditor: NestedEditor,
+  groups: Groups,
   combobox: CreateOption,
   sharedClocks: SharedClocks,
   agentViews: AgentViews,
@@ -716,6 +721,58 @@ const scenarios = {
   toast: Notifications,
   animated: AnimatedPrimitives,
 };
+function NestedEditor() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  const [target, setTarget] = useState("test");
+  return (
+    <div ref={ref}>
+      <OverlayContainer.Provider value={ref}>
+        <ModalDialog
+          open={open}
+          onOpenChange={setOpen}
+          contained
+          title="Edit report"
+          trigger={<button>Edit report</button>}
+        >
+          <textarea aria-label="Notes" defaultValue="Draft" />
+          <Select
+            label="Publish to"
+            value={target}
+            onChange={setTarget}
+            options={[
+              { value: "test", label: "Test" },
+              { value: "live", label: "Live" },
+            ]}
+          />
+        </ModalDialog>
+      </OverlayContainer.Provider>
+    </div>
+  );
+}
+const hours = [
+  { team: "Studio", hours: 4 },
+  { team: "Studio", hours: 3 },
+  { team: "QA", hours: 2 },
+];
+function Groups() {
+  const table = useDataTable({
+    data: hours,
+    columns: [
+      { accessorKey: "team" },
+      {
+        accessorKey: "hours",
+        aggregationFn: "sum",
+        aggregatedCell: (cell) => "Total " + cell.getValue(),
+      },
+    ],
+    initialState: { grouping: ["team"] },
+  });
+  return <DataGrid table={table} label="Hours" />;
+}
 const scenario = location.pathname.slice(1) as keyof typeof scenarios;
 const Fixture = scenarios[scenario];
-createRoot(document.getElementById("root")!).render(<Fixture />);
+const root = document.getElementById("root")!;
+createRoot(scenario === "shadowEditor" ? root.attachShadow({ mode: "open" }) : root).render(
+  <Fixture />,
+);

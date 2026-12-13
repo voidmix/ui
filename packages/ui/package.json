@@ -247,6 +247,26 @@
       "source": "./src/settings-fields.tsx",
       "types": "./dist/settings-fields.d.ts",
       "default": "./dist/settings-fields.js"
+    },
+    "./fields": {
+      "source": "./src/fields.tsx",
+      "types": "./dist/fields.d.ts",
+      "default": "./dist/fields.js"
+    },
+    "./schedule": {
+      "source": "./src/schedule.tsx",
+      "types": "./dist/schedule.d.ts",
+      "default": "./dist/schedule.js"
+    },
+    "./upload": {
+      "source": "./src/upload.tsx",
+      "types": "./dist/upload.d.ts",
+      "default": "./dist/upload.js"
+    },
+    "./symbols": {
+      "source": "./src/symbols.tsx",
+      "types": "./dist/symbols.d.ts",
+      "default": "./dist/symbols.js"
     }
   },
   "publishConfig": {

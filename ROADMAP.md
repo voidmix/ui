@@ -1,100 +1,80 @@
-# Voidmix 发展路线｜从 Kipivo 的需求到独立采用
+# From Kipivo to independent adoption
 
-2026-12-13 · 本地实施进度与规划 · UI 基线 `72b27bc` · Kipivo 初始盘点依据 `1c67691` 的工作区快照，接入验证的源码与 `2e4434b` 一致。以下里程碑是建议，尚未对外承诺。
+[Maintainer guides](README.md#maintainer-guides) · [0.6.0 delivery plan](RELEASE-0.6.md) · [Acceptance criteria](SCOPE-0.6.md)
 
-**Kipivo 是第一个真实用户。Voidmix 的第一项独立产品，是让 React 团队把可编辑的任务审批工作台接进自己的应用。** 从这里出发，逐步让开发者能单独采用任一组件或工具库。未来的需求优先级由 Kipivo 的使用反馈、外部项目的接入成本和维护负担共同决定。
+Voidmix uses Kipivo to uncover problems in real applications. A developer building a different product should be able to find an example, run it, connect their own service and upgrade it without a Kipivo account or checkout. The [React guide](apps/docs/content/react.mdx) and [agent guide](apps/docs/content/agent.mdx) are the two starting points.
 
-## 先做三个决定
+The 0.6.0 candidate builds on `@voidmix/ui@0.5.0` at `e9b7166`. The [verification record](VERIFICATION-0.6.md) separates automated coverage from device checks and external adoption.
 
-1. **首批验证两条路径。** 用官网首页检验通用 UI 能否脱离 AI 场景，用桌面端的草稿、审批和任务状态检验 Agent 交互。对外优先展示审批工作台，因为它同时涉及页面定制和异步交互。
-2. **库通过 npm 升级，业务源码交给项目维护。** 继续支持已有导入路径。Block、Screen、模板优先交付可改源码，沿用同一份 Registry 和示例。现阶段新增公开包的目标为零。
-3. **保留产品边界。** Kipivo 独立决定业务模型、权限、路由和文案。Voidmix 用公开类型、事件与插槽表达同类产品都能使用的行为。任何外部项目都应能单独使用 UI，无需同时安装国际化、数据库或其他工具。
+## Decide what belongs in Voidmix
 
-## 从实际使用中挑选下一项工作
+1. **Observe the failure.** Check the actual call site. A dependency or re-export can overstate usage. For example, Kipivo re-exported AuthCard while its sign-in page used a custom form.
+2. **Reproduce it independently.** Use public APIs and fictional data. Extract an application adapter whenever the reproduction requires a private import. Fix a general defect directly. Test a proposed abstraction against a second use case.
+3. **Choose the delivery format.** Package stable behavior, deliver layouts and workflows as editable source and add a guide when the gap is explanatory. Preserve existing imports and record package changes in a changeset.
+4. **Verify both consumers.** Run CI outside Kipivo. Upgrade Kipivo separately to the published package and repeat the original task. Apply the same process to issues from other teams.
 
-| Kipivo 当前用法                                                 | Voidmix 可以改进的能力                                            | 留在应用中的内容                           | 第二个验证场景                               |
-| --------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------ | -------------------------------------------- |
-| Web 首页直接渲染 HeroSection、FeatureBento                      | 首页区块的本地源码、可替换视觉与完整翻译                          | 品牌、文案、路由与下载地址                 | 普通开发工具官网，移除所有 Agent 示例内容    |
-| 登录页自建表单，复用 AuthMode、Button 和本地 Input              | 对照 TextField 与本地 Input，验证错误提示、密码可见性和中英文文案 | 登录方式、表单校验、会话、跳转             | 无需 Kipivo 账号即可运行的登录表单           |
-| 桌面端受控使用 ChatComposer                                     | 保留发送失败的草稿，发送过程中输入的新内容不丢失，处理中文输入法  | 可用模型、连接状态和实际发送               | 通用任务提交器，模拟离线、拒收和恢复         |
-| 桌面端通过 ApprovalBanner 组合 ApprovalCard，并使用 TerminalLog | 预览插槽、待处理状态、异步失败、重复提交和过期结果                | 预览数据、决策权限、实际执行和日志来源     | 独立审批收件箱，两个视图同步处理同一请求     |
-| 多个应用使用 env，Web 与桌面端使用 intl，云端使用 drizzle       | 每个库单独提供最小示例和回归用例                                  | 环境变量清单、翻译词条、数据库表和业务查询 | 空项目按需引入一个包，能独立安装、测试和升级 |
+| Observed use                                            | Reusable behavior                                                | Owned by the application                             | Independent example                               |
+| ------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------- |
+| HeroSection and FeatureBento on the homepage            | Editable blocks, preview slots and localized defaults            | Brand, copy, links and routes                        | Developer tool homepage with a palette preview    |
+| Sign-in with AuthMode, Button and a local Input         | TextField errors, password visibility and language support       | Authentication, validation, session and redirect     | Standalone sign-in form                           |
+| Controlled ChatComposer on desktop                      | Preserve input during sends, failed delivery and IME composition | Model availability, connection and transport         | A task form that recovers from offline submission |
+| ApprovalBanner with ApprovalCard and TerminalLog        | Pending state, previews, duplicate actions and stale responses   | Evidence, authorization, execution and logs          | Two reviewers opening one request                 |
+| Shared environment, localization and database utilities | Minimal package examples and regression tests                    | Variables, translations, tables and business queries | A clean project using one package at a time       |
 
-核对时区分依赖声明、二次导出和页面实际调用。例如本地 UI 层导出 AuthCard，登录页实际使用自建表单。先验证为什么需要定制，再决定改组件、补示例或保持现状。Kipivo 的 Web 与桌面职责保持分离，独立工作台在单独示例中验证。
+## Choose a distribution channel
 
-## 包和入口如何收敛
+| Need      | What the developer receives                                           | Upgrade contract                                                    |
+| --------- | --------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Component | A public npm import and optional peers                                | Upgrade the dependency while preserving application files.          |
+| Block     | A composition, local hooks, types and styling                         | Edit layout and event handlers in place.                            |
+| Screen    | A page, blocks, local state, sample service and routing notes         | Mount two screens without overwriting shared files.                 |
+| Solution  | Linked pages, shared state, service interface, fixtures and tests     | Replace the service and preserve work across navigation and reload. |
+| Template  | A runnable application with framework, theme, routes and instructions | Install independently and complete a core workflow.                 |
 
-盘点范围为 [npm 组织公开包](https://registry.npmjs.org/-/org/voidmix/package) 和 [voidmix](https://registry.npmjs.org/voidmix/latest)。Kipivo 的依赖版本取自当前工作区，不代表所有项目的安装情况。
+The [source bundles](apps/docs/source-bundles.ts), [shadcn registry](apps/docs/shadcn-registry.ts) and [CLI](scripts/voidmix.ts) preserve existing ways to install source. Keep the editable files and source lock in the consumer repository. See the [workspace guide](apps/docs/content/workspace.mdx) for current commands.
 
-| 入口                                                           | 现状                                    | 下一步                                                                                                                 |
-| -------------------------------------------------------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `@voidmix/ui`                                                  | Kipivo 直接使用 0.2.0                   | 保留核心入口，文档按基础控件与 Agent 场景导航。先把 Button、TextField、Select、Dialog 的状态、键盘操作与定制方式讲清楚 |
-| `@voidmix/themes`                                              | UI 的运行时依赖，UI 已再导出常用 API    | 独立维护 SSR 与主题作用域，UI 快速入门只教一种接法                                                                     |
-| `@voidmix/intl`、`@voidmix/env`、`@voidmix/drizzle`            | Kipivo 分别直接使用 1.0.0、0.1.0、0.3.2 | 各自维护快速入门、版本和测试。优先补请求语言选择、空环境变量和 PostgreSQL 查询三个用例                                 |
-| `@voidmix/ui-native`、`@voidmix/charts`                        | 当前 Kipivo 依赖清单没有直接引用        | 继续维护兼容性和独立示例，按真实请求扩充，避免照搬 Web 的所有功能                                                      |
-| `@voidmix/devkit`、`@voidmix/tsconfig`、`@voidmix/drizzle-kit` | Alpha 包，元数据仍指向旧仓库            | 逐项核对源码、维护人、使用方和替代方案。尤其要区分 drizzle-kit 命令行与 drizzle/kit 配置 API。确认迁移路径前保留现状   |
-| `voidmix`                                                      | 已有包名，当前未声明可执行入口          | 仓库内已有 `bun run voidmix` 原型。先验证源码升级与项目创建流程，再决定是否发布 CLI                                    |
-| `@voidmix/agent-ui`                                            | 候选产品入口                            | 先用现有 UI 子路径交付。出现独立升级、专有依赖或外部团队单独采用的需求后，再做拆包实验                                 |
+## Keep the package list small
 
-短期不另外发布 create、cli、blocks、screens、templates、icons、hooks 或 tokens 包。新增公开包前需要写清使用者、现有入口的局限、独立安装收益、兼容成本和维护人。目录拆分并不要求新增 npm 包。
+Start with an existing entry point. Before publishing a separate package, identify the audience, limitation of the current API, independent install benefit, migration cost and maintainer. Apply that test to proposed create, CLI, blocks, screens, templates, icons, hooks and tokens packages. Use `bun run voidmix` in this checkout while evaluating the CLI. A separate `@voidmix/create` package has no required role in this workflow.
 
-## 交付方式与第一次独立验证
+The versions below come from the initial inventory of the [Voidmix npm organization](https://registry.npmjs.org/-/org/voidmix/package), the [unscoped name](https://registry.npmjs.org/voidmix/latest), UI at `72b27bc` and Kipivo at `1c67691`. They describe that snapshot only.
 
-| 交付物   | 用户得到什么                                                 | 验收                                                         |
-| -------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| 组件     | npm 依赖，继续支持现有源码渠道                               | 用公开导入即可编译，升级不改业务文件                         |
-| Block    | 可编辑的组合组件、专用 Hook、类型及必要样式                  | 单独安装可运行，用户能改布局和事件处理                       |
-| Screen   | 页面、相关 Block、局部状态、示例数据、服务接口与路由接入说明 | 脱离文档站后可运行，能替换数据源，两个页面共存不覆盖共享文件 |
-| Template | 框架配置、主题、路由、页面和运行说明                         | 解压后可安装、构建并跑通一个关键操作                         |
+| Package                                                        | Initial use                                               | Maintenance priority                                                                                                         |
+| -------------------------------------------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `@voidmix/ui`                                                  | Kipivo used 0.2.0 directly.                               | Keep core imports stable. Document state, keyboard behavior and customization for Button, TextField, Select and Dialog.      |
+| `@voidmix/themes`                                              | UI runtime dependency with common APIs re-exported by UI. | Maintain SSR and scope handling independently. Show one setup in the UI quick start.                                         |
+| `@voidmix/intl`, `@voidmix/env`, `@voidmix/drizzle`            | Kipivo used 1.0.0, 0.1.0 and 0.3.2 respectively.          | Test request locale selection, empty environment values and PostgreSQL queries in separate guides.                           |
+| `@voidmix/ui-native`, `@voidmix/charts`                        | No direct Kipivo dependency at the time.                  | Maintain compatibility and standalone examples. Extend coverage as concrete needs emerge.                                    |
+| `@voidmix/devkit`, `@voidmix/tsconfig`, `@voidmix/drizzle-kit` | Alpha metadata pointed to earlier repositories.           | Verify ownership, consumers and migration paths. Distinguish the drizzle-kit command from the drizzle/kit configuration API. |
+| `voidmix`                                                      | The inventory found no executable entry.                  | Validate the repository CLI with clean installations before deciding on distribution.                                        |
 
-### 本地已完成
+## Measure independent use
 
-- [Workspace 模板](examples/workspace/README.md) 组合应用导航、设置、TanStack 表单与表格、Agent 流式审批。可在 Theme Studio 预览，运行 `bun run pack:workspace` 获取包含本地 UI 预览包的 ZIP。成员、密钥和工具调用使用模拟数据，接入产品时需要服务端鉴权与持久化。
-- [仓库 CLI](scripts/voidmix.ts) 提供 init、list、add、diff、doctor 和 create。覆盖已有 84 份源码和模板里的 5 份源码。按文件记录摘要，升级需显式指定 `--update --write`。使用 `bun run test:workspace` 验证独立安装与升级保护。尚未发布 CLI 或新增 npm 包。
+The original 90-day plan proposed the following experiments. These are targets. The [travel desk example](examples/review-desk/README.md) demonstrates integration with another service, while external trials still require separate evidence.
 
-- 首页提供 [React UI](apps/docs/content/react.mdx) 和 [Agent UI](apps/docs/content/agent.mdx) 两个入口。README、MCP、Skills 和 llms.txt 指向同一套用法。文档和下载地址随站点部署生效。
-- [源码生成器](apps/docs/source-bundles.ts) 为 28 个 Block 和 56 个 Screen 输出 Source ZIP。页面和区块的业务代码及必要的本地依赖归用户维护，基础组件通过 npm 升级。原有 [shadcn Registry](apps/docs/shadcn-registry.ts) 和 npm 子路径继续可用。
-- 在仓库运行 `bun run pack:examples`，产物在 `dist/downloads/`。三个独立 Vite 项目分别演示设置表单、可编辑产品首页和审批工作台。首页使用本地 HeroSection 预览插槽和 FeatureBento，支持导出配色 CSS。下载版固定使用已发布的 `@voidmix/ui@0.2.0`，升级基线前先验证新版本已经可安装。仓库内的 [Vite 示例打包命令](examples/vite-starter/README.md) 仍可测试本地 tarball，[TanStack Start 示例](examples/tanstack-start-starter/README.md) 使用 `^0.2.0`，[工作流示例](examples/agent-workflows/README.md) 通过 workspace 跟踪开发版。
-- 对于 Block 和 Screen，在独立目录解压后运行 `node add-source.mjs /path/to/app/src` 预览，加 `--write` 才复制。相同内容跳过，检测到本地修改会先列出冲突并停止。依赖清单和安装命令随源码交付，应用自行接入路由和数据。
-- `bun run test:examples` 在仓库外安装并构建三个项目，验证表单保存失败和恢复、主题持久化、配色导出、审批同步、拒绝与重试。它还会导入全部 84 份源码，验证共享文件、重复导入与冲突保护并统一检查类型。[组件回归](tests/ui/regressions.mjs) 另行验证开发版的草稿、重复提交和过期回调。
+| Period     | Experiment                                                                                           | Success signal                                                                                                              |
+| ---------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Weeks 1–2  | Reproduce drafts, approvals and export from a clean folder.                                          | Sends, rejection, retries and stale responses work without a Kipivo checkout.                                               |
+| Weeks 3–4  | Install HeroSection, FeatureBento and a workbench together. Edit copy, layout and an API.            | Reinstallation preserves edits and requires no private or docs-site imports.                                                |
+| Weeks 5–8  | Link React approvals and an editable SaaS homepage from npm, GitHub, docs, skills, MCP and llms.txt. | Invite three new users. Aim for two to complete an interaction within ten minutes and independently edit one business rule. |
+| Weeks 9–12 | Have an independent project connect its own data and upgrade once.                                   | Record the actual diff, blockers and recovery steps. Revisit packaging if a problem recurs.                                 |
 
-### Kipivo 接入验证 · 2026-12-13
+Review discovery, first interaction, first custom data and first upgrade monthly. Use voluntary feedback, reproducible examples and public issues. Record internal trials separately and use download counts as supporting context.
 
-验证基于 Kipivo `26ae5b1` 及当时的未提交改动。逐文件核对后，与后续提交 `2e4434b` 的差异仅为一个开发工具符号链接。两个临时目录分别安装已发布的 `0.2.0` 和本地打包的 UI。未修改 Kipivo 工作区。使用 Node 24、pnpm 12 和 Rust 1.100。两个版本的 Web、桌面、UI 与 Features 构建、类型检查及 24 项测试均通过。
+## Earlier integration evidence
 
-- Web 首页在 390 和 1360 像素宽度下验证了登录与注册跳转、无效邮箱的错误焦点。修复 HeroSection 中文复制反馈和示例预览的英文残留，显式传入的产品文案保持不变。
-- 桌面浏览器预览在 960 × 640 和 1360 × 860 下验证输入法与发送。最小窗口中，315 像素宽的卡片把“智能体对话”挤成五行。CardHeader 允许操作区另起一行后标题从 100 像素降到 20 像素，输入框宽度保持 285 像素。另测受控草稿拒收、重复提交和发送时继续编辑。
-- 在临时仓库中将 DesktopApproval 通过测试桥接到本地 Core 和 Rust Runner。用确定性任务验证拒绝写入、并发修改后阻止覆盖、确认编辑后落盘。使用测试账号，审批经本地客户端提交。未使用生产账号、真实模型或原生窗口。
-- 复测时先构建以生成路由类型，再运行类型检查。替换同版本 tarball 后要确认实际加载的安装路径，用 `TURBO_FORCE=true pnpm check` 排除旧构建缓存。最终预览包通过该检查。三个要求 Docker 镜像或远程主机的 Rust 用例按仓库设置跳过。
+The [workspace](examples/workspace/README.md) combined navigation, TanStack forms and tables, settings and streaming approvals. The first CLI covered 84 source items and five workspace items. The earliest downloadable projects pinned UI 0.2.0. The [Vite starter](examples/vite-starter/README.md) used a local tarball, [TanStack Start](examples/tanstack-start-starter/README.md) used `^0.2.0` and [agent workflows](examples/agent-workflows/README.md) tracked the workspace.
 
-### 下一轮验证
+- `bun run pack:examples` generated projects in `dist/downloads/`. `bun run test:examples` installed them externally, exercised form recovery, theme persistence, palette export and approvals, then imported all 84 sources and checked types, shared files and local conflicts. [Browser regressions](tests/ui/regressions.mjs) covered concurrent edits and stale callbacks.
+- The original ZIP installer previewed changes with `node add-source.mjs /path/to/app/src`. Adding `--write` copied files, skipped identical content and stopped on conflicts. The workbench supported single-page and local HTTP modes. Running `npm run dev:api` enabled two-tab tests for lost responses, refresh failure, stale responses and expiry. The sample service stored state in memory.
+- On 2026-12-13, two isolated copies of Kipivo at `26ae5b1` plus local changes differed from `2e4434b` only by a development symlink. Both the published 0.2.0 package and a local preview passed builds, type checks and 24 tests with Node 24, pnpm 12 and Rust 1.100. Build first to generate route types. Verify the resolved tarball and use `TURBO_FORCE=true pnpm check` to exclude stale results. Three Docker or remote Rust cases were skipped.
+- At 390 and 1360 px, web checks covered login, registration, invalid email focus and localized hero feedback. At 960 × 640 and 1360 × 860, desktop browser checks covered composition and sends. Wrapping CardHeader actions reduced the title height from 100 to 20 px in a 315 px card while preserving a 285 px input. Controlled drafts survived rejection, duplicate submission and edits during delivery.
+- A local test bridge connected DesktopApproval to Core and the Rust Runner. A deterministic task covered denied writes, concurrent changes and approved edits with a test account. That run used no production account, live model or native window.
 
-工作台支持单页模式和本地 HTTP 模式。解压后运行 `npm run dev:api`，可在两个标签页审批同一任务。已通过响应丢失后重试、刷新失败、旧响应迟到和过期决策的自动化测试。示例服务仅在内存中维护任务状态。下一步在 Kipivo 的原生窗口和测试环境验证账号权限、跨设备同步与重启恢复，再请一个独立项目从公开入口跑通安装、定制和升级。HeroSection 的预览插槽和 QuickChat 的草稿、滚动改动已记录 Changeset，发布并验证后再更新下载版依赖。
+## When to revisit an agent package
 
-## 90 天执行表
+First measure the benefit of independent installation and releases. The original dependency review covered QuickChat, ApprovalCard, ActiveAgentOverview, RunReviewQueue, RunRecap, ExecutionSwimlanes, DecisionQueue, `lib/agent-run`, private `use-request-actions` and two dependent blocks, RunOperationsPanel and RunActivityTimeline.
 
-| 阶段                        | 首要交付                                                                                                                      | 达标证据                                                                                                   | 未达标时如何处理                                 |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| 第 1–2 周，固定真实需求     | 为草稿与审批补齐面向使用方的测试，核对已有覆盖。把独立工作台的导出过程写成可重复的构建步骤                                    | 新目录安装发布版，发送、拒绝、失败重试和过期回调均可验证，CI 不依赖 Kipivo 检出目录                        | 先修公开 API、样式或示例，保持现有包结构         |
-| 第 3–4 周，验证源码交付     | 同时安装 HeroSection、FeatureBento 和一个工作台示例，记录实际写入的文件。给出改文案、改布局、换接口三个操作                   | 用户修改一个文件后再次安装，改动仍保留。页面无私有导入和文档站依赖                                         | 优先修 Registry 路径、依赖声明和冲突处理         |
-| 第 5–8 周，让别人找到并试用 | npm README、GitHub 和官网指向同一份入门示例。提供“React 异步审批”和“可编辑 SaaS 首页”两条任务教程。同步 MCP、Skills、llms.txt | 邀请 3 位未参与开发的人从公开入口试用，建议目标为至少 2 位在 10 分钟内跑通首个交互，并独立修改一处业务逻辑 | 记录每个人最先卡住的步骤，按频率改文档或安装方式 |
-| 第 9–12 周，验证持续采用    | 让至少 1 个非 Kipivo 项目使用自己的数据并完成一次升级。针对重复问题评估 CLI 或 Agent 包                                       | 有可复现的接入记录、升级差异和外部问题反馈。至少一项改进来自外部项目，并回归验证 Kipivo 场景               | 若只完成演示，继续改接入路径，暂缓新包和框架扩张 |
+Among these 11 modules, the only incoming static reference from elsewhere in the package was the [UI root](packages/ui/src/index.ts) re-export of `lib/agent-run`. The modules referenced 15 other local modules, nine under `internal/`. This analysis excluded CSS, tests and external consumers.
 
-以上人数与时间是试验目标。每月按“从哪里找到 → 第一次成功操作 → 第一次接入自己的数据 → 下次升级”复盘，区分团队自测和外部试用。用自愿反馈、可复现示例与公开问题记录，下载量只作参考。
-
-## 每个需求如何流转
-
-1. **先定位。** 记录谁遇到什么问题、现有做法和失败条件。只与 Kipivo 的流程相关就留在应用。通用缺陷可直接修复，新增公共抽象需要在第二个独立场景中说得通。
-2. **再复现。** 用虚构数据和公开 API 做一个可失败的最小用例。凡是必须引入 Kipivo 包才能演示的需求，先拆出应用适配层。
-3. **选择交付物。** 稳定交互放组件，常被改写的布局和流程放源码，只缺使用说明就补文档。对现有使用方保留旧路径，涉及发布的库改动记录 Changeset。
-4. **双向验证。** Voidmix 自身 CI 验证独立项目。Kipivo 单独升级公开版本，验证原需求。外部团队提出的反馈也按同一流程进入排期。
-
-## 附录｜满足条件后再验证 Agent 拆包
-
-第一轮实验只验证 7 个组件（QuickChat、ApprovalCard、ActiveAgentOverview、RunReviewQueue、RunRecap、ExecutionSwimlanes、DecisionQueue）、`lib/agent-run` 及私有的 `use-request-actions`。另有 RunOperationsPanel、RunActivityTimeline 两个 Block 使用相关组件，并入依赖检查和源码交付测试。旧 Block 的 npm 入口仍有消费者，删除前必须有迁移路径。
-
-按上述 11 个模块分析相对导入和再导出，外部直接引用只有 [UI 根入口](packages/ui/src/index.ts) 对 `lib/agent-run` 的再导出。它们还直接引用了 15 个其他本地模块，其中 9 个在 `internal/`。这份静态分析不包含 CSS、测试和外部项目。物理拆包之前还须处理旧 Block 对已移动组件的依赖。
-
-- 私有试验包先从 UI 的公开入口转发，保留同一份实现。真正迁移时方向为 Agent → UI，禁止 UI 反向依赖 Agent。旧版 Block 与根导出保留到明确标注的破坏性版本。迁移脚本要按符号保留类型与别名，提供兼容版本表和锁文件回退说明。
-- 使用同一套主题、Provider、Portal 和语言上下文。[Vite 插件](packages/ui/src/vite.ts) 与手动导入 source.css 均需跨包测试。验证 SSR、Shadow DOM、键盘、减少动态效果、包声明、Registry、MCP 和文档契约。
-- 对比安装包、最终 JS 和 CSS。保留 [现有体积预算](size-budget.json)，避免用转发文件代替实际计量。发布前跑 `bun run check`、`bun run test:ui`、`bun run test:e2e`、`bun run test:vite`、`bun run test:tanstack-start` 和跨浏览器测试。若收益只有分类更清楚，保留单包和分区文档。
+For a private trial, forward the existing public exports with one implementation. A future agent package would depend on UI in one direction. Preserve existing blocks and root exports through a documented migration and keep rollback possible. Share theme, provider, portal and locale contexts. Test both the [Vite plugin](packages/ui/src/vite.ts) and manual `source.css` imports. Measure installed size and final JS and CSS against the [current budgets](size-budget.json), then run the quality suite and isolated Vite and TanStack Start consumers.

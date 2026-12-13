@@ -1,3 +1,4 @@
+import { verifyTemplate } from "./template-flows.mjs";
 import { strict as assert } from "node:assert";
 import { createServer } from "node:http";
 import { promisify } from "node:util";
@@ -20,12 +21,13 @@ try {
     projects: "New task",
     developer: "Validate JSON",
     agent: "Run task",
+    "agent-console": "Overview",
     chat: "New conversation",
     marketing: "Orchard",
   })) {
     const temp = mkdtempSync(join(tmpdir(), "voidmix-" + id + "-"));
     const cwd = join(temp, "app");
-    let server, page;
+    let server, page, context;
     try {
       const file = join(
         downloads,
@@ -63,6 +65,25 @@ try {
         registryServer.close();
       }
 
+      if (id !== "marketing") {
+        const files = execFileSync("unzip", ["-Z1", file], { encoding: "utf8" }).split("\n");
+        const deps = JSON.parse(readFileSync(join(cwd, "package.json"))).dependencies;
+        assert.ok(!files.includes("src/preset.ts"));
+        const expected = {
+          admin: "members",
+          saas: "auth",
+          chat: "chat",
+          projects: "projects",
+          developer: "developer",
+          agent: "agent-ops",
+          "agent-console": "agent-ops",
+        };
+        assert.ok(files.includes("src/features/" + expected[id] + ".tsx"));
+        if (id !== "developer") assert.ok(!deps["@tiptap/react"]);
+        if (id === "chat")
+          assert.ok(!files.some((f) => /billing|members|subscription|team-directory/.test(f)));
+        if (id !== "chat") assert.ok(!files.includes("src/features/chat.tsx"));
+      }
       execFileSync("bun", ["install", "--prefer-offline", "--ignore-scripts"], {
         cwd,
         stdio: "pipe",
@@ -73,10 +94,11 @@ try {
         root: cwd,
         preview: { host: "127.0.0.1", port: 0 },
       });
-      page = await browser.newPage({
+      context = await browser.newContext({
         viewport: { width: 390, height: 800 },
         reducedMotion: "reduce",
       });
+      page = await context.newPage();
       const errors = [];
       page.on("pageerror", (e) => errors.push(e.message));
       await page.goto(server.resolvedUrls.local[0]);
@@ -91,9 +113,11 @@ try {
         true,
         id + " overflows",
       );
-      console.log(id, "passed standalone build and mobile smoke");
+      await verifyTemplate(id, page);
+      assert.deepEqual(errors, []);
+      console.log(id, "passed standalone build, mobile smoke and workflow checks");
     } finally {
-      await page?.close();
+      await context?.close();
       await server?.close();
       rmSync(temp, { recursive: true, force: true });
     }

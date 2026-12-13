@@ -129,7 +129,7 @@ export function Calendar({
             aria-pressed={!!picked && same(day(picked), d)}
             className={cn(
               focus,
-              "min-h-10 min-w-0 rounded-control hover:bg-muted disabled:opacity-30 aria-[current=date]:underline aria-pressed:bg-primary aria-pressed:text-primary-foreground",
+              "relative min-h-10 min-w-0 rounded-control hover:bg-muted disabled:opacity-30 aria-[current=date]:underline aria-pressed:bg-primary aria-pressed:text-primary-foreground",
               cursor.getMonth() !== d.getMonth() && "text-muted-foreground",
             )}
             onClick={() => {

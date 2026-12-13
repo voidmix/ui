@@ -205,6 +205,7 @@ for (const [entry, names, limit] of [
   ["components/command-menu", "CommandMenu", 43000],
   ["icons", "StaticIcon, Tick02IconData", 700],
   ["icons/check", "Check", 53000],
+  ["symbols", "SearchSymbol", 900],
 ]) {
   writeFileSync(
     "probe.js",

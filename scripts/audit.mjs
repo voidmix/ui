@@ -76,11 +76,13 @@ if (fs.existsSync(publicDir)) {
     issues.push("Nitro output is missing the prerendered /docs overview");
   }
   const workspaceEntry = path.join(publicDir, "workspace", "index.html");
+  const libraryEntry = path.join(publicDir, "workspace", "library.html");
+  if (!fs.existsSync(libraryEntry)) issues.push("Missing the source library preview");
   if (!fs.existsSync(workspaceEntry)) issues.push("Missing the /workspace/ starter preview");
   for (const file of htmlFiles) {
     const html = fs.readFileSync(path.join(root, file), "utf8");
     const head = html.match(/<head>([\s\S]*?)<\/head>/i)?.[1] ?? "";
-    const starter = path.join(root, file) === workspaceEntry;
+    const starter = [workspaceEntry, libraryEntry].includes(path.join(root, file));
     const available = starter
       ? new Set(fs.readdirSync(path.join(publicDir, "workspace", "assets")))
       : assets;

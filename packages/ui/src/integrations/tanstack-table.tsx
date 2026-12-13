@@ -41,7 +41,8 @@ export function useDataTable<T>({ paginate = true, ...options }: DataTableOption
 export type TableView = Pick<
   TableState,
   "pagination" | "globalFilter" | "sorting" | "columnVisibility" | "columnPinning" | "columnSizing"
->;
+> &
+  Partial<Pick<TableState, "columnOrder" | "grouping">>;
 export function getTableView<T>(table: Table<T>): TableView {
   const {
     pagination,
@@ -50,8 +51,19 @@ export function getTableView<T>(table: Table<T>): TableView {
     columnVisibility,
     columnPinning,
     columnSizing,
+    columnOrder,
+    grouping,
   } = table.getState();
-  return { pagination, globalFilter, sorting, columnVisibility, columnPinning, columnSizing };
+  return {
+    pagination,
+    globalFilter,
+    sorting,
+    columnVisibility,
+    columnPinning,
+    columnSizing,
+    columnOrder,
+    grouping,
+  };
 }
 
 export function applyTableView<T>(table: Table<T>, view: TableView) {
@@ -69,6 +81,12 @@ export function applyTableView<T>(table: Table<T>, view: TableView) {
     globalFilter: typeof view.globalFilter === "string" ? view.globalFilter : "",
     sorting: view.sorting.filter((s) => ids.get(s.id)?.getCanSort() && typeof s.desc === "boolean"),
     columnVisibility,
+    ...(Array.isArray(view.columnOrder)
+      ? { columnOrder: [...new Set(view.columnOrder)].filter((id) => ids.has(id)) }
+      : {}),
+    ...(Array.isArray(view.grouping)
+      ? { grouping: [...new Set(view.grouping)].filter((id) => ids.get(id)?.getCanGroup()) }
+      : {}),
     columnPinning: { left, right: pin("right").filter((id) => !left.includes(id)) },
     columnSizing: Object.fromEntries(
       Object.entries(view.columnSizing).filter(
@@ -379,6 +397,16 @@ export function TableControls<T>({ table, children }: { table: Table<T>; childre
   const [open, setOpen] = useState(false);
   const anchor = useRef<HTMLButtonElement>(null);
   const search = zh ? "搜索" : "Search";
+  const ordered = table.getAllLeafColumns().filter((c) => c.getCanHide() || c.getCanPin());
+  function move(from: string, to: string) {
+    if (from === to || !ordered.some((c) => c.id === from) || !ordered.some((c) => c.id === to))
+      return;
+    const ids = table.getAllLeafColumns().map((c) => c.id);
+    const position = ids.indexOf(to);
+    ids.splice(ids.indexOf(from), 1);
+    ids.splice(position, 0, from);
+    table.setColumnOrder(ids);
+  }
   return (
     <div className="my-4 flex flex-wrap items-center gap-2">
       <TextField
@@ -410,33 +438,55 @@ export function TableControls<T>({ table, children }: { table: Table<T>; childre
         title={zh ? "列设置" : "Columns"}
       >
         <div className="grid gap-2">
-          {table
-            .getAllLeafColumns()
-            .filter((c) => c.getCanHide() || c.getCanPin())
-            .map((c) => (
-              <div key={c.id} className="flex items-center justify-between gap-2">
-                <Checkbox
-                  label={typeof c.columnDef.header === "string" ? c.columnDef.header : c.id}
-                  disabled={
-                    !c.getCanHide() ||
-                    (c.getIsVisible() &&
-                      table.getVisibleLeafColumns().filter((v) => v.getCanHide()).length === 1)
-                  }
-                  checked={c.getIsVisible()}
-                  onChange={(e) => c.toggleVisibility(e.currentTarget.checked)}
-                />
-                {c.getCanPin() && (
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    aria-pressed={!!c.getIsPinned()}
-                    onClick={() => c.pin(c.getIsPinned() ? false : "left")}
-                  >
-                    {c.getIsPinned() ? (zh ? "取消固定" : "Unpin") : zh ? "固定" : "Pin"}
-                  </Button>
-                )}
-              </div>
-            ))}
+          {ordered.map((c, index) => (
+            <div
+              key={c.id}
+              className="flex flex-wrap items-center justify-between gap-1"
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => {
+                e.preventDefault();
+                move(e.dataTransfer.getData("application/x-voidmix-column"), c.id);
+              }}
+            >
+              <button
+                type="button"
+                draggable
+                aria-label={(zh ? "移动列 " : "Move column ") + c.id}
+                title={zh ? "拖动或用上下方向键移动" : "Drag or use up and down arrows"}
+                aria-keyshortcuts="ArrowUp ArrowDown"
+                className="cursor-grab rounded-control px-1 focus-visible:outline-ring"
+                onDragStart={(e) => e.dataTransfer.setData("application/x-voidmix-column", c.id)}
+                onKeyDown={(e) => {
+                  if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+                  e.preventDefault();
+                  const target = ordered[index + (e.key === "ArrowUp" ? -1 : 1)];
+                  if (target) move(c.id, target.id);
+                }}
+              >
+                ⠿
+              </button>
+              <Checkbox
+                label={typeof c.columnDef.header === "string" ? c.columnDef.header : c.id}
+                disabled={
+                  !c.getCanHide() ||
+                  (c.getIsVisible() &&
+                    table.getVisibleLeafColumns().filter((v) => v.getCanHide()).length === 1)
+                }
+                checked={c.getIsVisible()}
+                onChange={(e) => c.toggleVisibility(e.currentTarget.checked)}
+              />
+              {c.getCanPin() && (
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  aria-pressed={!!c.getIsPinned()}
+                  onClick={() => c.pin(c.getIsPinned() ? false : "left")}
+                >
+                  {c.getIsPinned() ? (zh ? "取消固定" : "Unpin") : zh ? "固定" : "Pin"}
+                </Button>
+              )}
+            </div>
+          ))}
         </div>
       </Popover>
       {children}

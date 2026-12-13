@@ -43,7 +43,8 @@
   <a href="#packages">Packages</a> &nbsp;·&nbsp;
   <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
   <a href="#coding-agents--mcp">Coding Agents &amp; MCP</a> &nbsp;·&nbsp;
-  <a href="#local-development">Develop</a>
+  <a href="#local-development">Develop</a> &nbsp;·&nbsp;
+  <a href="#maintainer-guides">Maintainer guides</a>
 </p>
 
 ---
@@ -64,6 +65,12 @@ For a Block or Screen, extract the archive separately. Review `source.json` and 
 ### Workspace preview
 
 [Open the workspace](https://ui.voidmix.com/workspace/) or [download the ZIP](https://ui.voidmix.com/downloads/workspace.zip) with a local UI preview archive. In this checkout, run `bun run voidmix create orbit --write`, then install dependencies in `orbit`. The [starter guide](apps/docs/content/workspace.mdx) covers advanced forms, table views, streaming approvals and safe source updates.
+
+### Editable applications
+
+Preview the [source library](https://ui.voidmix.com/workspace/library.html), inspect the [travel expense example](examples/review-desk/README.md), see the [eight example projects](examples/README.md), or use `bun run voidmix list --kind solution` in this checkout. The [workspace guide](apps/docs/content/workspace.mdx) covers local changes, service replacement and upgrades.
+
+Inspect approval rules with `bun voidmix.ts inspect solution/approvals --file features/decisions.ts --registry https://ui.voidmix.com/downloads/registry.json` using the [downloaded CLI](https://ui.voidmix.com/downloads/voidmix.ts). Preview `update --merge` before using `--write`.
 
 ## Highlights
 
@@ -303,6 +310,17 @@ Install test engines once with `bunx --no-install playwright install chromium fi
 Cloudflare Workers deploys `https://ui.voidmix.com` via [`apps/docs/wrangler.jsonc`](./apps/docs/wrangler.jsonc) and [`.github/workflows/deploy-cloudflare.yml`](./.github/workflows/deploy-cloudflare.yml) (prerendered static assets + Worker for `/healthz`, `/mcp`, and KV-backed `/r/theme/<id>.json`).
 
 ---
+
+## Maintainer guides
+
+| Goal                                            | Guide                                                                                     |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Set up a contribution or report a vulnerability | [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)                                 |
+| Decide where a feature belongs                  | [Product direction and package boundaries](ROADMAP.md)                                    |
+| Choose an icon or preserve an existing import   | [Symbols and legacy icons](SYMBOLS.md)                                                    |
+| Prepare the 0.6.0 candidate                     | [Release plan and commands](RELEASE-0.6.md)                                               |
+| Review readiness                                | [Acceptance criteria](SCOPE-0.6.md) · [Test results and open checks](VERIFICATION-0.6.md) |
+| Trace earlier decisions                         | [0.4.0 release archive](RELEASE-0.4.md)                                                   |
 
 ## Related Voidmix Packages
 

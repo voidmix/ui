@@ -13,6 +13,10 @@
       import { createElement as h, useRef, useState } from "react";
       import { createRoot } from "react-dom/client";
       import { OverlayContainer } from "@voidmix/ui";
+      import { Button } from "@voidmix/ui/components/button";
+      import { IconButton } from "@voidmix/ui/components/icon-button";
+      import { Select } from "@voidmix/ui/components/select";
+      import { AgentComposer, ComposerInput } from "@voidmix/ui/agent/workspace";
       import { Popover } from "@voidmix/ui/components/popover";
       import { CardHeader } from "@voidmix/ui/components/card";
       import { DictationScene } from "@voidmix/ui/illustrations/dictation-scene";
@@ -77,6 +81,21 @@
         "?releases": ReleaseRolloutScreen,
         "?inspector": StepEvidenceScreen,
         "?agents": AgentDirectoryScreen,
+        "?focus": () =>
+          h(
+            "div",
+            null,
+            h(Button, null, "Save"),
+            h(IconButton, { label: "More", icon: h("span", null, "…") }),
+            h(Select, { placeholder: "Choose", options: [{ label: "One", value: "one" }] }),
+          ),
+        "?composer": () =>
+          h(
+            "div",
+            null,
+            h(AgentComposer, { onSend() {} }),
+            h(ComposerInput, { placeholder: "Standalone", onSubmitText() {} }),
+          ),
         "?kanban": ProjectBoardScreen,
         "?privacy": WorkspacePrivacyScreen,
       };
