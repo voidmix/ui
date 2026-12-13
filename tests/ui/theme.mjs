@@ -234,6 +234,54 @@ try {
       assert.ok(Math.abs(offset) <= 1, `${name} icon is off-center by ${offset}px on ${axis}`);
     }
   }
+  for (const mode of ["light", "dark"]) {
+    await page.goto(new URL(fixture + "?focus", server.resolvedUrls.local[0]).href);
+    await page.getByRole("button", { name: "Save" }).waitFor();
+    await page.locator("html").evaluate((el, mode) => (el.dataset.theme = mode), mode);
+    const controls = page.locator("button");
+    assert.equal(await controls.count(), 3);
+    for (const control of await controls.all()) {
+      await page.keyboard.press(browser.browserType() === webkit ? "Alt+Tab" : "Tab");
+      const outline = await control.evaluate((el) => {
+        const style = getComputedStyle(el);
+        return [el.matches(":focus-visible"), style.outlineColor, style.outlineWidth];
+      });
+      assert.deepEqual(outline, [
+        true,
+        mode === "light" ? "rgb(128, 128, 135)" : "rgb(146, 146, 155)",
+        "2px",
+      ]);
+    }
+    await page.getByRole("button", { name: "Save" }).click();
+    assert.equal(
+      await controls.first().evaluate((el) => getComputedStyle(el).outlineStyle),
+      "none",
+    );
+  }
+  await page.goto(new URL(fixture + "?composer", server.resolvedUrls.local[0]).href);
+  const composer = page.getByRole("region").filter({ has: page.getByRole("textbox") });
+  const editor = composer.getByRole("textbox");
+  const standalone = page.getByPlaceholder("Standalone");
+  for (const mode of ["light", "dark"]) {
+    await page.locator("html").evaluate((el, mode) => (el.dataset.theme = mode), mode);
+    await standalone.focus();
+    assert.notEqual(await standalone.evaluate((el) => getComputedStyle(el).boxShadow), "none");
+    const idleBorder = await composer.evaluate((el) => getComputedStyle(el).borderColor);
+    await editor.focus();
+    const focused = await composer.evaluate((el) => ({
+      border: getComputedStyle(el).borderColor,
+      halo: getComputedStyle(el).boxShadow,
+      inner: getComputedStyle(el.querySelector("textarea")).boxShadow,
+    }));
+    assert.notEqual(focused.border, idleBorder);
+    assert.notEqual(focused.halo, "none");
+    assert.doesNotMatch(focused.inner, /0px 0px 0px [1-9]\d*px/);
+  }
+  if (browser.browserType() === chromium) {
+    await page.emulateMedia({ forcedColors: "active" });
+    assert.notEqual(await editor.evaluate((el) => getComputedStyle(el).outlineStyle), "none");
+    await page.emulateMedia({ forcedColors: "none" });
+  }
   await showScreen("kanban", 390);
   const actions = page.locator(".ui-kbn__tools button, .ui-kbn__scopes button, .ui-kbn__new");
   await actions.first().waitFor();

@@ -9,7 +9,15 @@ import { Select } from "@voidmix/ui/components/select";
 import { Button } from "@voidmix/ui/components/button";
 import { SettingsPage } from "@voidmix/ui/settings";
 import { parseCSV, toCSV } from "@voidmix/ui/lib/csv";
-type Task = { id: string; name: string; status: string; date: string };
+export type Task = {
+  comments?: string[];
+  attachments?: string[];
+  owner?: string;
+  id: string;
+  name: string;
+  status: string;
+  date: string;
+};
 const stages = ["todo", "doing", "done"];
 function localDate(d: Date) {
   return [
@@ -18,13 +26,22 @@ function localDate(d: Date) {
     String(d.getDate()).padStart(2, "0"),
   ].join("-");
 }
-export function Projects({ save }: { save: (rows: Task[]) => Promise<void> }) {
+export function Projects({
+  save,
+  initial,
+  storageKey = "demo.tasks",
+}: {
+  initial?: Task[];
+  storageKey?: string;
+  save: (rows: Task[]) => Promise<void>;
+}) {
   const zh = useVoidmix().locale.startsWith("zh"),
     t = (en: string, cn: string) => (zh ? cn : en);
   const now = localDate(new Date());
   const [tasks, set] = useState<Task[]>(() => {
+    if (initial) return initial;
     try {
-      const saved = localStorage.getItem("demo.tasks");
+      const saved = localStorage.getItem(storageKey);
       if (saved) {
         const parsed = z
           .array(
@@ -33,6 +50,7 @@ export function Projects({ save }: { save: (rows: Task[]) => Promise<void> }) {
               name: z.string(),
               date: z.union([z.literal(""), z.iso.date()]),
               status: z.enum(["todo", "doing", "done"]),
+              owner: z.string().optional(),
             }),
           )
           .safeParse(JSON.parse(saved));
@@ -181,7 +199,10 @@ export function Projects({ save }: { save: (rows: Task[]) => Promise<void> }) {
         <SchemaForm
           defaultValues={{ name: "", scheduled: true, date: now, status: "todo" }}
           schema={schema}
-          draft={{ key: "task.draft", fields: ["name", "scheduled", "date", "status"] }}
+          draft={{
+            key: storageKey === "demo.tasks" ? "task.draft" : storageKey + ".draft",
+            fields: ["name", "scheduled", "date", "status"],
+          }}
           steps={[t("Details", "详情"), t("Schedule", "安排")]}
           fields={[
             { name: "name", label: name },
@@ -268,6 +289,21 @@ export function Projects({ save }: { save: (rows: Task[]) => Promise<void> }) {
           columns={[
             { id: "name", label: name, cell: title },
             { id: "status", label: phase, cell: change },
+            {
+              id: "owner",
+              label: t("Owner", "负责人"),
+              cell: (r) => (
+                <Editable
+                  label={t("Owner", "负责人")}
+                  disabled={busy}
+                  value={r.owner || t("Unassigned", "未分配")}
+                  onSave={async (owner) => {
+                    if (!(await commit(tasks.map((a) => (a === r ? { ...a, owner } : a)))))
+                      throw Error();
+                  }}
+                />
+              ),
+            },
             {
               id: "date",
               label: due,

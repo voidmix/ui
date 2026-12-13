@@ -35,8 +35,12 @@ const {
     update: { type: "boolean" },
     deps: { type: "boolean" },
     merge: { type: "boolean" },
+    prune: { type: "boolean" },
+    file: { type: "string" },
     registry: { type: "string" },
     template: { type: "string" },
+    kind: { type: "string" },
+    query: { type: "string" },
     help: { type: "boolean" },
   },
 });
@@ -131,9 +135,17 @@ async function create() {
   if (stat(target)) throw Error("Target already exists: " + target);
   const preset = values.template ?? "workspace";
   if (
-    !["workspace", "admin", "agent", "saas", "chat", "projects", "developer", "marketing"].includes(
-      preset,
-    )
+    ![
+      "workspace",
+      "admin",
+      "agent-console",
+      "agent",
+      "saas",
+      "chat",
+      "projects",
+      "developer",
+      "marketing",
+    ].includes(preset)
   )
     throw Error("Unknown template " + preset);
   if (values.registry) {
@@ -168,7 +180,7 @@ async function create() {
       let bytes = 0;
       for (const file of entries) {
         if (
-          !/^(?:src\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(?:tsx?|css)|README\.md|LICENSE|index\.html|package\.json|tsconfig\.json|vite\.config\.ts|voidmix-ui\.tgz|voidmix(?:\.lock)?\.json|\.gitignore)$/.test(
+          !/^(?:src\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+(?:\.test)?\.(?:tsx?|css)|README\.md|LICENSE|index\.html|package\.json|tsconfig\.json|vite\.config\.ts|voidmix-ui\.tgz|voidmix(?:\.lock)?\.json|\.gitignore)$/.test(
             file,
           )
         )
@@ -179,9 +191,14 @@ async function create() {
         files.set(dest(name + "/" + file), body);
       }
       mkdirSync(target);
-      for (const [file, body] of files) {
-        mkdirSync(dirname(file), { recursive: true });
-        writeFileSync(file, body, { flag: "wx" });
+      try {
+        for (const [file, body] of files) {
+          mkdirSync(dirname(file), { recursive: true });
+          writeFileSync(file, body, { flag: "wx" });
+        }
+      } catch (error) {
+        rmSync(target, { recursive: true, force: true });
+        throw error;
       }
     } finally {
       rmSync(tmp, { recursive: true, force: true });
@@ -202,7 +219,9 @@ async function create() {
     }
     return;
   }
-  const files = templateFiles();
+  const starter =
+    preset === "workspace" ? null : (await import("./starter-files.ts")).starterFiles(root, preset);
+  const files = starter ? [...starter.keys()] : templateFiles();
   console.log(
     "Create " +
       target +
@@ -217,9 +236,11 @@ async function create() {
       mkdirSync(dirname(join(target, file)), { recursive: true });
       writeFileSync(
         join(target, file),
-        file === "src/preset.ts"
-          ? "export const preset:string=" + json(preset)
-          : read(join(workspace, file)),
+        starter
+          ? starter.get(file)!
+          : file === "src/preset.ts"
+            ? "export const preset:string=" + json(preset)
+            : read(join(workspace, file)),
         { flag: "wx" },
       );
     }
@@ -229,16 +250,18 @@ async function create() {
     });
     const archive = out.trim().split("\n").at(-1)!;
     renameSync(archive, join(target, "voidmix-ui.tgz"));
-    writeFileSync(join(target, "voidmix.json"), json({ version: 1, source: "src" }), {
-      flag: "wx",
-    });
-    const items = Object.fromEntries(
-      [...(await templateItems())].map(([name, { entry }]) => [name, entry]),
-    );
-    writeFileSync(join(target, "voidmix.lock.json"), json({ version: 1, items }), { flag: "wx" });
+    if (!starter) {
+      writeFileSync(join(target, "voidmix.json"), json({ version: 1, source: "src" }), {
+        flag: "wx",
+      });
+      const items = Object.fromEntries(
+        [...(await templateItems())].map(([name, { entry }]) => [name, entry]),
+      );
+      writeFileSync(join(target, "voidmix.lock.json"), json({ version: 1, items }), { flag: "wx" });
+    }
     console.log("Run npm install and npm run dev in " + target);
   } catch (error) {
-    console.error("Creation failed. Check the partially created folder " + target);
+    rmSync(target, { recursive: true, force: true });
     throw error;
   }
 }
@@ -252,9 +275,14 @@ async function localSources(): Promise<Sources> {
     if (sources.has(name)) throw Error("Duplicate registry name " + name);
     sources.set(name, () => [
       { path, content },
-      { path: "source.json", content: json({ files: [path], dependencies: entry.dependencies }) },
+      {
+        path: "source.json",
+        content: json({ workspace: true, files: [path], dependencies: entry.dependencies }),
+      },
     ]);
   }
+  const { solutions } = await import("./solutions.ts");
+  for (const [id, load] of solutions(root, localUiVersion())) sources.set(id, load);
   return sources;
 }
 function registryURL(input: string) {
@@ -273,13 +301,18 @@ async function remoteSources(input: string): Promise<Sources> {
   const payload = await response.json();
   if (payload.version !== 1 || !payload.items || !payload.blobs) throw Error("Invalid registry");
   const entries: Sources = new Map();
-  for (const id of Object.keys(payload.items)) {
-    if (!/^(blocks|screens)\/[a-z0-9-]+$/.test(id)) throw Error("Invalid entry " + id);
+  const extended = payload.solutions ?? {};
+  for (const id of Object.keys(extended))
+    if (!id.startsWith("solution/") || Object.hasOwn(payload.items, id))
+      throw Error("Invalid extension " + id);
+  const records = { ...payload.items, ...extended };
+  for (const id of Object.keys(records)) {
+    if (!/^(blocks|screens|solution)\/[a-z0-9-]+$/.test(id)) throw Error("Invalid entry " + id);
     entries.set(id, () =>
-      Object.entries(payload.items[id]).map(([path, digest]) => {
+      Object.entries(records[id]).map(([path, digest]) => {
         if (
           path !== "source.json" &&
-          !/^(blocks|screens|internal|ui|lib|hooks)\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(tsx?|css)$/.test(
+          !/^(blocks|screens|internal|ui|lib|hooks|features)\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+(?:\.test)?\.(tsx?|css|md)$/.test(
             path,
           )
         )
@@ -296,8 +329,13 @@ async function remoteSources(input: string): Promise<Sources> {
 async function mcp(sources: Sources) {
   const tools = [
     {
+      name: "plan_install",
+      description: "Preview editable files, dependencies and routes without writing",
+      inputSchema: { type: "object", properties: { id: { type: "string" } }, required: ["id"] },
+    },
+    {
       name: "list_sources",
-      description: "List editable Voidmix blocks and screens",
+      description: "List editable Voidmix blocks, screens and solutions",
       inputSchema: { type: "object", properties: {} },
     },
     {
@@ -316,7 +354,12 @@ async function mcp(sources: Sources) {
       if (msg.method === "initialize")
         result = {
           protocolVersion: "2025-06-18",
-          serverInfo: { name: "voidmix", version: "0.4.0" },
+          serverInfo: {
+            name: "voidmix",
+            version:
+              metadata(sources, sources.keys().next().value ?? "")?.dependencies?.["@voidmix/ui"] ??
+              "0.5.0",
+          },
           capabilities: { tools: {} },
         };
       else if (msg.method === "ping") result = {};
@@ -325,9 +368,16 @@ async function mcp(sources: Sources) {
         const value =
           msg.params.name === "list_sources"
             ? [...sources.keys()].sort()
-            : msg.params.name === "get_source"
-              ? sources.get(msg.params.arguments?.id)?.()
-              : undefined;
+            : msg.params.name === "plan_install"
+              ? sources.has(msg.params.arguments?.id)
+                ? resolveIds(sources, [msg.params.arguments.id]).map((id) => ({
+                    id,
+                    ...metadata(sources, id),
+                  }))
+                : undefined
+              : msg.params.name === "get_source"
+                ? sources.get(msg.params.arguments?.id)?.()
+                : undefined;
         result = {
           isError: !value,
           content: [
@@ -397,15 +447,99 @@ function detect() {
     ...(source ? { source } : {}),
   };
 }
+function metadata(sources: Sources, id: string) {
+  const files = sources.get(id)?.();
+  if (!files) return;
+  const raw = files.find((f) => f.path === "source.json");
+  if (!raw) throw Error("Missing metadata: " + id);
+  return JSON.parse(raw.content);
+}
+function resolveIds(sources: Sources, inputs: string[]) {
+  const pending = new Set<string>(),
+    seen = new Set<string>();
+  function visit(input: string) {
+    const names = [...sources.keys()].filter(
+      (id) => id === input || (!id.startsWith("solution/") && id.split("/")[1] === input),
+    );
+    if (names.length !== 1) throw Error("Unknown or ambiguous id: " + input);
+    const id = names[0]!;
+    if (pending.has(id)) throw Error("Circular source dependency: " + id);
+    if (seen.has(id)) return;
+    pending.add(id);
+    const meta = metadata(sources, id);
+    if (id.startsWith("solution/")) {
+      if (
+        meta.id !== id ||
+        meta.kind !== "solution" ||
+        !Array.isArray(meta.tags) ||
+        meta.tags.some(
+          (tag: unknown) => typeof tag !== "string" || !tag.trim() || tag.trim() !== tag,
+        ) ||
+        new Set(meta.tags.map((tag: string) => tag.normalize("NFKC").toLowerCase())).size !==
+          meta.tags.length ||
+        !Array.isArray(meta.routes) ||
+        !meta.routes.length ||
+        meta.routes.some(
+          (r: unknown) =>
+            typeof r !== "string" ||
+            !/^(?:[a-z0-9-]+|:[a-z][a-z0-9-]*)(?:\/(?:[a-z0-9-]+|:[a-z][a-z0-9-]*))*$/.test(r),
+        ) ||
+        new Set(meta.routes.map((r: string) => r.replace(/:[^/]+/g, ":"))).size !==
+          meta.routes.length ||
+        !meta.files?.includes(meta.entry)
+      )
+        throw Error("Invalid solution routes, tags or entry: " + id);
+    }
+    if (meta.schemaVersion !== undefined && meta.schemaVersion !== 1)
+      throw Error("Unsupported source schema " + id);
+    if (meta.requires !== undefined && !Array.isArray(meta.requires))
+      throw Error("Invalid dependency list " + id);
+    for (const dep of meta.requires ?? []) visit(dep);
+    pending.delete(id);
+    seen.add(id);
+  }
+  inputs.forEach(visit);
+  return [...seen];
+}
+function commit(planned: Map<string, string | null>, observed: Map<string, string | undefined>) {
+  const journal: { path: string; backup?: string }[] = [];
+  const token = randomUUID();
+  try {
+    for (const [path, content] of planned) {
+      const original = observed.get(path);
+      if (regular(path) !== original) throw Error("File changed during update: " + path);
+      mkdirSync(dirname(path), { recursive: true });
+      const tmp = path + "." + token;
+      const backup = original === undefined ? undefined : tmp + ".bak";
+      try {
+        if (content !== null) writeFileSync(tmp, content, { flag: "wx", mode: stat(path)?.mode });
+        if (backup) renameSync(path, backup);
+        journal.push({ path, backup });
+        if (content !== null) renameSync(tmp, path);
+      } finally {
+        rmSync(tmp, { force: true });
+      }
+    }
+  } catch (e) {
+    for (const { path, backup } of journal.reverse()) {
+      if (backup) renameSync(backup, path);
+      else rmSync(path, { force: true });
+    }
+    throw e;
+  }
+  for (const { backup } of journal) if (backup) rmSync(backup, { force: true });
+}
 async function run() {
   if (values.help || !command)
     return console.log(
-      "voidmix init | list | add <id...> | update [id...] [--merge] | diff [id...] | doctor | mcp | create <new-folder> [--template NAME] [--registry URL] [--cwd DIR] [--write]",
+      "voidmix init | list [--kind TYPE] [--query TEXT] | inspect <id> [--file PATH] | add <id...> | update [id...] [--merge] [--prune] | diff [id...] | doctor | mcp | create <new-folder> [--template NAME] [--registry URL] [--cwd DIR] [--write]",
     );
   if (!stat(cwd)?.isDirectory()) throw Error("Expected an existing directory: " + cwd);
   if (values.update && command !== "add") throw Error("--update is only valid for add");
   if ((command === "init" || command === "doctor" || command === "list") && args.length)
     throw Error("Unexpected arguments for " + command);
+  if (values.prune && requested !== "update") throw Error("Use update --prune");
+  if (values.file !== undefined && command !== "inspect") throw Error("Use inspect --file");
   if (values.merge && !values.update) throw Error("Use update --merge");
   if (values.deps && command !== "add") throw Error("Use --deps with add or update");
   if (command === "create") return create();
@@ -439,10 +573,43 @@ async function run() {
         items[id][file.path] = key;
       }
     }
-    process.stdout.write(JSON.stringify({ version: 1, items, blobs }));
+    // v1 clients validate every key under items, even when installing a single block.
+    const solutions: typeof items = {};
+    for (const id of Object.keys(items))
+      if (id.startsWith("solution/")) {
+        solutions[id] = items[id]!;
+        delete items[id];
+      }
+    process.stdout.write(JSON.stringify({ version: 1, items, solutions, blobs }));
     return;
   }
-  if (command === "list") return console.log([...sources.keys()].sort().join("\n"));
+  if (command === "inspect" && values.file !== undefined) {
+    const files = resolveIds(sources, args)
+      .flatMap((id) => sources.get(id)!())
+      .filter((f) => f.path === values.file);
+    if (!files.length || files.some((f) => f.content !== files[0]!.content))
+      throw Error("Missing or ambiguous source file");
+    return process.stdout.write(files[0]!.content);
+  }
+  if (command === "inspect")
+    return console.log(
+      json(resolveIds(sources, args).map((id) => ({ id, ...metadata(sources, id) }))),
+    );
+  if (command === "list")
+    return console.log(
+      [...sources.keys()]
+        .filter((id) => !values.kind || id.startsWith(values.kind + "/"))
+        .filter(
+          (id) =>
+            !values.query ||
+            [id, ...(metadata(sources, id).tags ?? [])]
+              .join(" ")
+              .toLowerCase()
+              .includes(values.query.toLowerCase()),
+        )
+        .sort()
+        .join("\n"),
+    );
   if (!["add", "diff", "doctor"].includes(command)) throw Error("Unknown command. Use --help.");
   const setup = JSON.parse(regular(config) ?? "null");
   if (setup?.version !== 1 || typeof setup.source !== "string")
@@ -456,10 +623,11 @@ async function run() {
     Array.isArray(state.items)
   )
     throw Error("Invalid voidmix.lock.json");
-  const ids = args.length ? args : Object.keys(state.items);
+  const ids = resolveIds(sources, args.length ? args : Object.keys(state.items));
   if (!ids.length && command === "add") throw Error("Choose one or more ids with list");
   const incomingFiles = new Map<string, string>();
-  const planned = new Map<string, string>();
+  const planned = new Map<string, string | null>();
+  const retired = new Map<string, string>();
   const observed = new Map<string, string | undefined>();
   const deps = new Map<string, Set<string>>();
   let errors = 0;
@@ -467,13 +635,7 @@ async function run() {
     errors++;
     console.error(s);
   };
-  for (const input of ids) {
-    const names = [...sources.keys()].filter((id) => id === input || id.split("/")[1] === input);
-    if (names.length !== 1) {
-      report("Unknown or ambiguous id: " + input);
-      continue;
-    }
-    const id = names[0]!;
+  for (const id of ids) {
     const files = sources.get(id)!();
     const manifest = JSON.parse(files.find((f) => f.path === "source.json")!.content);
     const entry: Entry = { version: "", files: {}, base: {}, dependencies: manifest.dependencies };
@@ -489,12 +651,17 @@ async function run() {
       deps.get(dep)!.add(ver);
     }
     const prior = state.items[id];
+    if (new Set(manifest.files).size !== manifest.files.length)
+      throw Error("Duplicate file in " + id);
+
     for (const path of manifest.files) {
       const content = files.find((f) => f.path === path)!.content;
       const output = dest(setup.source + "/" + path);
       const local = regular(output);
       const origin = prior?.files[path];
       const incoming = hash(content);
+      if (manifest.digests && manifest.digests[path] !== incoming)
+        throw Error("Source digest mismatch " + path);
       entry.files[path] = incoming;
       entry.base![path] = content;
       if (incomingFiles.has(output) && incomingFiles.get(output) !== content) {
@@ -502,6 +669,10 @@ async function run() {
         continue;
       }
       incomingFiles.set(output, content);
+      for (const [owner, record] of Object.entries(state.items)) {
+        if (!ids.includes(owner) && record.files[path] && record.files[path] !== incoming)
+          report("Shared file conflict: " + path + " also used by " + owner);
+      }
       const same = local === content;
       const upstream = origin && origin !== incoming;
       const changed = local !== undefined && !same && (!origin || hash(local) !== origin);
@@ -546,11 +717,35 @@ async function run() {
       observed.set(output, local);
     }
     for (const path of Object.keys(prior?.files ?? {})) {
-      if (!entry.files[path]) console.log("Removed upstream, kept locally:", path);
+      if (entry.files[path]) continue;
+      if (!values.prune) {
+        console.log("Removed upstream, kept locally:", path);
+        continue;
+      }
+      const priorHash = prior!.files[path]!;
+      if (retired.has(path) && retired.get(path) !== priorHash)
+        report("Inconsistent shared base: " + path);
+      retired.set(path, priorHash);
     }
     entry.version = hash(json([entry.files, entry.dependencies])).slice(0, 16);
     console.log(id, (prior?.version ?? "new") + " -> " + entry.version);
     state.items[id] = entry;
+  }
+  for (const [path, original] of retired) {
+    if (Object.values(state.items).some((item) => Object.hasOwn(item.files, path))) {
+      console.log("Still shared:", path);
+      continue;
+    }
+    const output = dest(setup.source + "/" + path);
+    const local = regular(output);
+    if (local === undefined) continue;
+    if (hash(local) !== original) {
+      report("Protected retired file: " + path);
+      continue;
+    }
+    console.log("Remove unmodified file:", path);
+    planned.set(output, null);
+    observed.set(output, local);
   }
   if (command === "doctor") {
     const app = JSON.parse(regular(join(cwd, "package.json")) ?? "null");
@@ -558,8 +753,36 @@ async function run() {
     if (!app) report("Missing package.json");
     if (deps.has("@voidmix/ui")) {
       const installed = join(cwd, "node_modules/@voidmix/ui/package.json");
-      if (stat(installed) && !JSON.parse(read(installed)).exports?.["./controls"])
-        report("Install @voidmix/ui 0.4.0 or later, or use the bundled workspace archive.");
+      if (stat(installed)) {
+        const pkg = JSON.parse(read(installed));
+        const available = Object.keys(pkg.exports ?? {});
+        const imports = new Set<string>();
+        for (const [path, incoming] of incomingFiles) {
+          const source = regular(path) ?? incoming;
+          for (const match of source.matchAll(
+            /(?:from\s*|import\s*\(?\s*)["']@voidmix\/ui\/([^"']+)["']/g,
+          )) {
+            imports.add("./" + match[1]);
+          }
+        }
+        for (const path of imports) {
+          if (
+            !available.some((entry) => {
+              if (entry === path) return true;
+              const [start, end] = entry.split("*");
+              return end !== undefined && path.startsWith(start!) && path.endsWith(end);
+            })
+          ) {
+            report(
+              "Missing export @voidmix/ui/" +
+                path.slice(2) +
+                " in " +
+                pkg.version +
+                ". Upgrade the installed UI or use the bundled archive.",
+            );
+          }
+        }
+      }
     }
     for (const dep of new Set([
       "react",
@@ -602,32 +825,17 @@ async function run() {
       planned.set(path, json(pkg));
     }
   }
+  for (const [dep, versions] of deps)
+    if (versions.size > 1)
+      report("Incompatible requirements for " + dep + ": " + [...versions].join(", "));
   if (errors) throw Error(errors + " issue(s). No writes.");
   if (command !== "add") return;
   if (!values.write) return console.log("Preview only. Use --write to apply.");
   for (const [path, original] of observed)
     if (regular(path) !== original) throw Error("File changed during preview: " + path);
   if (regular(lock) !== previous) throw Error("Lock changed during preview");
-  for (const [path, content] of planned) {
-    mkdirSync(dirname(path), { recursive: true });
-    if (!stat(path)) writeFileSync(path, content, { flag: "wx" });
-    else {
-      const tmp = path + "." + randomUUID();
-      try {
-        writeFileSync(tmp, content, { flag: "wx" });
-        renameSync(tmp, path);
-      } finally {
-        rmSync(tmp, { force: true });
-      }
-    }
-  }
-  const tmp = lock + "." + randomUUID();
-  try {
-    writeFileSync(tmp, json(state), { flag: "wx" });
-    renameSync(tmp, lock);
-  } finally {
-    rmSync(tmp, { force: true });
-  }
+  observed.set(lock, previous);
+  commit(new Map([...planned, [lock, json(state)]]), observed);
   console.log(planned.size + " file(s) written");
 }
 run().catch((error) => {

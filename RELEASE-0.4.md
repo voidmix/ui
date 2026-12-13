@@ -1,42 +1,44 @@
-# Voidmix UI 0.4.0 验收记录
+# Voidmix UI 0.4.0 release archive
 
-基线为 0.3.0。只在 canary 上的版本提交通过检查后发布。各阶段共用一个 minor changeset。保留独立入口，使用方可以只安装所需的可选依赖。本文记录目标，完成情况以测试结果为准。
+[Maintainer guides](README.md#maintainer-guides) · [Web changelog](packages/ui/CHANGELOG.md) · [0.6.0 release plan](RELEASE-0.6.md)
 
-| 阶段     | 验收范围                                                                                |
-| -------- | --------------------------------------------------------------------------------------- |
-| 工程     | 防止错误 Tag、分支和删除事件发布，验证工作区、包和下载示例                              |
-| 基础     | 控件、布局、导航、日期时间、拖拽与快捷键，检查键盘、RTL、触摸、受控与非受控模式         |
-| 表单     | Schema、条件、步骤、草稿、异步校验、数组、只读与错误焦点                                |
-| 数据     | 单元格编辑、过滤、分组、树形、聚合、跨页选择、CSV、乐观更新、表格与看板、列表、日历切换 |
-| Agent    | 会话分支、编辑和重试、附件与提及、流式恢复、审批、产物、多 Agent 与工作流回放           |
-| 内容     | 上传队列、文件预览、Markdown、富文本与代码编辑                                          |
-| 主题     | 色阶、双模式、密度、组件覆盖、对比度、Web、Native 与 Figma 导出                         |
-| 源码     | 远程 Registry、框架识别、安装、锁定、冲突合并、诊断、MCP                                |
-| 模板     | SaaS、后台、Agent、聊天、项目、开发工具、产品官网，各自可独立安装和替换数据             |
-| 文档     | 公开 API、示例、Skills 与 AI 入口                                                       |
-| 最终验证 | Kipivo 隔离接入、生产 E2E、无障碍、视觉回归、性能、浏览器矩阵、独立安装和完整质量检查   |
+This record describes the work that followed 0.3.0. The web features shared one minor changeset and used separate subpath exports so consumers could install only the optional dependencies they needed. Publication required a verified version commit on `canary`.
 
-## 本地验收与试用
+## What the release covered
 
-在仓库根目录执行 `bun install --frozen-lockfile` 和 `bun run dev`。访问 `/docs/workspace` 查看示例和安装说明，访问 `/workspace/#projects` 操作任务，访问 `/create` 调整主题。所有 Web 新能力都由 `@voidmix/ui` 的子路径提供。[入口与可选依赖](packages/ui/README.md) 和 [模板说明](apps/docs/content/workspace.mdx) 随源码维护。
+| Area                | Acceptance target                                                                                                                   |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Release engineering | Guard against incorrect tags, branches and deletion events. Check the workspace, packages and downloadable examples.                |
+| Foundations         | Exercise controls, layout, navigation, dates, drag and shortcuts with keyboard, RTL, touch and both state models.                   |
+| Forms               | Cover schemas, conditional fields, steps, drafts, asynchronous checks, arrays, read-only fields and error focus.                    |
+| Data                | Edit, filter, group and aggregate rows. Exercise trees, multi-page selections, CSV, optimistic writes and four synchronized views.  |
+| Agents              | Branch, edit and retry messages. Handle attachments, mentions, stream recovery, approvals, artifacts, multiple agents and replay.   |
+| Content             | Queue uploads, preview files and edit Markdown, rich text and code.                                                                 |
+| Themes              | Check color scales, both modes, density, overrides, contrast and export formats for web, native and Figma.                          |
+| Editable source     | Discover frameworks, install from a remote registry, lock sources, merge conflicts, diagnose issues and query MCP.                  |
+| Templates           | Install SaaS, admin, agent, chat, projects, developer and marketing projects separately and replace their data.                     |
+| Documentation       | Align public APIs, examples, skills and AI entry points.                                                                            |
+| Integration         | Test isolated Kipivo adoption, production E2E, accessibility, visual regressions, performance, browser coverage and clean installs. |
 
-| 操作                                                            | 预期结果                                                                                                     |
-| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| 新建任务，输入名称后立即取消，再打开表单                        | 恢复输入值。成功提交后再次打开时草稿已清空                                                                   |
-| 在项目页切换四种视图，粘贴一组单元格                            | 视图共享任务数据。整组数据通过校验后才保存，保存失败则回退                                                   |
-| 在聊天页重新生成回复，切换分支                                  | 原始回答仍可访问。工作流回放不重复调用执行器                                                                 |
-| 在主题编辑器的 Other 面板调整组件圆角                           | 工作区预览同步更新。导出当前模式的颜色、尺寸 JSON 时以 16px 根字号转换尺寸。恢复默认值后组件重新跟随全局设置 |
-| 执行 `bun run voidmix create orbit --template projects --write` | 在新的 orbit 目录生成可独立编辑的应用、源码锁文件和本地 UI 包。进入该目录执行 `npm install` 和 `npm run dev` |
+## Reproduce the original walkthrough
 
-## 验证范围
+In a checkout of this version, run `bun install --frozen-lockfile` and `bun run dev`. Open `/docs/workspace` for setup, `/workspace/#projects` for tasks and `/create` for theming. See the [package entry points](packages/ui/README.md) and [workspace guide](apps/docs/content/workspace.mdx).
 
-- `bun run check` 包含格式、静态检查、类型检查、示例、构建、单元测试、审计、体积预算和隔离安装。保留全部 15 项体积预算。
-- UI 回归覆盖 Chromium、Firefox 和 WebKit 的工作流与可访问性用例。生产检查覆盖文档、MCP、首屏、主题和预览。另对项目、聊天、工作流、开发工具、订阅页面执行 390px 宽度的 axe 检查。自动检查不能替代读屏器人工验收。
-- `bun run test:workspace apps/docs/.output/public/downloads/workspace.zip` 使用构建产物验证草稿、表格、会话和移动布局。`bun run test:templates` 通过本地 HTTP 服务运行下载版 CLI，逐个创建七套模板、安装依赖、构建并验证移动端入口。
-- 已单独运行性能测试、Vite、TanStack Start 与独立示例检查。Kipivo 在提交 `f27be6a` 的隔离副本中直接引用预览包，`pnpm check` 通过，包含 16 项集成测试。原有的 3 项 Docker 或远程环境用例按项目配置跳过。
+| Action                                                          | Expected behavior                                                                                                               |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Enter a task name, cancel immediately, then reopen the form.    | The draft returns. A successful submission clears it on the next open.                                                          |
+| Switch between four project views and paste several cells.      | Views share tasks. The whole batch validates before saving and rolls back on failure.                                           |
+| Regenerate a chat reply and switch branches.                    | The original remains available. Workflow replay does not invoke the executor again.                                             |
+| Change a component radius in the theme editor’s Other panel.    | The workspace updates. JSON exports use the current mode and a 16 px root size for dimensions. Reset restores inherited values. |
+| Run `bun run voidmix create orbit --template projects --write`. | The new `orbit` folder includes editable source, a source lock and the UI tarball. Run `npm install` and `npm run dev` there.   |
 
-## 交付边界
+## Evidence and limitations
 
-- SaaS、后台、Agent、聊天、项目、开发工具共用工作区外壳、源码和依赖，各自设置默认入口。产品官网单独打包。登录、支付、模型和审批采用示例数据，真实鉴权、计费、执行和持久化由宿主服务提供。
-- 远程 Registry 由文档站构建产出，下载版 CLI 使用 Bun，远程创建项目还需要 unzip，三方合并使用 Git。MCP 提供只读查询。主题 JSON 在本地验证，未在 Figma 客户端导入。
-- 版本变更见 [Web 包更新记录](packages/ui/CHANGELOG.md)。正式版本提交需要进入 canary，发布流程校验版本和提交历史。
+- `bun run check` covered formatting, lint, types, examples, build, unit tests, audits, 15 size budgets and isolated installation.
+- Chromium, Firefox and WebKit covered workflows and accessibility. Production checks exercised docs, MCP, first paint, themes and previews. Additional axe checks ran at 390 px on projects, chat, workflows, developer tools and subscriptions. Manual screen reader testing remained separate.
+- `bun run test:workspace apps/docs/.output/public/downloads/workspace.zip` checked drafts, grids, chat and mobile layouts. `bun run test:templates` used the downloadable CLI over local HTTP to create, install and build all seven templates and open their mobile routes.
+- Performance, Vite, TanStack Start and standalone examples ran separately. An isolated Kipivo checkout at `f27be6a` passed `pnpm check` against the preview package, including 16 integration tests. Three Docker or remote cases were skipped by project configuration.
+
+Six templates shared the workspace shell, source and dependencies with distinct initial routes. The marketing site shipped separately. Sign-in, payments, models and approvals used demo data. Hosts supplied authentication, billing, execution and persistence.
+
+The docs build generated the registry. The CLI required Bun, remote creation used `unzip` and three-way merges used Git. MCP was read-only. Theme JSON passed local validation. Import in the Figma client remained untested.

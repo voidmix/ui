@@ -15,6 +15,14 @@ Browse live interactive docs at [ui.voidmix.com](https://ui.voidmix.com) or cust
 
 All three starters use this package. To adapt a [Block](https://ui.voidmix.com/docs/blocks) or [Screen](https://ui.voidmix.com/docs/screens) in an existing app, choose **Source ZIP** and follow the [import guide](https://ui.voidmix.com/docs/installation#add-editable-source).
 
+## Editable workflows
+
+[Browse the source library](https://ui.voidmix.com/workspace/library.html) for a single workflow, an independent starter or editable screens. [Install and upgrade](https://ui.voidmix.com/docs/workspace) using the matching CLI and registry. Keep your service, routing and access checks in your application.
+
+Optional imports include `@voidmix/ui/fields`, `@voidmix/ui/upload`, `@voidmix/ui/schedule` and `@voidmix/ui/symbols`. Existing icon and component subpaths remain available.
+
+Inspect approval rules with `bun voidmix.ts inspect solution/approvals --file features/decisions.ts --registry https://ui.voidmix.com/downloads/registry.json` using the [downloaded CLI](https://ui.voidmix.com/downloads/voidmix.ts). Preview `update --merge` before using `--write`.
+
 ## Requirements
 
 - React `>= 19.0.0` and `react-dom >= 19.0.0`
@@ -131,6 +139,35 @@ Install `@tanstack/react-form@^1.33.6` and import `AppForm` and `useAppForm` fro
 
 See the [workspace guide](https://ui.voidmix.com/docs/workspace) for a full example.
 
+### Application entry points
+
+Import only the modules your app needs. The [workspace examples](https://ui.voidmix.com/docs/workspace) include runnable projects.
+
+| Subpath under @voidmix/ui         | Exports                                                                                                                                                 |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| controls                          | Tabs, Accordion, RadioGroup, Slider, Progress, Alert, Editable, InputGroup, SearchInput, PasswordInput, TimeZonePicker, TimeRangePicker, DateTimePicker |
+| layout                            | Container, Stack, Grid, AspectRatio, SplitPane, NavigationMenu, Dock, Sidebar, BottomNavigation, Sortable, useShortcut                                  |
+| calendar, data-view               | Calendar, DataView                                                                                                                                      |
+| integrations/sheet, lib/csv       | Sheet, pasteRange, parseCSV, toCSV                                                                                                                      |
+| integrations/tanstack-form/schema | SchemaForm with the optional TanStack Form peer                                                                                                         |
+| agent/conversation, agent/queue   | Composer, useConversation, runPool, createApprovalQueue                                                                                                 |
+| agent/transport, agent/workflow   | sseTransport, socketTransport, textTransport, executeWorkflow, replay                                                                                   |
+| agent/artifact                    | HtmlPreview, FilePreview, ArtifactPreview, Dropzone                                                                                                     |
+| integrations/markdown             | Markdown with react-markdown                                                                                                                            |
+| integrations/rich-text            | RichTextEditor with @tiptap/react and @tiptap/starter-kit                                                                                               |
+| integrations/code-editor          | CodeEditor with @uiw/react-codemirror and @codemirror/lang-javascript                                                                                   |
+
+## Agent workspace and settings fields
+
+Use `@voidmix/ui/agent/workspace` to compose navigation, a `MessageList`, an inspector and a composer. The list follows streaming content until the reader scrolls up. Key the list by conversation ID. See `src/screens/conversations.tsx` in the editable workspace ZIP for branching, attachments and cancellation.
+
+- Use `ComposerInput` for existing forms or `AgentComposer` for a controlled draft. Supply model IDs, upload progress from 0 to 100, and callbacks for retry, remove, stop and queue. Return false or reject to keep the draft. A missing pinned model blocks delivery. For `ChatComposer`, pass `tools={null}` to hide demo controls or pass your own toolbar.
+- Return the delivery promise so the composer can distinguish a pending send from a new draft. Editing clears the old retry state. Clearing and retyping identical text also starts a new draft.
+- Override composer labels through `VoidmixProvider` with `messages` keys such as `sendAction`, `queue`, `stop`, `retry` and `failure`. Use `send` for the send button’s accessible name in ChatComposer and QuickChat. A nested provider inherits overrides when the locale stays the same.
+- Render metadata with `MessageAttribution` and actions with `MessageActions`. Supply two matching turns to `ResponseComparison`. Use `StreamingMarkdown` from `@voidmix/ui/integrations/markdown` with `links="text"` for untrusted replies. Images are off by default. Pass remark plugins and custom renderers explicitly.
+- Use `ApprovalPreview` for command, tool or diff text. Pass the server deadline in epoch milliseconds as `expiresAt` on `ApprovalCard`, and reload via `onRefresh`. Expiry disables decisions. Check the digest, scope, request ID and deadline on the server for every decision.
+- Import `SecretField`, `ModelPicker`, `PathPicker`, `KeyValueEditor`, `CronEditor` and `UnsavedChangesDialog` from `@voidmix/ui/settings-fields`. Keep secrets out of persisted drafts. Supply native folder selection with `onPick`. The default schedule validator accepts five numeric cron fields. The host owns time zone rules, previews and custom schedule syntax.
+
 ## Scoped Theming & Shadow DOM
 
 - Light and dark themes are controlled via `.light` / `.dark` classes or `data-theme="light"` / `data-theme="dark"` attributes, powered by [`@voidmix/themes`](https://github.com/voidmix/themes).
@@ -167,32 +204,3 @@ npx skills add voidmix/ui
 ## License
 
 [Apache-2.0](./LICENSE)
-
-### Application entry points
-
-Import only the modules your app needs. The [workspace examples](https://ui.voidmix.com/docs/workspace) include runnable projects.
-
-| Subpath under @voidmix/ui         | Exports                                                                                                                                                 |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| controls                          | Tabs, Accordion, RadioGroup, Slider, Progress, Alert, Editable, InputGroup, SearchInput, PasswordInput, TimeZonePicker, TimeRangePicker, DateTimePicker |
-| layout                            | Container, Stack, Grid, AspectRatio, SplitPane, NavigationMenu, Dock, Sidebar, BottomNavigation, Sortable, useShortcut                                  |
-| calendar, data-view               | Calendar, DataView                                                                                                                                      |
-| integrations/sheet, lib/csv       | Sheet, pasteRange, parseCSV, toCSV                                                                                                                      |
-| integrations/tanstack-form/schema | SchemaForm with the optional TanStack Form peer                                                                                                         |
-| agent/conversation, agent/queue   | Composer, useConversation, runPool, createApprovalQueue                                                                                                 |
-| agent/transport, agent/workflow   | sseTransport, socketTransport, textTransport, executeWorkflow, replay                                                                                   |
-| agent/artifact                    | HtmlPreview, FilePreview, ArtifactPreview, Dropzone                                                                                                     |
-| integrations/markdown             | Markdown with react-markdown                                                                                                                            |
-| integrations/rich-text            | RichTextEditor with @tiptap/react and @tiptap/starter-kit                                                                                               |
-| integrations/code-editor          | CodeEditor with @uiw/react-codemirror and @codemirror/lang-javascript                                                                                   |
-
-## Agent workspace and settings fields
-
-Use `@voidmix/ui/agent/workspace` to compose navigation, a `MessageList`, an inspector and a composer. The list follows streaming content until the reader scrolls up. Key the list by conversation ID. See `src/screens/conversations.tsx` in the editable workspace ZIP for branching, attachments and cancellation.
-
-- Use `ComposerInput` for existing forms or `AgentComposer` for a controlled draft. Supply model IDs, upload progress from 0 to 100, and callbacks for retry, remove, stop and queue. Return false or reject to keep the draft. A missing pinned model blocks delivery. For `ChatComposer`, pass `tools={null}` to hide demo controls or pass your own toolbar.
-- Return the delivery promise so the composer can distinguish a pending send from a new draft. Editing clears the old retry state. Clearing and retyping identical text also starts a new draft.
-- Override composer labels through `VoidmixProvider` with `messages` keys such as `sendAction`, `queue`, `stop`, `retry` and `failure`. Use `send` for the send button’s accessible name in ChatComposer and QuickChat. A nested provider inherits overrides when the locale stays the same.
-- Render metadata with `MessageAttribution` and actions with `MessageActions`. Supply two matching turns to `ResponseComparison`. Use `StreamingMarkdown` from `@voidmix/ui/integrations/markdown` with `links="text"` for untrusted replies. Images are off by default. Pass remark plugins and custom renderers explicitly.
-- Use `ApprovalPreview` for command, tool or diff text. Pass the server deadline in epoch milliseconds as `expiresAt` on `ApprovalCard`, and reload via `onRefresh`. Expiry disables decisions. Check the digest, scope, request ID and deadline on the server for every decision.
-- Import `SecretField`, `ModelPicker`, `PathPicker`, `KeyValueEditor`, `CronEditor` and `UnsavedChangesDialog` from `@voidmix/ui/settings-fields`. Keep secrets out of persisted drafts. Supply native folder selection with `onPick`. The default schedule validator accepts five numeric cron fields. The host owns time zone rules, previews and custom schedule syntax.

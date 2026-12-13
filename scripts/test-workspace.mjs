@@ -173,7 +173,13 @@ try {
   await click("Add server");
   await field("Name 2").fill("Files");
   await field("Endpoint 2").fill("https://example.org/files");
+  await field("Endpoint 1").fill("https://example.org/files");
+  await visible("Duplicate endpoint.");
+  await field("Endpoint 1").fill("https://example.org/docs");
+  await field("Endpoint 1").fill("https://example.org/files");
   await click("Remove 1");
+  await p.waitForTimeout(250);
+  assert.equal(await p.getByText("Duplicate endpoint.").count(), 0);
   assert.equal(await field("Name 1").inputValue(), "Files");
   await save();
   await click("Members");
@@ -242,7 +248,7 @@ try {
   await role("switch", "Compact controls").click();
   await role("switch", "Right-to-left layout").click();
   await click("Dark mode");
-  await click("中文 · Change language");
+  await click("Chinese · Change language");
   await p.locator('html[dir="rtl"][data-theme="dark"][lang="zh-CN"]').waitFor();
   await p.setViewportSize({ width: 320, height: 740 });
   await click("导航");

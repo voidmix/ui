@@ -48,19 +48,40 @@ jobs:
       - name: Install dependencies
         if: steps.creds.outputs.ready == 'true'
         run: bun install --frozen-lockfile
-      - name: Build Cloudflare Workers bundle
+      - name: Verify the public UI version before promoting downloads
         if: steps.creds.outputs.ready == 'true'
+        run: |
+          if grep -q '"@voidmix/ui": minor' .changeset/*.md; then
+            echo "Keep the current site live while the UI release is pending."
+            echo "SKIP_UI_DEPLOY=true" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          version=$(node -p 'require("./packages/ui/package.json").version')
+          for attempt in $(seq 1 40); do
+            if [ "$(npm view "@voidmix/ui@${version}" version --fetch-retries=0 --fetch-timeout=5000 2>/dev/null || true)" = "$version" ]; then
+              echo "VOIDMIX_PUBLIC_UI_VERSION=$version" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            sleep 12
+          done
+          echo "Package unavailable, keeping the previous site live."
+          exit 1
+      - name: Build Cloudflare Workers bundle
+        if: steps.creds.outputs.ready == 'true' && env.SKIP_UI_DEPLOY != 'true'
         env:
           VOIDMIX_GIT_COMMIT_SHA: ${{ github.sha }}
         run: bun run compile && bun run build
+      - name: Verify published download versions and registry contents
+        if: steps.creds.outputs.ready == 'true' && env.SKIP_UI_DEPLOY != 'true'
+        run: node scripts/check-downloads.mjs
       - name: Deploy to Cloudflare Workers
-        if: steps.creds.outputs.ready == 'true'
+        if: steps.creds.outputs.ready == 'true' && env.SKIP_UI_DEPLOY != 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: bun run deploy
       - name: Smoke test deployed site
-        if: steps.creds.outputs.ready == 'true' && vars.CLOUDFLARE_SITE_URL != ''
+        if: steps.creds.outputs.ready == 'true' && env.SKIP_UI_DEPLOY != 'true' && vars.CLOUDFLARE_SITE_URL != ''
         env:
           SITE_URL: ${{ vars.CLOUDFLARE_SITE_URL }}
           DEPLOYMENT_SHA: ${{ github.sha }}

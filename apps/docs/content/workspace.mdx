@@ -5,7 +5,9 @@ description: Build an editable admin application with settings, a member directo
 
 [Open the workspace](/workspace/) or [download the source ZIP](/downloads/workspace.zip). Open [Theme Studio](/create) and select **Workspace** to try the app with your own colors, radius and typography.
 
-The ZIP includes a local preview build of `@voidmix/ui`. Keep `voidmix-ui.tgz` next to `package.json`. The preview uses TanStack Table 8, TanStack Virtual 3, TanStack Form 1 and Zod 4. The other starters continue to use the published UI package.
+The ZIP includes a local preview build of `@voidmix/ui`. Keep `voidmix-ui.tgz` next to `package.json`. The preview uses TanStack Table 8, TanStack Virtual 3, TanStack Form 1 and Zod 4. The six specialist applications include a local UI archive. The standalone marketing page uses the published UI package.
+
+[Choose a template](#application-templates) · [Try the workspace](#explore-the-workspace) · [Install a workflow](#install-a-workflow) · [Upgrade an app](#upgrade-an-existing-app) · [API reference](#integration-reference)
 
 ## Start locally
 
@@ -18,7 +20,40 @@ npm run dev
 
 Use the sidebar or press **⌘ K** or **Ctrl K** to find a page. Try the Chinese language switch, dark mode and the reading direction control in **Appearance**. All sample data stays local. Never enter live credentials.
 
-## Settings and forms
+## Application templates
+
+[Browse the source library](/workspace/library.html) to preview features, inspect file lists and download the source. Each application has its own routes and dependencies. Edit `src/routes.ts` to change navigation and `src/features` to replace the demo services. Marketing uses a separate product page entry. The original Workspace ZIP still contains all demo pages.
+
+| Download                                                | First task                                                                                       |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| [SaaS](/downloads/templates/saas.zip)                   | Enter a fictional address, connect your authentication adapter and preview subscription choices. |
+| [Admin](/downloads/templates/admin.zip)                 | Edit member names and select roles across pages.                                                 |
+| [Agent Console](/downloads/templates/agent-console.zip) | Open Failures, inspect run-42, approve the retry and follow the new run into Costs.              |
+| [Chat](/downloads/templates/chat.zip)                   | Send a message, edit it and compare the response branches.                                       |
+| [Projects](/downloads/templates/projects.zip)           | Add a task, paste spreadsheet cells and change views.                                            |
+| [Developer tools](/downloads/templates/developer.zip)   | Validate JSON, preview HTML and edit a note.                                                     |
+| [Marketing](/downloads/product-page.zip)                | Customize the interactive palette and product copy.                                              |
+
+### A SaaS home page
+
+Download the [Bun CLI](/downloads/voidmix.ts) and run it from the folder where you want to create the project. This command uses `unzip` and creates a new `studio` directory.
+
+```sh
+bun voidmix.ts create studio --template saas --registry https://ui.voidmix.com/downloads/registry.json --write
+cd studio
+bun install
+bun run dev
+```
+
+1. Register with fictional data and enter the demo verification code `123456`.
+2. Create a workspace and invite a team member.
+3. Open **Billing**, simulate a declined payment, retry and inspect the invoice.
+
+Switching teams changes the demo data set. Previewing a different role affects only the current tab. Replace demo storage with authenticated services and enforce roles, revisions and request IDs on the server.
+
+## Explore the workspace
+
+### Settings and forms
 
 `@voidmix/ui/application-shell` provides the responsive sidebar, header and command menu. Import `SettingsLayout`, `SettingsNavigation`, `SettingsPage`, `SettingsSection`, `SettingsRow`, `SettingsSaveBar` and `useUnsavedChanges` from `@voidmix/ui/settings`. The hook handles browser unload. Connect internal navigation to a discard dialog, as shown in `src/main.tsx`.
 
@@ -26,19 +61,78 @@ Use the sidebar or press **⌘ K** or **Ctrl K** to find a page. Try the Chinese
 - In **MCP servers**, add two rows and remove the first. Each row has a stable ID, while TanStack field paths use the current array index. See `src/blocks/settings-agent.tsx` for the reusable `FieldArray`.
 - In **API keys**, generate a demo key and revoke it. Replace the callbacks in `src/main.tsx` with authenticated operations. Only sample metadata belongs in browser storage.
 
-## Members
+### Members
 
 Open **Members** and select a name to edit it. Press Enter to save or Escape to cancel. Use the checkboxes to change several roles. **Columns** controls visibility and pinning. Drag a column separator or focus it and use the arrow keys to resize. Switch to **Virtual scroll** to render only a window of rows.
 
 `src/screens/team-directory.tsx` uses `@voidmix/ui/integrations/tanstack-table`. Replace `directory()` in `src/demo.ts` with your paged API and return rows plus a total. Keep stable IDs, honor the request signal and validate access on the server. View preferences stay in local storage. The URL includes the search text, primary sort and page. Omit `useTableUrl` when searches are private.
 
-## Agent workflow
+### Projects and forms
+
+Open **Projects** and choose **New task**. The schema adapter uses the existing TanStack Form peer and accepts an asynchronous schema such as Zod. Each field has a name, label, optional step and visibility predicate. Validate hidden fields conditionally in your schema. Use the render callback for custom controls. For nested arrays, the lower-level TanStack adapter exposes FieldArray.
+
+Drafts are opt-in. Provide a separate storage key per user and record, and allow only non-sensitive fields. A successful submit clears the stored draft. Close the form or navigate in `onSuccess` so the component stays mounted until cleanup finishes. Submit handlers receive an AbortSignal and may return a map of field names to messages. Handle authorization, concurrent edits and persistence in the application service.
+
+**List** supports dragging the handle or pressing the arrow keys, Home and End. **Calendar** uses local calendar dates. **Bulk edit** accepts tab-separated rows. The sample validates every cell before saving, rolls back failed edits and protects the status column. CSV input uses the columns name, status and date. Use todo, doing or done and an ISO calendar date or empty string.
+
+### Agent workflow
 
 In **Approval inbox**, enter a task containing `/retry` to simulate a lost connection. Retry, inspect the tool status, then approve or deny the request. Stop a running task to cancel its stream.
 
 `useAgentRun` from `@voidmix/ui/agent/run` accepts an async event stream. Replace `reviewer()` in `src/demo.ts`. Yield text deltas and tool progress, then end the stream with a request ID when a decision is needed. The decision starts another stream. Check permissions and reject stale request IDs in your service. Deduplicate retries by command ID. The demo does not execute real tools.
 
-## Manage editable source
+### Conversations and workflows
+
+The chat demo echoes text and attachment names locally. Replace its respond callback with a stream of strings. Use `@voidmix/ui/agent/transport` for a text stream, WebSocket or POST event stream. Send JSON RunEvent records, monotonic unique SSE ids and a final [DONE] frame. Supply Last-Event-ID support on the server for automatic resume. A stream without ids fails on interruption and can be retried explicitly. Save the snapshot returned by useAgentRun only in an appropriate application store. Pass it back on mount and retry an interrupted command with the original command id.
+
+In **Workflows**, change the approval switch, run the test and move the replay slider. The step handler returns the selected path id for a branch. Replay reads recorded events without executing the handler again. The sample simulates the decision. Real decisions require a server check.
+
+### Resumable chat
+
+The Chat template uses a local SSE fixture that interrupts the first response and replays one tool event. To connect a service, pass a `RunTransport` to Chat. Use `sseTransport` from `@voidmix/ui/agent/transport` with a stable command ID, unique event IDs and a server that honors `Last-Event-ID`. Tool events display recorded results. They never invoke a tool. For model selection and uploads pass a custom `respond(messages, files, signal, model)` adapter. Files attached directly to a message must be reselected after a full reload.
+
+## Add source to an application
+
+### Install a workflow
+
+Open [the approval inbox](/workspace/library.html#solution/approvals). Approve a request with a reason, then look for it in History. For a new app, use the Agent Console ZIP. The old `agent` template opens the task runner first.
+
+For an existing React 19 project, use the [downloadable CLI](/downloads/voidmix.ts) alongside a matching deployment of the registry. Run these commands from the app directory.
+
+```bash
+REGISTRY=https://ui.voidmix.com/downloads/registry.json
+bun voidmix.ts init --write
+bun voidmix.ts list --kind solution --query approval --registry "$REGISTRY"
+bun voidmix.ts inspect solution/approvals --registry "$REGISTRY"
+bun voidmix.ts add solution/approvals --deps --registry "$REGISTRY"
+bun voidmix.ts add solution/approvals --deps --registry "$REGISTRY" --write
+```
+
+Install the declared dependencies. Import `Approvals` from `./features/approvals`, pass a route string as `page`, a navigation callback as `go` and a unique user and workspace namespace as `scope`. Routes include `inbox`, `review/:id` and `history`. The [travel desk example](https://github.com/voidmix/ui/tree/canary/examples/review-desk) replaces local storage with an HTTP service. Its server checks request IDs and expected revisions. Enforce real permissions on your server.
+
+Explore [chat](/workspace/library.html#solution/chat), [projects](/workspace/library.html#solution/projects), [files](/workspace/library.html#solution/files), [members](/workspace/library.html#solution/members), [billing](/workspace/library.html#solution/billing), [data views](/workspace/library.html#solution/data-workspace), [settings](/workspace/library.html#solution/settings), [sign-in](/workspace/library.html#solution/auth) and [operations](/workspace/library.html#solution/agent-ops). These examples only use fictional data. Chat installs Files and Agent Console installs Approvals automatically.
+
+### Remote source and MCP
+
+Save the [Bun CLI](/downloads/voidmix.ts) locally. Review the script and the [source manifest](/downloads/registry.json) before using a registry. The first command creates a new project and needs unzip. For an existing project, start with init. Replace the registry origin for a self-hosted build.
+
+```sh
+bun voidmix.ts create orbit --template projects --registry https://ui.voidmix.com/downloads/registry.json --write
+bun voidmix.ts init --write
+bun voidmix.ts list --registry https://ui.voidmix.com/downloads/registry.json
+bun voidmix.ts add blocks/hero-section --registry https://ui.voidmix.com/downloads/registry.json --deps --write
+bun voidmix.ts update --registry https://ui.voidmix.com/downloads/registry.json --merge
+```
+
+Review the preview and repeat with `--write`. The `--deps` option adds missing declarations to `package.json`. Install them with your package manager. Commit `voidmix.lock.json` so the next update can use its original sources for a three-way merge. Conflicts stop the batch. Older lockfiles without base content require manual reconciliation. Use the [template ZIPs](#application-templates) to create projects without a repository checkout.
+
+To expose the read-only `list_sources`, `plan_install` and `get_source` tools, start the MCP server over stdio.
+
+```sh
+bun voidmix.ts mcp --registry https://ui.voidmix.com/downloads/registry.json
+```
+
+### Manage editable source
 
 From the Voidmix **repository root**, run `bun install --frozen-lockfile` and use the checkout CLI below. It reads the local source registry. The destination must already exist. The create command takes a new folder name under that destination.
 
@@ -52,37 +146,36 @@ bun run voidmix diff --cwd ../my-app
 bun run voidmix doctor --cwd ../my-app
 ```
 
-Keep `voidmix.json` and `voidmix.lock.json` in Git. Configure the relative source directory before adding files. Use `--deps` to declare missing packages, then run your package manager. Existing dependency versions are preserved. For workspace sources use `@voidmix/ui@0.4.0` or later, or keep the bundled archive. `doctor` checks local declarations, installed packages and missing files. Run `add <id> --update` to preview an upstream change, then append `--write` to update unmodified files. A conflict stops the batch. Removed upstream files stay on disk.
+Keep `voidmix.json` and `voidmix.lock.json` in Git. Configure the relative source directory before adding files. Use `--deps` to declare missing packages, then run your package manager. Existing dependency versions are preserved. Use the UI version declared by the selected source manifest or keep the bundled archive. `doctor` checks local declarations, installed packages and missing files. Run `add <id> --update` to preview an upstream change, then append `--write` to update unmodified files. A conflict stops the batch. Removed upstream files stay on disk by default. Review the plan before opting into `--prune`.
 
-## Application templates
+## Maintain local changes
 
-Pick a starting point and run the same install and dev commands. The six workspace presets share a shell and local sample data. Change the visible pages in `src/main.tsx` and the entry preset in `src/preset.ts`. The product page has a separate entry and uses the published package.
+### Upgrade an existing app
 
-| Download                                              | First task                                                                                       |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| [SaaS](/downloads/templates/saas.zip)                 | Enter a fictional address, connect your authentication adapter and preview subscription choices. |
-| [Admin](/downloads/templates/admin.zip)               | Edit member names and select roles across pages.                                                 |
-| [Agent](/downloads/templates/agent.zip)               | Approve a request and replay a workflow.                                                         |
-| [Chat](/downloads/templates/chat.zip)                 | Send a message, edit it and compare the response branches.                                       |
-| [Projects](/downloads/templates/projects.zip)         | Add a task, paste spreadsheet cells and change views.                                            |
-| [Developer tools](/downloads/templates/developer.zip) | Validate JSON, preview HTML and edit a note.                                                     |
-| [Marketing](/downloads/product-page.zip)              | Customize the interactive palette and product copy.                                              |
+Keep the 0.5 imports, provider and theme. Upgrade the UI dependency before adding workflows that use the new entry points. Preview `diff` and `update --merge` with the same registry. Confirm the proposed files, then repeat the update with `--write`. If an edited shared file conflicts, resolve the differences locally and include all affected owners in the next update. Commit the lockfile with the resulting source.
 
-## Projects and forms
+### Inspect, update and recover
 
-Open **Projects** and choose **New task**. The schema adapter uses the existing TanStack Form peer and accepts an asynchronous schema such as Zod. Each field has a name, label, optional step and visibility predicate. Validate hidden fields conditionally in your schema. Use the render callback for custom controls. For nested arrays, the lower-level TanStack adapter exposes FieldArray.
+Download [voidmix.ts](/downloads/voidmix.ts) and use the matching registry. From a React app with the CLI at its root, preview the decision logic and plan the installation.
 
-Drafts are opt-in. Provide a separate storage key per user and record, and allow only non-sensitive fields. A successful submit clears the stored draft. Close the form or navigate in `onSuccess` so the component stays mounted until cleanup finishes. Submit handlers receive an AbortSignal and may return a map of field names to messages. Handle authorization, concurrent edits and persistence in the application service.
+```bash
+bun voidmix.ts inspect solution/approvals --file features/decisions.ts --registry https://ui.voidmix.com/downloads/registry.json
+bun voidmix.ts add solution/approvals --deps --registry https://ui.voidmix.com/downloads/registry.json
+bun voidmix.ts update --merge --prune --registry https://ui.voidmix.com/downloads/registry.json
+```
 
-**List** supports dragging the handle or pressing the arrow keys, Home and End. **Calendar** uses local calendar dates. **Bulk edit** accepts tab-separated rows. The sample validates every cell before saving, rolls back failed edits and protects the status column. CSV input uses the columns name, status and date. Use todo, doing or done and an ISO calendar date or empty string.
+Repeat a reviewed command with `--write` to apply it. Only use `--prune` after reviewing deleted paths. A rename is a new file plus retirement of the old path. If the old file has edits, the operation stops. Move the edits manually before retrying. An unaffected owner retains shared files. Without pruning, removed files stay local and leave the lock. If a write fails the CLI restores the previous files and lock. An interrupted process may leave backups beside the affected paths. Restore from version control before retrying if the checkout is inconsistent.
 
-## Conversations and workflows
+## Integration reference
 
-The chat demo echoes text and attachment names locally. Replace its respond callback with a stream of strings. Use `@voidmix/ui/agent/transport` for a text stream, WebSocket or POST event stream. Send JSON RunEvent records, monotonic unique SSE ids and a final [DONE] frame. Supply Last-Event-ID support on the server for automatic resume. A stream without ids fails on interruption and can be retried explicitly. Save the snapshot returned by useAgentRun only in an appropriate application store. Pass it back on mount and retry an interrupted command with the original command id.
+### Optional entry points
 
-In **Workflows**, change the approval switch, run the test and move the replay slider. The step handler returns the selected path id for a branch. Replay reads recorded events without executing the handler again. The sample simulates the decision. Real decisions require a server check.
+- [Form controls](/workspace/library.html#components/fields) include Autocomplete, Cascader, PhoneInput, EmojiPicker, ButtonGroup, Menubar, Stepper, Wizard and Filters from `@voidmix/ui/fields`. Keep TanStack Form in charge of form state. Use stable option loaders that respect the abort signal.
+- `FileUpload` and `useUploadQueue` from `@voidmix/ui/upload` pass a signal and progress callback to your upload handler. Return the uploaded URL and block submission until required items finish.
+- `EventCalendar` and `Gantt` from `@voidmix/ui/schedule` accept inclusive date ranges in YYYY-MM-DD format. Update your events on a successful save. A rejected save restores the previous schedule.
+- The [symbol library](/workspace/library.html#components/symbols) generates named imports from `@voidmix/ui/symbols`. Choose outline, filled, solid or duotone and use optional hover or press feedback. Existing icon imports continue to work.
 
-## Optional content tools
+### Optional content tools
 
 Install only the dependencies for imported modules. The developer preset includes all three.
 
@@ -94,31 +187,7 @@ Install only the dependencies for imported modules. The developer preset include
 
 The HTML preview runs in a sandbox with scripts disabled. Files stay in the page unless you provide an upload callback. Markdown skips raw HTML and external images by default.
 
-## Remote source and MCP
-
-Save the [Bun CLI](/downloads/voidmix.ts) locally. Review the script and the [source manifest](/downloads/registry.json) before using a registry. The first command creates a new project and needs unzip. For an existing project, start with init. Replace the registry origin for a self-hosted build.
-
-```sh
-bun voidmix.ts create orbit --template projects --registry https://ui.voidmix.com/downloads/registry.json --write
-bun voidmix.ts init --write
-bun voidmix.ts list --registry https://ui.voidmix.com/downloads/registry.json
-bun voidmix.ts add blocks/hero-section --registry https://ui.voidmix.com/downloads/registry.json --deps --write
-bun voidmix.ts update --registry https://ui.voidmix.com/downloads/registry.json --merge
-```
-
-Review the preview and repeat with `--write`. The deps option adds missing declarations to package.json. Install them with your package manager. Commit voidmix.lock.json so the next update can use its original sources for a three-way merge. Conflicts stop the batch. Older lockfiles without base content require manual reconciliation. Run `bun voidmix.ts mcp --registry https://ui.voidmix.com/downloads/registry.json` as a stdio server for the read-only list_sources and get_source tools. Use the ZIP links above to create new projects without a repository checkout.
-
-## Editable examples
-
-<include cwd lang="tsx" meta='title="src/blocks/settings-agent.tsx"'>
-  ../../examples/workspace/src/blocks/settings-agent.tsx
-</include>
-
-<include cwd lang="tsx" meta='title="src/screens/team-directory.tsx"'>
-  ../../examples/workspace/src/screens/team-directory.tsx
-</include>
-
-## Agent workspace and settings fields
+### Agent workspace and settings fields
 
 Use `@voidmix/ui/agent/workspace` to compose navigation, a `MessageList`, an inspector and a composer. The list follows streaming content until the reader scrolls up. Key the list by conversation ID. See `src/screens/conversations.tsx` in the editable workspace ZIP for branching, attachments and cancellation.
 
@@ -128,3 +197,43 @@ Use `@voidmix/ui/agent/workspace` to compose navigation, a `MessageList`, an ins
 - Render metadata with `MessageAttribution` and actions with `MessageActions`. Supply two matching turns to `ResponseComparison`. Use `StreamingMarkdown` from `@voidmix/ui/integrations/markdown` with `links="text"` for untrusted replies. Images are off by default. Pass remark plugins and custom renderers explicitly.
 - Use `ApprovalPreview` for command, tool or diff text. Pass the server deadline in epoch milliseconds as `expiresAt` on `ApprovalCard`, and reload via `onRefresh`. Expiry disables decisions. Check the digest, scope, request ID and deadline on the server for every decision.
 - Import `SecretField`, `ModelPicker`, `PathPicker`, `KeyValueEditor`, `CronEditor` and `UnsavedChangesDialog` from `@voidmix/ui/settings-fields`. Keep secrets out of persisted drafts. Supply native folder selection with `onPick`. The default schedule validator accepts five numeric cron fields. The host owns time zone rules, previews and custom schedule syntax.
+
+### Editable examples
+
+The [workspace ZIP](/downloads/workspace.zip) contains complete, localized implementations. Start with two small changes in the extracted project. The routes below are illustrative. Connect them to your service and check permissions on the server.
+
+### Save agent settings
+
+In `src/blocks/settings-agent.tsx`, `AgentSettings` accepts a `save` callback. Pass it a function that rejects failed writes so the form keeps the draft. Reset the form only after the server accepts the change.
+
+```ts title="src/save-settings.ts"
+import type { Config } from "./blocks/settings-agent";
+
+export async function saveSettings(value: Config) {
+  const response = await fetch("/api/agent/settings", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(value),
+  });
+  if (!response.ok) throw new Error("Could not save settings.");
+}
+```
+
+### Load a page of members
+
+In `src/demo.ts`, replace the directory’s `list` method with a request that forwards the table query and cancellation signal. Return `rows` for the current page and `total` for the full filtered result. Keep `update` connected to the same data source.
+
+```ts title="src/list-members.ts"
+import type { MemberSource } from "./screens/team-directory";
+
+export const listMembers: MemberSource["list"] = async (query, signal) => {
+  const response = await fetch("/api/members/search", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(query),
+    signal,
+  });
+  if (!response.ok) throw new Error("Could not load members.");
+  return response.json();
+};
+```

@@ -62,7 +62,11 @@ type Screens = Awaited<ReturnType<typeof createScreenSourceCatalog>>;
 
 // Public ZIPs must install while a newer release is still waiting for npm.
 // The CLI passes its own version so workspace and catalog items can be added together.
-export function sourceBundles(appDir: string, screens: Screens, uiVersion = "0.3.0") {
+export function sourceBundles(
+  appDir: string,
+  screens: Screens,
+  uiVersion = process.env.VOIDMIX_PUBLIC_UI_VERSION ?? "0.5.0",
+) {
   const root = resolve(appDir, "../..");
   const ui = JSON.parse(read(join(root, "packages/ui/package.json")));
   const versions: Record<string, string> = { ...ui.dependencies, "@voidmix/ui": uiVersion };

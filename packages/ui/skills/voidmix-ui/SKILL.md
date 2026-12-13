@@ -65,3 +65,9 @@ Use `@voidmix/ui/agent/workspace` to compose navigation, a `MessageList`, an ins
 - Render metadata with `MessageAttribution` and actions with `MessageActions`. Supply two matching turns to `ResponseComparison`. Use `StreamingMarkdown` from `@voidmix/ui/integrations/markdown` with `links="text"` for untrusted replies. Images are off by default. Pass remark plugins and custom renderers explicitly.
 - Use `ApprovalPreview` for command, tool or diff text. Pass the server deadline in epoch milliseconds as `expiresAt` on `ApprovalCard`, and reload via `onRefresh`. Expiry disables decisions. Check the digest, scope, request ID and deadline on the server for every decision.
 - Import `SecretField`, `ModelPicker`, `PathPicker`, `KeyValueEditor`, `CronEditor` and `UnsavedChangesDialog` from `@voidmix/ui/settings-fields`. Keep secrets out of persisted drafts. Supply native folder selection with `onPick`. The default schedule validator accepts five numeric cron fields. The host owns time zone rules, previews and custom schedule syntax.
+
+## Editable workflows
+
+Use the deployed /downloads/library.json to find exact solution IDs and /downloads/registry.json for file content. Prefer list_sources, plan_install and get_source for read-only discovery. Inspect transitive dependencies before adding a solution. Use the matching CLI version and preview changes before writing. Review the local diff and lockfile when upgrading. Use server-side checks for permissions and revision conflicts. See /llms/workspace.md for the full workflow and examples.
+
+Inspect approval rules with `bun voidmix.ts inspect solution/approvals --file features/decisions.ts --registry https://ui.voidmix.com/downloads/registry.json` using the [downloaded CLI](https://ui.voidmix.com/downloads/voidmix.ts). Preview `update --merge` before using `--write`.
