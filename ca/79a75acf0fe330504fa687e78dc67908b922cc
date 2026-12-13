@@ -1,0 +1,25 @@
+apps/docs/screen-source-catalog.ts
+  s_e55190b31b2b4c::t_0958b54fef545d 35
+apps/docs/content/components/chat-composer.mdx
+  s_e55190b31b2b4c::t_1d01354a733011 14-17
+apps/docs/content/workspace.mdx
+  s_e55190b31b2b4c::t_0e8e2cd2d89d1c 126-127
+packages/ui/README.md
+  s_e55190b31b2b4c::t_6417ef67dca256 194-195
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "ca79a75acf0fe330504fa687e78dc67908b922cc",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
