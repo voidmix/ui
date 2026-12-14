@@ -1,9 +1,9 @@
 packages/ui/package.json
   s_e55190b31b2b4c::t_a9d547f1e579ae 3
-packages/ui/CHANGELOG.md
-  s_e55190b31b2b4c::t_a9d547f1e579ae 3-14
 bun.lock
   s_e55190b31b2b4c::t_015fbb2e436689 118
+packages/ui/CHANGELOG.md
+  s_e55190b31b2b4c::t_a9d547f1e579ae 3-14
 ---
 {
   "schema_version": "authorship/3.0.0",
