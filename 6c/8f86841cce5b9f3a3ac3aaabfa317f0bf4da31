@@ -1,0 +1,230 @@
+packages/ui/skills/voidmix-ui/SKILL.md
+  s_e55190b31b2b4c::t_82f1bf94520985 68-73
+examples/README.md
+  s_e55190b31b2b4c::t_513095f8f6bde8 1-18,29-40
+  s_e55190b31b2b4c::t_437fd9783cd7a6 19-28
+tests/ui/fixtures.tsx
+  s_e55190b31b2b4c::t_224d80efea8e98 1-2,709-711,724-772,775-778
+apps/docs/starters/product-main.tsx.template
+  s_e55190b31b2b4c::t_db5cccebe3773b 7-25,39
+  s_e55190b31b2b4c::t_513095f8f6bde8 37
+  s_e55190b31b2b4c::t_4a126aba871165 1,3,26-36,38,40-75
+tests/compat/upgrade.mjs
+  s_e55190b31b2b4c::t_ce79f5fd060c31 1-57
+examples/workspace/src/screens/projects.tsx
+  s_e55190b31b2b4c::t_002f6e674fcdac 12-20,29-37,42,44,53,202-205,292-306
+examples/review-desk/package.json
+  s_e55190b31b2b4c::t_596c5d55a9e7bc 1-24
+apps/docs/src/docs/llms.ts
+  s_e55190b31b2b4c::t_d2fda90b78f825 96
+.github/actions/quality/action.yml
+  s_e55190b31b2b4c::t_5a7ef400fa1d02 28-32,34
+apps/docs/source-bundles.ts
+  s_e55190b31b2b4c::t_33b0c0828734d8 65-69
+tests/ui/candidate.mjs
+  s_e55190b31b2b4c::t_d137a3fe8ab04e 368-386
+  s_e55190b31b2b4c::t_fd97de08b9554e 1-367,387-391
+examples/solutions/directory.ts
+  s_e55190b31b2b4c::t_0f6cb5eec0b486 1-103
+tests/ui/theme.html
+  s_e55190b31b2b4c::t_bb34809505415e 16-18,84-91
+  s_e55190b31b2b4c::t_ffa62237563583 19,92-98
+examples/solutions/service.ts
+  s_e55190b31b2b4c::t_678c49dbaa72e2 1-96
+packages/ui/src/styles/theme.css
+  s_e55190b31b2b4c::t_eac0f5468cfacd 192,201,246,254,299,307
+scripts/test-review-desk.mjs
+  s_e55190b31b2b4c::t_5dfc16c1966cdf 11,16,67,75-123,125,128
+  s_e55190b31b2b4c::t_d61fd76c4f4007 1-10,12-15,17-66,68-74,124,126-127,129-133
+examples/solutions/inbox.tsx
+  s_e55190b31b2b4c::t_a52f12fb0b99d0 1-8
+examples/workspace/src/main.tsx
+  s_e55190b31b2b4c::t_513095f8f6bde8 183,186
+scripts/test-workspace.mjs
+  s_e55190b31b2b4c::t_513095f8f6bde8 251
+  s_e55190b31b2b4c::t_26d54d616e2c0d 176-179,181-182
+SCOPE-0.6.md
+  s_e55190b31b2b4c::t_3a4be9ab57111c 1-15,17-30,32-40,42-56,58-71,73-82,84-102,104-114,116-125,127-133
+  s_e55190b31b2b4c::t_139b1917ecde7a 16,31,41,57,72,83,103,115,126
+package.json
+  s_e55190b31b2b4c::t_703d12c6aaee0f 15-20
+scripts/test-registry.mjs
+  s_e55190b31b2b4c::t_531ff0778fb833 3,36-80,116-191
+examples/solutions/billing.tsx
+  s_e55190b31b2b4c::t_ca92d0b9da04da 1-82
+examples/solutions/data-workspace.tsx
+  s_e55190b31b2b4c::t_64a8cacf66acae 1-42
+examples/solutions/operations.test.ts
+  s_e55190b31b2b4c::t_79c7333c1f56c3 1-36
+examples/review-desk/README.md
+  s_e55190b31b2b4c::t_c6f377a967f691 1-16
+scripts/solutions.ts
+  s_e55190b31b2b4c::t_a6042b2517fe91 1-191
+packages/ui/src/agent/workspace.tsx
+  s_e55190b31b2b4c::t_58c47ca2c83004 7,354-355,440-446
+  s_e55190b31b2b4c::t_6cc419d8bca1b4 396
+examples/solutions/reviewer.ts
+  s_e55190b31b2b4c::t_c6092703d503e1 1-51
+tests/ui/theme.mjs
+  s_e55190b31b2b4c::t_149d64970bbd22 237-260
+  s_e55190b31b2b4c::t_9e3ce8f6b3c555 261-284
+examples/solutions/approvals.tsx
+  s_e55190b31b2b4c::t_722a77880854d8 1-110
+scripts/pack-starters.mjs
+  s_e55190b31b2b4c::t_513095f8f6bde8 53,72
+  s_e55190b31b2b4c::t_357971cc1371ee 1-52,54-71,73-78
+packages/ui/src/integrations/tanstack-table.tsx
+  s_e55190b31b2b4c::t_bf43290896b53a 44-45,54-55,57-66,84-89,400-409,441-489
+README.md
+  s_e55190b31b2b4c::t_7886d7c67ee3ee 315
+  s_e55190b31b2b4c::t_437fd9783cd7a6 316-323
+  s_e55190b31b2b4c::t_513095f8f6bde8 46-47,69-74,314,324
+scripts/voidmix.ts
+  s_e55190b31b2b4c::t_bd9c1520841f53 38-39,42-43,138-148,183,194-201,222-224,239-243,253-261,264,278-281,284-285,304-310,312,315,331-335,338,357-362,371-380,450-531,535,541-542,576-583,586-612,626,629-630,638,654-656,663-664,672-675,720-728,734-749,756-785,828-830,837-838
+examples/workspace/src/blocks/settings-agent.tsx
+  s_e55190b31b2b4c::t_ad6ed308a1479f 137,148-164
+examples/workspace/library.tsx
+  s_e55190b31b2b4c::t_533337b8568c58 530
+  s_e55190b31b2b4c::t_530d8c264cfa57 1-529,531-639
+.changeset/neutral-focus-native.md
+  s_e55190b31b2b4c::t_2f3e4c0e35ddee 1-5
+tests/ui/solution-matrix.mjs
+  s_e55190b31b2b4c::t_571c7f79d17cbf 1-38,42-49,56-60,63,65,68-103,105-111,126-129,131-138
+  s_e55190b31b2b4c::t_4ddc779c86e38f 39-41,50-55,61-62,64,66-67,104,112-125,130
+examples/solutions/chat.tsx
+  s_e55190b31b2b4c::t_453bc423e1a11e 1-571
+examples/review-desk/index.html
+  s_e55190b31b2b4c::t_c4a70a3546778f 1-12
+examples/review-desk/tsconfig.json
+  s_e55190b31b2b4c::t_cb64acc3670525 1-15
+packages/ui-native/src/tokens/colors.ts
+  s_e55190b31b2b4c::t_eae3585d2f353a 103,111,156,164
+examples/solutions/decisions.ts
+  s_e55190b31b2b4c::t_f8586251ba5339 1-47
+examples/solutions/developer.tsx
+  s_e55190b31b2b4c::t_53253b14a99da5 1-63
+examples/review-desk/vite.config.ts
+  s_e55190b31b2b4c::t_61665c0e43aae8 1-73
+packages/ui/src/upload.tsx
+  s_e55190b31b2b4c::t_661e662f200c5e 1-176
+apps/docs/content/workspace.mdx
+  s_e55190b31b2b4c::t_19cb2de872b3f9 10,23-45,48-56,64,70-78,84-96,115-132,135,149,151,153,155,157,169,171,173-176,178,190,200-202
+  s_e55190b31b2b4c::t_db5cccebe3773b 46,133,203-239
+  s_e55190b31b2b4c::t_3a093c6212c15a 8,97-114,159,161-165,167
+  s_e55190b31b2b4c::t_5cbddbed21d8fd 9,47,134
+examples/review-desk/src/styles.css
+  s_e55190b31b2b4c::t_2ec1b54d8cee4e 1-2
+scripts/test-templates.mjs
+  s_e55190b31b2b4c::t_13bceec629f33c 1,24,30,68-86,97,101,116-118,120
+examples/solutions/core.tsx
+  s_e55190b31b2b4c::t_2d833b1d364821 1-159
+scripts/check-downloads.mjs
+  s_e55190b31b2b4c::t_5dc0b1930650e5 1-133
+packages/ui/src/fields.tsx
+  s_e55190b31b2b4c::t_de6f488f927e5f 1-495
+examples/solutions/operations.ts
+  s_e55190b31b2b4c::t_9af5f12adbbcfc 1-200
+RELEASE-0.4.md
+  s_e55190b31b2b4c::t_85d2753e87e7e3 10,28
+  s_e55190b31b2b4c::t_0de74d2c812f22 1-9,11-27,29-44
+examples/solutions/app.tsx
+  s_e55190b31b2b4c::t_a9024b9609dffe 1-183
+examples/solutions/members.tsx
+  s_e55190b31b2b4c::t_e4e270f9263daa 1-100
+examples/solutions/agent-ops.tsx
+  s_e55190b31b2b4c::t_9d50f7404ef7d5 1-639
+examples/review-desk/src/main.tsx
+  s_e55190b31b2b4c::t_14150029338dfd 1-26
+SYMBOLS.md
+  s_e55190b31b2b4c::t_eb7af682bfaed2 24,39-57
+  s_e55190b31b2b4c::t_0de74d2c812f22 1-23,25-38,58-65
+packages/ui/tests/web-consumer.mjs
+  s_e55190b31b2b4c::t_00ca95fea315fd 208
+scripts/test-solutions.mjs
+  s_e55190b31b2b4c::t_b7a44b9e91ab31 1-329
+examples/workspace/library.html
+  s_e55190b31b2b4c::t_3b2c9062f3af9f 1-12
+.github/workflows/deploy-cloudflare.yml
+  s_e55190b31b2b4c::t_c4071e4f4801ed 51,53-70,74-76,78,84
+examples/solutions/settings.tsx
+  s_e55190b31b2b4c::t_64f41eda3670a6 1-68
+scripts/check-compat.mjs
+  s_e55190b31b2b4c::t_94ca5e9559b866 1-34
+apps/docs/workspace-preview.ts
+  s_e55190b31b2b4c::t_a92403b6b8115d 11-12,19,23-154,181-187,191,201-231,261-266,281-283,295-300,303-311,318-322
+scripts/starter-files.ts
+  s_e55190b31b2b4c::t_7b2bde396eaf62 1-93
+packages/ui/README.md
+  s_e55190b31b2b4c::t_513095f8f6bde8 18-25,142-169
+  s_e55190b31b2b4c::t_6eaf0ff9e9bc46 170
+examples/workspace/src/screens/team-directory.tsx
+  s_e55190b31b2b4c::t_bcfe90de5481e8 1,30-32,91,99-109,124,142,256-264
+tests/compat/0.5.json
+  s_e55190b31b2b4c::t_b8fcba7f083fdd 1-549
+VERIFICATION-0.6.md
+  s_e55190b31b2b4c::t_1bc2779b93c2f9 70,72
+  s_e55190b31b2b4c::t_56405d63b64b2a 1,5,7,9-13,15,17,19,21,23-28,30,32,34-42,44,46-50,52,54-59,61,63,65-66,74-85
+  s_e55190b31b2b4c::t_74b022c75525ea 2,4,6,8,14,16,18,20,22,29,31,33,43,45,62,64,67
+  s_e55190b31b2b4c::t_96611b392fe423 3,68-69,71
+  s_e55190b31b2b4c::t_e0b0113a59eb92 73
+  s_e55190b31b2b4c::t_939bb2e0127698 51,53,60
+packages/ui/src/symbols.tsx
+  s_e55190b31b2b4c::t_5e7684dd9201b7 1-76
+examples/solutions/auth.tsx
+  s_e55190b31b2b4c::t_81ab9600f49373 1-144
+ROADMAP.md
+  s_e55190b31b2b4c::t_dc1fa0b72ce5f2 1,3,5,7,9,11-14,16,18-22,24,26,28-32,34,36,38,40,42,44-49,51,53,55,57-60,62,64,66,68-72,74,76,78,80
+  s_e55190b31b2b4c::t_d14c17bff6db55 17,27,43,56
+examples/solutions/files.tsx
+  s_e55190b31b2b4c::t_470063443b25bf 1-153
+examples/solutions/projects.tsx
+  s_e55190b31b2b4c::t_dff84cb610fb98 1-166
+apps/docs/src/examples/hero-section.tsx
+  s_e55190b31b2b4c::t_db5cccebe3773b 21-40,42,44,75-76,78-79,88,91,95,126,133-134,142,145,153-154
+  s_e55190b31b2b4c::t_bac7780ff79f3e 1,41,43,84-87,89-90,92-94,96-106,108-121,144,146
+tests/ui/regressions.mjs
+  s_e55190b31b2b4c::t_9183b5bbb5ed67 41-66
+.changeset/complete-workflows.md
+  s_e55190b31b2b4c::t_8f3dd6e249cd3d 8-9
+  s_e55190b31b2b4c::t_96f718fdec972a 1-5
+  s_e55190b31b2b4c::t_58c47ca2c83004 6-7
+packages/ui/tests/symbols.test.tsx
+  s_e55190b31b2b4c::t_57cf3fe7dd936e 1-55
+RELEASE-0.6.md
+  s_e55190b31b2b4c::t_5ebcc1765e08c1 2,4,6,8,12,14,16,18,20,22,30,32,34,36-42,44-48,58,60,65,67,69,74,76,86,88,92-105,107-114,118
+  s_e55190b31b2b4c::t_d791623ba148f1 1,3,5,7,9-11,13,15,17,19,21,23,25-29,31,33,35,43,49-51,53-57,59,61-64,66,68,70-73,75,77,79-85,87,89-91,106,115-117,119-123
+  s_e55190b31b2b4c::t_69d4e29d563f24 24,52,78
+packages/ui/src/calendar.tsx
+  s_e55190b31b2b4c::t_7e25ff0ea1e8c5 132
+packages/ui/package.json
+  s_e55190b31b2b4c::t_f0a3f68220fc60 250-269
+turbo.json
+  s_e55190b31b2b4c::t_8b6db6bee0414b 34,43
+packages/ui-native/src/styles/theme.css
+  s_e55190b31b2b4c::t_303d8493488cca 44,52,94,102
+examples/solutions/approvals.test.ts
+  s_e55190b31b2b4c::t_6f32bd7b7c097f 1-25
+scripts/template-flows.mjs
+  s_e55190b31b2b4c::t_513095f8f6bde8 23
+  s_e55190b31b2b4c::t_ec5b90e960685a 1-22,24-245
+scripts/audit.mjs
+  s_e55190b31b2b4c::t_a453b675b931ca 79-80,85
+packages/ui/src/schedule.tsx
+  s_e55190b31b2b4c::t_35b336ea27586e 1-112
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "6c8f86841cce5b9f3a3ac3aaabfa317f0bf4da31",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
