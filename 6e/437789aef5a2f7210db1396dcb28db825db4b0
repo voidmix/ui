@@ -1,15 +1,11 @@
 VERIFICATION-0.6.md
-  s_e55190b31b2b4c::t_96611b392fe423 3,68-72
-  s_e55190b31b2b4c::t_e0b0113a59eb92 73
-.changeset/complete-workflows.md
-  s_e55190b31b2b4c::t_58c47ca2c83004 6-7
+  s_e55190b31b2b4c::t_2db0d740ca1842 3,68-73
 packages/ui/src/agent/workspace.tsx
-  s_e55190b31b2b4c::t_58c47ca2c83004 7,354-355,440-446
-  s_e55190b31b2b4c::t_6cc419d8bca1b4 396
+  s_e55190b31b2b4c::t_12ab5f2a0e2c7b 7,354-355,396,440-446
 tests/ui/theme.html
-  s_e55190b31b2b4c::t_ffa62237563583 16,81-87
+  s_e55190b31b2b4c::t_be1134a0c9cf7c 16,81-87
 tests/ui/theme.mjs
-  s_e55190b31b2b4c::t_9e3ce8f6b3c555 237-260
+  s_e55190b31b2b4c::t_2fe2827733eb53 237-260
 ---
 {
   "schema_version": "authorship/3.0.0",
