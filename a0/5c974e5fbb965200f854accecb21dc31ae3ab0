@@ -1,7 +1,45 @@
-apps/docs/src/docs/component-preview.tsx
-  s_77fbd70a9ac22e::t_a6fa9735ef0905 34,248-252,255-261,263-331,334-337,340-341,343-346,351-352,355,357,364-365,367,371,374
 apps/docs/src/docs/llms.ts
   s_77fbd70a9ac22e::t_40b9199852b32c 30-31
+apps/docs/src/docs/component-preview.tsx
+  s_77fbd70a9ac22e::t_a6fa9735ef0905 34,248-252,255-261,263-331,334-337,340-341,343-346,351-352,355,357,364-365,367,371,374
+README.md
+  s_e55190b31b2b4c::t_fa5eec7560e1ed 117
+apps/docs/content/components/data-table.mdx
+  s_e55190b31b2b4c::t_e365064b9fafbd 3
+apps/docs/content/mcp.mdx
+  s_e55190b31b2b4c::t_1dd31edda3a0e8 3,6-8,12-14,26-29,32,35,37-41,44-117,119,121,123-129,131,133,136-138,143,145-152,154
+apps/docs/src/docs/component-install-menu.tsx
+  s_e55190b31b2b4c::t_78b21fe5cb7e5b 1-8,10-11,13,35,43,46,70-71,73,75-80,84,99,103-139,141-154,156-168,170-210
+packages/ui/src/components/action-audit-log.tsx
+  s_c0d4acdeb23b1f::t_28e5adc71a454e 283,286,333,365-369,373,384,386-391,394,396-405,407,410,421
+packages/ui/src/components/approval-card.tsx
+  s_e55190b31b2b4c::t_feb63ff04dc67b 507,517,635
+packages/ui/src/components/artifact-preview.tsx
+  s_c0d4acdeb23b1f::t_4679a604c301e0 116-121,126,169-173,182
+packages/ui/src/components/comments-panel.tsx
+  s_c0d4acdeb23b1f::t_04dab83e8fdfb5 148
+packages/ui/src/components/data-table.tsx
+  s_e55190b31b2b4c::t_fbae22c48ada41 503,509
+packages/ui/src/components/decision-queue.tsx
+  s_e55190b31b2b4c::t_b7beeb19185cfb 141
+packages/ui/src/components/execution-tree.tsx
+  s_c0d4acdeb23b1f::t_804db6db26e41f 861,867,936
+packages/ui/src/components/experiment-card.tsx
+  s_c0d4acdeb23b1f::t_b34a7652d8b5d0 392,398,403,410,416
+packages/ui/src/components/otp-input.tsx
+  s_c0d4acdeb23b1f::t_483ba1ab7b0e59 456,461
+packages/ui/src/components/parallel-findings.tsx
+  s_c0d4acdeb23b1f::t_e1846324580942 283,288-291,294,299
+packages/ui/src/components/run-artifact-browser.tsx
+  s_e55190b31b2b4c::t_32aa45c255a8fa 1657,1682,1688,1693
+packages/ui/src/components/run-recap.tsx
+  s_c0d4acdeb23b1f::t_e21d73a4918062 454,491,509,519,522
+packages/ui/src/components/run-review-queue.tsx
+  s_e55190b31b2b4c::t_26a80da845b5e9 429
+scripts/preview-descriptions.json
+  s_e55190b31b2b4c::t_ce3e8e77b1259e 3,37,44,68,75,176
+tests/ui/docs.mjs
+  s_e55190b31b2b4c::t_d10dc8c03e5850 132-139,141-143,145-163,243-348,512
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -14,6 +52,22 @@ apps/docs/src/docs/llms.ts
         "tool": "codex",
         "id": "01a2549e-f545-7da0-8353-cc7ed505d5bd",
         "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_c0d4acdeb23b1f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a268f7-8940-7532-8388-23f6ac4a8019",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
       },
       "human_author": "Zack <heyloyep@gmail.com>"
     }
