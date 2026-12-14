@@ -1,15 +1,13 @@
-.changeset/composer-delivery-retries.md
-  s_e55190b31b2b4c::t_dcb370db5aec2a 1-5
 packages/ui/src/agent/workspace.tsx
-  s_e55190b31b2b4c::t_8c3314594cf3a2 7,324-328,334-336,352-354,358,363,457,462
+  s_e55190b31b2b4c::t_f9131dc029bdfc 7,324-328,334-336,352-354,358,363,457,462
 packages/ui/src/components/chat-composer.tsx
-  s_e55190b31b2b4c::t_78b67413e0b7c0 22,113-114,117,261,266,303
+  s_e55190b31b2b4c::t_d77f97544b3b37 22,113-114,117,261,266,303
 packages/ui/src/internal/use-composer-draft.ts
-  s_e55190b31b2b4c::t_dfe0b58fe30d39 1-23
+  s_e55190b31b2b4c::t_12a6dcc4656933 1-23
 tests/ui/fixtures.tsx
-  s_e55190b31b2b4c::t_6f6f6c03b03cfe 1,106-135,608
+  s_e55190b31b2b4c::t_af7216b5ff5317 1,106-135,608
 tests/ui/regressions.mjs
-  s_e55190b31b2b4c::t_9513c71e3eddd3 254-284
+  s_e55190b31b2b4c::t_28a132926fe65f 254-284
 ---
 {
   "schema_version": "authorship/3.0.0",
