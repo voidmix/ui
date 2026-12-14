@@ -1,13 +1,13 @@
 .github/workflows/release.yml
-  s_e55190b31b2b4c::t_8390616bb778cc 14,23,34-35,83-84
+  s_e55190b31b2b4c::t_58cc0e8313c6d0 14,23,34-35,83-84
 RELEASE-0.4.md
-  s_e55190b31b2b4c::t_e97acba0e90649 1-17
+  s_e55190b31b2b4c::t_41a8afdc64b228 1-17
 packages/ui/tests/release.test.ts
-  s_e55190b31b2b4c::t_77a25cdd362bd2 1-21
+  s_e55190b31b2b4c::t_a8ebbd10ece97f 1-21
 scripts/check-ui-release.mjs
-  s_e55190b31b2b4c::t_6a0861fbf98588 1-29
+  s_e55190b31b2b4c::t_b9c689ab278df2 1-29
 scripts/verify-release.mjs
-  s_e55190b31b2b4c::t_f18eefee2d37d7 35-36
+  s_e55190b31b2b4c::t_53acf2cc4aace0 35-36
 ---
 {
   "schema_version": "authorship/3.0.0",
