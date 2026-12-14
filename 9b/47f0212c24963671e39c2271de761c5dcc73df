@@ -1,0 +1,21 @@
+packages/ui/package.json
+  s_e55190b31b2b4c::t_232b6773606620 3
+packages/ui/CHANGELOG.md
+  s_e55190b31b2b4c::t_232b6773606620 3-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "9b47f0212c24963671e39c2271de761c5dcc73df",
+  "prompts": {},
+  "sessions": {
+    "s_e55190b31b2b4c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26aaa-d752-7e80-9400-c84c24230650",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
