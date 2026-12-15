@@ -1,7 +1,7 @@
-examples/workspace/library.tsx
-  s_e55190b31b2b4c::t_873eb6ca4a8f93 530
 tests/ui/candidate.mjs
   s_e55190b31b2b4c::t_bfa3789da013de 368-386
+examples/workspace/library.tsx
+  s_e55190b31b2b4c::t_873eb6ca4a8f93 530
 ---
 {
   "schema_version": "authorship/3.0.0",
