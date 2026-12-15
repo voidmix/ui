@@ -1,21 +1,21 @@
-packages/ui/src/components/run-recap.tsx
-  s_c0d4acdeb23b1f::t_2062445ac11346 5,130-133,256-263,355
-packages/ui/tests/fixtures/font.css
-  s_c0d4acdeb23b1f::t_a344d0cfed6a28 8-13
-  s_c0d4acdeb23b1f::t_e3e38a250755c4 1-7
 packages/ui/tests/browser.mjs
   s_c0d4acdeb23b1f::t_2062445ac11346 71
   s_c0d4acdeb23b1f::t_c58337cf56f02e 105-110
 .changeset/nice-cameras-make.md
   s_c0d4acdeb23b1f::t_2062445ac11346 5
-packages/ui/tests/fixtures/fixture.css
-  s_c0d4acdeb23b1f::t_c58337cf56f02e 1-17
-packages/ui/tests/fixtures/main.tsx
-  s_c0d4acdeb23b1f::t_e3e38a250755c4 1
-  s_c0d4acdeb23b1f::t_c58337cf56f02e 12,92-94
+packages/ui/src/components/run-recap.tsx
+  s_c0d4acdeb23b1f::t_2062445ac11346 5,130-133,256-263,355
 packages/ui/tests/agent.test.tsx
   s_c0d4acdeb23b1f::t_2062445ac11346 3,66-77
   s_c0d4acdeb23b1f::t_443df31d02da63 78
+packages/ui/tests/fixtures/fixture.css
+  s_c0d4acdeb23b1f::t_c58337cf56f02e 1-17
+packages/ui/tests/fixtures/font.css
+  s_c0d4acdeb23b1f::t_a344d0cfed6a28 8-13
+  s_c0d4acdeb23b1f::t_e3e38a250755c4 1-7
+packages/ui/tests/fixtures/main.tsx
+  s_c0d4acdeb23b1f::t_c58337cf56f02e 12,92-94
+  s_c0d4acdeb23b1f::t_e3e38a250755c4 1
 ---
 {
   "schema_version": "authorship/3.0.0",
