@@ -1,11 +1,11 @@
-SCOPE-0.6.md
-  s_e55190b31b2b4c::t_974b7409f6073c 123-129
-VERIFICATION-0.6.md
-  s_e55190b31b2b4c::t_6aff2496da9e16 40,42-55
-scripts/test-review-desk.mjs
-  s_e55190b31b2b4c::t_a46e6a47a03992 11,16,67,75-123,125,128
 tests/ui/solution-matrix.mjs
   s_e55190b31b2b4c::t_653416d2ce3fb7 39-41,50-55,61-62,64,66-67,104,112-125,130
+scripts/test-review-desk.mjs
+  s_e55190b31b2b4c::t_a46e6a47a03992 11,16,67,75-123,125,128
+SCOPE-0.6.md
+  s_e55190b31b2b4c::t_1eee3a75463cda 123-129
+VERIFICATION-0.6.md
+  s_e55190b31b2b4c::t_dfb8baac189ade 40,42-55
 ---
 {
   "schema_version": "authorship/3.0.0",
