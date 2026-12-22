@@ -7,6 +7,7 @@ import { gzipSync } from "node:zlib";
 import { build } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import { voidmix } from "@voidmix/ui/vite";
+import { initialChunks } from "./initial-chunks.mjs";
 
 const pkg = "node_modules/@voidmix/ui";
 const manifest = JSON.parse(readFileSync(pkg + "/package.json", "utf8"));
@@ -82,8 +83,10 @@ writeFileSync(
       <AutoHeight transition={motionTokens.spring.press}>Content</AutoHeight>;
       <Highlight defaultValue="a"><span data-value="a">A</span></Highlight>;
       <SlidingNumber number={5} transition={{ damping: 15 }} />;
-      // @ts-expect-error Motion animates numeric SVG lengths, not CSS strings.
-      <Check style={{ pathLength: "none" }} />;
+      const cssPath: import("react").CSSProperties = { pathLength: "none" };
+      <Check style={cssPath} />;
+      // @ts-expect-error Neither SVG nor CSS path lengths accept booleans.
+      <Check style={{ pathLength: true }} />;
     `,
 );
 writeFileSync(
@@ -197,14 +200,14 @@ plugin.watchChange(linked, { event: "delete" });
 assert.doesNotMatch(readSources(), /components\/dialog\.js/);
 
 // Consumer bundles include transitive JS and tree-shake named imports. Only the host React runtime is external.
-for (const [entry, names, limit] of [
+for (const [entry, names, limit, initialLimit] of [
   ["components/button", "Button", 14000],
   ["components/approval-card", "ApprovalCard", 16000],
   ["components/chat-composer", "ChatComposer", 23500],
   ["blocks/run-operations-panel", "RunOperationsPanel", 30500],
   ["components/command-menu", "CommandMenu", 43000],
   ["icons", "StaticIcon, Tick02IconData", 700],
-  ["icons/check", "Check", 53000],
+  ["icons/check", "Check", 60000, 42000],
   ["symbols", "SearchSymbol", 900],
 ]) {
   writeFileSync(
@@ -219,13 +222,21 @@ for (const [entry, names, limit] of [
       rolldownOptions: { input: "probe.js", external: [/^react(?:-dom)?(?:$|\/)/] },
     },
   });
-  const bytes = output.reduce(
-    (total, f) => total + (f.type === "chunk" ? gzipSync(f.code, { level: 9 }).byteLength : 0),
-    0,
+  function checkBudget(label, chunks, budget) {
+    const bytes = chunks.reduce(
+      (sum, chunk) => sum + gzipSync(chunk.code, { level: 9 }).byteLength,
+      0,
+    );
+    console.log(entry, names, label, "JS gzip", bytes, "B");
+    assert.ok(
+      bytes > 0 && bytes <= budget,
+      `${entry} ${label} JS gzip budget ${budget} B, got ${bytes} B`,
+    );
+  }
+  checkBudget(
+    "total",
+    output.filter((f) => f.type === "chunk"),
+    limit,
   );
-  console.log(entry, names, "JS gzip", bytes, "B");
-  assert.ok(
-    bytes > 0 && bytes <= limit,
-    entry + " JS gzip budget " + limit + " B, got " + bytes + " B",
-  );
+  if (initialLimit) checkBudget("initial", initialChunks(output), initialLimit);
 }

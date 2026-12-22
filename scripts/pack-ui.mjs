@@ -52,8 +52,9 @@ function resolveStylesheet(id, base) {
 }
 
 async function compilePackage(distDir) {
+  const cwd = join(root, "packages/ui");
   await tsdownBuild({
-    cwd: join(root, "packages/ui"),
+    cwd,
     entry: ["src/**/*.{ts,tsx}", "!src/**/*.d.ts"],
     unbundle: true,
     format: "esm",
@@ -71,58 +72,10 @@ async function compilePackage(distDir) {
     },
     logLevel: "warn",
   });
-  await compileMotionTypes(distDir);
-}
 
-// Motion 14 inherits pathLength from both CSSProperties (string in csstype 3.2.4)
-// and SVGPathProperties (number). Bundle just the affected declarations, keeping
-// the SVG animation type and leaving the runtime and React's CSS types untouched.
-async function compileMotionTypes(distDir) {
-  const cwd = join(root, "packages/ui");
   const ui = createRequire(join(cwd, "package.json"));
   const motion = createRequire(ui.resolve("motion/package.json"));
   const framerDir = dirname(motion.resolve("framer-motion/package.json"));
-  await tsdownBuild({
-    cwd,
-    entry: [
-      "src/icons/*.{ts,tsx}",
-      "src/motion/{auto-height,highlight,sliding-number}.tsx",
-      "src/ui/motion-utils.ts",
-    ],
-    format: "esm",
-    platform: "neutral",
-    dts: { dtsOnly: true },
-    clean: false,
-    outDir: distDir,
-    tsconfig: "tsconfig.json",
-    deps: { dts: { alwaysBundle: [/^@animate-ui\//, /^motion\/react$/, /^framer-motion$/] } },
-    plugins: [
-      {
-        name: "voidmix-motion-types",
-        enforce: "pre",
-        load(id) {
-          if (id.endsWith("/motion/dist/react.d.ts")) {
-            // Select named types so the React barrel doesn't pull in the entire library.
-            return `
-              export { HTMLMotionProps, SVGMotionProps, UseInViewOptions } from "framer-motion";
-              export { LegacyAnimationControls, Variants, SpringOptions, Transition, TargetAndTransition } from "motion";
-            `;
-          }
-          if (!id.endsWith("/framer-motion/dist/index.d.ts")) return;
-          const source = readFileSync(id, "utf8");
-          const fixed = source.replace(
-            "type MotionCSS = MakeMotion<Omit<CSSProperties,",
-            "type MotionCSS = MakeMotion<Omit<CSSProperties, keyof SVGPathProperties |",
-          );
-          if (fixed === source)
-            throw new Error("Review the MotionStyle compatibility fix after upgrading Motion.");
-          // The public motion entry re-exports both modules, even in isolated installs.
-          return fixed.replaceAll(/from ['"]motion-(?:dom|utils)['"]/g, 'from "motion"');
-        },
-      },
-    ],
-    logLevel: "warn",
-  });
   const animateDir = dirname(ui.resolve("@animate-ui/react/package.json"));
   cpSync(join(animateDir, "LICENSE.md"), join(distDir, "LICENSE-animate-ui.md"));
   cpSync(join(framerDir, "LICENSE.md"), join(distDir, "LICENSE-framer-motion.md"));

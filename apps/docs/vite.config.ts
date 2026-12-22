@@ -96,6 +96,11 @@ export default defineConfig(({ command }) => ({
     alias: [
       { find: "@", replacement: resolve(appDir, "src") },
       { find: "collections", replacement: resolve(appDir, ".source") },
+      // Keep icons from lazy previews out of the initial page bundle.
+      {
+        find: /^@hugeicons\/core-free-icons$/,
+        replacement: "@hugeicons/core-free-icons/index.barrel",
+      },
       { find: /^react-native$/, replacement: resolve(appDir, "src/docs/rnw-bridge.tsx") },
       { find: /^uniwind$/, replacement: resolve(appDir, "src/docs/uniwind-shim.ts") },
     ],

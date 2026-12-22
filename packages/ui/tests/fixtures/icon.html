@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Animated icon consumer</title>
+  </head>
+  <body>
+    <button aria-label="Confirm"></button>
+    <script type="module">
+      import { createElement } from "react";
+      import { createRoot } from "react-dom/client";
+      import { Check } from "@voidmix/ui/icons/check";
+
+      createRoot(document.querySelector("button")).render(
+        createElement(Check, { animateOnHover: true }),
+      );
+    </script>
+  </body>
+</html>

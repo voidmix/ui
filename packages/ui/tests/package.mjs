@@ -228,7 +228,9 @@ assert.match(html, /<svg[^>]*data-static-icon/);
     cwd: temp,
     stdio: "inherit",
   });
-  copyFileSync(join(import.meta.dir, "web-consumer.mjs"), join(temp, "web-consumer.mjs"));
+  for (const file of ["web-consumer.mjs", "initial-chunks.mjs"]) {
+    copyFileSync(join(import.meta.dir, file), join(temp, file));
+  }
   execFileSync("node", ["web-consumer.mjs", join(root, "node_modules/.bin/tsc")], {
     cwd: temp,
     stdio: "inherit",
