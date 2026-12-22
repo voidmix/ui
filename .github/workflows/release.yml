@@ -31,8 +31,6 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: "22"
-      - name: Verify canary ancestry and package version
-        run: node scripts/check-ui-release.mjs > "$RUNNER_TEMP/ui-notes.md"
       - name: Check if version needs publishing
         id: check
         shell: bash
@@ -50,6 +48,10 @@ jobs:
             echo "${TAG} is not yet on npm; proceeding with release."
             echo "should_release=true" >> "$GITHUB_OUTPUT"
           fi
+      # A dependency-only canary push still has the previous release's version and tag.
+      - name: Verify canary ancestry and package version
+        if: steps.check.outputs.should_release == 'true' || github.run_attempt > 1 || github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
+        run: node scripts/check-ui-release.mjs > "$RUNNER_TEMP/ui-notes.md"
       - name: Upgrade npm for OIDC trusted publishing
         if: steps.check.outputs.should_release == 'true'
         run: npm install -g npm@latest
