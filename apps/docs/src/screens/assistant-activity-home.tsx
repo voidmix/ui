@@ -3,14 +3,12 @@
 import "./assistant-activity-home.css";
 import { getActiveElement } from "@voidmix/ui/lib/dom";
 import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
-import {
-  Activity01Icon,
-  BubbleChatIcon,
-  Calendar03Icon,
-  ChatEdit01Icon,
-  Clock01Icon,
-  File01Icon,
-} from "@hugeicons/core-free-icons";
+import Activity01Icon from "@hugeicons/core-free-icons/Activity01Icon";
+import BubbleChatIcon from "@hugeicons/core-free-icons/BubbleChatIcon";
+import Calendar03Icon from "@hugeicons/core-free-icons/Calendar03Icon";
+import ChatEdit01Icon from "@hugeicons/core-free-icons/ChatEdit01Icon";
+import Clock01Icon from "@hugeicons/core-free-icons/Clock01Icon";
+import File01Icon from "@hugeicons/core-free-icons/File01Icon";
 import { Button } from "@voidmix/ui/components/button";
 import { NewConversationScreen, type NewConversationScreenProps } from "./new-conversation";
 import { EmptyState, Icon, Loading, Skeleton, fileGlyph } from "./workspace-shell";

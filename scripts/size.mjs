@@ -14,6 +14,7 @@ const externals = [
   "@animate-ui/react",
   "@base-ui/react",
   "@hugeicons/core-free-icons",
+  "@hugeicons/core-free-icons/*",
   "@hugeicons/react",
   "@voidmix/themes",
   "base-cmdk",

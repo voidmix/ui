@@ -2,19 +2,17 @@
 
 import "./personal-preferences.css";
 import { useMemo, useRef, useState } from "react";
-import {
-  BubbleChatIcon,
-  Cancel01Icon,
-  ComputerIcon,
-  GlobalSearchIcon,
-  Image01Icon,
-  InformationCircleIcon,
-  Moon02Icon,
-  SparklesIcon,
-  Brain01Icon,
-  Sun03Icon,
-  Tick02Icon,
-} from "@hugeicons/core-free-icons";
+import BubbleChatIcon from "@hugeicons/core-free-icons/BubbleChatIcon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import ComputerIcon from "@hugeicons/core-free-icons/ComputerIcon";
+import GlobalSearchIcon from "@hugeicons/core-free-icons/GlobalSearchIcon";
+import Image01Icon from "@hugeicons/core-free-icons/Image01Icon";
+import InformationCircleIcon from "@hugeicons/core-free-icons/InformationCircleIcon";
+import Moon02Icon from "@hugeicons/core-free-icons/Moon02Icon";
+import SparklesIcon from "@hugeicons/core-free-icons/SparklesIcon";
+import Brain01Icon from "@hugeicons/core-free-icons/Brain01Icon";
+import Sun03Icon from "@hugeicons/core-free-icons/Sun03Icon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
 import type { IconSvgElement } from "@hugeicons/react";
 import { Button } from "@voidmix/ui/components/button";
 import { TextArea } from "@voidmix/ui/components/text-area";

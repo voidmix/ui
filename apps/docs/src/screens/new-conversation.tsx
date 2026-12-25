@@ -5,26 +5,24 @@ import { useEffect, useRef, useState, type ReactNode, type RefObject } from "rea
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "@voidmix/ui/lib/use-isomorphic-layout-effect";
 import { ThinkingState, type ThinkingStep } from "@voidmix/ui/components/thinking-state";
 import type { IconSvgElement } from "@hugeicons/react";
-import {
-  AiBrain01Icon,
-  AiMagicIcon,
-  ArrowDown01Icon,
-  Cancel01Icon,
-  FolderOpenIcon,
-  Globe02Icon,
-  PencilEdit02Icon,
-  SparklesIcon,
-  ArrowUp02Icon,
-  ChartColumnIcon,
-  File01Icon,
-  Image01Icon,
-  Mic01Icon,
-  Plug01Icon,
-  PlusSignIcon,
-  Table01Icon,
-  Telescope01Icon,
-  UserAdd01Icon,
-} from "@hugeicons/core-free-icons";
+import AiBrain01Icon from "@hugeicons/core-free-icons/AiBrain01Icon";
+import AiMagicIcon from "@hugeicons/core-free-icons/AiMagicIcon";
+import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import FolderOpenIcon from "@hugeicons/core-free-icons/FolderOpenIcon";
+import Globe02Icon from "@hugeicons/core-free-icons/Globe02Icon";
+import PencilEdit02Icon from "@hugeicons/core-free-icons/PencilEdit02Icon";
+import SparklesIcon from "@hugeicons/core-free-icons/SparklesIcon";
+import ArrowUp02Icon from "@hugeicons/core-free-icons/ArrowUp02Icon";
+import ChartColumnIcon from "@hugeicons/core-free-icons/ChartColumnIcon";
+import File01Icon from "@hugeicons/core-free-icons/File01Icon";
+import Image01Icon from "@hugeicons/core-free-icons/Image01Icon";
+import Mic01Icon from "@hugeicons/core-free-icons/Mic01Icon";
+import Plug01Icon from "@hugeicons/core-free-icons/Plug01Icon";
+import PlusSignIcon from "@hugeicons/core-free-icons/PlusSignIcon";
+import Table01Icon from "@hugeicons/core-free-icons/Table01Icon";
+import Telescope01Icon from "@hugeicons/core-free-icons/Telescope01Icon";
+import UserAdd01Icon from "@hugeicons/core-free-icons/UserAdd01Icon";
 import { TranslucentFolder } from "@voidmix/ui/illustrations/translucent-folder";
 import {
   WorkspaceShellScreen,

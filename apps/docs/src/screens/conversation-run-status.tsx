@@ -2,13 +2,11 @@
 
 import "./conversation-run-status.css";
 import { useEffect, useId, useRef, useState } from "react";
-import {
-  ArrowDown01Icon,
-  CheckListIcon,
-  File01Icon,
-  PackageIcon,
-  Tick02Icon,
-} from "@hugeicons/core-free-icons";
+import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
+import CheckListIcon from "@hugeicons/core-free-icons/CheckListIcon";
+import File01Icon from "@hugeicons/core-free-icons/File01Icon";
+import PackageIcon from "@hugeicons/core-free-icons/PackageIcon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
 import { Badge } from "@voidmix/ui/components/badge";
 import { Button } from "@voidmix/ui/components/button";
 import { ChatComposer } from "@voidmix/ui/components/chat-composer";

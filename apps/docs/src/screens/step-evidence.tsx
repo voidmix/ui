@@ -29,32 +29,30 @@ import {
   type PointerEvent,
 } from "react";
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "@voidmix/ui/lib/use-isomorphic-layout-effect";
-import {
-  Alert02Icon,
-  Calendar03Icon,
-  CheckmarkCircle02Icon,
-  Globe02Icon,
-  Note01Icon,
-  TextAlignLeftIcon,
-  TextFontIcon,
-  ArrowLeft01Icon,
-  ArrowUp02Icon,
-  Clock01Icon,
-  CodeIcon,
-  DashboardSquare01Icon,
-  Database01Icon,
-  File02Icon,
-  GitCompareIcon,
-  PencilEdit02Icon,
-  PlayCircleIcon,
-  PlayIcon,
-  RepeatIcon,
-  Search01Icon,
-  Tick02Icon,
-  ToolsIcon,
-  UserMultiple02Icon,
-  WorkflowSquare01Icon,
-} from "@hugeicons/core-free-icons";
+import Alert02Icon from "@hugeicons/core-free-icons/Alert02Icon";
+import Calendar03Icon from "@hugeicons/core-free-icons/Calendar03Icon";
+import CheckmarkCircle02Icon from "@hugeicons/core-free-icons/CheckmarkCircle02Icon";
+import Globe02Icon from "@hugeicons/core-free-icons/Globe02Icon";
+import Note01Icon from "@hugeicons/core-free-icons/Note01Icon";
+import TextAlignLeftIcon from "@hugeicons/core-free-icons/TextAlignLeftIcon";
+import TextFontIcon from "@hugeicons/core-free-icons/TextFontIcon";
+import ArrowLeft01Icon from "@hugeicons/core-free-icons/ArrowLeft01Icon";
+import ArrowUp02Icon from "@hugeicons/core-free-icons/ArrowUp02Icon";
+import Clock01Icon from "@hugeicons/core-free-icons/Clock01Icon";
+import CodeIcon from "@hugeicons/core-free-icons/CodeIcon";
+import DashboardSquare01Icon from "@hugeicons/core-free-icons/DashboardSquare01Icon";
+import Database01Icon from "@hugeicons/core-free-icons/Database01Icon";
+import File02Icon from "@hugeicons/core-free-icons/File02Icon";
+import GitCompareIcon from "@hugeicons/core-free-icons/GitCompareIcon";
+import PencilEdit02Icon from "@hugeicons/core-free-icons/PencilEdit02Icon";
+import PlayCircleIcon from "@hugeicons/core-free-icons/PlayCircleIcon";
+import PlayIcon from "@hugeicons/core-free-icons/PlayIcon";
+import RepeatIcon from "@hugeicons/core-free-icons/RepeatIcon";
+import Search01Icon from "@hugeicons/core-free-icons/Search01Icon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
+import ToolsIcon from "@hugeicons/core-free-icons/ToolsIcon";
+import UserMultiple02Icon from "@hugeicons/core-free-icons/UserMultiple02Icon";
+import WorkflowSquare01Icon from "@hugeicons/core-free-icons/WorkflowSquare01Icon";
 import type { IconSvgElement } from "@hugeicons/react";
 import {
   WorkspaceShellScreen,

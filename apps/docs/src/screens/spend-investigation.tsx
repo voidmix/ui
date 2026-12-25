@@ -3,14 +3,12 @@
 import "./spend-investigation.css";
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Switch } from "@voidmix/ui/components/switch";
-import {
-  ArrowUpRight01Icon,
-  ChartLineData02Icon,
-  Copy01Icon,
-  Download04Icon,
-  RefreshIcon,
-  ThumbsUpIcon,
-} from "@hugeicons/core-free-icons";
+import ArrowUpRight01Icon from "@hugeicons/core-free-icons/ArrowUpRight01Icon";
+import ChartLineData02Icon from "@hugeicons/core-free-icons/ChartLineData02Icon";
+import Copy01Icon from "@hugeicons/core-free-icons/Copy01Icon";
+import Download04Icon from "@hugeicons/core-free-icons/Download04Icon";
+import RefreshIcon from "@hugeicons/core-free-icons/RefreshIcon";
+import ThumbsUpIcon from "@hugeicons/core-free-icons/ThumbsUpIcon";
 import { ChatComposer } from "@voidmix/ui/components/chat-composer";
 import { TrendChart, type TrendSeries } from "@voidmix/ui/components/trend-chart";
 import { ModelUsage } from "@voidmix/ui/components/model-usage";

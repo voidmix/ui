@@ -1,4 +1,4 @@
-import { PlayIcon } from "@hugeicons/core-free-icons";
+import PlayIcon from "@hugeicons/core-free-icons/PlayIcon";
 import type { WfBlock, WfGroup, WfStep, WfTable } from "../conversation-to-workflow";
 
 /* ---------- The sample workflow – replace with your own ---------- */

@@ -17,21 +17,19 @@ import {
   type RefObject,
 } from "react";
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "@voidmix/ui/lib/use-isomorphic-layout-effect";
-import {
-  ArrowLeft01Icon,
-  ArrowTurnBackwardIcon,
-  Cancel01Icon,
-  Brain02Icon,
-  CheckListIcon,
-  CheckmarkCircle02Icon,
-  HelpCircleIcon,
-  InboxIcon,
-  LayoutGridIcon,
-  Message01Icon,
-  Settings01Icon,
-  SplitIcon,
-  Tick02Icon,
-} from "@hugeicons/core-free-icons";
+import ArrowLeft01Icon from "@hugeicons/core-free-icons/ArrowLeft01Icon";
+import ArrowTurnBackwardIcon from "@hugeicons/core-free-icons/ArrowTurnBackwardIcon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import Brain02Icon from "@hugeicons/core-free-icons/Brain02Icon";
+import CheckListIcon from "@hugeicons/core-free-icons/CheckListIcon";
+import CheckmarkCircle02Icon from "@hugeicons/core-free-icons/CheckmarkCircle02Icon";
+import HelpCircleIcon from "@hugeicons/core-free-icons/HelpCircleIcon";
+import InboxIcon from "@hugeicons/core-free-icons/InboxIcon";
+import LayoutGridIcon from "@hugeicons/core-free-icons/LayoutGridIcon";
+import Message01Icon from "@hugeicons/core-free-icons/Message01Icon";
+import Settings01Icon from "@hugeicons/core-free-icons/Settings01Icon";
+import SplitIcon from "@hugeicons/core-free-icons/SplitIcon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
 import type { IconSvgElement } from "@hugeicons/react";
 import { Button } from "@voidmix/ui/components/button";
 import {

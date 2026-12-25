@@ -12,21 +12,19 @@ import {
 } from "react";
 import { Switch } from "@voidmix/ui/components/switch";
 import type { IconSvgElement } from "@hugeicons/react";
-import {
-  Analytics01Icon,
-  ArrowLeft01Icon,
-  ArrowRight01Icon,
-  BubbleChatIcon,
-  Cancel01Icon,
-  ChartColumnIcon,
-  Copy01Icon,
-  CustomerSupportIcon,
-  DashboardSquare02Icon,
-  Home01Icon,
-  Link01Icon,
-  Tick02Icon,
-  UserSearch01Icon,
-} from "@hugeicons/core-free-icons";
+import Analytics01Icon from "@hugeicons/core-free-icons/Analytics01Icon";
+import ArrowLeft01Icon from "@hugeicons/core-free-icons/ArrowLeft01Icon";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import BubbleChatIcon from "@hugeicons/core-free-icons/BubbleChatIcon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import ChartColumnIcon from "@hugeicons/core-free-icons/ChartColumnIcon";
+import Copy01Icon from "@hugeicons/core-free-icons/Copy01Icon";
+import CustomerSupportIcon from "@hugeicons/core-free-icons/CustomerSupportIcon";
+import DashboardSquare02Icon from "@hugeicons/core-free-icons/DashboardSquare02Icon";
+import Home01Icon from "@hugeicons/core-free-icons/Home01Icon";
+import Link01Icon from "@hugeicons/core-free-icons/Link01Icon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
+import UserSearch01Icon from "@hugeicons/core-free-icons/UserSearch01Icon";
 import { Button } from "@voidmix/ui/components/button";
 import { SegmentedControl } from "@voidmix/ui/components/segmented-control";
 import {

@@ -25,23 +25,21 @@ import {
   type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
-import {
-  Add01Icon,
-  ArrowTurnBackwardIcon,
-  CpuIcon,
-  DashboardSquare01Icon,
-  FileEditIcon,
-  GitBranchIcon,
-  PauseIcon,
-  PlayCircleIcon,
-  PlayIcon,
-  Rocket01Icon,
-  Shield01Icon,
-  SlidersHorizontalIcon,
-  Tick02Icon,
-  UserMultiple02Icon,
-  Wrench01Icon,
-} from "@hugeicons/core-free-icons";
+import Add01Icon from "@hugeicons/core-free-icons/Add01Icon";
+import ArrowTurnBackwardIcon from "@hugeicons/core-free-icons/ArrowTurnBackwardIcon";
+import CpuIcon from "@hugeicons/core-free-icons/CpuIcon";
+import DashboardSquare01Icon from "@hugeicons/core-free-icons/DashboardSquare01Icon";
+import FileEditIcon from "@hugeicons/core-free-icons/FileEditIcon";
+import GitBranchIcon from "@hugeicons/core-free-icons/GitBranchIcon";
+import PauseIcon from "@hugeicons/core-free-icons/PauseIcon";
+import PlayCircleIcon from "@hugeicons/core-free-icons/PlayCircleIcon";
+import PlayIcon from "@hugeicons/core-free-icons/PlayIcon";
+import Rocket01Icon from "@hugeicons/core-free-icons/Rocket01Icon";
+import Shield01Icon from "@hugeicons/core-free-icons/Shield01Icon";
+import SlidersHorizontalIcon from "@hugeicons/core-free-icons/SlidersHorizontalIcon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
+import UserMultiple02Icon from "@hugeicons/core-free-icons/UserMultiple02Icon";
+import Wrench01Icon from "@hugeicons/core-free-icons/Wrench01Icon";
 import type { IconSvgElement } from "@hugeicons/react";
 import {
   WorkspaceShellScreen,

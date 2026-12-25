@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowUpRight01Icon, Layers01Icon } from "@hugeicons/core-free-icons";
+import ArrowUpRight01Icon from "@hugeicons/core-free-icons/ArrowUpRight01Icon";
+import Layers01Icon from "@hugeicons/core-free-icons/Layers01Icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { type ReactNode, useId, useMemo, useRef, useState } from "react";
 import { useIsomorphicLayoutEffect } from "../lib/use-isomorphic-layout-effect";

@@ -6,23 +6,21 @@ import "./action-history.css";
 import { refundBatch, refundRequests, readyRefundTotal } from "./internal/refund-review";
 import { getActiveElement } from "@voidmix/ui/lib/dom";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import {
-  Activity01Icon,
-  Analytics01Icon,
-  ArrowRight01Icon,
-  ArrowTurnBackwardIcon,
-  Brain02Icon,
-  Calendar03Icon,
-  CheckListIcon,
-  Globe02Icon,
-  InboxIcon,
-  LockIcon,
-  Message01Icon,
-  Search01Icon,
-  Settings01Icon,
-  Shield01Icon,
-  Task01Icon,
-} from "@hugeicons/core-free-icons";
+import Activity01Icon from "@hugeicons/core-free-icons/Activity01Icon";
+import Analytics01Icon from "@hugeicons/core-free-icons/Analytics01Icon";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import ArrowTurnBackwardIcon from "@hugeicons/core-free-icons/ArrowTurnBackwardIcon";
+import Brain02Icon from "@hugeicons/core-free-icons/Brain02Icon";
+import Calendar03Icon from "@hugeicons/core-free-icons/Calendar03Icon";
+import CheckListIcon from "@hugeicons/core-free-icons/CheckListIcon";
+import Globe02Icon from "@hugeicons/core-free-icons/Globe02Icon";
+import InboxIcon from "@hugeicons/core-free-icons/InboxIcon";
+import LockIcon from "@hugeicons/core-free-icons/LockIcon";
+import Message01Icon from "@hugeicons/core-free-icons/Message01Icon";
+import Search01Icon from "@hugeicons/core-free-icons/Search01Icon";
+import Settings01Icon from "@hugeicons/core-free-icons/Settings01Icon";
+import Shield01Icon from "@hugeicons/core-free-icons/Shield01Icon";
+import Task01Icon from "@hugeicons/core-free-icons/Task01Icon";
 import type { IconSvgElement } from "@hugeicons/react";
 import {
   WorkspaceShellScreen,

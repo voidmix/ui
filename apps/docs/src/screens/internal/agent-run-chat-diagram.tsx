@@ -2,16 +2,14 @@
 
 import { gridStep } from "./canvas";
 import { Button as BaseButton } from "@base-ui/react/button";
-import {
-  Alert02Icon,
-  Cancel01Icon,
-  FitToScreenIcon,
-  MinusSignIcon,
-  PlusSignIcon,
-  PresentationBarChart01Icon,
-  RepeatIcon,
-  Tick02Icon,
-} from "@hugeicons/core-free-icons";
+import Alert02Icon from "@hugeicons/core-free-icons/Alert02Icon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import FitToScreenIcon from "@hugeicons/core-free-icons/FitToScreenIcon";
+import MinusSignIcon from "@hugeicons/core-free-icons/MinusSignIcon";
+import PlusSignIcon from "@hugeicons/core-free-icons/PlusSignIcon";
+import PresentationBarChart01Icon from "@hugeicons/core-free-icons/PresentationBarChart01Icon";
+import RepeatIcon from "@hugeicons/core-free-icons/RepeatIcon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
 import { animate, motion, useReducedMotion } from "motion/react";
 import {
   useEffect,

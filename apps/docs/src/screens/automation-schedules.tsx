@@ -6,21 +6,19 @@ import { getActiveElement } from "@voidmix/ui/lib/dom";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Switch as UiSwitch } from "@voidmix/ui/components/switch";
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "@voidmix/ui/lib/use-isomorphic-layout-effect";
-import {
-  Analytics01Icon,
-  ArrowTurnBackwardIcon,
-  Brain02Icon,
-  Calendar03Icon,
-  CheckListIcon,
-  InboxIcon,
-  Message01Icon,
-  PauseIcon,
-  PlayIcon,
-  RepeatIcon,
-  Settings01Icon,
-  Shield01Icon,
-  Task01Icon,
-} from "@hugeicons/core-free-icons";
+import Analytics01Icon from "@hugeicons/core-free-icons/Analytics01Icon";
+import ArrowTurnBackwardIcon from "@hugeicons/core-free-icons/ArrowTurnBackwardIcon";
+import Brain02Icon from "@hugeicons/core-free-icons/Brain02Icon";
+import Calendar03Icon from "@hugeicons/core-free-icons/Calendar03Icon";
+import CheckListIcon from "@hugeicons/core-free-icons/CheckListIcon";
+import InboxIcon from "@hugeicons/core-free-icons/InboxIcon";
+import Message01Icon from "@hugeicons/core-free-icons/Message01Icon";
+import PauseIcon from "@hugeicons/core-free-icons/PauseIcon";
+import PlayIcon from "@hugeicons/core-free-icons/PlayIcon";
+import RepeatIcon from "@hugeicons/core-free-icons/RepeatIcon";
+import Settings01Icon from "@hugeicons/core-free-icons/Settings01Icon";
+import Shield01Icon from "@hugeicons/core-free-icons/Shield01Icon";
+import Task01Icon from "@hugeicons/core-free-icons/Task01Icon";
 import {
   WorkspaceShellScreen,
   EmptyState,

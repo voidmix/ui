@@ -2,21 +2,19 @@
 
 import "./model-settings.css";
 import { useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
-import {
-  Add01Icon,
-  AiBrain01Icon,
-  ArrowDown01Icon,
-  Cancel01Icon,
-  Globe02Icon,
-  Key01Icon,
-  Key02Icon,
-  Search01Icon,
-  Shield01Icon,
-  SparklesIcon,
-  Tick02Icon,
-  UserIcon,
-  UserMultiple02Icon,
-} from "@hugeicons/core-free-icons";
+import Add01Icon from "@hugeicons/core-free-icons/Add01Icon";
+import AiBrain01Icon from "@hugeicons/core-free-icons/AiBrain01Icon";
+import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import Globe02Icon from "@hugeicons/core-free-icons/Globe02Icon";
+import Key01Icon from "@hugeicons/core-free-icons/Key01Icon";
+import Key02Icon from "@hugeicons/core-free-icons/Key02Icon";
+import Search01Icon from "@hugeicons/core-free-icons/Search01Icon";
+import Shield01Icon from "@hugeicons/core-free-icons/Shield01Icon";
+import SparklesIcon from "@hugeicons/core-free-icons/SparklesIcon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
+import UserIcon from "@hugeicons/core-free-icons/UserIcon";
+import UserMultiple02Icon from "@hugeicons/core-free-icons/UserMultiple02Icon";
 import { Button } from "@voidmix/ui/components/button";
 import { TextField } from "@voidmix/ui/components/text-field";
 import { SegmentedControl } from "@voidmix/ui/components/segmented-control";

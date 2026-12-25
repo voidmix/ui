@@ -1,4 +1,7 @@
-import { GithubIcon, GoogleDriveIcon, Notion01Icon, SlackIcon } from "@hugeicons/core-free-icons";
+import GithubIcon from "@hugeicons/core-free-icons/GithubIcon";
+import GoogleDriveIcon from "@hugeicons/core-free-icons/GoogleDriveIcon";
+import Notion01Icon from "@hugeicons/core-free-icons/Notion01Icon";
+import SlackIcon from "@hugeicons/core-free-icons/SlackIcon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ConnectionMonitor, type MonitorConnection } from "@voidmix/ui/blocks/connection-monitor";
 import { useEffect, useState } from "react";

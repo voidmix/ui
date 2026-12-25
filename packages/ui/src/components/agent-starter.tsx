@@ -1,6 +1,8 @@
 "use client";
 
-import { ArrowRight01Icon, SentIcon, SparklesIcon } from "@hugeicons/core-free-icons";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import SentIcon from "@hugeicons/core-free-icons/SentIcon";
+import SparklesIcon from "@hugeicons/core-free-icons/SparklesIcon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { type ComponentPropsWithoutRef, type FormEvent, type ReactNode, useState } from "react";
 import { useControllableState } from "../hooks";

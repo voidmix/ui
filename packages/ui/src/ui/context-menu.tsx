@@ -1,7 +1,8 @@
 "use client";
 
 import { ContextMenu as BaseContextMenu } from "@animate-ui/react/primitives/base-ui/context-menu";
-import { ArrowRight01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import {
   cloneElement,

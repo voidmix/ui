@@ -1,19 +1,17 @@
 "use client";
 
 import "./run-replay.css";
-import {
-  AiBrain02Icon,
-  AlertCircleIcon,
-  ArrowDown01Icon,
-  CheckListIcon,
-  Clock01Icon,
-  Copy01Icon,
-  InboxIcon,
-  RepeatIcon,
-  StopIcon,
-  UserMultiple02Icon,
-  Wrench01Icon,
-} from "@hugeicons/core-free-icons";
+import AiBrain02Icon from "@hugeicons/core-free-icons/AiBrain02Icon";
+import AlertCircleIcon from "@hugeicons/core-free-icons/AlertCircleIcon";
+import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
+import CheckListIcon from "@hugeicons/core-free-icons/CheckListIcon";
+import Clock01Icon from "@hugeicons/core-free-icons/Clock01Icon";
+import Copy01Icon from "@hugeicons/core-free-icons/Copy01Icon";
+import InboxIcon from "@hugeicons/core-free-icons/InboxIcon";
+import RepeatIcon from "@hugeicons/core-free-icons/RepeatIcon";
+import StopIcon from "@hugeicons/core-free-icons/StopIcon";
+import UserMultiple02Icon from "@hugeicons/core-free-icons/UserMultiple02Icon";
+import Wrench01Icon from "@hugeicons/core-free-icons/Wrench01Icon";
 import { Button } from "@voidmix/ui/components/button";
 import { getActiveElement } from "@voidmix/ui/lib/dom";
 import { cn } from "@voidmix/ui/lib/utils";

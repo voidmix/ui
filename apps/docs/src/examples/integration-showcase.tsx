@@ -1,10 +1,8 @@
-import {
-  FigmaIcon,
-  GithubIcon,
-  GoogleDriveIcon,
-  Notion01Icon,
-  SlackIcon,
-} from "@hugeicons/core-free-icons";
+import FigmaIcon from "@hugeicons/core-free-icons/FigmaIcon";
+import GithubIcon from "@hugeicons/core-free-icons/GithubIcon";
+import GoogleDriveIcon from "@hugeicons/core-free-icons/GoogleDriveIcon";
+import Notion01Icon from "@hugeicons/core-free-icons/Notion01Icon";
+import SlackIcon from "@hugeicons/core-free-icons/SlackIcon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   IntegrationShowcase,

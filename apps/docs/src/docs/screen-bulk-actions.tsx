@@ -1,4 +1,5 @@
-import { Copy01Icon, Tick01Icon } from "@hugeicons/core-free-icons";
+import Copy01Icon from "@hugeicons/core-free-icons/Copy01Icon";
+import Tick01Icon from "@hugeicons/core-free-icons/Tick01Icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { focus } from "@voidmix/ui/ui/control-styles";
 import { useEffect, useMemo, useRef, useState } from "react";

@@ -24,22 +24,20 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import {
-  AiChat02Icon,
-  ArrowDown01Icon,
-  ArrowUpRight01Icon,
-  BubbleChatIcon,
-  DashboardSquare01Icon,
-  FlashIcon,
-  Globe02Icon,
-  GridIcon,
-  Layers01Icon,
-  Location01Icon,
-  MoreHorizontalIcon,
-  Settings02Icon,
-  Tag01Icon,
-  Target02Icon,
-} from "@hugeicons/core-free-icons";
+import AiChat02Icon from "@hugeicons/core-free-icons/AiChat02Icon";
+import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
+import ArrowUpRight01Icon from "@hugeicons/core-free-icons/ArrowUpRight01Icon";
+import BubbleChatIcon from "@hugeicons/core-free-icons/BubbleChatIcon";
+import DashboardSquare01Icon from "@hugeicons/core-free-icons/DashboardSquare01Icon";
+import FlashIcon from "@hugeicons/core-free-icons/FlashIcon";
+import Globe02Icon from "@hugeicons/core-free-icons/Globe02Icon";
+import GridIcon from "@hugeicons/core-free-icons/GridIcon";
+import Layers01Icon from "@hugeicons/core-free-icons/Layers01Icon";
+import Location01Icon from "@hugeicons/core-free-icons/Location01Icon";
+import MoreHorizontalIcon from "@hugeicons/core-free-icons/MoreHorizontalIcon";
+import Settings02Icon from "@hugeicons/core-free-icons/Settings02Icon";
+import Tag01Icon from "@hugeicons/core-free-icons/Tag01Icon";
+import Target02Icon from "@hugeicons/core-free-icons/Target02Icon";
 import {
   WorkspaceShellScreen,
   Dropdown,

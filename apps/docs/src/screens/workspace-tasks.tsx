@@ -6,20 +6,18 @@ import { fileSource } from "./internal/app-shell-support";
 import "./workspace-tasks.css";
 import { getActiveElement } from "@voidmix/ui/lib/dom";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from "react";
-import {
-  Alert02Icon,
-  Add01Icon,
-  ArrowDown01Icon,
-  ArrowRight01Icon,
-  Brain02Icon,
-  CheckListIcon,
-  File02Icon,
-  Folder01Icon,
-  InboxIcon,
-  Message01Icon,
-  Settings01Icon,
-  Tick02Icon,
-} from "@hugeicons/core-free-icons";
+import Alert02Icon from "@hugeicons/core-free-icons/Alert02Icon";
+import Add01Icon from "@hugeicons/core-free-icons/Add01Icon";
+import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import Brain02Icon from "@hugeicons/core-free-icons/Brain02Icon";
+import CheckListIcon from "@hugeicons/core-free-icons/CheckListIcon";
+import File02Icon from "@hugeicons/core-free-icons/File02Icon";
+import Folder01Icon from "@hugeicons/core-free-icons/Folder01Icon";
+import InboxIcon from "@hugeicons/core-free-icons/InboxIcon";
+import Message01Icon from "@hugeicons/core-free-icons/Message01Icon";
+import Settings01Icon from "@hugeicons/core-free-icons/Settings01Icon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
 import {
   WorkspaceShellScreen,
   ArtifactChips,

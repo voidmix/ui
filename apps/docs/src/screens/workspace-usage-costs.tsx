@@ -14,23 +14,21 @@ import {
   type ReactNode,
 } from "react";
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "@voidmix/ui/lib/use-isomorphic-layout-effect";
-import {
-  Add01Icon,
-  Alert02Icon,
-  Analytics01Icon,
-  ArrowRight01Icon,
-  Brain02Icon,
-  Calendar03Icon,
-  CheckListIcon,
-  CpuIcon,
-  Folder01Icon,
-  InboxIcon,
-  Message01Icon,
-  Settings01Icon,
-  Shield01Icon,
-  Task01Icon,
-  TrendingUpIcon,
-} from "@hugeicons/core-free-icons";
+import Add01Icon from "@hugeicons/core-free-icons/Add01Icon";
+import Alert02Icon from "@hugeicons/core-free-icons/Alert02Icon";
+import Analytics01Icon from "@hugeicons/core-free-icons/Analytics01Icon";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import Brain02Icon from "@hugeicons/core-free-icons/Brain02Icon";
+import Calendar03Icon from "@hugeicons/core-free-icons/Calendar03Icon";
+import CheckListIcon from "@hugeicons/core-free-icons/CheckListIcon";
+import CpuIcon from "@hugeicons/core-free-icons/CpuIcon";
+import Folder01Icon from "@hugeicons/core-free-icons/Folder01Icon";
+import InboxIcon from "@hugeicons/core-free-icons/InboxIcon";
+import Message01Icon from "@hugeicons/core-free-icons/Message01Icon";
+import Settings01Icon from "@hugeicons/core-free-icons/Settings01Icon";
+import Shield01Icon from "@hugeicons/core-free-icons/Shield01Icon";
+import Task01Icon from "@hugeicons/core-free-icons/Task01Icon";
+import TrendingUpIcon from "@hugeicons/core-free-icons/TrendingUpIcon";
 import type { IconSvgElement } from "@hugeicons/react";
 import {
   WorkspaceShellScreen,

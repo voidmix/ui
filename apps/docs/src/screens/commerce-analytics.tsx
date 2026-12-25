@@ -2,18 +2,16 @@
 
 import "./commerce-analytics.css";
 import { useState, type CSSProperties } from "react";
-import {
-  Analytics01Icon,
-  Calendar03Icon,
-  Download04Icon,
-  Home01Icon,
-  Invoice01Icon,
-  Store01Icon,
-  ShoppingBag01Icon,
-  UserMultipleIcon,
-  Wallet01Icon,
-  RepeatIcon,
-} from "@hugeicons/core-free-icons";
+import Analytics01Icon from "@hugeicons/core-free-icons/Analytics01Icon";
+import Calendar03Icon from "@hugeicons/core-free-icons/Calendar03Icon";
+import Download04Icon from "@hugeicons/core-free-icons/Download04Icon";
+import Home01Icon from "@hugeicons/core-free-icons/Home01Icon";
+import Invoice01Icon from "@hugeicons/core-free-icons/Invoice01Icon";
+import Store01Icon from "@hugeicons/core-free-icons/Store01Icon";
+import ShoppingBag01Icon from "@hugeicons/core-free-icons/ShoppingBag01Icon";
+import UserMultipleIcon from "@hugeicons/core-free-icons/UserMultipleIcon";
+import Wallet01Icon from "@hugeicons/core-free-icons/Wallet01Icon";
+import RepeatIcon from "@hugeicons/core-free-icons/RepeatIcon";
 import { Button } from "@voidmix/ui/components/button";
 import { KpiChart, type KpiSeries } from "@voidmix/ui/components/kpi-chart";
 import {

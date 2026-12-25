@@ -1,10 +1,8 @@
-import {
-  CheckmarkCircle02Icon,
-  Copy01Icon,
-  GitBranchIcon,
-  SmartPhone01Icon,
-  SparklesIcon,
-} from "@hugeicons/core-free-icons";
+import CheckmarkCircle02Icon from "@hugeicons/core-free-icons/CheckmarkCircle02Icon";
+import Copy01Icon from "@hugeicons/core-free-icons/Copy01Icon";
+import GitBranchIcon from "@hugeicons/core-free-icons/GitBranchIcon";
+import SmartPhone01Icon from "@hugeicons/core-free-icons/SmartPhone01Icon";
+import SparklesIcon from "@hugeicons/core-free-icons/SparklesIcon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { AreaChart } from "@voidmix/charts";
 import { ApprovalCard, type ApprovalStatus } from "@voidmix/ui/components/approval-card";

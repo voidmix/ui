@@ -2,17 +2,15 @@
 
 import "@voidmix/ui/prompt-glow.css";
 import "./search-prompt-research.css";
-import {
-  BubbleChatIcon,
-  ChartDecreaseIcon,
-  ChartIncreaseIcon,
-  DashboardSquare01Icon,
-  FlashIcon,
-  Globe02Icon,
-  Link01Icon,
-  Search01Icon,
-  Target02Icon,
-} from "@hugeicons/core-free-icons";
+import BubbleChatIcon from "@hugeicons/core-free-icons/BubbleChatIcon";
+import ChartDecreaseIcon from "@hugeicons/core-free-icons/ChartDecreaseIcon";
+import ChartIncreaseIcon from "@hugeicons/core-free-icons/ChartIncreaseIcon";
+import DashboardSquare01Icon from "@hugeicons/core-free-icons/DashboardSquare01Icon";
+import FlashIcon from "@hugeicons/core-free-icons/FlashIcon";
+import Globe02Icon from "@hugeicons/core-free-icons/Globe02Icon";
+import Link01Icon from "@hugeicons/core-free-icons/Link01Icon";
+import Search01Icon from "@hugeicons/core-free-icons/Search01Icon";
+import Target02Icon from "@hugeicons/core-free-icons/Target02Icon";
 import { AnimatePresence } from "motion/react";
 import { useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "@voidmix/ui/lib/use-isomorphic-layout-effect";

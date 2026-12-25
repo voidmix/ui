@@ -2,13 +2,9 @@
   "title": "Voidmix UI",
   "pages": [
     "index",
-    "react",
-    "agent",
-    "workspace",
     "installation",
     "design-system",
     "theming",
-    "tanstack-form",
     "icons",
     "mcp",
     "---Library---",

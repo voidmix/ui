@@ -13,24 +13,22 @@ import {
   type KeyboardEvent,
   type RefObject,
 } from "react";
-import {
-  Add01Icon,
-  ArrowDown01Icon,
-  ArrowRight01Icon,
-  Brain02Icon,
-  CheckListIcon,
-  Delete02Icon,
-  File02Icon,
-  Folder01Icon,
-  GlobeIcon,
-  InboxIcon,
-  Message01Icon,
-  Search01Icon,
-  Settings01Icon,
-  SparklesIcon,
-  Tick02Icon,
-  User03Icon,
-} from "@hugeicons/core-free-icons";
+import Add01Icon from "@hugeicons/core-free-icons/Add01Icon";
+import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import Brain02Icon from "@hugeicons/core-free-icons/Brain02Icon";
+import CheckListIcon from "@hugeicons/core-free-icons/CheckListIcon";
+import Delete02Icon from "@hugeicons/core-free-icons/Delete02Icon";
+import File02Icon from "@hugeicons/core-free-icons/File02Icon";
+import Folder01Icon from "@hugeicons/core-free-icons/Folder01Icon";
+import GlobeIcon from "@hugeicons/core-free-icons/GlobeIcon";
+import InboxIcon from "@hugeicons/core-free-icons/InboxIcon";
+import Message01Icon from "@hugeicons/core-free-icons/Message01Icon";
+import Search01Icon from "@hugeicons/core-free-icons/Search01Icon";
+import Settings01Icon from "@hugeicons/core-free-icons/Settings01Icon";
+import SparklesIcon from "@hugeicons/core-free-icons/SparklesIcon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
+import User03Icon from "@hugeicons/core-free-icons/User03Icon";
 import {
   WorkspaceShellScreen,
   Dropdown,

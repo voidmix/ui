@@ -2,18 +2,16 @@
 
 import { ThemeSwitch } from "@fumadocs/base-ui/layouts/shared/slots/theme-switch";
 import { Tabs } from "@base-ui/react/tabs";
-import {
-  ArrowUpRight01Icon,
-  CodeIcon,
-  ComputerIcon,
-  EyeIcon,
-  Folder01Icon,
-  HashtagIcon,
-  Refresh01Icon,
-  SmartPhone01Icon,
-  Tablet01Icon,
-  TextWrapIcon,
-} from "@hugeicons/core-free-icons";
+import ArrowUpRight01Icon from "@hugeicons/core-free-icons/ArrowUpRight01Icon";
+import CodeIcon from "@hugeicons/core-free-icons/CodeIcon";
+import ComputerIcon from "@hugeicons/core-free-icons/ComputerIcon";
+import EyeIcon from "@hugeicons/core-free-icons/EyeIcon";
+import Folder01Icon from "@hugeicons/core-free-icons/Folder01Icon";
+import HashtagIcon from "@hugeicons/core-free-icons/HashtagIcon";
+import Refresh01Icon from "@hugeicons/core-free-icons/Refresh01Icon";
+import SmartPhone01Icon from "@hugeicons/core-free-icons/SmartPhone01Icon";
+import Tablet01Icon from "@hugeicons/core-free-icons/Tablet01Icon";
+import TextWrapIcon from "@hugeicons/core-free-icons/TextWrapIcon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Link } from "@tanstack/react-router";
 import { Activity, Component, lazy, Suspense, useEffect, useState, type ReactNode } from "react";

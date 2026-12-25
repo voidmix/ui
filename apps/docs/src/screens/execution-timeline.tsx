@@ -29,25 +29,23 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "@voidmix/ui/lib/use-isomorphic-layout-effect";
-import {
-  AlertCircleIcon,
-  ArrowLeft01Icon,
-  ArrowReloadHorizontalIcon,
-  ArrowRight01Icon,
-  Cancel01Icon,
-  Clock01Icon,
-  DashboardSquare01Icon,
-  DashedLineCircleIcon,
-  Message01Icon,
-  PauseIcon,
-  PlayCircleIcon,
-  PlayIcon,
-  Tick02Icon,
-  ToolsIcon,
-  UserMultiple02Icon,
-  WebhookIcon,
-  WorkflowSquare01Icon,
-} from "@hugeicons/core-free-icons";
+import AlertCircleIcon from "@hugeicons/core-free-icons/AlertCircleIcon";
+import ArrowLeft01Icon from "@hugeicons/core-free-icons/ArrowLeft01Icon";
+import ArrowReloadHorizontalIcon from "@hugeicons/core-free-icons/ArrowReloadHorizontalIcon";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import Clock01Icon from "@hugeicons/core-free-icons/Clock01Icon";
+import DashboardSquare01Icon from "@hugeicons/core-free-icons/DashboardSquare01Icon";
+import DashedLineCircleIcon from "@hugeicons/core-free-icons/DashedLineCircleIcon";
+import Message01Icon from "@hugeicons/core-free-icons/Message01Icon";
+import PauseIcon from "@hugeicons/core-free-icons/PauseIcon";
+import PlayCircleIcon from "@hugeicons/core-free-icons/PlayCircleIcon";
+import PlayIcon from "@hugeicons/core-free-icons/PlayIcon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
+import ToolsIcon from "@hugeicons/core-free-icons/ToolsIcon";
+import UserMultiple02Icon from "@hugeicons/core-free-icons/UserMultiple02Icon";
+import WebhookIcon from "@hugeicons/core-free-icons/WebhookIcon";
+import WorkflowSquare01Icon from "@hugeicons/core-free-icons/WorkflowSquare01Icon";
 import type { IconSvgElement } from "@hugeicons/react";
 import {
   WorkspaceShellScreen,

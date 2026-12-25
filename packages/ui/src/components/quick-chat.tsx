@@ -2,14 +2,12 @@
 
 import { useComposerDelivery } from "../internal/use-composer-delivery";
 import { useMessages } from "../internal/locale";
-import {
-  LayoutRightIcon,
-  Maximize01Icon,
-  Message01Icon,
-  Minimize01Icon,
-  SentIcon,
-  SparklesIcon,
-} from "@hugeicons/core-free-icons";
+import LayoutRightIcon from "@hugeicons/core-free-icons/LayoutRightIcon";
+import Maximize01Icon from "@hugeicons/core-free-icons/Maximize01Icon";
+import Message01Icon from "@hugeicons/core-free-icons/Message01Icon";
+import Minimize01Icon from "@hugeicons/core-free-icons/Minimize01Icon";
+import SentIcon from "@hugeicons/core-free-icons/SentIcon";
+import SparklesIcon from "@hugeicons/core-free-icons/SparklesIcon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { type ComponentPropsWithoutRef, type FormEvent, useRef } from "react";
 import { useControllableState } from "../hooks";

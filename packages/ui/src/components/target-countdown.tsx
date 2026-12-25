@@ -1,6 +1,7 @@
 "use client";
 
-import { CheckmarkCircle02Icon, Clock01Icon } from "@hugeicons/core-free-icons";
+import CheckmarkCircle02Icon from "@hugeicons/core-free-icons/CheckmarkCircle02Icon";
+import Clock01Icon from "@hugeicons/core-free-icons/Clock01Icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import type { ComponentPropsWithoutRef } from "react";
 import { cn } from "../lib/utils";

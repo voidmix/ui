@@ -2,29 +2,27 @@
 
 import "./company-pipeline.css";
 import { useMemo, useState, type CSSProperties } from "react";
-import {
-  Analytics01Icon,
-  ArrowDown01Icon,
-  Building03Icon,
-  Calendar03Icon,
-  Dollar01Icon,
-  FileAddIcon,
-  Folder01Icon,
-  GridViewIcon,
-  Home01Icon,
-  KanbanIcon,
-  Link01Icon,
-  RefreshIcon,
-  StarIcon,
-  Table01Icon,
-  Tag01Icon,
-  Target02Icon,
-  TextAlignLeftIcon,
-  UserIcon,
-  UserMultipleIcon,
-  Copy01Icon,
-  Tick02Icon,
-} from "@hugeicons/core-free-icons";
+import Analytics01Icon from "@hugeicons/core-free-icons/Analytics01Icon";
+import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
+import Building03Icon from "@hugeicons/core-free-icons/Building03Icon";
+import Calendar03Icon from "@hugeicons/core-free-icons/Calendar03Icon";
+import Dollar01Icon from "@hugeicons/core-free-icons/Dollar01Icon";
+import FileAddIcon from "@hugeicons/core-free-icons/FileAddIcon";
+import Folder01Icon from "@hugeicons/core-free-icons/Folder01Icon";
+import GridViewIcon from "@hugeicons/core-free-icons/GridViewIcon";
+import Home01Icon from "@hugeicons/core-free-icons/Home01Icon";
+import KanbanIcon from "@hugeicons/core-free-icons/KanbanIcon";
+import Link01Icon from "@hugeicons/core-free-icons/Link01Icon";
+import RefreshIcon from "@hugeicons/core-free-icons/RefreshIcon";
+import StarIcon from "@hugeicons/core-free-icons/StarIcon";
+import Table01Icon from "@hugeicons/core-free-icons/Table01Icon";
+import Tag01Icon from "@hugeicons/core-free-icons/Tag01Icon";
+import Target02Icon from "@hugeicons/core-free-icons/Target02Icon";
+import TextAlignLeftIcon from "@hugeicons/core-free-icons/TextAlignLeftIcon";
+import UserIcon from "@hugeicons/core-free-icons/UserIcon";
+import UserMultipleIcon from "@hugeicons/core-free-icons/UserMultipleIcon";
+import Copy01Icon from "@hugeicons/core-free-icons/Copy01Icon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
 import {
   DataTable,
   type DataColumn,

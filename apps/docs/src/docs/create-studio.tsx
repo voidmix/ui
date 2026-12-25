@@ -1,21 +1,19 @@
-import {
-  ArrowDown01Icon,
-  ArrowTurnBackwardIcon,
-  ArrowTurnForwardIcon,
-  CheckmarkCircle02Icon,
-  ContrastIcon,
-  Copy01Icon,
-  FileImportIcon,
-  Link01Icon,
-  Moon02Icon,
-  PaintBoardIcon,
-  RefreshIcon,
-  ShuffleIcon,
-  SlidersHorizontalIcon,
-  SparklesIcon,
-  Sun01Icon,
-  TextFontIcon,
-} from "@hugeicons/core-free-icons";
+import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
+import ArrowTurnBackwardIcon from "@hugeicons/core-free-icons/ArrowTurnBackwardIcon";
+import ArrowTurnForwardIcon from "@hugeicons/core-free-icons/ArrowTurnForwardIcon";
+import CheckmarkCircle02Icon from "@hugeicons/core-free-icons/CheckmarkCircle02Icon";
+import ContrastIcon from "@hugeicons/core-free-icons/ContrastIcon";
+import Copy01Icon from "@hugeicons/core-free-icons/Copy01Icon";
+import FileImportIcon from "@hugeicons/core-free-icons/FileImportIcon";
+import Link01Icon from "@hugeicons/core-free-icons/Link01Icon";
+import Moon02Icon from "@hugeicons/core-free-icons/Moon02Icon";
+import PaintBoardIcon from "@hugeicons/core-free-icons/PaintBoardIcon";
+import RefreshIcon from "@hugeicons/core-free-icons/RefreshIcon";
+import ShuffleIcon from "@hugeicons/core-free-icons/ShuffleIcon";
+import SlidersHorizontalIcon from "@hugeicons/core-free-icons/SlidersHorizontalIcon";
+import SparklesIcon from "@hugeicons/core-free-icons/SparklesIcon";
+import Sun01Icon from "@hugeicons/core-free-icons/Sun01Icon";
+import TextFontIcon from "@hugeicons/core-free-icons/TextFontIcon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@voidmix/ui/components/button";

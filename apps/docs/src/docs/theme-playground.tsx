@@ -1,5 +1,6 @@
 import { ThemeSwitch } from "@fumadocs/base-ui/layouts/shared/slots/theme-switch";
-import { CheckmarkCircle02Icon, GitBranchIcon } from "@hugeicons/core-free-icons";
+import CheckmarkCircle02Icon from "@hugeicons/core-free-icons/CheckmarkCircle02Icon";
+import GitBranchIcon from "@hugeicons/core-free-icons/GitBranchIcon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ApprovalCard } from "@voidmix/ui/components/approval-card";
 import { Button } from "@voidmix/ui/components/button";

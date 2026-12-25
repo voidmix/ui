@@ -15,32 +15,30 @@ import {
   type ReactNode,
 } from "react";
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "@voidmix/ui/lib/use-isomorphic-layout-effect";
-import {
-  ArrowDown01Icon,
-  ArrowUp01Icon,
-  ArrowUp02Icon,
-  Cancel01Icon,
-  Link01Icon,
-  PlusSignIcon,
-  Tag01Icon,
-  MaximizeScreenIcon,
-  MinimizeScreenIcon,
-  DragDropVerticalIcon,
-  SortingAZ01Icon,
-  Attachment01Icon,
-  BubbleChatIcon,
-  CubeIcon,
-  FilterIcon,
-  InboxIcon,
-  Layers01Icon,
-  Notification03Icon,
-  StarIcon,
-  UserIcon,
-  Bug02Icon,
-  CreditCardIcon,
-  Mail01Icon,
-  CheckListIcon,
-} from "@hugeicons/core-free-icons";
+import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
+import ArrowUp01Icon from "@hugeicons/core-free-icons/ArrowUp01Icon";
+import ArrowUp02Icon from "@hugeicons/core-free-icons/ArrowUp02Icon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import Link01Icon from "@hugeicons/core-free-icons/Link01Icon";
+import PlusSignIcon from "@hugeicons/core-free-icons/PlusSignIcon";
+import Tag01Icon from "@hugeicons/core-free-icons/Tag01Icon";
+import MaximizeScreenIcon from "@hugeicons/core-free-icons/MaximizeScreenIcon";
+import MinimizeScreenIcon from "@hugeicons/core-free-icons/MinimizeScreenIcon";
+import DragDropVerticalIcon from "@hugeicons/core-free-icons/DragDropVerticalIcon";
+import SortingAZ01Icon from "@hugeicons/core-free-icons/SortingAZ01Icon";
+import Attachment01Icon from "@hugeicons/core-free-icons/Attachment01Icon";
+import BubbleChatIcon from "@hugeicons/core-free-icons/BubbleChatIcon";
+import CubeIcon from "@hugeicons/core-free-icons/CubeIcon";
+import FilterIcon from "@hugeicons/core-free-icons/FilterIcon";
+import InboxIcon from "@hugeicons/core-free-icons/InboxIcon";
+import Layers01Icon from "@hugeicons/core-free-icons/Layers01Icon";
+import Notification03Icon from "@hugeicons/core-free-icons/Notification03Icon";
+import StarIcon from "@hugeicons/core-free-icons/StarIcon";
+import UserIcon from "@hugeicons/core-free-icons/UserIcon";
+import Bug02Icon from "@hugeicons/core-free-icons/Bug02Icon";
+import CreditCardIcon from "@hugeicons/core-free-icons/CreditCardIcon";
+import Mail01Icon from "@hugeicons/core-free-icons/Mail01Icon";
+import CheckListIcon from "@hugeicons/core-free-icons/CheckListIcon";
 import { Button } from "@voidmix/ui/components/button";
 import { TextArea } from "@voidmix/ui/components/text-area";
 import { TextField } from "@voidmix/ui/components/text-field";

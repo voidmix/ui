@@ -4,25 +4,23 @@ import { money } from "./internal/format";
 import "./workspace-billing.css";
 import { getActiveElement } from "@voidmix/ui/lib/dom";
 import { useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
-import {
-  ArrowDown01Icon,
-  ArrowUpRight01Icon,
-  Cancel01Icon,
-  CreditCardIcon,
-  Download04Icon,
-  FlowIcon,
-  InformationCircleIcon,
-  Invoice01Icon,
-  PencilEdit02Icon,
-  PlusSignIcon,
-  SparklesIcon,
-  Tick02Icon,
-  MinusSignIcon,
-  UserMultiple02Icon,
-  ViewIcon,
-  Database01Icon,
-  AiBrain01Icon,
-} from "@hugeicons/core-free-icons";
+import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
+import ArrowUpRight01Icon from "@hugeicons/core-free-icons/ArrowUpRight01Icon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import CreditCardIcon from "@hugeicons/core-free-icons/CreditCardIcon";
+import Download04Icon from "@hugeicons/core-free-icons/Download04Icon";
+import FlowIcon from "@hugeicons/core-free-icons/FlowIcon";
+import InformationCircleIcon from "@hugeicons/core-free-icons/InformationCircleIcon";
+import Invoice01Icon from "@hugeicons/core-free-icons/Invoice01Icon";
+import PencilEdit02Icon from "@hugeicons/core-free-icons/PencilEdit02Icon";
+import PlusSignIcon from "@hugeicons/core-free-icons/PlusSignIcon";
+import SparklesIcon from "@hugeicons/core-free-icons/SparklesIcon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
+import MinusSignIcon from "@hugeicons/core-free-icons/MinusSignIcon";
+import UserMultiple02Icon from "@hugeicons/core-free-icons/UserMultiple02Icon";
+import ViewIcon from "@hugeicons/core-free-icons/ViewIcon";
+import Database01Icon from "@hugeicons/core-free-icons/Database01Icon";
+import AiBrain01Icon from "@hugeicons/core-free-icons/AiBrain01Icon";
 import { Button } from "@voidmix/ui/components/button";
 import { TextField } from "@voidmix/ui/components/text-field";
 import { SegmentedControl } from "@voidmix/ui/components/segmented-control";

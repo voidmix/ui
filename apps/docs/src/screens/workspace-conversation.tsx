@@ -15,29 +15,27 @@ import {
   type RefObject,
 } from "react";
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "@voidmix/ui/lib/use-isomorphic-layout-effect";
-import {
-  Alert02Icon,
-  ArrowDown02Icon,
-  ArrowLeft01Icon,
-  ArrowRight01Icon,
-  ArrowUp02Icon,
-  Cancel01Icon,
-  Brain02Icon,
-  CheckListIcon,
-  Clock01Icon,
-  File02Icon,
-  InboxIcon,
-  Message01Icon,
-  Mic01Icon,
-  Refresh01Icon,
-  Search01Icon,
-  ServerStack01Icon,
-  Settings01Icon,
-  Tick02Icon,
-  Video01Icon,
-  BubbleChatAddIcon,
-  PencilEdit02Icon,
-} from "@hugeicons/core-free-icons";
+import Alert02Icon from "@hugeicons/core-free-icons/Alert02Icon";
+import ArrowDown02Icon from "@hugeicons/core-free-icons/ArrowDown02Icon";
+import ArrowLeft01Icon from "@hugeicons/core-free-icons/ArrowLeft01Icon";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import ArrowUp02Icon from "@hugeicons/core-free-icons/ArrowUp02Icon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import Brain02Icon from "@hugeicons/core-free-icons/Brain02Icon";
+import CheckListIcon from "@hugeicons/core-free-icons/CheckListIcon";
+import Clock01Icon from "@hugeicons/core-free-icons/Clock01Icon";
+import File02Icon from "@hugeicons/core-free-icons/File02Icon";
+import InboxIcon from "@hugeicons/core-free-icons/InboxIcon";
+import Message01Icon from "@hugeicons/core-free-icons/Message01Icon";
+import Mic01Icon from "@hugeicons/core-free-icons/Mic01Icon";
+import Refresh01Icon from "@hugeicons/core-free-icons/Refresh01Icon";
+import Search01Icon from "@hugeicons/core-free-icons/Search01Icon";
+import ServerStack01Icon from "@hugeicons/core-free-icons/ServerStack01Icon";
+import Settings01Icon from "@hugeicons/core-free-icons/Settings01Icon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
+import Video01Icon from "@hugeicons/core-free-icons/Video01Icon";
+import BubbleChatAddIcon from "@hugeicons/core-free-icons/BubbleChatAddIcon";
+import PencilEdit02Icon from "@hugeicons/core-free-icons/PencilEdit02Icon";
 import type { IconSvgElement } from "@hugeicons/react";
 import { ChatComposer, type ChatModel } from "@voidmix/ui/components/chat-composer";
 import { Button } from "@voidmix/ui/components/button";

@@ -1,13 +1,11 @@
 "use client";
 
-import {
-  CheckmarkCircle02Icon,
-  Globe02Icon,
-  Link01Icon,
-  LockIcon,
-  Share08Icon,
-  UserAdd01Icon,
-} from "@hugeicons/core-free-icons";
+import CheckmarkCircle02Icon from "@hugeicons/core-free-icons/CheckmarkCircle02Icon";
+import Globe02Icon from "@hugeicons/core-free-icons/Globe02Icon";
+import Link01Icon from "@hugeicons/core-free-icons/Link01Icon";
+import LockIcon from "@hugeicons/core-free-icons/LockIcon";
+import Share08Icon from "@hugeicons/core-free-icons/Share08Icon";
+import UserAdd01Icon from "@hugeicons/core-free-icons/UserAdd01Icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { type ComponentPropsWithoutRef, type FormEvent, useRef, useState } from "react";
 import { useControllableState, useCopyFeedback } from "../hooks";

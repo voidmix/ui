@@ -3,7 +3,8 @@
 import { FormContext } from "../internal/form-context";
 import { hasText } from "../internal/text";
 import { Select as BaseSelect } from "@animate-ui/react/primitives/base-ui/select";
-import { ArrowDown01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
+import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useContext, useId, useRef, type FocusEventHandler, type ReactNode, type Ref } from "react";
 import { cn } from "../lib/utils";

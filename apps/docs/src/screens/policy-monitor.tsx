@@ -27,20 +27,18 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from "react";
-import {
-  Add01Icon,
-  Alert02Icon,
-  DashboardSquare01Icon,
-  PauseIcon,
-  PlayCircleIcon,
-  SecurityBlockIcon,
-  Shield01Icon,
-  Tick02Icon,
-  ToolsIcon,
-  UserMultiple02Icon,
-  UserQuestion01Icon,
-  ViewOffSlashIcon,
-} from "@hugeicons/core-free-icons";
+import Add01Icon from "@hugeicons/core-free-icons/Add01Icon";
+import Alert02Icon from "@hugeicons/core-free-icons/Alert02Icon";
+import DashboardSquare01Icon from "@hugeicons/core-free-icons/DashboardSquare01Icon";
+import PauseIcon from "@hugeicons/core-free-icons/PauseIcon";
+import PlayCircleIcon from "@hugeicons/core-free-icons/PlayCircleIcon";
+import SecurityBlockIcon from "@hugeicons/core-free-icons/SecurityBlockIcon";
+import Shield01Icon from "@hugeicons/core-free-icons/Shield01Icon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
+import ToolsIcon from "@hugeicons/core-free-icons/ToolsIcon";
+import UserMultiple02Icon from "@hugeicons/core-free-icons/UserMultiple02Icon";
+import UserQuestion01Icon from "@hugeicons/core-free-icons/UserQuestion01Icon";
+import ViewOffSlashIcon from "@hugeicons/core-free-icons/ViewOffSlashIcon";
 import type { IconSvgElement } from "@hugeicons/react";
 import {
   WorkspaceShellScreen,

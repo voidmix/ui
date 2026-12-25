@@ -37,6 +37,7 @@
 @source "../../../../packages/ui/src/components/kbd.tsx";
 @source "../../../../packages/ui/src/components/kpi-chart.tsx";
 @source "../../../../packages/ui/src/components/model-usage.tsx";
+@source "../../../../packages/ui/src/components/secret-field.tsx";
 @source "../../../../packages/ui/src/components/segmented-control.tsx";
 @source "../../../../packages/ui/src/components/select.tsx";
 @source "../../../../packages/ui/src/components/setup-guide.tsx";

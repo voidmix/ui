@@ -18,21 +18,19 @@ import { ControlButton } from "@voidmix/ui/ui/control-button";
  */
 
 import { useMemo, useState, type CSSProperties, type ReactNode } from "react";
-import {
-  AiBrain01Icon,
-  Analytics01Icon,
-  ArrowDown01Icon,
-  ArrowUpRight01Icon,
-  CheckmarkCircle02Icon,
-  Coins01Icon,
-  DashboardSquare01Icon,
-  Download04Icon,
-  PlayCircleIcon,
-  PlusSignIcon,
-  RepeatIcon,
-  ToolsIcon,
-  UserMultiple02Icon,
-} from "@hugeicons/core-free-icons";
+import AiBrain01Icon from "@hugeicons/core-free-icons/AiBrain01Icon";
+import Analytics01Icon from "@hugeicons/core-free-icons/Analytics01Icon";
+import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
+import ArrowUpRight01Icon from "@hugeicons/core-free-icons/ArrowUpRight01Icon";
+import CheckmarkCircle02Icon from "@hugeicons/core-free-icons/CheckmarkCircle02Icon";
+import Coins01Icon from "@hugeicons/core-free-icons/Coins01Icon";
+import DashboardSquare01Icon from "@hugeicons/core-free-icons/DashboardSquare01Icon";
+import Download04Icon from "@hugeicons/core-free-icons/Download04Icon";
+import PlayCircleIcon from "@hugeicons/core-free-icons/PlayCircleIcon";
+import PlusSignIcon from "@hugeicons/core-free-icons/PlusSignIcon";
+import RepeatIcon from "@hugeicons/core-free-icons/RepeatIcon";
+import ToolsIcon from "@hugeicons/core-free-icons/ToolsIcon";
+import UserMultiple02Icon from "@hugeicons/core-free-icons/UserMultiple02Icon";
 import { TrendChart, type TrendSeries } from "@voidmix/ui/components/trend-chart";
 import {
   WorkspaceShellScreen,

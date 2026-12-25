@@ -1,10 +1,8 @@
-import {
-  Download01Icon,
-  BookOpen01Icon,
-  Copy01Icon,
-  SparklesIcon,
-  Tick01Icon,
-} from "@hugeicons/core-free-icons";
+import Download01Icon from "@hugeicons/core-free-icons/Download01Icon";
+import BookOpen01Icon from "@hugeicons/core-free-icons/BookOpen01Icon";
+import Copy01Icon from "@hugeicons/core-free-icons/Copy01Icon";
+import SparklesIcon from "@hugeicons/core-free-icons/SparklesIcon";
+import Tick01Icon from "@hugeicons/core-free-icons/Tick01Icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Link } from "@tanstack/react-router";
 import { focus } from "@voidmix/ui/ui/control-styles";

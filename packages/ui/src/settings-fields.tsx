@@ -2,25 +2,14 @@
 import { isChineseLocale } from "./internal/locale";
 import { useState, type ReactNode } from "react";
 import { Button } from "./components/button";
+import { SecretField, type SecretFieldProps } from "./components/secret-field";
 import { TextField, type TextFieldProps } from "./components/text-field";
 import { Select, type SelectProps } from "./components/select";
 import { AlertDialog } from "./components/dialog";
 import { useVoidmix } from "./ui/voidmix-provider";
 import { useTransaction } from "./internal/use-transaction";
 
-export function SecretField(props: Omit<TextFieldProps, "type" | "copyable" | "defaultValue">) {
-  return (
-    <TextField
-      autoComplete="off"
-      {...props}
-      copyable={false}
-      type="password"
-      spellCheck={false}
-      autoCapitalize="none"
-      autoCorrect="off"
-    />
-  );
-}
+export { SecretField, type SecretFieldProps };
 
 export function ModelPicker({ options, value, error, ...rest }: SelectProps) {
   const zh = isChineseLocale(useVoidmix().locale);

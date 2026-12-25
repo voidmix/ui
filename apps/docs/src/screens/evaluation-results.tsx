@@ -2,22 +2,20 @@
 
 import "./evaluation-results.css";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import {
-  Analytics01Icon,
-  ArrowDown01Icon,
-  ArrowLeft01Icon,
-  ArrowRight01Icon,
-  BubbleChatIcon,
-  CpuIcon,
-  Database01Icon,
-  Home01Icon,
-  Mail01Icon,
-  MoneyReceive01Icon,
-  PlayIcon,
-  TestTube01Icon,
-  Ticket01Icon,
-  UserAdd01Icon,
-} from "@hugeicons/core-free-icons";
+import Analytics01Icon from "@hugeicons/core-free-icons/Analytics01Icon";
+import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
+import ArrowLeft01Icon from "@hugeicons/core-free-icons/ArrowLeft01Icon";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import BubbleChatIcon from "@hugeicons/core-free-icons/BubbleChatIcon";
+import CpuIcon from "@hugeicons/core-free-icons/CpuIcon";
+import Database01Icon from "@hugeicons/core-free-icons/Database01Icon";
+import Home01Icon from "@hugeicons/core-free-icons/Home01Icon";
+import Mail01Icon from "@hugeicons/core-free-icons/Mail01Icon";
+import MoneyReceive01Icon from "@hugeicons/core-free-icons/MoneyReceive01Icon";
+import PlayIcon from "@hugeicons/core-free-icons/PlayIcon";
+import TestTube01Icon from "@hugeicons/core-free-icons/TestTube01Icon";
+import Ticket01Icon from "@hugeicons/core-free-icons/Ticket01Icon";
+import UserAdd01Icon from "@hugeicons/core-free-icons/UserAdd01Icon";
 import { Button } from "@voidmix/ui/components/button";
 import { KpiChart } from "@voidmix/ui/components/kpi-chart";
 import { InlineDiff } from "@voidmix/ui/components/inline-diff";

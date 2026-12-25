@@ -12,27 +12,25 @@ import {
   type KeyboardEvent,
   type ReactElement,
 } from "react";
-import {
-  AiMagicIcon,
-  Analytics01Icon,
-  ArrowRight01Icon,
-  GlobalSearchIcon,
-  Brain02Icon,
-  Calendar03Icon,
-  Cancel01Icon,
-  CheckListIcon,
-  InboxIcon,
-  LeftToRightListBulletIcon,
-  Message01Icon,
-  GridViewIcon,
-  PauseIcon,
-  PlayIcon,
-  PlusSignIcon,
-  Settings01Icon,
-  Shield01Icon,
-  Task01Icon,
-  UserMultiple02Icon,
-} from "@hugeicons/core-free-icons";
+import AiMagicIcon from "@hugeicons/core-free-icons/AiMagicIcon";
+import Analytics01Icon from "@hugeicons/core-free-icons/Analytics01Icon";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import GlobalSearchIcon from "@hugeicons/core-free-icons/GlobalSearchIcon";
+import Brain02Icon from "@hugeicons/core-free-icons/Brain02Icon";
+import Calendar03Icon from "@hugeicons/core-free-icons/Calendar03Icon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import CheckListIcon from "@hugeicons/core-free-icons/CheckListIcon";
+import InboxIcon from "@hugeicons/core-free-icons/InboxIcon";
+import LeftToRightListBulletIcon from "@hugeicons/core-free-icons/LeftToRightListBulletIcon";
+import Message01Icon from "@hugeicons/core-free-icons/Message01Icon";
+import GridViewIcon from "@hugeicons/core-free-icons/GridViewIcon";
+import PauseIcon from "@hugeicons/core-free-icons/PauseIcon";
+import PlayIcon from "@hugeicons/core-free-icons/PlayIcon";
+import PlusSignIcon from "@hugeicons/core-free-icons/PlusSignIcon";
+import Settings01Icon from "@hugeicons/core-free-icons/Settings01Icon";
+import Shield01Icon from "@hugeicons/core-free-icons/Shield01Icon";
+import Task01Icon from "@hugeicons/core-free-icons/Task01Icon";
+import UserMultiple02Icon from "@hugeicons/core-free-icons/UserMultiple02Icon";
 import {
   WorkspaceShellScreen,
   EmptyState,

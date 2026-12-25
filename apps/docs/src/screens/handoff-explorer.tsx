@@ -15,23 +15,21 @@ import { ControlButton } from "@voidmix/ui/ui/control-button";
  */
 
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
-import {
-  ArrowDown01Icon,
-  ArrowRight01Icon,
-  ArrowUpRight01Icon,
-  Cancel01Icon,
-  CheckmarkCircle02Icon,
-  Copy01Icon,
-  DashboardSquare01Icon,
-  Download04Icon,
-  MoreHorizontalIcon,
-  PlayCircleIcon,
-  RepeatIcon,
-  StopCircleIcon,
-  ToolsIcon,
-  UserMultiple02Icon,
-  WorkflowSquare10Icon,
-} from "@hugeicons/core-free-icons";
+import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import ArrowUpRight01Icon from "@hugeicons/core-free-icons/ArrowUpRight01Icon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import CheckmarkCircle02Icon from "@hugeicons/core-free-icons/CheckmarkCircle02Icon";
+import Copy01Icon from "@hugeicons/core-free-icons/Copy01Icon";
+import DashboardSquare01Icon from "@hugeicons/core-free-icons/DashboardSquare01Icon";
+import Download04Icon from "@hugeicons/core-free-icons/Download04Icon";
+import MoreHorizontalIcon from "@hugeicons/core-free-icons/MoreHorizontalIcon";
+import PlayCircleIcon from "@hugeicons/core-free-icons/PlayCircleIcon";
+import RepeatIcon from "@hugeicons/core-free-icons/RepeatIcon";
+import StopCircleIcon from "@hugeicons/core-free-icons/StopCircleIcon";
+import ToolsIcon from "@hugeicons/core-free-icons/ToolsIcon";
+import UserMultiple02Icon from "@hugeicons/core-free-icons/UserMultiple02Icon";
+import WorkflowSquare10Icon from "@hugeicons/core-free-icons/WorkflowSquare10Icon";
 import {
   HandoffSwimlanes,
   type SwimLane,

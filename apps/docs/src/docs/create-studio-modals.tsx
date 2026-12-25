@@ -1,4 +1,5 @@
-import { CheckmarkCircle02Icon, FileImportIcon } from "@hugeicons/core-free-icons";
+import CheckmarkCircle02Icon from "@hugeicons/core-free-icons/CheckmarkCircle02Icon";
+import FileImportIcon from "@hugeicons/core-free-icons/FileImportIcon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Button } from "@voidmix/ui/components/button";
 import { Dialog } from "@voidmix/ui/components/dialog";

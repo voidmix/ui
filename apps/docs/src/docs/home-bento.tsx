@@ -1,5 +1,7 @@
 import { useTheme } from "@fumadocs/base-ui/provider/base";
-import { ArrowRight01Icon, Moon02Icon, Sun01Icon } from "@hugeicons/core-free-icons";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import Moon02Icon from "@hugeicons/core-free-icons/Moon02Icon";
+import Sun01Icon from "@hugeicons/core-free-icons/Sun01Icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";

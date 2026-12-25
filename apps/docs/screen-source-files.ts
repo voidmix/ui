@@ -130,15 +130,22 @@ export function mergeSourceFiles(
         if (module !== undefined) {
           if (!node.specifiers.length) sideEffects.add(module);
           for (const specifier of node.specifiers) {
-            if (specifier.type !== "ImportSpecifier") {
-              throw new Error(`Expected a named import from ${module} in ${file}`);
+            if (
+              specifier.type !== "ImportSpecifier" &&
+              specifier.type !== "ImportDefaultSpecifier"
+            ) {
+              throw new Error(`Expected a named or default import from ${module} in ${file}`);
             }
             const local = specifier.local.name;
             const member =
-              specifier.imported.type === "Identifier"
-                ? specifier.imported.name
-                : String(specifier.imported.value);
-            const typeOnly = node.importKind === "type" || specifier.importKind === "type";
+              specifier.type === "ImportDefaultSpecifier"
+                ? "default"
+                : specifier.imported.type === "Identifier"
+                  ? specifier.imported.name
+                  : String(specifier.imported.value);
+            const typeOnly =
+              node.importKind === "type" ||
+              (specifier.type === "ImportSpecifier" && specifier.importKind === "type");
             const previous = imports.get(local);
             if (previous && (previous.module !== module || previous.member !== member)) {
               throw new Error(`Conflicting binding ${local} in ${file}`);
@@ -175,8 +182,15 @@ export function mergeSourceFiles(
     return body.trim();
   });
 
+  const defaultImports: string[] = [];
   const groups = new Map<string, string[]>();
   for (const [name, { module, member, typeOnly }] of imports) {
+    if (member === "default") {
+      defaultImports.push(
+        `import ${typeOnly ? "type " : ""}${name} from ${JSON.stringify(module)};`,
+      );
+      continue;
+    }
     const entries = groups.get(module) ?? [];
     entries.push(`${typeOnly ? "type " : ""}${member}${name === member ? "" : ` as ${name}`}`);
     groups.set(module, entries);
@@ -190,6 +204,7 @@ export function mergeSourceFiles(
     sections,
     importCode: [
       ...Array.from(sideEffects, (module) => `import ${JSON.stringify(module)};`),
+      ...defaultImports,
       namedImports,
     ]
       .filter(Boolean)

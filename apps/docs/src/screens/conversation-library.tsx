@@ -1,19 +1,17 @@
 "use client";
 
 import { useRef, useState } from "react";
-import {
-  BubbleChatIcon,
-  CheckListIcon,
-  Folder01Icon,
-  Globe02Icon,
-  Notification03Icon,
-  Plug01Icon,
-  PencilEdit02Icon,
-  PlayCircleIcon,
-  Search01Icon,
-  Settings01Icon,
-  TableIcon,
-} from "@hugeicons/core-free-icons";
+import BubbleChatIcon from "@hugeicons/core-free-icons/BubbleChatIcon";
+import CheckListIcon from "@hugeicons/core-free-icons/CheckListIcon";
+import Folder01Icon from "@hugeicons/core-free-icons/Folder01Icon";
+import Globe02Icon from "@hugeicons/core-free-icons/Globe02Icon";
+import Notification03Icon from "@hugeicons/core-free-icons/Notification03Icon";
+import Plug01Icon from "@hugeicons/core-free-icons/Plug01Icon";
+import PencilEdit02Icon from "@hugeicons/core-free-icons/PencilEdit02Icon";
+import PlayCircleIcon from "@hugeicons/core-free-icons/PlayCircleIcon";
+import Search01Icon from "@hugeicons/core-free-icons/Search01Icon";
+import Settings01Icon from "@hugeicons/core-free-icons/Settings01Icon";
+import TableIcon from "@hugeicons/core-free-icons/TableIcon";
 import {
   WorkspaceConversationScreen,
   type WorkspaceConversationScreenProps,

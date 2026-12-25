@@ -1,10 +1,8 @@
-import {
-  CheckmarkCircle02Icon,
-  Copy01Icon,
-  Link01Icon,
-  RefreshIcon,
-  SparklesIcon,
-} from "@hugeicons/core-free-icons";
+import CheckmarkCircle02Icon from "@hugeicons/core-free-icons/CheckmarkCircle02Icon";
+import Copy01Icon from "@hugeicons/core-free-icons/Copy01Icon";
+import Link01Icon from "@hugeicons/core-free-icons/Link01Icon";
+import RefreshIcon from "@hugeicons/core-free-icons/RefreshIcon";
+import SparklesIcon from "@hugeicons/core-free-icons/SparklesIcon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Badge } from "@voidmix/ui/components/badge";
 import { TextField } from "@voidmix/ui/components/text-field";

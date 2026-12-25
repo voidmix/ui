@@ -25,41 +25,39 @@ import {
   type RefObject,
 } from "react";
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "@voidmix/ui/lib/use-isomorphic-layout-effect";
-import {
-  Alert02Icon,
-  Analytics01Icon,
-  ArrowDown01Icon,
-  ArrowRight01Icon,
-  Book02Icon,
-  Cancel01Icon,
-  CheckListIcon,
-  Clock01Icon,
-  Coins01Icon,
-  Copy01Icon,
-  DashboardSquare02Icon,
-  DatabaseIcon,
-  Download01Icon,
-  File01Icon,
-  FitToScreenIcon,
-  GitCompareIcon,
-  Layers01Icon,
-  Location01Icon,
-  Message01Icon,
-  MinusSignIcon,
-  Note01Icon,
-  PauseIcon,
-  PlayCircleIcon,
-  PlayIcon,
-  PlusSignIcon,
-  RepeatIcon,
-  Settings01Icon,
-  SparklesIcon,
-  StopIcon,
-  Task01Icon,
-  Tick02Icon,
-  UserMultiple02Icon,
-  WorkflowSquare01Icon,
-} from "@hugeicons/core-free-icons";
+import Alert02Icon from "@hugeicons/core-free-icons/Alert02Icon";
+import Analytics01Icon from "@hugeicons/core-free-icons/Analytics01Icon";
+import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import Book02Icon from "@hugeicons/core-free-icons/Book02Icon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import CheckListIcon from "@hugeicons/core-free-icons/CheckListIcon";
+import Clock01Icon from "@hugeicons/core-free-icons/Clock01Icon";
+import Coins01Icon from "@hugeicons/core-free-icons/Coins01Icon";
+import Copy01Icon from "@hugeicons/core-free-icons/Copy01Icon";
+import DashboardSquare02Icon from "@hugeicons/core-free-icons/DashboardSquare02Icon";
+import DatabaseIcon from "@hugeicons/core-free-icons/DatabaseIcon";
+import Download01Icon from "@hugeicons/core-free-icons/Download01Icon";
+import File01Icon from "@hugeicons/core-free-icons/File01Icon";
+import FitToScreenIcon from "@hugeicons/core-free-icons/FitToScreenIcon";
+import GitCompareIcon from "@hugeicons/core-free-icons/GitCompareIcon";
+import Layers01Icon from "@hugeicons/core-free-icons/Layers01Icon";
+import Location01Icon from "@hugeicons/core-free-icons/Location01Icon";
+import Message01Icon from "@hugeicons/core-free-icons/Message01Icon";
+import MinusSignIcon from "@hugeicons/core-free-icons/MinusSignIcon";
+import Note01Icon from "@hugeicons/core-free-icons/Note01Icon";
+import PauseIcon from "@hugeicons/core-free-icons/PauseIcon";
+import PlayCircleIcon from "@hugeicons/core-free-icons/PlayCircleIcon";
+import PlayIcon from "@hugeicons/core-free-icons/PlayIcon";
+import PlusSignIcon from "@hugeicons/core-free-icons/PlusSignIcon";
+import RepeatIcon from "@hugeicons/core-free-icons/RepeatIcon";
+import Settings01Icon from "@hugeicons/core-free-icons/Settings01Icon";
+import SparklesIcon from "@hugeicons/core-free-icons/SparklesIcon";
+import StopIcon from "@hugeicons/core-free-icons/StopIcon";
+import Task01Icon from "@hugeicons/core-free-icons/Task01Icon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
+import UserMultiple02Icon from "@hugeicons/core-free-icons/UserMultiple02Icon";
+import WorkflowSquare01Icon from "@hugeicons/core-free-icons/WorkflowSquare01Icon";
 import type { IconSvgElement } from "@hugeicons/react";
 import {
   WorkspaceShellScreen,

@@ -2,17 +2,15 @@
 
 import "./settings-shared.css";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
-import {
-  CpuIcon,
-  CreditCardIcon,
-  Notification01Icon,
-  Settings01Icon,
-  Shield01Icon,
-  SlidersHorizontalIcon,
-  SquareLock02Icon,
-  UserIcon,
-  UserMultiple02Icon,
-} from "@hugeicons/core-free-icons";
+import CpuIcon from "@hugeicons/core-free-icons/CpuIcon";
+import CreditCardIcon from "@hugeicons/core-free-icons/CreditCardIcon";
+import Notification01Icon from "@hugeicons/core-free-icons/Notification01Icon";
+import Settings01Icon from "@hugeicons/core-free-icons/Settings01Icon";
+import Shield01Icon from "@hugeicons/core-free-icons/Shield01Icon";
+import SlidersHorizontalIcon from "@hugeicons/core-free-icons/SlidersHorizontalIcon";
+import SquareLock02Icon from "@hugeicons/core-free-icons/SquareLock02Icon";
+import UserIcon from "@hugeicons/core-free-icons/UserIcon";
+import UserMultiple02Icon from "@hugeicons/core-free-icons/UserMultiple02Icon";
 import { Loading, Skeleton, type ShellGroup } from "../workspace-shell";
 
 export const settingsGroups: ShellGroup[] = [

@@ -1,12 +1,10 @@
-import {
-  Calendar03Icon,
-  DeliveryBox01Icon,
-  GithubIcon,
-  GoogleDriveIcon,
-  Notion01Icon,
-  SlackIcon,
-  Tick01Icon,
-} from "@hugeicons/core-free-icons";
+import Calendar03Icon from "@hugeicons/core-free-icons/Calendar03Icon";
+import DeliveryBox01Icon from "@hugeicons/core-free-icons/DeliveryBox01Icon";
+import GithubIcon from "@hugeicons/core-free-icons/GithubIcon";
+import GoogleDriveIcon from "@hugeicons/core-free-icons/GoogleDriveIcon";
+import Notion01Icon from "@hugeicons/core-free-icons/Notion01Icon";
+import SlackIcon from "@hugeicons/core-free-icons/SlackIcon";
+import Tick01Icon from "@hugeicons/core-free-icons/Tick01Icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { IntegrationRecipes, type IntegrationRecipe } from "@voidmix/ui/blocks/integration-recipes";
 

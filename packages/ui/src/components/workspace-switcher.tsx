@@ -1,12 +1,10 @@
 "use client";
 
-import {
-  Add01Icon,
-  ArrowDown01Icon,
-  Building03Icon,
-  Search01Icon,
-  Tick02Icon,
-} from "@hugeicons/core-free-icons";
+import Add01Icon from "@hugeicons/core-free-icons/Add01Icon";
+import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
+import Building03Icon from "@hugeicons/core-free-icons/Building03Icon";
+import Search01Icon from "@hugeicons/core-free-icons/Search01Icon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useMemo, useRef, useState, type ComponentPropsWithoutRef } from "react";
 import { useControllableState } from "../hooks";

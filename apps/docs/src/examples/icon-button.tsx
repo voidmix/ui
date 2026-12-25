@@ -1,11 +1,9 @@
-import {
-  Archive02Icon,
-  Bookmark02Icon,
-  Copy01Icon,
-  FilterHorizontalIcon,
-  Search01Icon,
-  Settings02Icon,
-} from "@hugeicons/core-free-icons";
+import Archive02Icon from "@hugeicons/core-free-icons/Archive02Icon";
+import Bookmark02Icon from "@hugeicons/core-free-icons/Bookmark02Icon";
+import Copy01Icon from "@hugeicons/core-free-icons/Copy01Icon";
+import FilterHorizontalIcon from "@hugeicons/core-free-icons/FilterHorizontalIcon";
+import Search01Icon from "@hugeicons/core-free-icons/Search01Icon";
+import Settings02Icon from "@hugeicons/core-free-icons/Settings02Icon";
 import { useState } from "react";
 import { Button } from "@voidmix/ui/components/button";
 import { IconButton } from "@voidmix/ui/components/icon-button";

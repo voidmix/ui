@@ -7,25 +7,23 @@ import { getActiveElement } from "@voidmix/ui/lib/dom";
 import { createPortal } from "react-dom";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "@voidmix/ui/lib/use-isomorphic-layout-effect";
-import {
-  AiMagicIcon,
-  Analytics01Icon,
-  Brain02Icon,
-  Calendar03Icon,
-  Cancel01Icon,
-  CheckListIcon,
-  FilterIcon,
-  InboxIcon,
-  Layout3ColumnIcon,
-  LeftToRightListBulletIcon,
-  Message01Icon,
-  PlusSignIcon,
-  Search01Icon,
-  Settings01Icon,
-  Shield01Icon,
-  Task01Icon,
-  Wrench01Icon,
-} from "@hugeicons/core-free-icons";
+import AiMagicIcon from "@hugeicons/core-free-icons/AiMagicIcon";
+import Analytics01Icon from "@hugeicons/core-free-icons/Analytics01Icon";
+import Brain02Icon from "@hugeicons/core-free-icons/Brain02Icon";
+import Calendar03Icon from "@hugeicons/core-free-icons/Calendar03Icon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import CheckListIcon from "@hugeicons/core-free-icons/CheckListIcon";
+import FilterIcon from "@hugeicons/core-free-icons/FilterIcon";
+import InboxIcon from "@hugeicons/core-free-icons/InboxIcon";
+import Layout3ColumnIcon from "@hugeicons/core-free-icons/Layout3ColumnIcon";
+import LeftToRightListBulletIcon from "@hugeicons/core-free-icons/LeftToRightListBulletIcon";
+import Message01Icon from "@hugeicons/core-free-icons/Message01Icon";
+import PlusSignIcon from "@hugeicons/core-free-icons/PlusSignIcon";
+import Search01Icon from "@hugeicons/core-free-icons/Search01Icon";
+import Settings01Icon from "@hugeicons/core-free-icons/Settings01Icon";
+import Shield01Icon from "@hugeicons/core-free-icons/Shield01Icon";
+import Task01Icon from "@hugeicons/core-free-icons/Task01Icon";
+import Wrench01Icon from "@hugeicons/core-free-icons/Wrench01Icon";
 import {
   WorkspaceShellScreen,
   Dropdown,

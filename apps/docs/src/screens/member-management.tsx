@@ -3,22 +3,20 @@
 import "./member-management.css";
 import { getActiveElement } from "@voidmix/ui/lib/dom";
 import { useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent } from "react";
-import {
-  ArrowDown01Icon,
-  Delete02Icon,
-  Download04Icon,
-  InformationCircleIcon,
-  Mail01Icon,
-  MoreHorizontalIcon,
-  PlusSignIcon,
-  Search01Icon,
-  Shield01Icon,
-  UserAdd01Icon,
-  UserGroupIcon,
-  UserIcon,
-  UserMultiple02Icon,
-  ViewIcon,
-} from "@hugeicons/core-free-icons";
+import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
+import Delete02Icon from "@hugeicons/core-free-icons/Delete02Icon";
+import Download04Icon from "@hugeicons/core-free-icons/Download04Icon";
+import InformationCircleIcon from "@hugeicons/core-free-icons/InformationCircleIcon";
+import Mail01Icon from "@hugeicons/core-free-icons/Mail01Icon";
+import MoreHorizontalIcon from "@hugeicons/core-free-icons/MoreHorizontalIcon";
+import PlusSignIcon from "@hugeicons/core-free-icons/PlusSignIcon";
+import Search01Icon from "@hugeicons/core-free-icons/Search01Icon";
+import Shield01Icon from "@hugeicons/core-free-icons/Shield01Icon";
+import UserAdd01Icon from "@hugeicons/core-free-icons/UserAdd01Icon";
+import UserGroupIcon from "@hugeicons/core-free-icons/UserGroupIcon";
+import UserIcon from "@hugeicons/core-free-icons/UserIcon";
+import UserMultiple02Icon from "@hugeicons/core-free-icons/UserMultiple02Icon";
+import ViewIcon from "@hugeicons/core-free-icons/ViewIcon";
 import { Button } from "@voidmix/ui/components/button";
 import { TextField } from "@voidmix/ui/components/text-field";
 import type { FilterValue } from "@voidmix/ui/components/filter-menu";

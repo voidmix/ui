@@ -4,7 +4,7 @@ import { useTransaction } from "../internal/use-transaction";
 import { hasText } from "../internal/text";
 import { AlertDialog as BaseAlertDialog } from "@animate-ui/react/primitives/base-ui/alert-dialog";
 import { Dialog as BaseDialog } from "@animate-ui/react/primitives/base-ui/dialog";
-import { Cancel01Icon } from "@hugeicons/core-free-icons";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   useRef,

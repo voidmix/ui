@@ -12,25 +12,25 @@
     "@fontsource-variable/geist": "5.3.1",
     "@tanstack/react-form": "1.33.6",
     "@tanstack/react-table": "8.21.3",
-    "@tanstack/react-virtual": "3.14.34",
+    "@tanstack/react-virtual": "3.15.4",
     "@tiptap/react": "3",
     "@tiptap/starter-kit": "3",
     "@uiw/react-codemirror": "4",
     "@voidmix/ui": "file:./voidmix-ui.tgz",
-    "lucide-react": "0.577.0",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
+    "lucide-react": "1.96.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-markdown": "10",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.5",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react": "6.3.0",
+    "@vitejs/plugin-react": "6.4.0",
     "tailwindcss": "4.3.5",
-    "typescript": "7.0.2",
-    "vite": "8.4.0"
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
   },
   "engines": {
     "node": "^20.19.0 || >=22.12.0"

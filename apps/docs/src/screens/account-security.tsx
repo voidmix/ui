@@ -2,17 +2,15 @@
 
 import "./account-security.css";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import {
-  Add01Icon,
-  Cancel01Icon,
-  Clock01Icon,
-  Copy01Icon,
-  Globe02Icon,
-  InformationCircleIcon,
-  Logout03Icon,
-  Shield01Icon,
-  Tick02Icon,
-} from "@hugeicons/core-free-icons";
+import Add01Icon from "@hugeicons/core-free-icons/Add01Icon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import Clock01Icon from "@hugeicons/core-free-icons/Clock01Icon";
+import Copy01Icon from "@hugeicons/core-free-icons/Copy01Icon";
+import Globe02Icon from "@hugeicons/core-free-icons/Globe02Icon";
+import InformationCircleIcon from "@hugeicons/core-free-icons/InformationCircleIcon";
+import Logout03Icon from "@hugeicons/core-free-icons/Logout03Icon";
+import Shield01Icon from "@hugeicons/core-free-icons/Shield01Icon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
 import { Button } from "@voidmix/ui/components/button";
 import { TextField } from "@voidmix/ui/components/text-field";
 import { Select } from "@voidmix/ui/components/select";

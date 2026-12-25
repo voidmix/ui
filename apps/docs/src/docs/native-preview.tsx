@@ -1,7 +1,8 @@
 "use client";
 
 import { useTheme } from "@fumadocs/base-ui/provider/base";
-import { Refresh01Icon, SmartPhone01Icon } from "@hugeicons/core-free-icons";
+import Refresh01Icon from "@hugeicons/core-free-icons/Refresh01Icon";
+import SmartPhone01Icon from "@hugeicons/core-free-icons/SmartPhone01Icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useHydrated } from "./client-shadow-preview";

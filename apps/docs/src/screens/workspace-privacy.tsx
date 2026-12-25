@@ -3,19 +3,17 @@
 import "./workspace-privacy.css";
 import { AnimateIcon } from "@animate-ui/react/icons";
 import { useState, type ReactNode } from "react";
-import {
-  ArrowUpRight01Icon,
-  BubbleChatIcon,
-  Cancel01Icon,
-  ComputerIcon,
-  Download04Icon,
-  LaptopIcon,
-  Link01Icon,
-  Logout03Icon,
-  Share08Icon,
-  SmartPhone01Icon,
-  ViewIcon,
-} from "@hugeicons/core-free-icons";
+import ArrowUpRight01Icon from "@hugeicons/core-free-icons/ArrowUpRight01Icon";
+import BubbleChatIcon from "@hugeicons/core-free-icons/BubbleChatIcon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import ComputerIcon from "@hugeicons/core-free-icons/ComputerIcon";
+import Download04Icon from "@hugeicons/core-free-icons/Download04Icon";
+import LaptopIcon from "@hugeicons/core-free-icons/LaptopIcon";
+import Link01Icon from "@hugeicons/core-free-icons/Link01Icon";
+import Logout03Icon from "@hugeicons/core-free-icons/Logout03Icon";
+import Share08Icon from "@hugeicons/core-free-icons/Share08Icon";
+import SmartPhone01Icon from "@hugeicons/core-free-icons/SmartPhone01Icon";
+import ViewIcon from "@hugeicons/core-free-icons/ViewIcon";
 import { Button } from "@voidmix/ui/components/button";
 import { SegmentedControl } from "@voidmix/ui/components/segmented-control";
 import { Switch } from "@voidmix/ui/components/switch";

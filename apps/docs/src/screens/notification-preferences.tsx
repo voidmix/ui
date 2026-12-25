@@ -2,16 +2,14 @@
 
 import "./notification-preferences.css";
 import { useState } from "react";
-import {
-  ArrowDown01Icon,
-  Clock01Icon,
-  InboxIcon,
-  Mail01Icon,
-  Moon02Icon,
-  Notification01Icon,
-  SmartPhone01Icon,
-  Sun03Icon,
-} from "@hugeicons/core-free-icons";
+import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
+import Clock01Icon from "@hugeicons/core-free-icons/Clock01Icon";
+import InboxIcon from "@hugeicons/core-free-icons/InboxIcon";
+import Mail01Icon from "@hugeicons/core-free-icons/Mail01Icon";
+import Moon02Icon from "@hugeicons/core-free-icons/Moon02Icon";
+import Notification01Icon from "@hugeicons/core-free-icons/Notification01Icon";
+import SmartPhone01Icon from "@hugeicons/core-free-icons/SmartPhone01Icon";
+import Sun03Icon from "@hugeicons/core-free-icons/Sun03Icon";
 import { Select } from "@voidmix/ui/components/select";
 import { Switch } from "@voidmix/ui/components/switch";
 import {

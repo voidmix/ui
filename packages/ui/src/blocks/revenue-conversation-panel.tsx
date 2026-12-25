@@ -2,12 +2,10 @@
 
 import { AnimateIcon } from "@animate-ui/react/icons";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import {
-  ArrowUpRight01Icon,
-  ChartLineData02Icon,
-  Download04Icon,
-  ThumbsUpIcon,
-} from "@hugeicons/core-free-icons";
+import ArrowUpRight01Icon from "@hugeicons/core-free-icons/ArrowUpRight01Icon";
+import ChartLineData02Icon from "@hugeicons/core-free-icons/ChartLineData02Icon";
+import Download04Icon from "@hugeicons/core-free-icons/Download04Icon";
+import ThumbsUpIcon from "@hugeicons/core-free-icons/ThumbsUpIcon";
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import { useCopyFeedback } from "../hooks/use-copy-feedback";
 import { getEventTarget } from "../lib/dom";

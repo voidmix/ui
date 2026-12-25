@@ -1,6 +1,8 @@
 "use client";
 
-import { ArrowTurnBackwardIcon, PencilEdit02Icon, RefreshIcon } from "@hugeicons/core-free-icons";
+import ArrowTurnBackwardIcon from "@hugeicons/core-free-icons/ArrowTurnBackwardIcon";
+import PencilEdit02Icon from "@hugeicons/core-free-icons/PencilEdit02Icon";
+import RefreshIcon from "@hugeicons/core-free-icons/RefreshIcon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   type ComponentPropsWithoutRef,

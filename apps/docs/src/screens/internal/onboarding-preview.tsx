@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { HelpCircleIcon, Message01Icon, SidebarLeftIcon } from "@hugeicons/core-free-icons";
+import HelpCircleIcon from "@hugeicons/core-free-icons/HelpCircleIcon";
+import Message01Icon from "@hugeicons/core-free-icons/Message01Icon";
+import SidebarLeftIcon from "@hugeicons/core-free-icons/SidebarLeftIcon";
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "@voidmix/ui/lib/use-isomorphic-layout-effect";
 import { AgentMark, Icon, Monogram } from "./onboarding";
 

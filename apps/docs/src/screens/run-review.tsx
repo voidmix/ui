@@ -3,23 +3,21 @@
 import "./run-review.css";
 import { useEffect, useMemo, useState } from "react";
 import type { IconSvgElement } from "@hugeicons/react";
-import {
-  AiBrain01Icon,
-  ArrowDown01Icon,
-  Calendar03Icon,
-  CheckListIcon,
-  Clock01Icon,
-  Dollar01Icon,
-  FileEditIcon,
-  Folder01Icon,
-  Home01Icon,
-  InboxIcon,
-  Mail01Icon,
-  RepeatIcon,
-  Search01Icon,
-  StopCircleIcon,
-  WorkflowSquare03Icon,
-} from "@hugeicons/core-free-icons";
+import AiBrain01Icon from "@hugeicons/core-free-icons/AiBrain01Icon";
+import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
+import Calendar03Icon from "@hugeicons/core-free-icons/Calendar03Icon";
+import CheckListIcon from "@hugeicons/core-free-icons/CheckListIcon";
+import Clock01Icon from "@hugeicons/core-free-icons/Clock01Icon";
+import Dollar01Icon from "@hugeicons/core-free-icons/Dollar01Icon";
+import FileEditIcon from "@hugeicons/core-free-icons/FileEditIcon";
+import Folder01Icon from "@hugeicons/core-free-icons/Folder01Icon";
+import Home01Icon from "@hugeicons/core-free-icons/Home01Icon";
+import InboxIcon from "@hugeicons/core-free-icons/InboxIcon";
+import Mail01Icon from "@hugeicons/core-free-icons/Mail01Icon";
+import RepeatIcon from "@hugeicons/core-free-icons/RepeatIcon";
+import Search01Icon from "@hugeicons/core-free-icons/Search01Icon";
+import StopCircleIcon from "@hugeicons/core-free-icons/StopCircleIcon";
+import WorkflowSquare03Icon from "@hugeicons/core-free-icons/WorkflowSquare03Icon";
 import { Button } from "@voidmix/ui/components/button";
 import { RunPlanEditor, type PlanStep } from "@voidmix/ui/components/run-plan-editor";
 import { ToolCallCard, ToolCallGroup } from "@voidmix/ui/components/tool-call-card";

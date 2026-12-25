@@ -1,15 +1,13 @@
 import type { DocsLayoutProps } from "@fumadocs/base-ui/layouts/spacious";
 import { DocsDescription, DocsTitle } from "@fumadocs/base-ui/layouts/spacious/page";
 import { ThemeSwitch } from "@fumadocs/base-ui/layouts/shared/slots/theme-switch";
-import {
-  Analytics01Icon,
-  Copy01Icon,
-  Layers01Icon,
-  LayoutGridIcon,
-  SmartPhone01Icon,
-  SparklesIcon,
-  Tick01Icon,
-} from "@hugeicons/core-free-icons";
+import Analytics01Icon from "@hugeicons/core-free-icons/Analytics01Icon";
+import Copy01Icon from "@hugeicons/core-free-icons/Copy01Icon";
+import Layers01Icon from "@hugeicons/core-free-icons/Layers01Icon";
+import LayoutGridIcon from "@hugeicons/core-free-icons/LayoutGridIcon";
+import SmartPhone01Icon from "@hugeicons/core-free-icons/SmartPhone01Icon";
+import SparklesIcon from "@hugeicons/core-free-icons/SparklesIcon";
+import Tick01Icon from "@hugeicons/core-free-icons/Tick01Icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { focus } from "@voidmix/ui/ui/control-styles";
 import { type ComponentProps, type ReactNode, useEffect, useId, useRef, useState } from "react";

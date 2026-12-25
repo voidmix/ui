@@ -30,24 +30,22 @@ import {
   type ReactNode,
 } from "react";
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "@voidmix/ui/lib/use-isomorphic-layout-effect";
-import {
-  Alert02Icon,
-  ArrowDown01Icon,
-  ArrowRight01Icon,
-  Clock01Icon,
-  CodeIcon,
-  Navigation03Icon,
-  FitToScreenIcon,
-  MinusSignIcon,
-  PencilEdit02Icon,
-  PlayIcon,
-  PlusSignIcon,
-  Tick02Icon,
-  WorkflowSquare01Icon,
-  Cancel01Icon,
-  Copy01Icon,
-  LinkSquare02Icon,
-} from "@hugeicons/core-free-icons";
+import Alert02Icon from "@hugeicons/core-free-icons/Alert02Icon";
+import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import Clock01Icon from "@hugeicons/core-free-icons/Clock01Icon";
+import CodeIcon from "@hugeicons/core-free-icons/CodeIcon";
+import Navigation03Icon from "@hugeicons/core-free-icons/Navigation03Icon";
+import FitToScreenIcon from "@hugeicons/core-free-icons/FitToScreenIcon";
+import MinusSignIcon from "@hugeicons/core-free-icons/MinusSignIcon";
+import PencilEdit02Icon from "@hugeicons/core-free-icons/PencilEdit02Icon";
+import PlayIcon from "@hugeicons/core-free-icons/PlayIcon";
+import PlusSignIcon from "@hugeicons/core-free-icons/PlusSignIcon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
+import WorkflowSquare01Icon from "@hugeicons/core-free-icons/WorkflowSquare01Icon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import Copy01Icon from "@hugeicons/core-free-icons/Copy01Icon";
+import LinkSquare02Icon from "@hugeicons/core-free-icons/LinkSquare02Icon";
 import type { IconSvgElement } from "@hugeicons/react";
 import { ChatComposer } from "@voidmix/ui/components/chat-composer";
 import {

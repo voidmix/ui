@@ -1,5 +1,5 @@
 import { catalogGroups, componentCategoryFolders } from "../../../../scripts/catalog-identity";
-import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Link } from "@tanstack/react-router";
 import { cn } from "@voidmix/ui/lib/utils";

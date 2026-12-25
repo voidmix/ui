@@ -3,7 +3,8 @@
 import "./workspace-settings.css";
 import { AnimateIcon } from "@animate-ui/react/icons";
 import { useRef, useState, type ChangeEvent } from "react";
-import { Cancel01Icon, Upload04Icon } from "@hugeicons/core-free-icons";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import Upload04Icon from "@hugeicons/core-free-icons/Upload04Icon";
 import { Button } from "@voidmix/ui/components/button";
 import { TextArea } from "@voidmix/ui/components/text-area";
 import { TextField } from "@voidmix/ui/components/text-field";

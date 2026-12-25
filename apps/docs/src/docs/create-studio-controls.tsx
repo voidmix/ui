@@ -1,9 +1,7 @@
-import {
-  ArrowDown01Icon,
-  ArrowRight01Icon,
-  Cancel01Icon,
-  ColorsIcon,
-} from "@hugeicons/core-free-icons";
+import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import ColorsIcon from "@hugeicons/core-free-icons/ColorsIcon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Popover } from "@voidmix/ui/components/popover";
 import { focus } from "@voidmix/ui/ui/control-styles";

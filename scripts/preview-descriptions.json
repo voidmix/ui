@@ -144,6 +144,7 @@
     "running-now": "Check which tasks are active in the background and which ones need your input.",
     "scheduled-runs": "Compare upcoming agent sessions on a shared schedule and look for overlaps.",
     "scroll-area": "Browse a long list of sources within a fixed area while the rest of the page stays in place.",
+    "secret-field": "Enter an API key or webhook secret with autocomplete, autocorrect and copy shortcuts turned off.",
     "segmented-control": "Switch between views or billing periods and see how counts and badges fit alongside labels.",
     "select": "Choose a role, model or time zone from a list of options.",
     "separator": "Divide a run history into dated groups without interrupting the list.",

@@ -1,15 +1,13 @@
 import { useSearchContext } from "@fumadocs/base-ui/contexts/search";
 import { ThemeSwitch } from "@fumadocs/base-ui/layouts/shared/slots/theme-switch";
-import {
-  ArrowRight01Icon,
-  ArrowUpRight01Icon,
-  Copy01Icon,
-  File01Icon,
-  RotateClockwiseIcon,
-  Search01Icon,
-  SparklesIcon,
-  Tick01Icon,
-} from "@hugeicons/core-free-icons";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import ArrowUpRight01Icon from "@hugeicons/core-free-icons/ArrowUpRight01Icon";
+import Copy01Icon from "@hugeicons/core-free-icons/Copy01Icon";
+import File01Icon from "@hugeicons/core-free-icons/File01Icon";
+import RotateClockwiseIcon from "@hugeicons/core-free-icons/RotateClockwiseIcon";
+import Search01Icon from "@hugeicons/core-free-icons/Search01Icon";
+import SparklesIcon from "@hugeicons/core-free-icons/SparklesIcon";
+import Tick01Icon from "@hugeicons/core-free-icons/Tick01Icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Link } from "@tanstack/react-router";
 import { ApprovalCard, type ApprovalStatus } from "@voidmix/ui/components/approval-card";

@@ -2,7 +2,7 @@
 
 import "./assistant-setup-behavior.css";
 import { useId, useState, type FormEvent, type KeyboardEvent } from "react";
-import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
+import ArrowRight02Icon from "@hugeicons/core-free-icons/ArrowRight02Icon";
 import { Switch as UiSwitch } from "@voidmix/ui/components/switch";
 import {
   Icon,

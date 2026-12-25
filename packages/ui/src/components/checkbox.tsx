@@ -1,7 +1,8 @@
 "use client";
 
 import { Checkbox as BaseCheckbox } from "@animate-ui/react/primitives/base-ui/checkbox";
-import { MinusSignIcon, Tick02Icon } from "@hugeicons/core-free-icons";
+import MinusSignIcon from "@hugeicons/core-free-icons/MinusSignIcon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   useId,

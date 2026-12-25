@@ -1,5 +1,6 @@
 import { PointerTilt } from "@voidmix/ui/motion/pointer-tilt";
-import { ArrowRight01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 const workflowSummary =
   "Review the release notes, run the browser checks, and share the result with the team.";

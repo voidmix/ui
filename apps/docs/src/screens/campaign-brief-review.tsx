@@ -5,40 +5,38 @@ import "./campaign-brief-review.css";
 import { useRef, useState, type CSSProperties } from "react";
 import { Switch } from "@voidmix/ui/components/switch";
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "@voidmix/ui/lib/use-isomorphic-layout-effect";
-import {
-  AiBrain01Icon,
-  Analytics01Icon,
-  ArrowRight01Icon,
-  BubbleChatIcon,
-  Cancel01Icon,
-  CheckListIcon,
-  Folder01Icon,
-  Home01Icon,
-  Image01Icon,
-  Megaphone01Icon,
-  MoreHorizontalIcon,
-  PaintBoardIcon,
-  SidebarRightIcon,
-  SlackIcon,
-  Target02Icon,
-  TaskDaily01Icon,
-  Wrench01Icon,
-  UserGroupIcon,
-  WorkflowSquare03Icon,
-  InstagramIcon,
-  TiktokIcon,
-  Facebook01Icon,
-  Calendar03Icon,
-  Dollar01Icon,
-  Location01Icon,
-  CheckmarkCircle02Icon,
-  ShoppingBag01Icon,
-  SparklesIcon,
-  PinIcon,
-  PencilEdit02Icon,
-  Share08Icon,
-  Delete02Icon,
-} from "@hugeicons/core-free-icons";
+import AiBrain01Icon from "@hugeicons/core-free-icons/AiBrain01Icon";
+import Analytics01Icon from "@hugeicons/core-free-icons/Analytics01Icon";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import BubbleChatIcon from "@hugeicons/core-free-icons/BubbleChatIcon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import CheckListIcon from "@hugeicons/core-free-icons/CheckListIcon";
+import Folder01Icon from "@hugeicons/core-free-icons/Folder01Icon";
+import Home01Icon from "@hugeicons/core-free-icons/Home01Icon";
+import Image01Icon from "@hugeicons/core-free-icons/Image01Icon";
+import Megaphone01Icon from "@hugeicons/core-free-icons/Megaphone01Icon";
+import MoreHorizontalIcon from "@hugeicons/core-free-icons/MoreHorizontalIcon";
+import PaintBoardIcon from "@hugeicons/core-free-icons/PaintBoardIcon";
+import SidebarRightIcon from "@hugeicons/core-free-icons/SidebarRightIcon";
+import SlackIcon from "@hugeicons/core-free-icons/SlackIcon";
+import Target02Icon from "@hugeicons/core-free-icons/Target02Icon";
+import TaskDaily01Icon from "@hugeicons/core-free-icons/TaskDaily01Icon";
+import Wrench01Icon from "@hugeicons/core-free-icons/Wrench01Icon";
+import UserGroupIcon from "@hugeicons/core-free-icons/UserGroupIcon";
+import WorkflowSquare03Icon from "@hugeicons/core-free-icons/WorkflowSquare03Icon";
+import InstagramIcon from "@hugeicons/core-free-icons/InstagramIcon";
+import TiktokIcon from "@hugeicons/core-free-icons/TiktokIcon";
+import Facebook01Icon from "@hugeicons/core-free-icons/Facebook01Icon";
+import Calendar03Icon from "@hugeicons/core-free-icons/Calendar03Icon";
+import Dollar01Icon from "@hugeicons/core-free-icons/Dollar01Icon";
+import Location01Icon from "@hugeicons/core-free-icons/Location01Icon";
+import CheckmarkCircle02Icon from "@hugeicons/core-free-icons/CheckmarkCircle02Icon";
+import ShoppingBag01Icon from "@hugeicons/core-free-icons/ShoppingBag01Icon";
+import SparklesIcon from "@hugeicons/core-free-icons/SparklesIcon";
+import PinIcon from "@hugeicons/core-free-icons/PinIcon";
+import PencilEdit02Icon from "@hugeicons/core-free-icons/PencilEdit02Icon";
+import Share08Icon from "@hugeicons/core-free-icons/Share08Icon";
+import Delete02Icon from "@hugeicons/core-free-icons/Delete02Icon";
 import { Button } from "@voidmix/ui/components/button";
 import { ChatMessages, Composer, useChatThread, type ChatReply } from "./new-conversation";
 import {

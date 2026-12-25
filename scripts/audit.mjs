@@ -39,6 +39,11 @@ for (const section of ["components", "blocks", "illustrations", "motion"]) {
 for (const file of [...walk(kitSrc, ".ts"), ...walk(kitSrc, ".tsx")]) {
   if (file.endsWith("lib/dom.ts")) continue;
   const text = fs.readFileSync(file, "utf8");
+  if (/["']@hugeicons\/core-free-icons["']/.test(text)) {
+    issues.push(
+      `${file}: import individual icons from "@hugeicons/core-free-icons/<IconName>" instead of the root barrel`,
+    );
+  }
   if (/\bdocument\s*\.\s*(?:activeElement|elementFromPoint)\b/.test(text)) {
     issues.push(file + ": use the Shadow DOM helpers in lib/dom.ts");
   }

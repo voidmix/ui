@@ -2,21 +2,19 @@
 
 import "./account-profile.css";
 import { useRef, useState, type ChangeEvent } from "react";
-import {
-  Briefcase01Icon,
-  Calendar03Icon,
-  ChartIncreaseIcon,
-  CodeIcon,
-  Globe02Icon,
-  Megaphone01Icon,
-  PackageIcon,
-  PaintBoardIcon,
-  Settings02Icon,
-  Cancel01Icon,
-  InformationCircleIcon,
-  Upload04Icon,
-  UserIcon,
-} from "@hugeicons/core-free-icons";
+import Briefcase01Icon from "@hugeicons/core-free-icons/Briefcase01Icon";
+import Calendar03Icon from "@hugeicons/core-free-icons/Calendar03Icon";
+import ChartIncreaseIcon from "@hugeicons/core-free-icons/ChartIncreaseIcon";
+import CodeIcon from "@hugeicons/core-free-icons/CodeIcon";
+import Globe02Icon from "@hugeicons/core-free-icons/Globe02Icon";
+import Megaphone01Icon from "@hugeicons/core-free-icons/Megaphone01Icon";
+import PackageIcon from "@hugeicons/core-free-icons/PackageIcon";
+import PaintBoardIcon from "@hugeicons/core-free-icons/PaintBoardIcon";
+import Settings02Icon from "@hugeicons/core-free-icons/Settings02Icon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import InformationCircleIcon from "@hugeicons/core-free-icons/InformationCircleIcon";
+import Upload04Icon from "@hugeicons/core-free-icons/Upload04Icon";
+import UserIcon from "@hugeicons/core-free-icons/UserIcon";
 import type { IconSvgElement } from "@hugeicons/react";
 import { Button } from "@voidmix/ui/components/button";
 import { TextArea } from "@voidmix/ui/components/text-area";

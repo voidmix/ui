@@ -25,33 +25,31 @@ import {
   type RefObject,
 } from "react";
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "@voidmix/ui/lib/use-isomorphic-layout-effect";
-import {
-  Alert02Icon,
-  Analytics01Icon,
-  ArrowDataTransferHorizontalIcon,
-  ArrowDown01Icon,
-  ArrowRight01Icon,
-  Book02Icon,
-  Calendar03Icon,
-  Cancel01Icon,
-  CheckmarkCircle02Icon,
-  Clock01Icon,
-  Copy01Icon,
-  FitToScreenIcon,
-  Location01Icon,
-  MinusSignIcon,
-  PauseIcon,
-  PlayCircleIcon,
-  PlayIcon,
-  Plug01Icon,
-  PlusSignIcon,
-  RepeatIcon,
-  Settings01Icon,
-  Tick02Icon,
-  ToolsIcon,
-  UserMultiple02Icon,
-  WorkflowSquare01Icon,
-} from "@hugeicons/core-free-icons";
+import Alert02Icon from "@hugeicons/core-free-icons/Alert02Icon";
+import Analytics01Icon from "@hugeicons/core-free-icons/Analytics01Icon";
+import ArrowDataTransferHorizontalIcon from "@hugeicons/core-free-icons/ArrowDataTransferHorizontalIcon";
+import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import Book02Icon from "@hugeicons/core-free-icons/Book02Icon";
+import Calendar03Icon from "@hugeicons/core-free-icons/Calendar03Icon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import CheckmarkCircle02Icon from "@hugeicons/core-free-icons/CheckmarkCircle02Icon";
+import Clock01Icon from "@hugeicons/core-free-icons/Clock01Icon";
+import Copy01Icon from "@hugeicons/core-free-icons/Copy01Icon";
+import FitToScreenIcon from "@hugeicons/core-free-icons/FitToScreenIcon";
+import Location01Icon from "@hugeicons/core-free-icons/Location01Icon";
+import MinusSignIcon from "@hugeicons/core-free-icons/MinusSignIcon";
+import PauseIcon from "@hugeicons/core-free-icons/PauseIcon";
+import PlayCircleIcon from "@hugeicons/core-free-icons/PlayCircleIcon";
+import PlayIcon from "@hugeicons/core-free-icons/PlayIcon";
+import Plug01Icon from "@hugeicons/core-free-icons/Plug01Icon";
+import PlusSignIcon from "@hugeicons/core-free-icons/PlusSignIcon";
+import RepeatIcon from "@hugeicons/core-free-icons/RepeatIcon";
+import Settings01Icon from "@hugeicons/core-free-icons/Settings01Icon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
+import ToolsIcon from "@hugeicons/core-free-icons/ToolsIcon";
+import UserMultiple02Icon from "@hugeicons/core-free-icons/UserMultiple02Icon";
+import WorkflowSquare01Icon from "@hugeicons/core-free-icons/WorkflowSquare01Icon";
 import type { IconSvgElement } from "@hugeicons/react";
 import { createPortal } from "react-dom";
 import { IntegrationPicker, type Integration } from "@voidmix/ui/components/integration-picker";

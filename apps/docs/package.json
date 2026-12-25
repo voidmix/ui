@@ -30,22 +30,22 @@
   "devDependencies": {
     "@fumadocs/base-ui": "16.20.2",
     "@tailwindcss/vite": "4.3.5",
-    "@tanstack/react-router": "1.170.46",
-    "@tanstack/react-start": "1.169.7",
+    "@tanstack/react-router": "1.172.1",
+    "@tanstack/react-start": "1.170.3",
     "@types/mdx": "2.0.14",
     "@types/node": "^24.0.0",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react": "6.3.0",
+    "@vitejs/plugin-react": "6.4.0",
     "fumadocs-core": "16.20.2",
     "fumadocs-mdx": "15.6.4",
-    "fumadocs-twoslash": "4.0.6",
-    "nitro": "3.0.261103-rc",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
+    "fumadocs-twoslash": "4.0.8",
+    "nitro": "3.0.26122300",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "tailwindcss": "4.3.5",
-    "typescript": "7.0.2",
-    "vite": "8.4.0",
-    "wrangler": "4.172.1"
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "wrangler": "4.177.0"
   }
 }

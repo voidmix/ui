@@ -2,12 +2,10 @@
 
 import { Combobox as BaseCombobox } from "@animate-ui/react/primitives/base-ui/combobox";
 import type { Combobox as RawCombobox } from "@base-ui/react/combobox";
-import {
-  ArrowDown01Icon,
-  Cancel01Icon,
-  PlusSignIcon,
-  Tick02Icon,
-} from "@hugeicons/core-free-icons";
+import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import PlusSignIcon from "@hugeicons/core-free-icons/PlusSignIcon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {

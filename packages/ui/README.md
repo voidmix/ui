@@ -115,16 +115,16 @@ All components and blocks are pure Tailwind CSS v4 (zero component `.css` files)
 
 ## Subpath Exports
 
-| Subpath                       | Contents                                                                                                                                                                         |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@voidmix/ui`                 | `ThemeProvider`, `ThemeScope`, `useTheme`, `useThemeScope`, `observeTheme`, `MotionRoot`, `OnboardingProvider`, `OverlayContainer`                                               |
-| `@voidmix/ui/components/*`    | 191 UI and agent workflow components (`button`, `dialog`, `select`, `command-menu`, `approval-card`, `tool-call-card`, `thinking-state`, `data-table`, `tree-view`, `drawer`, …) |
-| `@voidmix/ui/blocks/*`        | 28 composed product and agent sections (`task-board-block`, `run-operations-panel`, `execution-inspector`, `plan-comparison`, …)                                                 |
-| `@voidmix/ui/illustrations/*` | 31 animated product, model, and integration scenes                                                                                                                               |
-| `@voidmix/ui/motion/*`        | 14 motion primitives (`auto-height`, `highlight`, `count-up`, `sliding-number`, …) and `@voidmix/ui/motion/utils`                                                                |
-| `@voidmix/ui/icons`           | Animated icon primitives (`AnimateIcon` and icon components)                                                                                                                     |
-| `@voidmix/ui/hooks`           | Shared hooks (`useControllableState`, `useElementSize`, `useReducedMotion`, `useOutsidePointerDown`, `useCopyFeedback`, `useIsomorphicLayoutEffect`)                             |
-| `@voidmix/ui/*.css`           | Stylesheets: `styles.css` (all-in-one), `theme.css` (tokens), `source.css` (Tailwind v4 `@source`), `palettes.css` (Lagoon & Iris)                                               |
+| Subpath                       | Contents                                                                                                                                                                                         |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `@voidmix/ui`                 | `ThemeProvider`, `ThemeScope`, `useTheme`, `useThemeScope`, `observeTheme`, `MotionRoot`, `OnboardingProvider`, `OverlayContainer`                                                               |
+| `@voidmix/ui/components/*`    | 192 UI and agent workflow components (`button`, `dialog`, `select`, `secret-field`, `command-menu`, `approval-card`, `tool-call-card`, `thinking-state`, `data-table`, `tree-view`, `drawer`, …) |
+| `@voidmix/ui/blocks/*`        | 28 composed product and agent sections (`task-board-block`, `run-operations-panel`, `execution-inspector`, `plan-comparison`, …)                                                                 |
+| `@voidmix/ui/illustrations/*` | 31 animated product, model, and integration scenes                                                                                                                                               |
+| `@voidmix/ui/motion/*`        | 14 motion primitives (`auto-height`, `highlight`, `count-up`, `sliding-number`, …) and `@voidmix/ui/motion/utils`                                                                                |
+| `@voidmix/ui/icons`           | Animated icon primitives (`AnimateIcon` and icon components)                                                                                                                                     |
+| `@voidmix/ui/hooks`           | Shared hooks (`useControllableState`, `useElementSize`, `useReducedMotion`, `useOutsidePointerDown`, `useCopyFeedback`, `useIsomorphicLayoutEffect`)                                             |
+| `@voidmix/ui/*.css`           | Stylesheets: `styles.css` (all-in-one), `theme.css` (tokens), `source.css` (Tailwind v4 `@source`), `palettes.css` (Lagoon & Iris)                                                               |
 
 ### Optional TanStack Form integration
 
@@ -166,7 +166,7 @@ Use `@voidmix/ui/agent/workspace` to compose navigation, a `MessageList`, an ins
 - Override composer labels through `VoidmixProvider` with `messages` keys such as `sendAction`, `queue`, `stop`, `retry` and `failure`. Use `send` for the send button’s accessible name in ChatComposer and QuickChat. A nested provider inherits overrides when the locale stays the same.
 - Render metadata with `MessageAttribution` and actions with `MessageActions`. Supply two matching turns to `ResponseComparison`. Use `StreamingMarkdown` from `@voidmix/ui/integrations/markdown` with `links="text"` for untrusted replies. Images are off by default. Pass remark plugins and custom renderers explicitly.
 - Use `ApprovalPreview` for command, tool or diff text. Pass the server deadline in epoch milliseconds as `expiresAt` on `ApprovalCard`, and reload via `onRefresh`. Expiry disables decisions. Check the digest, scope, request ID and deadline on the server for every decision.
-- Import `SecretField`, `ModelPicker`, `PathPicker`, `KeyValueEditor`, `CronEditor` and `UnsavedChangesDialog` from `@voidmix/ui/settings-fields`. Keep secrets out of persisted drafts. Supply native folder selection with `onPick`. The default schedule validator accepts five numeric cron fields. The host owns time zone rules, previews and custom schedule syntax.
+- Import `SecretField` from `@voidmix/ui/components/secret-field` (or alongside `ModelPicker`, `PathPicker`, `KeyValueEditor`, `CronEditor` and `UnsavedChangesDialog` from `@voidmix/ui/settings-fields`). Keep secrets out of persisted drafts. Supply native folder selection with `onPick`. The default schedule validator accepts five numeric cron fields. The host owns time zone rules, previews and custom schedule syntax.
 
 ## Scoped Theming & Shadow DOM
 

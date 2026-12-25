@@ -15,13 +15,11 @@ import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "rea
 import { Tabs } from "@animate-ui/react/primitives/base-ui/tabs";
 import { Button as BaseButton } from "@base-ui/react/button";
 import { motion, useReducedMotion } from "motion/react";
-import {
-  ArrowRight01Icon,
-  Clock01Icon,
-  File01Icon,
-  PencilEdit02Icon,
-  Tick02Icon,
-} from "@hugeicons/core-free-icons";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import Clock01Icon from "@hugeicons/core-free-icons/Clock01Icon";
+import File01Icon from "@hugeicons/core-free-icons/File01Icon";
+import PencilEdit02Icon from "@hugeicons/core-free-icons/PencilEdit02Icon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
 import { ChatComposer } from "@voidmix/ui/components/chat-composer";
 import {
   WorkspaceShellScreen,

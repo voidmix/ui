@@ -1,12 +1,10 @@
 "use client";
 
 import "./workspace-connections.css";
-import {
-  ArrowRight01Icon,
-  CheckmarkBadge01Icon,
-  PlusSignIcon,
-  Tick02Icon,
-} from "@hugeicons/core-free-icons";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import CheckmarkBadge01Icon from "@hugeicons/core-free-icons/CheckmarkBadge01Icon";
+import PlusSignIcon from "@hugeicons/core-free-icons/PlusSignIcon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
 import { Button } from "@voidmix/ui/components/button";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import {

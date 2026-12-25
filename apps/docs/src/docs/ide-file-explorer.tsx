@@ -1,12 +1,10 @@
 import { Tabs } from "@base-ui/react/tabs";
-import {
-  ArrowDown01Icon,
-  CodeIcon,
-  Copy01Icon,
-  File01Icon,
-  Folder01Icon,
-  Tick01Icon,
-} from "@hugeicons/core-free-icons";
+import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
+import CodeIcon from "@hugeicons/core-free-icons/CodeIcon";
+import Copy01Icon from "@hugeicons/core-free-icons/Copy01Icon";
+import File01Icon from "@hugeicons/core-free-icons/File01Icon";
+import Folder01Icon from "@hugeicons/core-free-icons/Folder01Icon";
+import Tick01Icon from "@hugeicons/core-free-icons/Tick01Icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { CodeBlock } from "@voidmix/ui/components/code-block";
 import { focus } from "@voidmix/ui/ui/control-styles";

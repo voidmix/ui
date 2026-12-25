@@ -1,4 +1,7 @@
-import { Plug01Icon, RepeatIcon, SentIcon, ViewIcon } from "@hugeicons/core-free-icons";
+import Plug01Icon from "@hugeicons/core-free-icons/Plug01Icon";
+import RepeatIcon from "@hugeicons/core-free-icons/RepeatIcon";
+import SentIcon from "@hugeicons/core-free-icons/SentIcon";
+import ViewIcon from "@hugeicons/core-free-icons/ViewIcon";
 import type { IconSvgElement } from "@hugeicons/react";
 
 /* ---------- Types ---------- */

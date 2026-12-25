@@ -2,7 +2,7 @@
 
 import "./assistant-setup-review.css";
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
+import ArrowRight02Icon from "@hugeicons/core-free-icons/ArrowRight02Icon";
 import {
   AgentMark,
   Icon,

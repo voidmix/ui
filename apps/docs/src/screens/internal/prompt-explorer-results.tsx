@@ -1,6 +1,8 @@
 "use client";
 
-import { ArrowDown02Icon, ArrowUp02Icon, Cancel01Icon } from "@hugeicons/core-free-icons";
+import ArrowDown02Icon from "@hugeicons/core-free-icons/ArrowDown02Icon";
+import ArrowUp02Icon from "@hugeicons/core-free-icons/ArrowUp02Icon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
 import { motion, useReducedMotion } from "motion/react";
 import { Button } from "@voidmix/ui/components/button";
 import { EmptyState, Icon, Loading, Skeleton } from "../workspace-shell";

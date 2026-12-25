@@ -7,42 +7,40 @@ import { getActiveElement } from "@voidmix/ui/lib/dom";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { Switch as UiSwitch } from "@voidmix/ui/components/switch";
-import {
-  Add01Icon,
-  AiMagicIcon,
-  Analytics01Icon,
-  ArrowLeft01Icon,
-  ArrowRight01Icon,
-  Cancel01Icon,
-  Brain02Icon,
-  Calendar03Icon,
-  ChartBarLineIcon,
-  CheckListIcon,
-  CodeIcon,
-  Delete02Icon,
-  Download04Icon,
-  GitPullRequestIcon,
-  GlobalSearchIcon,
-  InboxIcon,
-  Invoice01Icon,
-  LanguageSkillIcon,
-  Message01Icon,
-  Mic01Icon,
-  News01Icon,
-  Note01Icon,
-  Pdf01Icon,
-  Presentation01Icon,
-  QuillWrite01Icon,
-  Search01Icon,
-  Settings01Icon,
-  Shield01Icon,
-  Store01Icon,
-  Upload01Icon,
-  Table01Icon,
-  Task01Icon,
-  Tick02Icon,
-  UserMultiple02Icon,
-} from "@hugeicons/core-free-icons";
+import Add01Icon from "@hugeicons/core-free-icons/Add01Icon";
+import AiMagicIcon from "@hugeicons/core-free-icons/AiMagicIcon";
+import Analytics01Icon from "@hugeicons/core-free-icons/Analytics01Icon";
+import ArrowLeft01Icon from "@hugeicons/core-free-icons/ArrowLeft01Icon";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import Brain02Icon from "@hugeicons/core-free-icons/Brain02Icon";
+import Calendar03Icon from "@hugeicons/core-free-icons/Calendar03Icon";
+import ChartBarLineIcon from "@hugeicons/core-free-icons/ChartBarLineIcon";
+import CheckListIcon from "@hugeicons/core-free-icons/CheckListIcon";
+import CodeIcon from "@hugeicons/core-free-icons/CodeIcon";
+import Delete02Icon from "@hugeicons/core-free-icons/Delete02Icon";
+import Download04Icon from "@hugeicons/core-free-icons/Download04Icon";
+import GitPullRequestIcon from "@hugeicons/core-free-icons/GitPullRequestIcon";
+import GlobalSearchIcon from "@hugeicons/core-free-icons/GlobalSearchIcon";
+import InboxIcon from "@hugeicons/core-free-icons/InboxIcon";
+import Invoice01Icon from "@hugeicons/core-free-icons/Invoice01Icon";
+import LanguageSkillIcon from "@hugeicons/core-free-icons/LanguageSkillIcon";
+import Message01Icon from "@hugeicons/core-free-icons/Message01Icon";
+import Mic01Icon from "@hugeicons/core-free-icons/Mic01Icon";
+import News01Icon from "@hugeicons/core-free-icons/News01Icon";
+import Note01Icon from "@hugeicons/core-free-icons/Note01Icon";
+import Pdf01Icon from "@hugeicons/core-free-icons/Pdf01Icon";
+import Presentation01Icon from "@hugeicons/core-free-icons/Presentation01Icon";
+import QuillWrite01Icon from "@hugeicons/core-free-icons/QuillWrite01Icon";
+import Search01Icon from "@hugeicons/core-free-icons/Search01Icon";
+import Settings01Icon from "@hugeicons/core-free-icons/Settings01Icon";
+import Shield01Icon from "@hugeicons/core-free-icons/Shield01Icon";
+import Store01Icon from "@hugeicons/core-free-icons/Store01Icon";
+import Upload01Icon from "@hugeicons/core-free-icons/Upload01Icon";
+import Table01Icon from "@hugeicons/core-free-icons/Table01Icon";
+import Task01Icon from "@hugeicons/core-free-icons/Task01Icon";
+import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
+import UserMultiple02Icon from "@hugeicons/core-free-icons/UserMultiple02Icon";
 import type { IconSvgElement } from "@hugeicons/react";
 import {
   WorkspaceShellScreen,

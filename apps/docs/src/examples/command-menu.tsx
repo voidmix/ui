@@ -1,5 +1,5 @@
 import { useTheme } from "@fumadocs/base-ui/provider/base";
-import { Sun03Icon } from "@hugeicons/core-free-icons";
+import Sun03Icon from "@hugeicons/core-free-icons/Sun03Icon";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useMemo, useState } from "react";
 import { Button } from "@voidmix/ui/components/button";

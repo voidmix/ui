@@ -4,7 +4,9 @@ import "./onboarding-frame.css";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { useIsomorphicLayoutEffect as useLayoutEffect } from "@voidmix/ui/lib/use-isomorphic-layout-effect";
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
-import { ArrowLeft02Icon, Cancel01Icon, Logout03Icon } from "@hugeicons/core-free-icons";
+import ArrowLeft02Icon from "@hugeicons/core-free-icons/ArrowLeft02Icon";
+import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
+import Logout03Icon from "@hugeicons/core-free-icons/Logout03Icon";
 
 import { useOnboardingConfig, type OnboardingConfig } from "@voidmix/ui/ui/onboarding-provider";
 import { pixelPattern, WAVE } from "../../../../../packages/ui/src/internal/pixel-pattern";
