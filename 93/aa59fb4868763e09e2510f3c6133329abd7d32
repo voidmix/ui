@@ -1,0 +1,14 @@
+.github/workflows/deploy-cloudflare.yml
+  h_f0766e80fd3864 15-18,30,33-34,37-38,60-61,66-80,85,87-89,93,108
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "93aa59fb4868763e09e2510f3c6133329abd7d32",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
