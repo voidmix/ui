@@ -12,6 +12,10 @@ on:
       - ".github/workflows/version-packages.yml"
       - ".github/workflows/production-e2e.yml"
       - "LICENSE"
+  workflow_run:
+    workflows: ["Release"]
+    types: [completed]
+    branches: [canary]
   workflow_dispatch:
 
 permissions:
@@ -23,10 +27,15 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      TARGET_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/setup-node@v6
         with:
           node-version: "22"
@@ -45,31 +54,43 @@ jobs:
             echo "ready=false" >> "$GITHUB_OUTPUT"
             echo "::notice::Skipping Cloudflare deploy because CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID secret is not configured."
           fi
-      - name: Install dependencies
-        if: steps.creds.outputs.ready == 'true'
-        run: bun install --frozen-lockfile
       - name: Verify the public UI version before promoting downloads
         if: steps.creds.outputs.ready == 'true'
         run: |
-          if grep -q '"@voidmix/ui": minor' .changeset/*.md; then
-            echo "Keep the current site live while the UI release is pending."
+          if compgen -G ".changeset/*.md" > /dev/null && grep -Eq '"@voidmix/ui":\s*(major|minor|patch)' .changeset/*.md; then
+            echo "::notice::Keep the current site live while a @voidmix/ui changeset is pending."
             echo "SKIP_UI_DEPLOY=true" >> "$GITHUB_ENV"
             exit 0
           fi
           version=$(node -p 'require("./packages/ui/package.json").version')
-          for attempt in $(seq 1 40); do
-            if [ "$(npm view "@voidmix/ui@${version}" version --fetch-retries=0 --fetch-timeout=5000 2>/dev/null || true)" = "$version" ]; then
+          check_npm() {
+            [ "$(npm view "@voidmix/ui@${version}" version --fetch-retries=0 --fetch-timeout=5000 2>/dev/null || true)" = "$version" ]
+          }
+          if check_npm; then
+            echo "VOIDMIX_PUBLIC_UI_VERSION=$version" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          if [ "${{ github.event_name }}" = "push" ]; then
+            echo "::notice::@voidmix/ui@${version} is not published on npm yet; deferring Cloudflare deploy until the Release workflow completes."
+            echo "SKIP_UI_DEPLOY=true" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          for attempt in $(seq 1 20); do
+            sleep 6
+            if check_npm; then
               echo "VOIDMIX_PUBLIC_UI_VERSION=$version" >> "$GITHUB_ENV"
               exit 0
             fi
-            sleep 12
           done
-          echo "Package unavailable, keeping the previous site live."
+          echo "Package @voidmix/ui@${version} is still unavailable on npm, keeping the previous site live."
           exit 1
+      - name: Install dependencies
+        if: steps.creds.outputs.ready == 'true' && env.SKIP_UI_DEPLOY != 'true'
+        run: bun install --frozen-lockfile
       - name: Build Cloudflare Workers bundle
         if: steps.creds.outputs.ready == 'true' && env.SKIP_UI_DEPLOY != 'true'
         env:
-          VOIDMIX_GIT_COMMIT_SHA: ${{ github.sha }}
+          VOIDMIX_GIT_COMMIT_SHA: ${{ env.TARGET_SHA }}
         run: bun run compile && bun run build
       - name: Verify published download versions and registry contents
         if: steps.creds.outputs.ready == 'true' && env.SKIP_UI_DEPLOY != 'true'
@@ -84,7 +105,7 @@ jobs:
         if: steps.creds.outputs.ready == 'true' && env.SKIP_UI_DEPLOY != 'true' && vars.CLOUDFLARE_SITE_URL != ''
         env:
           SITE_URL: ${{ vars.CLOUDFLARE_SITE_URL }}
-          DEPLOYMENT_SHA: ${{ github.sha }}
+          DEPLOYMENT_SHA: ${{ env.TARGET_SHA }}
         run: |
           sleep 3
           node tests/smoke/site.mjs "$SITE_URL" "$DEPLOYMENT_SHA"
