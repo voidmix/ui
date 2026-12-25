@@ -1,0 +1,31 @@
+.changeset/direct-hugeicons-and-secret-field.md
+  s_5f30390b9784f5::t_cb7501bbbdd077 1-7
+README.md
+  s_5f30390b9784f5::t_ac7be6d5a94a65 77,272
+packages/ui/tests/package.mjs
+  s_b59ca83ecf9e6c::t_bd6cebfd63772a 117,127,186-188,193-195
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "0b73d06b0b75eb4926741bc697caefd77e27f079",
+  "prompts": {},
+  "sessions": {
+    "s_5f30390b9784f5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ab22-a91b-7621-926a-b6b4e90a5f04",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    },
+    "s_b59ca83ecf9e6c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2abd0-0282-75c0-82e2-7496b83d29da",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
